@@ -1,0 +1,853 @@
+/*
+ * /services hub. Ported from docs/prototype/services-hub.html.
+ *
+ * Mobile-first: the base rules are the stacked layout (phones, and anyone
+ * with prefers-reduced-motion). The pinned scroll stage only exists inside
+ * the (min-width: 900px) and (prefers-reduced-motion: no-preference) block.
+ *
+ * Plain class selectors, unlayered: they outrank globals.css's bare h1-h6
+ * rule, and nothing here uses Tailwind utilities that they could shadow.
+ */
+
+.sv-page {
+  --ink: #14202c;
+  --mut: #5b6875;
+  --g: #1fa64a;
+  --gt: #008838;
+  padding-top: var(--header-h);
+  overflow-x: clip;
+  font-family: var(--font-display);
+  color: var(--ink);
+}
+.sv-page em {
+  font-style: normal;
+}
+.sv-page h1,
+.sv-page h2,
+.sv-page h3 {
+  font-family: var(--font-display);
+}
+
+/* ───────────── Hero + day on our street: stacked (base) ───────────── */
+
+.sv-day {
+  position: relative;
+  background: #0b1420;
+}
+.sv-stk {
+  position: relative;
+}
+
+.sv-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 40px 6vw calc(56.2vw + 16px);
+  background: linear-gradient(180deg, #fff 0%, #eaf4fd 40%, #cfe6fb 100%);
+}
+/* Phones: the footage is a 16:9 strip under the copy, so INZO is never
+   hidden behind the text. !important beats next/image's inline fill styles;
+   the wider breakpoints put it back to full-bleed. */
+.sv-hero-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto !important;
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 854 / 480;
+  object-fit: cover;
+  object-position: 70% 40%;
+  z-index: -2;
+}
+.sv-hero::before {
+  content: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.sv-hero-copy small {
+  display: block;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  font-size: 14px;
+  color: var(--gt);
+}
+.sv-hero-copy h1 {
+  margin-top: 14px;
+  max-width: 11em;
+  font-size: clamp(36px, 4.6vw, 76px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  color: var(--ink);
+}
+.sv-hero-copy h1 em {
+  color: var(--g);
+}
+.sv-hero-copy p {
+  margin-top: 20px;
+  max-width: 28em;
+  font-size: clamp(17px, 1.5vw, 22px);
+  line-height: 1.5;
+  color: #2c3a47;
+}
+.sv-cue {
+  display: none;
+}
+
+.sv-lbl,
+.sv-prog,
+.sv-skip,
+.sv-shade {
+  display: none;
+}
+
+.sv-scene {
+  position: relative;
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sv-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.sv-img {
+  object-fit: cover;
+  object-position: 72% 50%;
+}
+.sv-copy {
+  padding: 28px 6vw 48px;
+  max-width: 640px;
+}
+.sv-tm {
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  font-size: 14px;
+}
+.sv-copy h2 {
+  margin-top: 10px;
+  color: #fff;
+  font-size: clamp(32px, 5vw, 80px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.sv-tg {
+  margin-top: 14px;
+  font-size: clamp(19px, 1.7vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.sv-ds {
+  margin-top: 8px;
+  color: #cfd9e3;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.sv-go {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+  transition: filter 0.2s;
+}
+.sv-go:hover {
+  filter: brightness(1.08);
+}
+.sv-go:focus-visible,
+.sv-prog button:focus-visible,
+.sv-skip:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ───────────── Pinned stage (desktop, motion OK) ───────────── */
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .sv-day {
+    /* Seven scenes (hero + six) at ~1.1 viewports each, as the prototype. */
+    height: 780vh;
+  }
+  .sv-stk {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100vh - var(--header-h));
+    overflow: hidden;
+  }
+
+  .sv-hero {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    min-height: 0;
+    justify-content: center;
+    padding: 0 6vw;
+    transition: opacity 0.8s, visibility 0s;
+  }
+  .sv-hero.is-off {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.8s, visibility 0s 0.8s;
+  }
+  .sv-hero-bg {
+    top: 0 !important;
+    height: 100% !important;
+    aspect-ratio: auto;
+  }
+  .sv-hero::before {
+    content: '';
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.94),
+      rgba(255, 255, 255, 0.8) 34%,
+      rgba(255, 255, 255, 0.35) 52%,
+      rgba(255, 255, 255, 0) 66%
+    );
+  }
+  .sv-cue {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 44px;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .sv-cue i {
+    position: relative;
+    width: 26px;
+    height: 42px;
+    border: 2px solid rgba(20, 32, 44, 0.5);
+    border-radius: 14px;
+  }
+  .sv-cue i::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 8px;
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: var(--ink);
+    animation: sv-cue 1.6s infinite;
+  }
+
+  .sv-lbl {
+    display: block;
+    position: absolute;
+    left: 5vw;
+    top: 7vh;
+    z-index: 3;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .sv-lbl.is-on {
+    opacity: 1;
+  }
+  .sv-lbl small {
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    font-size: 13px;
+    color: #9fe0b4;
+  }
+  .sv-lbl b {
+    display: block;
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .sv-scene {
+    position: absolute;
+    inset: 0;
+    border-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 0s 1s;
+  }
+  .sv-scene.is-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s ease, visibility 0s;
+  }
+  .sv-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .sv-img {
+    transform: scale(1.06);
+    transition: transform 6s ease;
+  }
+  .sv-scene.is-on .sv-img {
+    transform: scale(1);
+  }
+  .sv-shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(8, 14, 22, 0.8), rgba(8, 14, 22, 0.4) 42%, rgba(8, 14, 22, 0) 68%);
+  }
+  .sv-copy {
+    position: absolute;
+    left: 5vw;
+    top: 28%;
+    z-index: 3;
+    max-width: 560px;
+    padding: 0;
+    transform: translateY(24px);
+    transition: transform 0.6s;
+  }
+  .sv-scene.is-on .sv-copy {
+    transform: none;
+  }
+  .sv-ds {
+    font-size: 18px;
+  }
+  .sv-go {
+    margin-top: 26px;
+    padding: 15px 24px;
+    font-size: 19px;
+  }
+
+  .sv-prog {
+    display: grid;
+    gap: 16px;
+    position: absolute;
+    right: 3.5vw;
+    top: 50%;
+    z-index: 3;
+    transform: translateY(-50%);
+  }
+  .sv-prog button {
+    all: unset;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .sv-prog button::after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transition: all 0.3s;
+  }
+  .sv-prog button span {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .sv-prog button.is-on::after {
+    background: #fff;
+    transform: scale(1.45);
+  }
+  .sv-prog button.is-on span,
+  .sv-prog:hover span,
+  .sv-prog button:focus-visible span {
+    opacity: 0.9;
+  }
+
+  .sv-skip {
+    display: block;
+    position: absolute;
+    left: 5vw;
+    bottom: 5vh;
+    z-index: 3;
+    color: #cfd9e3;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  /* While the light hero is up, dots and skip link go dark. */
+  .sv-stk:has(.sv-hero:not(.is-off)) .sv-prog button::after {
+    background: rgba(20, 32, 44, 0.3);
+  }
+  .sv-stk:has(.sv-hero:not(.is-off)) .sv-prog button.is-on::after {
+    background: var(--ink);
+  }
+  .sv-stk:has(.sv-hero:not(.is-off)) .sv-prog span,
+  .sv-stk:has(.sv-hero:not(.is-off)) .sv-skip {
+    color: var(--ink);
+  }
+  .sv-stk:has(.sv-hero:not(.is-off)) .sv-go:focus-visible,
+  .sv-stk:has(.sv-hero:not(.is-off)) .sv-prog button:focus-visible,
+  .sv-stk:has(.sv-hero:not(.is-off)) .sv-skip:focus-visible {
+    outline-color: var(--ink);
+  }
+}
+
+@keyframes sv-cue {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* No looping video under reduced motion; the poster image underneath shows. */
+@media (prefers-reduced-motion: reduce) {
+  .sv-hero-video {
+    display: none;
+  }
+}
+
+/* Stacked hero on tablets: the copy can sit beside INZO again. */
+@media (min-width: 640px) and (max-width: 899px), (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .sv-hero {
+    justify-content: center;
+    padding: 64px 6vw;
+  }
+  .sv-hero {
+    min-height: min(720px, calc(100svh - var(--header-h)));
+    background: #cfe6fb;
+  }
+  .sv-hero-bg {
+    top: 0 !important;
+    height: 100% !important;
+    aspect-ratio: auto;
+    object-position: 88% 40%;
+  }
+  .sv-hero::before {
+    content: '';
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.94),
+      rgba(255, 255, 255, 0.82) 40%,
+      rgba(255, 255, 255, 0.35) 62%,
+      rgba(255, 255, 255, 0) 78%
+    );
+  }
+  .sv-hero-copy {
+    max-width: 62%;
+  }
+}
+
+/* Reduced motion on desktop: the stacked cards go side by side. */
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .sv-scene {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+  }
+  .sv-copy {
+    padding: 40px 5vw;
+  }
+}
+
+/* ───────────── Not sure where to start? ───────────── */
+
+.sv-fit {
+  padding: 12vh 5vw;
+  background: radial-gradient(circle at 85% 0%, #d8f1e0, transparent 45%), #f6f8f9;
+  scroll-margin-top: var(--header-h);
+}
+.sv-fw {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.sv-fhd {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+.sv-fhd h2 {
+  font-size: clamp(32px, 4vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.sv-fhd h2 em {
+  color: var(--g);
+}
+.sv-sub {
+  margin-top: 12px;
+  color: var(--mut);
+  font-size: 19px;
+}
+
+.sv-agrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 960px;
+  margin: 5vh auto 0;
+}
+.sv-ck {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 1.5px solid #e3e8ec;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sv-ck i {
+  flex: 0 0 24px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #cfd6dc;
+  border-radius: 7px;
+  color: #fff;
+  font-style: normal;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.sv-ck:hover {
+  border-color: #9fd3b0;
+}
+.sv-ck.is-on {
+  border-color: var(--g);
+  background: #ecf8ef;
+  color: #0f6b33;
+}
+.sv-ck.is-on i {
+  background: var(--g);
+  border-color: var(--g);
+}
+.sv-ck.is-on i::after {
+  content: '✓';
+}
+.sv-ck:focus-visible {
+  outline: 3px solid var(--gt);
+  outline-offset: 2px;
+}
+
+.sv-startw {
+  margin-top: 6vh;
+}
+.sv-bl {
+  margin-bottom: 14px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #6b7884;
+}
+.sv-minis {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+.sv-mc {
+  overflow: hidden;
+  border: 1px solid #e3e8ec;
+  border-radius: 18px;
+  background: #fff;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.sv-mc:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 36px rgba(20, 32, 44, 0.12);
+}
+.sv-mc img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 75% 50%;
+}
+.sv-mc b {
+  display: block;
+  padding: 12px 12px 2px;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--c);
+}
+.sv-mc span {
+  display: block;
+  padding: 0 12px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6b7884;
+}
+
+.sv-panel2 {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(20, 32, 44, 0.1);
+  animation: sv-in 0.35s ease;
+}
+.sv-ptop {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+.sv-sh2 {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--gt);
+}
+.sv-panel2 h3 {
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.sv-clr {
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: var(--mut);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sv-svs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.sv-sv {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border: 1.5px solid #edf1f3;
+  border-radius: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+  animation: sv-in 0.35s ease;
+}
+.sv-sv:hover {
+  border-color: var(--c);
+  transform: translateY(-2px);
+}
+.sv-sv img {
+  width: 96px;
+  height: 70px;
+  object-fit: cover;
+  object-position: 75% 50%;
+  border-radius: 10px;
+}
+.sv-sv b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--c);
+}
+.sv-sv p {
+  margin-top: 2px;
+  color: var(--mut);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.sv-sv em {
+  display: block;
+  margin-top: 6px;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--c);
+}
+.sv-go2 {
+  display: block;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 14px;
+  background: var(--g);
+  color: #fff;
+  text-align: center;
+  font-weight: 800;
+  font-size: 19px;
+  text-decoration: none;
+}
+.sv-also {
+  margin-top: 4vh;
+  text-align: center;
+  color: var(--mut);
+  font-weight: 600;
+}
+.sv-also a {
+  color: var(--gt);
+  font-weight: 800;
+  text-decoration: none;
+}
+.sv-also a:hover {
+  text-decoration: underline;
+}
+
+@keyframes sv-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .sv-minis {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .sv-agrid {
+    grid-template-columns: 1fr;
+  }
+  .sv-minis {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sv-panel2 {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-mc,
+  .sv-sv,
+  .sv-ck {
+    transition: none;
+  }
+  .sv-mc:hover,
+  .sv-sv:hover {
+    transform: none;
+  }
+  .sv-panel2,
+  .sv-sv {
+    animation: none;
+  }
+}
+
+/* ───────────── Free-to-you band ───────────── */
+
+.sv-free {
+  padding: 11vh 5vw;
+  background: #0f1c27;
+  color: #fff;
+}
+.sv-free-w {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 6vw;
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.sv-free small {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #9fe0b4;
+}
+.sv-free h2 {
+  font-size: clamp(32px, 3.8vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: #fff;
+}
+.sv-free h2 em {
+  color: #5cf774;
+}
+.sv-free-w > div > p {
+  margin-top: 16px;
+  color: #b8c4ce;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.sv-free-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 22px;
+}
+.sv-free-links a {
+  color: #5cf774;
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+}
+.sv-free-links a:hover {
+  text-decoration: underline;
+}
+.sv-st3 {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sv-st3 li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.sv-st3 b {
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--g);
+  font-weight: 800;
+}
+.sv-st3 strong {
+  display: block;
+  font-size: 19px;
+}
+.sv-st3 span {
+  color: #9aa7b2;
+  font-size: 15px;
+}
+@media (max-width: 900px) {
+  .sv-free-w {
+    grid-template-columns: 1fr;
+  }
+}

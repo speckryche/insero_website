@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type FormEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { submitContactForm } from '@/app/contact/actions';
@@ -31,6 +31,12 @@ const CHIPS: { name: string; src: string; pos: CSSProperties; r: string }[] = [
   { name: 'Spectrum Business', src: '/home/carriers/spectrum.png', pos: { bottom: -130, left: '58%' }, r: '-3deg' },
 ];
 
+/**
+ * Window event another section can fire to pre-fill the message box, with the
+ * text as `detail` (the /services checklist sends its matched services).
+ */
+export const PREFILL_EVENT = 'insero:prefill-message';
+
 const EMAIL_RE = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 
 type Fields = {
@@ -60,7 +66,7 @@ const input =
   'mt-[7px] block w-full rounded-[14px] border-[1.5px] border-[#cfd6dc] px-[16px] py-[14px] font-[inherit] text-[18px] font-medium text-[#14202c] outline-none focus:border-green-bright aria-invalid:border-[#c0362c]';
 const errText = 'mt-[6px] block text-[13px] font-semibold text-[#b42318]';
 
-export function CtaFormSection() {
+export function CtaFormSection({ formName = 'home-cta' }: { formName?: string } = {}) {
   const id = useId();
   const pathname = usePathname();
   const [f, setF] = useState<Fields>(EMPTY);
@@ -69,6 +75,15 @@ export function CtaFormSection() {
   const [done, setDone] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
   const formElapsed = useFormTimer();
+
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (typeof text === 'string') setF((prev) => ({ ...prev, message: text }));
+    };
+    window.addEventListener(PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
+  }, []);
 
   const set = (k: keyof Fields) => (e: { target: { value: string } }) => {
     setF((prev) => ({ ...prev, [k]: e.target.value }));
@@ -99,7 +114,7 @@ export function CtaFormSection() {
       });
       if (result.success) {
         // `ref`, not `success`: blocked spam also answers success without a lead.
-        if (result.ref) trackLead({ form_name: 'home-cta', page_path: pathname });
+        if (result.ref) trackLead({ form_name: formName, page_path: pathname });
         setDone(true);
       } else {
         setFailed(result.error || 'Something went wrong. Please try again.');
