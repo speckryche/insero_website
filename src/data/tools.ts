@@ -22,7 +22,7 @@ export const TOOLS: Tool[] = [
   {
     title: 'POTS Replacement Cost Estimator',
     description:
-      "Find out what you're really paying for POTS lines, what replacement would cost across realistic options, and how much you could save by migrating.",
+      "Compare what you pay for POTS lines today with what replacement options typically cost.",
     href: '/tools/pots-cost-estimator',
     kind: 'ESTIMATOR',
     icon: 'pots',

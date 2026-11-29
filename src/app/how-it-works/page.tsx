@@ -110,13 +110,8 @@ const faqSchema = {
   mainEntity: QA.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 
-// The broker guide's article title ends "(And Why It's Free)", which uses
-// "free" without the reason. The cover here shows the title without that
-// tail; the article itself is unchanged.
-const brokerGuide = (() => {
-  const g = GUIDES.find((x) => x.href === '/resources/how-a-telecom-broker-works')!;
-  return { ...g, title: 'How a Telecom Broker Actually Works' };
-})();
+// The broker guide, with its full title ("...And Why It Costs You Nothing").
+const brokerGuide = GUIDES.find((x) => x.href === '/resources/how-a-telecom-broker-works')!;
 
 export default function HowItWorksPage() {
   return (

@@ -6,12 +6,12 @@ import { RelatedArticles } from '@/components/tools/RelatedArticles';
 export const metadata: Metadata = {
   title: 'POTS Replacement Cost Estimator',
   description:
-    "Estimate what it costs to replace your POTS lines — and how much you're overpaying now. No-cost tool. Get a personalized estimate in under two minutes.",
+    "Compare what you pay for POTS lines today with what replacement options typically cost. No-cost tool. Get a personalized estimate in under two minutes.",
   alternates: { canonical: 'https://insero.cloud/tools/pots-cost-estimator' },
   openGraph: {
     title: 'POTS Replacement Cost Estimator | Insero',
     description:
-      "Estimate what it costs to replace your POTS lines — and how much you're overpaying now. No-cost tool.",
+      "Compare what you pay for POTS lines today with what replacement options typically cost. No-cost tool.",
     url: 'https://insero.cloud/tools/pots-cost-estimator',
     images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'Insero POTS Cost Estimator' }],
   },
@@ -52,7 +52,7 @@ export default function PotsCostEstimatorPage() {
             POTS Replacement <span className="text-[#008838]">Cost Estimator</span>
           </h1>
           <p className="text-lg md:text-xl text-[#475569] max-w-2xl mx-auto">
-            Find out what you&apos;re really paying for POTS lines, what replacement would cost, and how much you could save by migrating.
+            Compare what you pay for POTS lines today with what replacement options typically cost.
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default function PotsCostEstimatorPage() {
                 category: 'Voice',
                 title: 'UCaaS Explained (and Why It’s the Same Thing as Hosted PBX)',
                 description:
-                  'If you’re replacing desk-phone POTS lines, a cloud phone system is often the cheaper answer.',
+                  'If you’re replacing desk-phone POTS lines, cloud Voice is often the cheaper answer.',
               },
             ]}
           />

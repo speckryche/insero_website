@@ -15,7 +15,7 @@ import '@/components/home/home.css';
 
 // The hero subtitle, verbatim, so the search snippet says what the page says.
 const description =
-  'Internet, voice and the rest of your tech. We get quotes from every carrier and line them up side by side. Free to you, because the carriers pay us.';
+  'Internet, voice and the rest of your tech. We compare the carriers available at your address and line up the quotes side by side. Free to you, because the carriers pay us.';
 
 export const metadata: Metadata = {
   title: 'Insero — Independent Telecom & Technology Advisors | Zero Cost',
@@ -78,7 +78,7 @@ const homepageSchema = {
         itemOffered: {
           '@type': 'Service',
           name: 'SD-WAN & Redundancy',
-          description: 'Software-defined networking and failover solutions',
+          description: 'SD-WAN (software-defined wide area network) and backup internet connections',
         },
       },
       {

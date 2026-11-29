@@ -28,7 +28,7 @@ const painPoints = [
     title: 'No one explains what\'s best for YOUR business',
     description:
       'Generic solutions don\'t fit unique needs. You deserve advice tailored to your specific situation.',
-    insight: 'Working with a TA usually shortens implementation.'
+    insight: 'Working with a technology advisor can help implementation go more smoothly.'
   },
 ];
 

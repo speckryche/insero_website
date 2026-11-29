@@ -386,7 +386,7 @@ export function ZoomPageClient() {
                     paying for is not bought twice.
                   </p>
                   <p>
-                    Phone service is only as good as the circuit underneath it. We source that too — the
+                    Voice service is only as good as the circuit underneath it. We source that too — the
                     internet, a backup connection, SD-WAN — sized and configured for what your network
                     and phone system actually need.{' '}
                     <Link href="#get-a-quote" className="font-semibold hover:underline" style={{ color: BLUE_TEXT }}>
@@ -700,13 +700,13 @@ export function ZoomPageClient() {
                 href="/resources/ucaas-explained"
                 label="Voice"
                 title="Hosted UCaaS Explained: Costs, Pricing & Hosted PBX"
-                description="What cloud phone systems really cost, how pricing works, and how they fit with an existing PBX."
+                description="What cloud Voice really costs, how pricing works, and how it fits with an existing PBX (private branch exchange)."
               />
               <RelatedCard
                 href="/services/voice"
                 label="Service"
                 title="Voice Connectivity"
-                description="How we help you compare providers and land the right business phone system at the best price."
+                description="How we help you compare providers and find the right business Voice fit, and why it costs you nothing."
               />
               <RelatedCard
                 href="/resources/how-a-telecom-broker-works"

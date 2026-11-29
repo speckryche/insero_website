@@ -116,7 +116,7 @@ export function IntakeSection() {
               <Check />
               <h3>Got it. Thank you.</h3>
               <p>
-                We&apos;ll check every carrier at your address and send your side-by-side, usually within a
+                We&apos;ll compare the carriers available at your address and send your side-by-side, usually within a
                 couple of business days.
               </p>
             </div>

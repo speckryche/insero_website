@@ -14,7 +14,7 @@ export const GUIDE_DOWNLOADS: GuideDownload[] = [
     slug: 'pots-replacement-field-guide',
     title: 'The POTS Replacement Field Guide',
     description:
-      'A step-by-step guide for businesses still on copper phone lines. Covers inventory, prioritization, compliance requirements, pricing, and execution — everything you need to plan your POTS migration.',
+      'A two-page guide for businesses still on copper phone lines: what still runs on POTS, the main replacement options, and typical pricing for each.',
     category: 'POTS Replacement',
   },
 ];

@@ -441,7 +441,7 @@ export function RingCentralPageClient() {
                 your number.
               </p>
               <p>
-                Phone service is only as good as the circuit underneath it. We source that too — the
+                Voice service is only as good as the circuit underneath it. We source that too — the
                 internet, a backup connection, SD-WAN — sized and configured for what your network and
                 phone system actually need.{' '}
                 <Link href="#get-a-quote" className="font-semibold hover:underline" style={{ color: PRIMARY_DARK }}>
@@ -775,13 +775,13 @@ export function RingCentralPageClient() {
                 href="/resources/ucaas-explained"
                 label="Voice"
                 title="Hosted UCaaS Explained: Costs, Pricing & Hosted PBX"
-                description="What cloud phone systems really cost, how pricing works, and how they fit with an existing PBX."
+                description="What cloud Voice really costs, how pricing works, and how it fits with an existing PBX (private branch exchange)."
               />
               <RelatedCard
                 href="/services/voice"
                 label="Service"
                 title="Voice Connectivity"
-                description="How we help you compare providers and land the right business phone system at the best price."
+                description="How we help you compare providers and find the right business Voice fit, and why it costs you nothing."
               />
               {/* Was the POTS cost estimator, which only covers legacy line
                   replacement — a different service, and a dead end for someone
@@ -790,7 +790,7 @@ export function RingCentralPageClient() {
               <RelatedCard
                 href="/resources/how-a-telecom-broker-works"
                 label="How We Work"
-                title="How a Telecom Broker Actually Works (And Why It's Free)"
+                title="How a Telecom Broker Actually Works (And Why It Costs You Nothing)"
                 description="The honest answer to how we're paid, what we do that going direct doesn't, and when it isn't worth it."
               />
             </div>

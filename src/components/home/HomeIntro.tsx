@@ -6,7 +6,7 @@ export function HomeIntro() {
         Your tech, in <em className="text-green-bright not-italic">four simple pieces.</em>
       </h2>
       <p className="mt-[14px] text-[clamp(16px,1.25vw,20px)] text-[#5b6875]">
-        Pick one or all four. We get quotes from every carrier for each.
+        Pick one or all four. We compare the carriers available at your address for each.
       </p>
     </section>
   );

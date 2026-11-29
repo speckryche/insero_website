@@ -104,7 +104,7 @@ const steps = [
 
 const faqItems = [
   {
-    question: 'Is this really free?',
+    question: 'Is this really no cost to me?',
     answer:
       'Yes, 100%. We\'re a telecom broker — similar to how an insurance broker works. We compare dozens of providers on your behalf, and the provider we recommend compensates us directly. You never pay us a penny.',
   },
@@ -131,7 +131,7 @@ const faqItems = [
   {
     question: 'What other services can you help with?',
     answer:
-      'Beyond phone systems, Insero also helps childcare centers with business internet and network redundancy — making sure you\'re never without connectivity. Same no-cost, unbiased approach.',
+      'Beyond Voice, Insero also helps childcare centers with business internet and backup connections — making sure you\'re never without connectivity. Same no-cost, unbiased approach.',
   },
   {
     question: 'How is Ecential involved?',
@@ -305,7 +305,7 @@ export function EcentialLanding() {
               <span className="ec-text-gradient">Start Growing Your Center.</span>
             </h1>
             <p className="text-xl md:text-2xl text-[var(--ec-gray-400)] max-w-2xl mx-auto mb-10 leading-relaxed">
-              A modern phone system built for childcare centers &mdash; so every parent inquiry gets answered, even when your hands are full.
+              Modern business Voice for childcare centers &mdash; so every parent inquiry gets answered, even when your hands are full.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
@@ -475,7 +475,7 @@ export function EcentialLanding() {
             transition={{ duration: 0.5, delay: 0.5 }}
             className="text-center mt-10 text-[var(--ec-gray-400)] text-lg md:text-xl"
           >
-            Our service is <span className="font-semibold text-[var(--ec-navy)]">completely free</span>. Providers pay us, not you.
+            Our service is <span className="font-semibold text-[var(--ec-navy)]">free to you</span>, because providers pay us, not you.
           </motion.p>
         </div>
       </section>
@@ -491,11 +491,11 @@ export function EcentialLanding() {
               className="text-center mb-10"
             >
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                Yes, It&apos;s Really Free.{' '}
+                Yes, It&apos;s Really No Cost to You.{' '}
                 <span className="ec-text-gradient">Here&apos;s Why.</span>
               </h2>
               <p className="text-lg md:text-xl text-[var(--ec-gray-400)] leading-relaxed">
-                Insero is a telecom broker &mdash; think of us like an insurance broker for your phone and internet. We compare dozens of providers on your behalf and recommend the best fit. The provider we match you with compensates us directly. You never pay anything.
+                Insero is a telecom broker &mdash; think of us like an insurance broker for your Voice and internet. We compare dozens of providers on your behalf and recommend the best fit. The provider we match you with compensates us directly. You never pay anything.
               </p>
             </motion.div>
 
@@ -762,7 +762,7 @@ export function EcentialLanding() {
                   </motion.button>
 
                   <p className="text-xs text-[var(--ec-gray-300)] text-center">
-                    By submitting, you agree to be contacted about phone system solutions. We respect your privacy and will never share your information.
+                    By submitting, you agree to be contacted about Voice solutions. We respect your privacy and will never share your information.
                   </p>
                 </form>
               )}
@@ -830,7 +830,7 @@ export function EcentialLanding() {
               <span className="ec-text-gradient">You Didn&apos;t Enroll</span>
             </h2>
             <p className="text-lg md:text-xl text-[var(--ec-gray-400)] mb-10 max-w-xl mx-auto">
-              Get your no-cost phone system assessment today. It takes 2 minutes and could transform how families experience your center.
+              Get your no-cost Voice assessment today. It takes 2 minutes and could transform how families experience your center.
             </p>
             <motion.button
               onClick={scrollToForm}

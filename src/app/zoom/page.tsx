@@ -119,7 +119,7 @@ const serviceSchema = {
     '@type': 'OfferCatalog',
     name: 'Advisory & Sourcing Services',
     itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Business phone sourcing and advisory' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Business Voice sourcing and advisory' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Voice AI evaluation and advisory' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Contact center sourcing and advisory' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Quoting, contract, and rollout coordination' } },

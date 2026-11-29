@@ -324,7 +324,7 @@ export function BandwidthCalculator() {
           Want to know what&apos;s actually available at your address — and what it costs?
         </h3>
         <p className="text-[#475569] mb-6 text-sm max-w-xl mx-auto">
-          We&apos;ll pull real serviceability and quotes from every carrier in your area. Same pricing as going direct.
+          We&apos;ll check serviceability and pull quotes from the carriers available at your address. You never pay more than going direct, and we often find better pricing and promotions.
         </p>
         <Link href="/contact">
           <button className="group inline-flex items-center gap-3 px-8 py-4 bg-[#008838] text-white font-semibold text-lg rounded-xl hover:bg-[#005C28] transition-colors shadow-lg shadow-[#008838]/20">

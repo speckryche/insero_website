@@ -5,7 +5,7 @@ const featured = [
   {
     href: '/resources/how-a-telecom-broker-works',
     category: 'How We Work',
-    title: 'How a Telecom Broker Actually Works (And Why It’s Free)',
+    title: 'How a Telecom Broker Actually Works (And Why It Costs You Nothing)',
     excerpt:
       'The honest answer to "how do you not charge me?" — plus what brokers do that going direct doesn’t.',
   },

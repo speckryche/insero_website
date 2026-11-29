@@ -24,8 +24,8 @@ export function GuideDownload({ guide }: { guide: string }) {
         <div>
           <b className="ar-dl-h">Want this as a downloadable field guide?</b>
           <p>
-            Get the full POTS Replacement Field Guide as a PDF — inventory templates, compliance checklists, and pricing
-            guides included.
+            Get the POTS Replacement Field Guide as a two-page PDF, with the main replacement options and typical
+            pricing for each.
           </p>
           <button type="button" className="ar-dl-btn" onClick={() => setOpen(true)}>
             <DownloadSimple size={16} weight="bold" aria-hidden="true" />

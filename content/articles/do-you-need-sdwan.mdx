@@ -1,13 +1,13 @@
 ---
 title: "Do You Actually Need SD-WAN? A Decision Framework"
 slug: "do-you-need-sdwan"
-excerpt: "SD-WAN is one of the most over-pitched products in business networking. Here's what it really does, when it earns its cost, and when you're better off with simpler solutions."
+excerpt: "SD-WAN is the right tool for some businesses and more than others need. Here's what it really does, when it earns its cost, and when you're better off with simpler solutions."
 date: "2026-05-11"
 category: "SD-WAN"
-author: "Speck Hansen"
+author: "Insero"
 ---
 
-If you've talked to a network vendor in the last few years, you've been pitched SD-WAN. Sometimes it's the right answer. Often it's overkill — sold to businesses whose actual problems would be solved by simpler, cheaper tools.
+If you've talked to a network vendor in the last few years, SD-WAN has probably come up. Sometimes it's the right answer. Sometimes a simpler, cheaper setup solves the actual problem.
 
 Here's the honest framework for figuring out which side of that line you're on.
 
@@ -15,7 +15,7 @@ Here's the honest framework for figuring out which side of that line you're on.
 
 SD-WAN stands for **Software-Defined Wide Area Network**. The name is technical and unhelpful. Here's the plain version.
 
-A typical business has one internet connection per location. If it goes down, the location is offline. If it gets congested, everything slows. If you have multiple locations, you typically need a VPN to connect them, which adds latency and complexity.
+A typical business has one internet connection per location. If it goes down, the location is offline. If it gets congested, everything slows. If you have multiple locations, you typically need a VPN (virtual private network) to connect them, which adds latency and complexity.
 
 SD-WAN sits between your internet connections and your network. It does four things:
 
@@ -24,7 +24,7 @@ SD-WAN sits between your internet connections and your network. It does four thi
 - **Steers traffic intelligently based on what it is.** Voice and video go on the best-quality path. Bulk file transfers go on whichever connection has capacity. Latency-sensitive apps get priority.
 - **Connects multiple locations as one network.** Sites talk to each other directly without going through a central hub. Centralized policy and visibility across the whole network.
 
-The marketing pitch makes it sound revolutionary. The reality is that the value is concentrated in specific situations.
+In practice, the value is concentrated in specific situations.
 
 ## When SD-WAN clearly pays off
 
@@ -32,9 +32,9 @@ Some scenarios where SD-WAN is worth the cost almost every time:
 
 - **Multi-location businesses.** Five, ten, fifty sites. The connectivity, policy, and visibility benefits scale with the number of sites. Below 3–4 locations, the math gets thinner.
 - **Voice or video that must not drop.** If your phone system or constant video calls go through your internet, automatic failover is the difference between "internet hiccup" and "we lost the customer call." For revenue-critical voice, SD-WAN earns its cost.
-- **Cloud-heavy operations across locations.** If every site is constantly hitting Salesforce, Microsoft 365, Adobe Cloud, AWS, then traffic optimization across sites matters.
-- **Healthcare, legal, or financial with strict uptime requirements.** Compliance often requires the kind of redundancy SD-WAN delivers cleanly.
-- **Replacing MPLS.** If you have an aging MPLS network, SD-WAN can replace it while running the same sites over ordinary business broadband instead of dedicated circuits. Broadband is generally cheaper per megabit than MPLS, though what that is worth to you depends entirely on what you pay per site today. This is the most common business case in 2026.
+- **Cloud-heavy operations across locations.** If every site is constantly hitting Salesforce, Microsoft 365, Adobe Cloud, AWS (Amazon Web Services), then traffic optimization across sites matters.
+- **Healthcare, legal, or financial with strict uptime requirements.** Some compliance programs call for the kind of redundancy SD-WAN delivers.
+- **Replacing MPLS.** If you have an aging MPLS (Multiprotocol Label Switching) network, SD-WAN can replace it while running the same sites over ordinary business broadband instead of dedicated circuits. Broadband is generally cheaper per megabit than MPLS, though what that is worth to you depends entirely on what you pay per site today. This is the most common business case in 2026.
 - **Real-time logistics, dispatch, or operations.** Where minutes of downtime cost real money.
 
 ## When SD-WAN is probably overkill
@@ -92,9 +92,9 @@ SD-WAN pricing varies more than other categories. Rough mid-2026 ranges:
 - **Large or HQ site**: $1,000–$5,000+/month
 - **Cellular failover circuit** add-on: typically $50–$150/month
 
-The total is usually structured as a per-site monthly fee plus the underlying internet connections plus optional features like security add-ons (firewall, IDS/IPS).
+The total is usually structured as a per-site monthly fee plus the underlying internet connections plus optional features like security add-ons (firewall, IDS/IPS: intrusion detection and prevention systems).
 
-For a 5-location SMB the all-in monthly SD-WAN cost is typically $1,500–$3,000 plus the underlying connectivity. For a 25-location enterprise, $8,000–$15,000.
+For a 5-location SMB (small or midsize business) the all-in monthly SD-WAN cost is typically $1,500–$3,000 plus the underlying connectivity. For a 25-location enterprise, $8,000–$15,000.
 
 ## Single-vendor SD-WAN vs multi-vendor
 
@@ -115,7 +115,7 @@ Six questions, in order:
 - **What happens when internet goes down?** If the answer is "we lose money, customers, or compliance posture," SD-WAN pays. If it's "we send people to lunch early," it doesn't.
 - **Is voice or video business-critical?** If yes, automatic failover matters a lot. If no, it matters less.
 - **Are your internet connections solid?** SD-WAN works on top of good connections. Fix bad ones first.
-- **Are you replacing MPLS?** If yes, SD-WAN is almost certainly the right move.
+- **Are you replacing MPLS?** If yes, SD-WAN is usually worth a close look.
 - **Do you have IT staff or a partner to manage it?** SD-WAN is more complex than basic networking. Either you need internal expertise or a managed service.
 
 If you answered "no" or "doesn't matter" to most of these, you probably don't need SD-WAN. A solid primary internet connection plus a cellular failover router is much cheaper and handles the most common outage scenarios for single sites.
@@ -124,12 +124,12 @@ If you answered "yes" to most of these, SD-WAN is likely the right tool.
 
 ## What we recommend
 
-We work with the major SD-WAN platforms and primarily deploy VeloCloud and BigLeaf for SMB customers. The reasons:
+We mainly source VeloCloud and Bigleaf for SMB customers. How they differ:
 
-- **VeloCloud** is mature, broadly supported, and reliable. Good fit for businesses with serious uptime requirements and IT support.
-- **BigLeaf** is built specifically for SMB simplicity. Less granular control than VeloCloud, easier to deploy and manage, particularly good for voice-quality optimization.
+- **VeloCloud** (by Arista) offers detailed control. A good fit for businesses with serious uptime requirements and IT support.
+- **Bigleaf** is built for SMB simplicity. Less granular control than VeloCloud, easier to deploy and manage, with a focus on voice and video quality.
 
-Other strong platforms exist (Fortinet Secure SD-WAN, Cato, Versa, Cisco Meraki, etc.). The right one depends on your environment.
+Other SD-WAN providers exist too, and the right one depends on your environment.
 
 ## Common questions
 
@@ -152,7 +152,7 @@ Other strong platforms exist (Fortinet Secure SD-WAN, Cato, Versa, Cisco Meraki,
   },
   {
     q: "What about SASE? Is that different from SD-WAN?",
-    a: "SASE (Secure Access Service Edge) is SD-WAN + cloud-delivered security combined. It's the direction the industry is heading. Most SD-WAN products are evolving toward SASE. For now, SD-WAN and SASE are often discussed together but procured separately."
+    a: "SASE (Secure Access Service Edge) is SD-WAN + cloud-delivered security combined. Many SD-WAN products are moving toward SASE. For now, SD-WAN and SASE are often discussed together but procured separately."
   },
   {
     q: "Can I add SD-WAN to my current network without changing carriers?",
@@ -164,6 +164,6 @@ Other strong platforms exist (Fortinet Secure SD-WAN, Cato, Versa, Cisco Meraki,
 
 SD-WAN is genuinely valuable for the right business. For multi-location, voice-critical, or cloud-heavy operations, it does work that simpler tools can't replicate.
 
-It's also one of the most over-pitched products in business networking. Many businesses being sold SD-WAN would be better served by better internet or a basic failover router at a fraction of the cost.
+It's also not the right fit for everyone. Some businesses would be better served by better internet or a basic failover router at a fraction of the cost.
 
-The honest answer for any specific business depends on the questions above. If you're trying to figure out whether SD-WAN is right for you, we can run through the framework together and give you a real recommendation — including "you don't need it" when that's the right answer. Same pricing as going direct, with no incentive to upsell.
+The honest answer for any specific business depends on the questions above. If you're trying to figure out whether SD-WAN is right for you, we can run through the framework together and give you a real recommendation — including "you don't need it" when that's the right answer. You never pay more than going direct, and we often find better pricing and promotions.

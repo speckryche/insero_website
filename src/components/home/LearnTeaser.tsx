@@ -3,7 +3,7 @@ import { Reveal } from './Reveal';
 
 const GUIDES = [
   {
-    title: "How a telecom broker actually works (and why it's free)",
+    title: 'How a telecom broker actually works (and why it costs you nothing)',
     href: '/resources/how-a-telecom-broker-works',
   },
   {

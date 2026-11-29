@@ -25,7 +25,7 @@ export const GUIDES: Guide[] = [
     bg: '#028145',
     r: '-3deg',
     kicker: 'HOW WE WORK',
-    title: 'How a Telecom Broker Actually Works (And Why It’s Free)',
+    title: 'How a Telecom Broker Actually Works (And Why It Costs You Nothing)',
     img: '/home/learn/broker.jpg',
     alt: 'INZO the robot at a chalkboard, pointing to a diagram of three carrier towers feeding one office building',
     blurb: 'The honest answer to “how do you not charge me?” — plus what brokers do that going direct doesn’t.',

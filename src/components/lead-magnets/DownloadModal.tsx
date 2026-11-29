@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle, ArrowRight, DownloadSimple } from '@phosphor-icons/react';
@@ -26,6 +26,9 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const uid = useId();
+  const titleId = `${uid}-title`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,6 +80,65 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
     }, 300);
   };
 
+  // Keyboard support while open: focus moves into the dialog, Tab and
+  // Shift+Tab stay inside it, Escape closes it, and focus returns to whatever
+  // opened it (the download button) on close.
+  const onEscape = useEffectEvent(() => handleClose());
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusables = () =>
+      Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      );
+    // After the enter animation's first frame, so the node exists.
+    const raf = requestAnimationFrame(() => {
+      const first = dialogRef.current?.querySelector<HTMLElement>('input, a[href]');
+      (first ?? dialogRef.current)?.focus();
+    });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onEscape();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const items = focusables();
+      if (items.length === 0) {
+        e.preventDefault();
+        dialogRef.current.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const inside = dialogRef.current.contains(active);
+      if (e.shiftKey && (active === first || !inside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !inside)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener('keydown', onKey);
+      opener?.focus();
+    };
+  }, [isOpen]);
+
+  // The submit button unmounts when the success view replaces the form, which
+  // would drop focus to <body>. Move it to the download link (or the dialog).
+  useEffect(() => {
+    if (!isOpen || !success) return;
+    const link = dialogRef.current?.querySelector<HTMLElement>('a[href]');
+    (link ?? dialogRef.current)?.focus();
+  }, [isOpen, success]);
+
   // Rendered into document.body rather than where it is mounted.
   //
   // This is load-bearing, not tidiness. GuideDownload is an MDX component, so
@@ -119,12 +181,17 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.2 }}
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            tabIndex={-1}
             onClick={e => e.stopPropagation()}
-            className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto"
+            className="relative focus:outline-none bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto"
           >
             {/* Close button */}
-            <button onClick={handleClose} className="absolute top-4 right-4 p-1 text-[var(--color-gray-500)] hover:text-[#1e293b] transition-colors">
-              <X weight="bold" className="w-5 h-5" />
+            <button type="button" aria-label="Close" onClick={handleClose} className="absolute top-4 right-4 p-1 text-[var(--color-gray-500)] hover:text-[#1e293b] transition-colors">
+              <X weight="bold" className="w-5 h-5" aria-hidden="true" />
             </button>
 
             <div className="p-6 lg:p-8">
@@ -134,7 +201,7 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
                   <div className="w-16 h-16 bg-[#E6F5EC] rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle weight="fill" className="w-8 h-8 text-[#008838]" />
                   </div>
-                  <h3 className="font-display font-bold text-xl text-[#1e293b] mb-2">Check your email!</h3>
+                  <h3 id={titleId} className="font-display font-bold text-xl text-[#1e293b] mb-2">Check your email!</h3>
                   <p className="text-sm text-[#64748b] mb-6">
                     We&apos;ve sent <strong>{guideTitle}</strong> to <strong>{email}</strong>. It may take a minute.
                   </p>
@@ -164,48 +231,48 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
               ) : (
                 /* Form */
                 <>
-                  <h3 className="font-display font-bold text-xl text-[#1e293b] mb-1">{guideTitle}</h3>
+                  <h3 id={titleId} className="font-display font-bold text-xl text-[#1e293b] mb-1">{guideTitle}</h3>
                   <p className="text-sm text-[#64748b] mb-6">{guideDescription}</p>
 
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-[#1e293b] mb-1">First Name *</label>
+                        <label htmlFor={`${uid}-first`} className="block text-xs font-semibold text-[#1e293b] mb-1">First Name *</label>
                         <input
-                          type="text" autoComplete="given-name" required value={firstName} onChange={e => setFirstName(e.target.value)}
+                          id={`${uid}-first`} type="text" autoComplete="given-name" required value={firstName} onChange={e => setFirstName(e.target.value)}
                           className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
                           placeholder="John"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#1e293b] mb-1">Last Name *</label>
+                        <label htmlFor={`${uid}-last`} className="block text-xs font-semibold text-[#1e293b] mb-1">Last Name *</label>
                         <input
-                          type="text" autoComplete="family-name" required value={lastName} onChange={e => setLastName(e.target.value)}
+                          id={`${uid}-last`} type="text" autoComplete="family-name" required value={lastName} onChange={e => setLastName(e.target.value)}
                           className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
                           placeholder="Doe"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1e293b] mb-1">Company *</label>
+                      <label htmlFor={`${uid}-company`} className="block text-xs font-semibold text-[#1e293b] mb-1">Company *</label>
                       <input
-                        type="text" autoComplete="organization" required value={company} onChange={e => setCompany(e.target.value)}
+                        id={`${uid}-company`} type="text" autoComplete="organization" required value={company} onChange={e => setCompany(e.target.value)}
                         className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
                         placeholder="Your Company"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1e293b] mb-1">Email *</label>
+                      <label htmlFor={`${uid}-email`} className="block text-xs font-semibold text-[#1e293b] mb-1">Email *</label>
                       <input
-                        type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)}
+                        id={`${uid}-email`} type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)}
                         className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
                         placeholder="john@company.com"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1e293b] mb-1">Phone <span className="text-[var(--color-gray-500)] font-normal">(optional)</span></label>
+                      <label htmlFor={`${uid}-phone`} className="block text-xs font-semibold text-[#1e293b] mb-1">Phone <span className="text-[var(--color-gray-500)] font-normal">(optional)</span></label>
                       <input
-                        type="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)}
+                        id={`${uid}-phone`} type="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)}
                         className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
                         placeholder="(123) 456-7890"
                       />
@@ -225,7 +292,7 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
                         red-50 is 4.36:1, which misses AA for 14px text. red-700
                         is 5.87:1 on the same fill. */}
                     {error && (
-                      <p className="text-sm text-red-700 bg-red-50 p-3 rounded-xl">{error}</p>
+                      <p role="alert" className="text-sm text-red-700 bg-red-50 p-3 rounded-xl">{error}</p>
                     )}
 
                     <button

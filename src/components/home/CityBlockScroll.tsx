@@ -60,7 +60,7 @@ const SERVICES: Service[] = [
     name: 'Internet',
     cap: (
       <>
-        Internet: <em>every carrier</em> at your address.
+        Internet: <em>the carriers available</em> at your address.
       </>
     ),
     sub: 'Fiber, coax, 5G wireless, satellite',
@@ -78,7 +78,7 @@ const SERVICES: Service[] = [
     name: 'Voice',
     cap: (
       <>
-        Voice: <em>every provider</em> that fits how you work.
+        Voice: <em>the providers</em> that fit how you work.
       </>
     ),
     sub: 'Hosted PBX, contact center, SIP trunking, POTS replacement',

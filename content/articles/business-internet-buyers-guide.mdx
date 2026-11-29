@@ -1,15 +1,15 @@
 ---
 title: "The Business Internet Buyer's Guide: What Actually Matters"
 slug: "business-internet-buyers-guide"
-excerpt: "Speed isn't everything. Here's what to actually look for when sourcing business internet — bandwidth, SLA, install timeline, redundancy, contract terms — and the carrier tactics to watch out for."
+excerpt: "Speed isn't everything. Here's what to actually look for when sourcing business internet — bandwidth, SLA, install timeline, redundancy, contract terms — and what to check in a quote before you sign."
 date: "2026-05-11"
 category: "Internet"
-author: "Speck Hansen"
+author: "Insero"
 ---
 
-Shopping for business internet is harder than it should be. Carrier sales pages are written to obscure the parts that matter and emphasize numbers that don't. Two services with the same advertised speed can perform completely differently — and cost wildly different amounts.
+Shopping for business internet is harder than it should be. Sales pages tend to lead with the advertised speed, which isn't always the number that matters most. Two services with the same advertised speed can perform completely differently — and cost wildly different amounts.
 
-Here's a buyer's guide that focuses on what actually impacts your business, not what the marketing wants you to focus on.
+Here's a buyer's guide that focuses on what actually impacts your business, not just the headline numbers.
 
 ## Start with the right question
 
@@ -42,7 +42,7 @@ For most modern businesses, symmetric matters more than raw download speed.
 
 This is the contractual commitment to performance and uptime. Three things to look for:
 
-- **Uptime guarantee** — typically 99.9% (8.7 hours of downtime per year) for business cable, 99.99% (52 minutes per year) for business fiber, 99.999% (5 minutes per year) for premium fiber
+- **Uptime commitment** — typically 99.9% (8.7 hours of downtime per year) for business cable, 99.99% (52 minutes per year) for business fiber, 99.999% (5 minutes per year) for premium fiber
 - **MTTR (Mean Time To Repair)** — how quickly they commit to restoring service after an outage. Look for 4 hours or better for business-critical
 - **Service credits** — what you get refunded if they miss the SLA
 
@@ -50,7 +50,7 @@ Residential internet has no real SLA. Business-class internet does. The differen
 
 ### 3. Installation timeline
 
-Carriers love to quote "30-day install" and deliver 90. Plan for reality:
+Install dates often slip past the first estimate, so a "30-day install" can turn into 90. Plan for that:
 
 - **Cable** at an address that already has service: a few days to 2 weeks
 - **Fiber** lit to your building: 2–4 weeks
@@ -65,7 +65,7 @@ For any business that loses meaningful money when internet goes down, a single c
 
 - Two connections from different carriers
 - Different physical infrastructure (e.g., fiber primary + cable secondary, or fiber primary + cellular backup)
-- Automatic failover ([SD-WAN](/resources/do-you-need-sdwan) or similar) so traffic moves between them without human intervention
+- Automatic failover ([SD-WAN](/resources/do-you-need-sdwan), software-defined wide area networking, or similar) so traffic moves between them without human intervention
 
 A single fiber connection — even from a great carrier — will go down occasionally. The question is whether your business notices.
 
@@ -79,7 +79,7 @@ The fine print matters more than the advertised price:
 - **Price escalators** — annual percentage increases baked into multi-year contracts
 - **Promotional pricing cliff** — what happens to the price after the promo period ends
 
-The shortest path to a bad contract is signing what the rep slides in front of you. The longest path is reading the actual MSA (Master Service Agreement) the carrier wants to sign.
+Before you sign, read the actual MSA (Master Service Agreement), not just the quote summary.
 
 ### 6. Scalability
 
@@ -95,7 +95,7 @@ If your business is growing, asking "what's the upgrade path" before signing is 
 
 The least visible factor, the one that matters most when something's wrong. Hard to evaluate from sales calls, easier to evaluate from third-party reviews and conversations with similar businesses.
 
-We have direct visibility into how different carriers' support actually performs in different markets. This is one of the most underrated parts of what brokers do — knowing which carrier's NOC is reliably responsive and which one's customers wait on hold.
+Ask how the carrier's NOC (network operations center) handles business tickets and what the escalation path looks like.
 
 ## Speed: how much do you actually need?
 
@@ -128,30 +128,30 @@ A rough sizing framework. Real needs vary by what your team does, but these are 
 For most businesses, the cheapest upgrade path is to start at a reasonable tier and upgrade later. Fiber providers usually allow capacity upgrades without re-running cable. Buying too much upfront is a common mistake.
 </Callout>
 
-## The carrier tactics to watch for
+## What to check in a quote
 
-Things carriers do that cost their customers money:
+Things worth checking before you sign:
 
-**Bait-and-switch quotes.** Sales rep quotes a price, contract paperwork has different numbers. Always reconcile the verbal quote against what you're signing.
+**Quote vs contract.** Make sure the contract paperwork matches the quote. Reconcile the verbal quote against what you're signing.
 
-**Hidden install fees.** "Free install" sometimes means free truck roll, with separate charges for inside wiring, equipment, activation, etc. Get total first-month cost in writing.
+**Install fees.** A waived install sometimes covers only the technician visit, with separate charges for inside wiring, equipment, activation, etc. Get total first-month cost in writing.
 
-**Throttling clauses.** Some "unlimited" business plans have soft caps that throttle speeds after certain usage. Common in cable contracts, less so in fiber.
+**Usage caps.** Some "unlimited" business plans have soft caps that slow speeds after certain usage. Ask whether yours does.
 
-**Equipment rental as backdoor revenue.** Carrier-provided modems and routers often run $15–$25/month in rental. Over a 3-year contract that's hundreds of dollars for hardware you could have bought for less.
+**Equipment rental.** Carrier-provided modems and routers often run $15–$25/month in rental. Over a 3-year contract that adds up to hundreds of dollars, so compare renting with buying.
 
-**SLA exclusions.** The SLA looks great until you read the exclusions: doesn't apply during maintenance windows, doesn't apply to "force majeure" events, doesn't apply if you didn't open a ticket within 30 minutes, etc. Read the actual SLA, not the SLA summary.
+**SLA exclusions.** Check the exclusions: an SLA may not apply during maintenance windows, during "force majeure" events, or if you didn't open a ticket within 30 minutes, etc. Read the actual SLA, not the SLA summary.
 
 **Auto-renewal at non-promotional rates.** Your three-year contract ends, the system rolls you onto month-to-month at the full list price (sometimes 2–3x your promotional rate). Calendar the renewal date and re-quote 90 days before.
 
-**"Fiber" that isn't really fiber.** As covered in our [fiber vs cable comparison](/resources/fiber-vs-cable-business-internet) — some "fiber" products are fiber-to-a-node plus coax to your building. Asking the technical product name (not the marketing name) helps.
+**Know what kind of "fiber" it is.** As covered in our [fiber vs cable comparison](/resources/fiber-vs-cable-business-internet) — some "fiber" products are fiber-to-a-node plus coax to your building. Asking the technical product name (not the marketing name) helps.
 
 ## Common questions
 
 <FAQ items={[
   {
     q: "How do I figure out what's available at my address?",
-    a: "Carriers' coverage maps are unreliable. The only way to know for certain is to run serviceability checks — what we do at no cost. Most addresses have 2–6 viable options once you actually check."
+    a: "Coverage maps are a starting point, not a final answer. The only way to know for certain is to run serviceability checks, which we do at no cost to you. Most addresses have 2–6 viable options once you actually check."
   },
   {
     q: "What's a fair price for business internet?",
@@ -163,15 +163,15 @@ Things carriers do that cost their customers money:
   },
   {
     q: "What's a 'dedicated' internet connection vs a regular one?",
-    a: "Dedicated (DIA — Dedicated Internet Access) means the bandwidth you're sold is reserved for you, not shared with neighbors. Comes with stronger SLAs, symmetric speeds, and higher prices. Typically a fiber product, used by businesses that need guaranteed performance."
+    a: "Dedicated (DIA — Dedicated Internet Access) means the bandwidth you're sold is reserved for you, not shared with neighbors. Comes with stronger SLAs, symmetric speeds, and higher prices. Typically a fiber product, used by businesses that need committed performance in the SLA."
   },
   {
     q: "How long should I sign for?",
-    a: "Depends on price sensitivity vs flexibility. Shorter terms mean higher monthly rates but more flexibility. Longer terms (3–5 years) often get meaningful discounts. We typically recommend 36-month terms as a balance for most SMBs — long enough for solid pricing, short enough that you're not stuck for half a decade if your needs change."
+    a: "Depends on price sensitivity vs flexibility. Shorter terms mean higher monthly rates but more flexibility. Longer terms (3–5 years) often get meaningful discounts. We typically recommend 36-month terms as a balance for most SMBs (small and midsize businesses) — long enough for solid pricing, short enough that you're not stuck for half a decade if your needs change."
   },
   {
     q: "Can I negotiate?",
-    a: "Almost always yes. List prices have margin, promotional pricing changes constantly, install fees and equipment fees are negotiable. This is one of the main things brokers do — we know what the carrier's real bottom is, which the sales rep won't tell you."
+    a: "Usually yes. List prices have margin, promotional pricing changes constantly, install fees and equipment fees are negotiable. This is one of the main things brokers do: we compare quotes across carriers and ask for the promotions and terms that are available."
   }
 ]} />
 
@@ -193,4 +193,4 @@ Business internet isn't a commodity. The same advertised speed from two differen
 
 The best way to get the right service at the right price is to actually compare. Multiple carriers, real quotes, real contracts, side-by-side.
 
-If you want help running that comparison, that's what we do. Same pricing as direct, every carrier in your area on the same page, and we read the contract for you.
+If you want help running that comparison, that's what we do. You never pay more than going direct, and we often find better pricing and promotions. We put the carriers available at your address on the same page and walk through the contract terms with you.
