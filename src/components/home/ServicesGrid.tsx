@@ -45,7 +45,7 @@ const SERVICES: { title: string; body: string; href: string; icon: ReactNode }[]
   {
     title: 'SD-WAN & Redundancy',
     body: "A second connection and smart failover, so one outage doesn't stop you.",
-    href: '/services/sdwan',
+    href: '/services/sd-wan',
     icon: (
       <>
         <path d="M21 12a9 9 0 0 1-15.5 6.2L3 16" />

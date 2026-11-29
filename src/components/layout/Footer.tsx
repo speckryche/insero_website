@@ -38,7 +38,7 @@ const columns = [
     links: [
       { name: 'Voice Connectivity', href: '/services/voice' },
       { name: 'Internet Connectivity', href: '/services/internet' },
-      { name: 'SD-WAN & Redundancy', href: '/services/sdwan' },
+      { name: 'SD-WAN & Redundancy', href: '/services/sd-wan' },
       { name: 'Security', href: '/services/security' },
       { name: 'RingCentral', href: '/ringcentral' },
       { name: 'Zoom', href: '/zoom' },

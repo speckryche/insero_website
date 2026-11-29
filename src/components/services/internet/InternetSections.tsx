@@ -144,7 +144,7 @@ export function BackupBand() {
             A wired main line plus a wireless or satellite backup don&apos;t share the same weak spots. Add SD-WAN
             (a software-defined wide area network) and it switches over on its own.
           </p>
-          <Link href="/services/sdwan">
+          <Link href="/services/sd-wan">
             See SD-WAN <span aria-hidden="true">→</span>
           </Link>
         </div>

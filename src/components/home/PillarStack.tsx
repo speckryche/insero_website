@@ -79,7 +79,7 @@ const PILLARS: Pillar[] = [
     ],
     talk: "Let's talk SD-WAN",
     explore: 'Explore SD-WAN',
-    href: '/services/sdwan',
+    href: '/services/sd-wan',
     video: 'sdwan',
     videoLabel: 'An office on a floating island with two cables; one sparks out and the backup keeps it connected.',
     colors: { bg: '#edf3ff', ac: '#2f5fe0', c1: '#0e1d4d' },

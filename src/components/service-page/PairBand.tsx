@@ -1,0 +1,68 @@
+import type { ReactNode } from 'react';
+import Link from 'next/link';
+
+/*
+ * Dark band with copy on the left and an "A + B = result" stack on the right
+ * (Voice: voice + internet; SD-WAN: two ways in + security). Accent comes
+ * from --a-light on the page.
+ */
+
+type Card = { icon: ReactNode; t: string; d: string };
+
+type Props = {
+  id: string;
+  eyebrow: string;
+  title: ReactNode;
+  body: string;
+  links: { href: string; label: string }[];
+  a: Card;
+  b: Card;
+  result: Card;
+};
+
+export function PairBand({ id, eyebrow, title, body, links, a, b, result }: Props) {
+  const card = (c: Card, res = false) => (
+    <li className={`sp-pc${res ? ' is-res' : ''}`}>
+      <span className="sp-pc-ic" aria-hidden="true">
+        {c.icon}
+      </span>
+      <div>
+        <b>{c.t}</b>
+        <span>{c.d}</span>
+      </div>
+    </li>
+  );
+  return (
+    <section className="sp-pb" aria-labelledby={id}>
+      <div className="sp-w">
+        <div>
+          <span className="sp-eb sp-pb-eb">{eyebrow}</span>
+          <h2 id={id} className="sp-h2 sp-mt">
+            {title}
+          </h2>
+          <p>{body}</p>
+          <div className="sp-pb-links">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label} <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <ul className="sp-pair" aria-label={`${a.t} plus ${b.t} equals ${result.t}`}>
+          {card(a)}
+          <li className="sp-plus" aria-hidden="true">
+            +
+          </li>
+          {card(b)}
+          <li className="sp-plus" aria-hidden="true">
+            =
+          </li>
+          {card(result, true)}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export default PairBand;

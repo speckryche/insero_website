@@ -1,6 +1,16 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ChatsCircle, Check, FileText, MagnifyingGlass } from '@phosphor-icons/react/dist/ssr';
+import {
+  ArrowsLeftRight,
+  ChatsCircle,
+  Check,
+  Cloud,
+  FileText,
+  Headset,
+  MagnifyingGlass,
+  Phone,
+  Plug,
+} from '@phosphor-icons/react/dist/ssr';
 import { ServiceHero } from '@/components/service-page/ServiceHero';
 import { WaysTrack, type Way } from '@/components/service-page/WaysTrack';
 import { StepsRow, type Step } from '@/components/service-page/StepsRow';
@@ -9,9 +19,9 @@ import { FaqGrid, type Faq } from '@/components/service-page/FaqGrid';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
 import { GUIDES } from '@/components/home/LearnBooklets';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
-import { TeamSizeAsk } from '@/components/services/voice/TeamSizeAsk';
-import { VoiceTypes } from '@/components/services/voice/VoiceTypes';
-import { VoicePairBand } from '@/components/services/voice/VoicePairBand';
+import { ChoiceAsk } from '@/components/service-page/ChoiceAsk';
+import { TypeTabs, type TabType } from '@/components/service-page/TypeTabs';
+import { PairBand } from '@/components/service-page/PairBand';
 import '@/components/service-page/service-page.css';
 import '@/components/services/voice/voice.css';
 
@@ -95,11 +105,11 @@ const WAYS: Way[] = [
     inc: 'Desktop app · Headsets',
   },
   {
-    title: 'Mobile app',
+    title: 'Smartphone app',
     img: '/services/voice/mobile.webp',
     w: 640,
     h: 480,
-    lead: 'Your business number on your mobile.',
+    lead: 'Your business number on your smartphone.',
     body: 'Best for: people on the road or on the floor',
     inc: 'iPhone · Android',
   },
@@ -114,6 +124,49 @@ const WAYS: Way[] = [
   },
 ];
 
+// "Find the right voice setup." tabs. The ids are the prototype's deep-link
+// anchors (/services/voice#sip-trunking).
+const TYPES: TabType[] = [
+  {
+    id: 'ucaas',
+    tab: 'Hosted PBX / UCaaS',
+    icon: <Cloud />,
+    body: (
+      <>
+        A full voice system in the cloud: numbers, extensions, voicemail, video and chat. No hardware closet. Hosted PBX
+        (private branch exchange) and UCaaS (unified communications as a service) are two names for the same thing.
+      </>
+    ),
+    bestFor: 'Most businesses replacing an old voice system',
+    ask: 'Hosted PBX / UCaaS',
+  },
+  {
+    id: 'contact-center',
+    tab: 'Contact Center (CCaaS)',
+    icon: <Headset />,
+    body: 'Contact center as a service: smart routing, queues, call recording and reporting for teams that live on calls.',
+    bestFor: 'Support desks, sales teams, appointment lines',
+    ask: 'Contact Center',
+  },
+  {
+    id: 'sip-trunking',
+    tab: 'SIP Trunking',
+    icon: <ArrowsLeftRight />,
+    body: 'Keep the on-site system you already own and swap the old lines behind it for SIP (Session Initiation Protocol) trunks: modern voice lines that run over the internet.',
+    bestFor: 'Businesses with a newer on-site system',
+    ask: 'SIP Trunking',
+  },
+  {
+    id: 'pots-replacement',
+    tab: 'POTS Replacement',
+    icon: <Phone />,
+    body: 'Copper POTS (plain old telephone service) lines are being retired. Move alarms, elevators, fax and gate lines to a modern service that works the same way.',
+    bestFor: 'Alarm panels, elevators, fax, fire systems',
+    ask: 'POTS Replacement',
+    more: { href: '/services/pots-replacement', label: 'See POTS replacement' },
+  },
+];
+
 const STEPS: Step[] = [
   { Icon: ChatsCircle, t: 'You tell us how calls flow', d: 'Team size, who answers what, where people work, what you use today.' },
   { Icon: MagnifyingGlass, t: 'We compare the providers', d: 'Features, apps, hardware and support, against what you actually need.' },
@@ -124,7 +177,7 @@ const STEPS: Step[] = [
 const LOOK = [
   'Keeping your existing numbers',
   'Which handsets and headsets you can reuse',
-  'Apps for laptops and mobiles',
+  'Apps for laptops and smartphones',
   'Call routing, queues and voicemail',
   'Integrations with tools you already use',
   'Total monthly cost, including fees',
@@ -148,11 +201,11 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Do I need new handsets?',
-    a: "Not always. Some of your current handsets may work, and the computer and mobile apps need no hardware at all. We'll tell you what's reusable.",
+    a: "Not always. Some of your current handsets may work, and the computer and smartphone apps need no hardware at all. We'll tell you what's reusable.",
   },
   {
     q: 'What happens if the internet goes down?',
-    a: 'Most voice systems can forward calls to mobiles when the connection drops, and a backup internet line helps too. We help you plan for both.',
+    a: 'Most voice systems can forward calls to smartphones when the connection drops, and a backup internet line helps too. We help you plan for both.',
   },
   {
     q: 'What about our alarm and fax lines?',
@@ -198,9 +251,15 @@ export default function VoicePage() {
             <em>your way.</em>
           </>
         }
-        desc="On desks, laptops, mobiles or a full contact center. We find the voice setup that fits how your team actually works."
+        desc="On desks, laptops, smartphones or a full contact center. We find the voice setup that fits how your team actually works."
       >
-        <TeamSizeAsk />
+        <ChoiceAsk
+          legend="How many people take calls?"
+          options={['1–5', '6–20', '21–50', '50+']}
+          initial="6–20"
+          message="Voice for a team of {v} people"
+          note="We'll compare voice providers for a team your size and send you what fits. Free to you, because the carriers pay us."
+        />
       </ServiceHero>
 
       <WaysTrack
@@ -216,7 +275,21 @@ export default function VoicePage() {
         ways={WAYS}
         track="linear-gradient(90deg, #f0a64a, #d4601a)"
       />
-      <VoiceTypes />
+      <TypeTabs
+        id="vo-vt-h"
+        eyebrow="TYPES OF BUSINESS VOICE"
+        title={
+          <>
+            Find the right
+            <br />
+            <em>voice setup.</em>
+          </>
+        }
+        sub="Pick each one to see what it is and who it's for."
+        label="Types of business voice"
+        types={TYPES}
+        askPrefix="Voice"
+      />
       <StepsRow
         id="vo-steps-h"
         eyebrow="HOW WE SHOP IT"
@@ -230,7 +303,25 @@ export default function VoicePage() {
         steps={STEPS}
         look={LOOK}
       />
-      <VoicePairBand />
+      <PairBand
+        id="vo-bk-h"
+        eyebrow="KEEP CALLS COMING IN"
+        title={
+          <>
+            Voice runs on internet.
+            <br />
+            <em>Make it count.</em>
+          </>
+        }
+        body="Call quality depends on the connection underneath it. Pair your voice service with solid internet and a backup line, so calls have somewhere to go when one connection drops."
+        links={[
+          { href: '/services/internet', label: 'See Internet' },
+          { href: '/services/sd-wan', label: 'See SD-WAN' },
+        ]}
+        a={{ icon: <Phone />, t: 'Voice service', d: 'Desk, computer, smartphone, contact center' }}
+        b={{ icon: <Plug />, t: 'Solid internet + a backup', d: 'So calls stay clear and connected' }}
+        result={{ icon: <Check weight="bold" />, t: 'Calls with a plan B.', d: 'A backup ready when one line drops' }}
+      />
       <CarrierGrid
         title={
           <>

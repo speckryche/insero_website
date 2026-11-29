@@ -33,7 +33,7 @@ const services = [
     title: 'SD-WAN & Redundancy',
     description: 'Never lose connection again with intelligent network management.',
     features: ['Failover Protection', 'Traffic Optimization', 'Multi-site Connectivity'],
-    href: '/services/sdwan',
+    href: '/services/sd-wan',
     color: 'var(--color-sdwan)',
   },
   {

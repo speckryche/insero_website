@@ -32,7 +32,7 @@ const services = [
   },
   {
     name: 'SD-WAN & Redundancy',
-    href: '/services/sdwan',
+    href: '/services/sd-wan',
     description: 'Never lose connection again',
     icon: GitBranch,
     color: 'var(--color-sdwan)'

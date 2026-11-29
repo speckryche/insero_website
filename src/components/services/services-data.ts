@@ -72,7 +72,7 @@ export const SERVICES: HubService[] = [
     short: 'SD-WAN',
     tagline: "When one line goes down, you don't.",
     desc: 'Two connections and one smart box that keeps you online.',
-    href: '/services/sdwan',
+    href: '/services/sd-wan',
     cta: 'Explore SD-WAN',
     color: '#2f5fe0',
     tint: '#7fa2ff',

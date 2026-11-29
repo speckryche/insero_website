@@ -68,6 +68,12 @@ const nextConfig: NextConfig = {
         destination: '/services',
         permanent: true,
       },
+      // The SD-WAN page moved from /services/sdwan to /services/sd-wan.
+      {
+        source: '/services/sdwan',
+        destination: '/services/sd-wan',
+        permanent: true,
+      },
       {
         source: '/team',
         destination: '/',
