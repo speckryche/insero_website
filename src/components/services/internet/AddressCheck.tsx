@@ -2,12 +2,11 @@
 
 import { useId, useState, type FormEvent } from 'react';
 import { MapPin } from '@phosphor-icons/react';
-import { PREFILL_EVENT } from '@/components/home/CtaFormSection';
+import { goToForm } from '@/components/service-page/goToForm';
 
 /*
- * Hero address box. Nothing is sent from here: it writes "Internet options
- * for: <address>" into the shared form's message and jumps to the form, so
- * the lead still goes through the one validated, spam-checked path.
+ * Hero address box: pre-fills the shared form with "Internet options for:
+ * <address>" and jumps to it (see goToForm).
  */
 
 export function AddressCheck() {
@@ -16,13 +15,7 @@ export function AddressCheck() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const a = addr.trim();
-    window.dispatchEvent(new CustomEvent(PREFILL_EVENT, { detail: `Internet options for: ${a || '[address]'}` }));
-    const form = document.getElementById('get-started');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    form?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-    // Move focus to the first empty field so keyboard users land in the form.
-    window.setTimeout(() => form?.querySelector<HTMLInputElement>('input:not([tabindex="-1"])')?.focus({ preventScroll: true }), reduce ? 0 : 600);
+    goToForm(`Internet options for: ${addr.trim() || '[address]'}`);
   };
 
   return (
@@ -44,7 +37,7 @@ export function AddressCheck() {
         </button>
       </form>
       <small className="in-addr-note">
-        We&apos;ll check every carrier at this address and send you what&apos;s available. Free to you, because the
+        We&apos;ll compare the carriers available at your address and send you what we find. Free to you, because the
         carriers pay us.
       </small>
     </>

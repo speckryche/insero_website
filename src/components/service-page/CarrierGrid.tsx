@@ -8,7 +8,7 @@ import Image from 'next/image';
 
 export type CarrierLogo = { name: string; src: string; w: number; h: number; maxH: number };
 
-type Props = { title: ReactNode; sub: string; logos: CarrierLogo[]; more?: string };
+type Props = { title: ReactNode; sub: string; logos: CarrierLogo[]; more?: ReactNode };
 
 export function CarrierGrid({ title, sub, logos, more }: Props) {
   return (

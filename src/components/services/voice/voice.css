@@ -1,0 +1,355 @@
+/* /services/voice. Ported from docs/prototype/voice.html. */
+
+/* Warm orange accent for every shared service-page piece on this page. */
+.sp-voice {
+  --a: #d4601a;
+  --at: #b4520a;
+  --tint: #fff3ea;
+  --ring: #f3d2bd;
+  --soft: #fbf6f1;
+  --wash: 255, 250, 244;
+}
+
+/* ───────────── Hero team-size picker ───────────── */
+
+.vo-ask {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 22px 54px rgba(74, 30, 7, 0.18);
+}
+.vo-ask fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.vo-ask legend {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.vo-ch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.vo-ch label {
+  position: relative;
+  padding: 10px 16px;
+  border: 2px solid #eadfd6;
+  border-radius: 99px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.vo-ch label.is-on {
+  border-color: var(--a);
+  background: var(--tint);
+  color: var(--at);
+}
+.vo-ch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.vo-ch label:has(input:focus-visible) {
+  outline: 3px solid var(--at);
+  outline-offset: 2px;
+}
+.vo-go {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 15px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--g);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 19px;
+  cursor: pointer;
+}
+.vo-go:hover {
+  filter: brightness(1.06);
+}
+.vo-ask-note {
+  display: block;
+  margin-top: 12px;
+  color: #2c3a47;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* ───────────── Voice types (tabs) ───────────── */
+
+.vo-vt {
+  padding: 12vh 5vw;
+  background: var(--soft);
+}
+.vo-bw {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 5vw;
+  align-items: start;
+  margin-top: 6vh;
+}
+.vo-tabs {
+  display: grid;
+  gap: 10px;
+}
+.vo-tb {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1.5px solid #f1e3d6;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 19px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+.vo-tb:hover {
+  border-color: var(--ring);
+}
+.vo-tb.is-on {
+  border-color: var(--a);
+  background: var(--tint);
+  box-shadow: 0 10px 24px rgba(212, 96, 26, 0.12);
+}
+.vo-tb:focus-visible {
+  outline: 3px solid var(--at);
+  outline-offset: 2px;
+}
+.vo-tii {
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--a);
+}
+.vo-tb.is-on .vo-tii {
+  background: #fff;
+}
+.vo-stage {
+  display: flex;
+  min-height: 380px;
+  padding: 36px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(74, 30, 7, 0.1);
+}
+.vo-vpn:not([hidden]) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  animation: vo-in 0.35s ease;
+}
+.vo-vpn:focus-visible {
+  outline: 3px solid var(--at);
+  outline-offset: 8px;
+  border-radius: 12px;
+}
+.vo-ti {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--a);
+  box-shadow: 0 10px 22px rgba(212, 96, 26, 0.25);
+}
+.sp-page .vo-vpn h3 {
+  margin-top: 20px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.vo-vpn p {
+  margin-top: 10px;
+  color: #33475b;
+  font-size: 19px;
+  line-height: 1.55;
+}
+.vo-bf {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #f1e3d6;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.vo-bf span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--at);
+}
+.vo-vlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 20px;
+}
+.vo-vlinks a {
+  color: var(--at);
+  font-weight: 800;
+  text-decoration: none;
+}
+.vo-vlinks a:hover {
+  text-decoration: underline;
+}
+@keyframes vo-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ───────────── Voice + internet band ───────────── */
+
+.vo-bk {
+  padding: 12vh 5vw;
+  background: #0f1c27;
+  color: #fff;
+}
+.vo-bk .sp-w {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(30px, 5vw, 80px);
+  align-items: center;
+}
+.vo-eb-dark {
+  color: #ffb27a;
+}
+.sp-page .vo-bk h2 {
+  color: #fff;
+}
+.vo-bk h2 em {
+  color: #ffb27a;
+}
+.vo-bk .sp-w > div > p {
+  max-width: 28em;
+  margin-top: 16px;
+  color: #b8c4ce;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.vo-lks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 24px;
+}
+.vo-lks a {
+  color: #5cf774;
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+}
+.vo-lks a:hover {
+  text-decoration: underline;
+}
+.vo-pair {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vo-pc {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.vo-ic {
+  flex: 0 0 46px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(212, 96, 26, 0.2);
+  color: #ffb27a;
+}
+.vo-pc b {
+  display: block;
+  font-size: 20px;
+}
+.vo-pc span {
+  color: #8a97a3;
+  font-size: 15px;
+}
+.vo-plus {
+  text-align: center;
+  color: #ffb27a;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+}
+.vo-pc.is-res {
+  border-color: rgba(92, 247, 116, 0.35);
+  background: rgba(92, 247, 116, 0.08);
+}
+.vo-pc.is-res b {
+  color: #5cf774;
+}
+.vo-pc.is-res .vo-ic {
+  background: rgba(92, 247, 116, 0.15);
+  color: #5cf774;
+}
+
+@media (max-width: 900px) {
+  .vo-bw,
+  .vo-bk .sp-w {
+    grid-template-columns: 1fr;
+  }
+  .vo-stage {
+    min-height: 0;
+    padding: 26px;
+  }
+}
+@media (max-width: 520px) {
+  .vo-tb {
+    font-size: 17px;
+  }
+  .sp-page .vo-vpn h3 {
+    font-size: 26px;
+  }
+  .vo-vpn p {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vo-vpn:not([hidden]) {
+    animation: none;
+  }
+  .vo-tb {
+    transition: none;
+  }
+}

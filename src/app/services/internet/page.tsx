@@ -6,7 +6,15 @@ import { GuidesRow } from '@/components/service-page/GuidesRow';
 import { GUIDES } from '@/components/home/LearnBooklets';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { AddressCheck } from '@/components/services/internet/AddressCheck';
-import { BackupBand, CheckSteps, CompareTable, ThreeWays } from '@/components/services/internet/InternetSections';
+import { WaysTrack } from '@/components/service-page/WaysTrack';
+import { StepsRow } from '@/components/service-page/StepsRow';
+import {
+  BackupBand,
+  CompareTable,
+  INTERNET_LOOK,
+  INTERNET_STEPS,
+  INTERNET_WAYS,
+} from '@/components/services/internet/InternetSections';
 import '@/components/service-page/service-page.css';
 import '@/components/services/internet/internet.css';
 
@@ -14,7 +22,7 @@ import '@/components/services/internet/internet.css';
 // root layout; the form is the shared CtaFormSection (#get-started).
 
 const description =
-  'Fiber, cable, 4G/5G fixed wireless and satellite. Tell us your business address and we’ll check every carrier that can serve it, side by side.';
+  'Fiber, cable, 4G/5G fixed wireless and satellite. Tell us your business address and we’ll compare the carriers available at your address, side by side.';
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
@@ -139,14 +147,38 @@ export default function InternetPage() {
             at <em>your address?</em>
           </>
         }
-        desc="Wired, wireless or satellite. Every address is different. Tell us yours and we'll check every carrier that can serve it."
+        desc="Wired, wireless or satellite. Every address is different. Tell us yours and we'll compare the carriers available at your address."
       >
         <AddressCheck />
       </ServiceHero>
 
-      <ThreeWays />
+      <WaysTrack
+        id="in-ways-h"
+        title={
+          <>
+            Three ways to
+            <br />
+            <em>get connected.</em>
+          </>
+        }
+        sub="Every internet connection reaches your building one of three ways. Which ones reach your door depends on your address."
+        ways={INTERNET_WAYS}
+        track="linear-gradient(90deg, #1fa64a, #2f5fe0, #7a3fe0)"
+      />
       <CompareTable />
-      <CheckSteps />
+      <StepsRow
+        id="in-check-h"
+        eyebrow="HOW WE CHECK YOUR ADDRESS"
+        title={
+          <>
+            You send an address.
+            <br />
+            <em>We do the digging.</em>
+          </>
+        }
+        steps={INTERNET_STEPS}
+        look={INTERNET_LOOK}
+      />
       <BackupBand />
       <CarrierGrid
         title={

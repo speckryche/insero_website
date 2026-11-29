@@ -10,6 +10,14 @@
   --mut: #5b6875;
   --g: #1fa64a;
   --gt: #008838;
+  /* Page accent. Internet uses the brand green; other pages override these
+     on their own modifier class (see .sp-voice). */
+  --a: var(--g);
+  --at: var(--gt);
+  --tint: #ecf8ef;
+  --ring: #cfe9d8;
+  --soft: #f6f8f9;
+  --wash: 255, 255, 255;
   padding-top: var(--header-h);
   overflow-x: clip;
   font-family: var(--font-display);
@@ -33,7 +41,7 @@
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.18em;
-  color: var(--gt);
+  color: var(--at);
 }
 .sp-h2 {
   font-size: clamp(32px, 3.8vw, 58px);
@@ -42,7 +50,7 @@
   line-height: 1.05;
 }
 .sp-h2 em {
-  color: var(--g);
+  color: var(--a);
 }
 .sp-mt {
   margin-top: 10px;
@@ -74,7 +82,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6) 36%, rgba(255, 255, 255, 0) 58%);
+  background: linear-gradient(90deg, rgba(var(--wash), 0.9), rgba(var(--wash), 0.6) 36%, rgba(var(--wash), 0) 58%);
 }
 .sp-hero-in {
   position: relative;
@@ -88,7 +96,7 @@
   color: var(--mut);
 }
 .sp-crumb a {
-  color: var(--gt);
+  color: var(--at);
   text-decoration: none;
 }
 .sp-crumb a:hover {
@@ -123,7 +131,7 @@
   line-height: 1.02;
 }
 .sp-hero h1 em {
-  color: var(--g);
+  color: var(--a);
 }
 .sp-d {
   margin-top: 18px;
@@ -151,6 +159,264 @@
   }
   .sp-d {
     font-size: 17px;
+  }
+}
+
+/* ───────────── Three ways ───────────── */
+
+.sp-ways {
+  padding: 13vh 5vw 12vh;
+  background: #fff;
+}
+.sp-hd2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 7vh;
+}
+.sp-hd2 .sp-sub {
+  max-width: 26em;
+}
+.sp-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), 1fr);
+  gap: clamp(18px, 2.4vw, 34px);
+}
+.sp-track::before {
+  content: '';
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: -34px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--track);
+}
+.sp-way {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  background: var(--soft);
+}
+.sp-way::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -44px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border: 6px solid var(--c, var(--a));
+  border-radius: 50%;
+  background: #fff;
+}
+.sp-wimg {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 26px 26px 0 0;
+}
+.sp-wimg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+.sp-way:hover .sp-wimg img {
+  transform: scale(1.05);
+}
+.sp-wtx {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 26px 28px;
+}
+.sp-page .sp-wtx h3 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--c, var(--a));
+}
+.sp-wtx p {
+  margin-top: 10px;
+  color: #33475b;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.sp-wtx .sp-wl {
+  margin-top: 6px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 17px;
+}
+.sp-wtx .sp-inc {
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+}
+.sp-inc span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #6b7884;
+}
+
+/* ───────────── How we check ───────────── */
+
+.sp-steps {
+  padding: 12vh 5vw;
+  background: #fff;
+}
+.sp-c2hd {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+.sp-row4 {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin: 7vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-row4::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 28px;
+  z-index: 0;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--a) 0 10px, transparent 10px 18px);
+}
+.sp-row4 li {
+  position: relative;
+  z-index: 1;
+  padding: 0 6px;
+  text-align: center;
+}
+.sp-hn {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--tint);
+  box-shadow: 0 0 0 2px var(--ring);
+  color: var(--at);
+}
+.sp-row4 li.is-last .sp-hn {
+  background: var(--g);
+  color: #fff;
+  box-shadow: 0 0 0 2px var(--g);
+}
+.sp-row4 small {
+  display: block;
+  margin-top: 16px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--at);
+}
+.sp-row4 b {
+  display: block;
+  margin-top: 6px;
+  font-size: 21px;
+  font-weight: 800;
+}
+.sp-row4 p {
+  margin-top: 8px;
+  color: var(--mut);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.sp-look {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-top: 8vh;
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: var(--tint);
+}
+.sp-page .sp-look h3 {
+  font-size: 22px;
+  font-weight: 800;
+}
+.sp-look ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-look li {
+  display: flex;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.sp-look li::before {
+  content: '✓';
+  color: var(--g);
+  font-weight: 800;
+}
+
+.sp-track[data-cols='4'] {
+  --cols: 4;
+}
+.sp-track[data-cols='4'] .sp-wtx {
+  padding: 22px 22px 24px;
+}
+.sp-page .sp-track[data-cols='4'] .sp-wtx h3 {
+  font-size: 26px;
+}
+.sp-track[data-cols='4'] .sp-wtx p {
+  font-size: 15px;
+}
+
+@media (max-width: 1000px) {
+  .sp-track[data-cols='4'] {
+    --cols: 2;
+  }
+}
+@media (max-width: 900px) {
+  .sp-track,
+  .sp-track[data-cols='4'],
+  .sp-row4,
+  .sp-look,
+  .sp-look ul {
+    grid-template-columns: 1fr;
+  }
+  .sp-track::before,
+  .sp-way::before,
+  .sp-row4::before {
+    display: none;
+  }
+  .sp-row4 {
+    gap: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-wimg img {
+    transition: none;
+  }
+  .sp-way:hover .sp-wimg img {
+    transform: none;
   }
 }
 
@@ -189,6 +455,15 @@
   color: var(--mut);
   font-weight: 600;
 }
+.sp-more a {
+  margin-left: 6px;
+  color: var(--gt);
+  font-weight: 800;
+  text-decoration: none;
+}
+.sp-more a:hover {
+  text-decoration: underline;
+}
 @media (max-width: 420px) {
   .sp-clg {
     width: calc(50% - 7px);
@@ -199,7 +474,7 @@
 
 .sp-fg {
   padding: 12vh 5vw;
-  background: #f6f8f9;
+  background: var(--soft);
 }
 .sp-fgrid {
   display: grid;
@@ -223,6 +498,17 @@
   color: #33475b;
   font-size: 16px;
   line-height: 1.55;
+}
+.sp-fq-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--at);
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+}
+.sp-fq-link:hover {
+  text-decoration: underline;
 }
 
 /* ───────────── Guides ───────────── */

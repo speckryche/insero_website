@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePinProgress } from '@/components/home/usePinProgress';
-import { SERVICES } from './services-data';
+import { SERVICES, prefetchFor } from './services-data';
 
 /*
  * Hero + "A day on our street" (prototype section.day). On desktop the
@@ -125,7 +125,7 @@ export function ServicesDay() {
                 <h2 id={`sv-scene-${s.key}`}>{s.name}</h2>
                 <p className="sv-tg">{s.tagline}</p>
                 <p className="sv-ds">{s.desc}</p>
-                <Link href={s.href} className="sv-go" style={{ background: s.color }}>
+                <Link href={s.href} prefetch={prefetchFor(s.href)} className="sv-go" style={{ background: s.color }}>
                   {s.cta} <span aria-hidden="true">→</span>
                 </Link>
               </div>

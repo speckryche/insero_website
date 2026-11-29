@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react';
+import Link from 'next/link';
+import { prefetchFor } from '@/components/services/services-data';
 
 /*
  * Service FAQ as a grid of open cards (prototype section.fg). Also emits
@@ -6,7 +8,7 @@ import type { ReactNode } from 'react';
  * drift apart.
  */
 
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; link?: { href: string; label: string } };
 
 export function FaqGrid({ title, faqs }: { title: ReactNode; faqs: Faq[] }) {
   const schema = {
@@ -30,6 +32,11 @@ export function FaqGrid({ title, faqs }: { title: ReactNode; faqs: Faq[] }) {
             <div key={f.q} className="sp-fqc">
               <h3>{f.q}</h3>
               <p>{f.a}</p>
+              {f.link && (
+                <Link href={f.link.href} prefetch={prefetchFor(f.link.href)} className="sp-fq-link">
+                  {f.link.label} <span aria-hidden="true">→</span>
+                </Link>
+              )}
             </div>
           ))}
         </div>

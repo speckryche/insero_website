@@ -107,4 +107,14 @@ export const SERVICES: HubService[] = [
   },
 ];
 
+/**
+ * Routes linked from the site that aren't built yet. Links to them pass
+ * `prefetch={false}`: Next.js prefetches links in view, and a prefetch of a
+ * missing route logs a 404 in the console. Remove an entry when its page ships.
+ */
+export const PENDING_ROUTES = new Set(['/services/pots-replacement', '/services/colocation-data-center']);
+
+/** `prefetch` value for a Link: off for routes that don't exist yet. */
+export const prefetchFor = (href: string) => (PENDING_ROUTES.has(href) ? false : undefined);
+
 export const SERVICE_BY_KEY = Object.fromEntries(SERVICES.map((s) => [s.key, s])) as Record<ServiceKey, HubService>;

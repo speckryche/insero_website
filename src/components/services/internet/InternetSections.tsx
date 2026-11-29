@@ -1,23 +1,25 @@
-import type { CSSProperties } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Check, FileText, MagnifyingGlass, MapPin } from '@phosphor-icons/react/dist/ssr';
 import { BackupDemo } from './BackupDemo';
+import type { Way } from '@/components/service-page/WaysTrack';
+import type { Step } from '@/components/service-page/StepsRow';
 
 /*
- * The Internet page's own sections, from docs/prototype/internet.html:
- * three ways in, the comparison table, how we check an address, and the
- * backup band. Shared pieces (hero, carriers, FAQ, guides, form) live in
- * components/service-page and components/home.
+ * The Internet page's own sections and data, from
+ * docs/prototype/internet.html: the three ways in and the steps (rendered by
+ * the shared WaysTrack / StepsRow), the comparison table and the backup
+ * band. Shared pieces live in components/service-page and components/home.
  */
 
 /* ───────────── Three ways to get connected ───────────── */
 
-const WAYS = [
+export const INTERNET_WAYS: Way[] = [
   {
     title: 'Wired',
     c: '#1fa64a',
     img: '/services/internet/wired.webp',
+    w: 700,
+    h: 524,
     lead: 'Fiber and cable, underground or on the pole.',
     body: 'The fastest, most reliable connections. Which wires reach your door depends on your address.',
     inc: 'Fiber (incl. dedicated) · Cable (coax)',
@@ -26,6 +28,8 @@ const WAYS = [
     title: 'Through the air',
     c: '#2f5fe0',
     img: '/services/internet/air.webp',
+    w: 700,
+    h: 524,
     lead: '4G/5G and fixed wireless from a nearby tower or antenna.',
     body: 'No digging, quick to install. Great as a main line in the right spot, or as a backup.',
     inc: '4G/5G · Fixed wireless',
@@ -34,49 +38,13 @@ const WAYS = [
     title: 'From the sky',
     c: '#7a3fe0',
     img: '/services/internet/sky.webp',
+    w: 700,
+    h: 525,
     lead: 'Satellite service that reaches almost anywhere.',
     body: "The answer when nothing else reaches, or a backup that doesn't share a single wire with your main line.",
     inc: 'Low-orbit (like Starlink) · Traditional satellite',
   },
 ];
-
-export function ThreeWays() {
-  return (
-    <section className="in-ways" aria-labelledby="in-ways-h">
-      <div className="sp-w">
-        <div className="in-hd2">
-          <h2 id="in-ways-h" className="sp-h2">
-            Three ways to
-            <br />
-            <em>get connected.</em>
-          </h2>
-          <p className="sp-sub">
-            Every internet connection reaches your building one of three ways. Which ones reach your door depends on
-            your address.
-          </p>
-        </div>
-        <div className="in-track">
-          {WAYS.map((w) => (
-            <article key={w.title} className="in-way" style={{ '--c': w.c } as CSSProperties}>
-              <div className="in-wimg">
-                <Image src={w.img} alt="" width={700} height={524} sizes="(min-width: 900px) 33vw, 100vw" />
-              </div>
-              <div className="in-wtx">
-                <h3>{w.title}</h3>
-                <p className="in-wl">{w.lead}</p>
-                <p>{w.body}</p>
-                <p className="in-inc">
-                  <span>INCLUDES</span>
-                  {w.inc}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ───────────── Compare, up close ───────────── */
 
@@ -145,58 +113,21 @@ export function CompareTable() {
 
 /* ───────────── How we check your address ───────────── */
 
-const STEPS = [
+export const INTERNET_STEPS: Step[] = [
   { Icon: MapPin, t: 'You tell us where', d: 'Your address, plus anything we should know: team size, current provider, contract end date.' },
-  { Icon: MagnifyingGlass, t: 'We check every carrier', d: 'Wired, wireless and satellite: who actually serves your building, not just your zip code.' },
+  { Icon: MagnifyingGlass, t: 'We compare the carriers available at your address', d: 'Wired, wireless and satellite: who actually serves your building, not just your zip code.' },
   { Icon: FileText, t: 'We get the quotes', d: 'Real pricing and install timelines, straight from each carrier.' },
   { Icon: Check, t: 'You pick what fits', d: 'We lay it out and give you our honest pick. No pressure.' },
 ];
 
-const LOOK = [
-  'Every carrier that serves your exact address',
+export const INTERNET_LOOK = [
+  'The carriers available at your exact address',
   "Speed you need vs. speed you're paying for",
   'Install timeline',
   'Contract length and fine print',
   'Total monthly cost, including fees',
   'A backup option, if uptime matters',
 ];
-
-export function CheckSteps() {
-  return (
-    <section className="in-check" aria-labelledby="in-check-h">
-      <div className="sp-w">
-        <div className="in-c2hd">
-          <span className="sp-eb">HOW WE CHECK YOUR ADDRESS</span>
-          <h2 id="in-check-h" className="sp-h2 sp-mt">
-            You send an address.
-            <br />
-            <em>We do the digging.</em>
-          </h2>
-        </div>
-        <ol className="in-row4">
-          {STEPS.map(({ Icon, t, d }, i) => (
-            <li key={t} className={i === STEPS.length - 1 ? 'is-last' : undefined}>
-              <span className="in-hn" aria-hidden="true">
-                <Icon size={24} weight={i === STEPS.length - 1 ? 'bold' : 'regular'} />
-              </span>
-              <small>STEP {i + 1}</small>
-              <b>{t}</b>
-              <p>{d}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="in-look">
-          <h3>What we look at</h3>
-          <ul>
-            {LOOK.map((l) => (
-              <li key={l}>{l}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ───────────── Backup internet ───────────── */
 
@@ -207,9 +138,7 @@ export function BackupBand() {
         <div>
           <span className="sp-eb in-eb-dark">BACKUP INTERNET</span>
           <h2 id="in-bk-h" className="sp-h2 sp-mt">
-            One line goes down.
-            <br />
-            <em>You stay online.</em>
+            Stay online <em>when one line drops.</em>
           </h2>
           <p>
             A wired main line plus a wireless or satellite backup don&apos;t share the same weak spots. Add SD-WAN
