@@ -58,6 +58,12 @@ const nextConfig: NextConfig = {
         destination: 'https://insero.cloud/:path*',
         permanent: true,
       },
+      // The "Welcome to Insero Resources" placeholder article was removed.
+      {
+        source: '/resources/welcome',
+        destination: '/resources',
+        permanent: true,
+      },
       {
         source: '/resources/multi-location-telecom-sourcing',
         destination: '/resources/multi-location-quotes-without-the-legwork',

@@ -45,11 +45,11 @@ const columns = [
     ],
   },
   {
-    title: 'Resources',
+    title: 'Learn',
     links: [
-      { name: 'All Resources', href: '/resources' },
+      { name: 'All guides', href: '/resources' },
       { name: 'Tools', href: '/tools' },
-      { name: 'Guides', href: '/guides' },
+      { name: 'POTS Field Guide', href: '/guides' },
       { name: 'POTS Replacement Options', href: '/resources/pots-line-replacement-options' },
       { name: 'Fiber vs Cable for Business', href: '/resources/fiber-vs-cable-business-internet' },
       { name: 'How a Telecom Broker Works', href: '/resources/how-a-telecom-broker-works' },
@@ -61,7 +61,6 @@ const columns = [
       { name: 'Services', href: '/services' },
       // Same target as the header's How It Works.
       { name: 'How It Works', href: '/how-it-works' },
-      { name: 'Learn', href: '/resources' },
       { name: 'About', href: '/about' },
       { name: 'Contact', href: '/contact' },
     ],

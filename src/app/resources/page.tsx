@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllArticles } from '@/lib/articles';
 import { GuideBooklet, type Guide } from '@/components/home/LearnBooklets';
+import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { LibraryFilter } from '@/components/learn/LibraryFilter';
 import { TOOLS } from '@/data/tools';
 import { GUIDE_DOWNLOADS } from '@/data/guides';
@@ -221,15 +222,15 @@ export default function LearnPage() {
         </section>
       )}
 
-      <section className="lr-ask" aria-labelledby="lr-ask-h">
-        <h2 id="lr-ask-h" className="sp-h2">
-          Still have <em>questions?</em>
-        </h2>
-        <p>Ask a real person. Free to you, because the carriers pay us, and there&apos;s no sales pitch.</p>
-        <Link className="lr-btn" href="/contact">
-          Let&apos;s Connect <span aria-hidden="true">→</span>
-        </Link>
-      </section>
+      <CtaFormSection
+        formName="learn-cta"
+        title={
+          <>
+            Still have <em className="text-green-bright not-italic">questions?</em>
+          </>
+        }
+        sub="Ask a real person. Free to you, because the carriers pay us, and there's no sales pitch."
+      />
     </div>
   );
 }

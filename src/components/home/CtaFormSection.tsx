@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { submitContactForm } from '@/app/contact/actions';
@@ -65,7 +65,25 @@ const input =
   'mt-[7px] block w-full rounded-[14px] border-[1.5px] border-[#cfd6dc] px-[16px] py-[14px] font-[inherit] text-[18px] font-medium text-[#14202c] outline-none focus:border-green-bright aria-invalid:border-[#c0362c]';
 const errText = 'mt-[6px] block text-[13px] font-semibold text-[#b42318]';
 
-export function CtaFormSection({ formName = 'home-cta' }: { formName?: string } = {}) {
+type CtaFormProps = {
+  formName?: string;
+  /** Heading; defaults to "How can we help? We'll do the legwork." */
+  title?: ReactNode;
+  /** Lead-in under the heading. */
+  sub?: ReactNode;
+};
+
+export function CtaFormSection({
+  formName = 'home-cta',
+  title = (
+    <>
+      How can we help?
+      <br />
+      <em className="text-green-bright not-italic">We&apos;ll do the legwork.</em>
+    </>
+  ),
+  sub = 'We find all carrier options, negotiate the quotes, and help you decide what meets your needs the best. No cost to you, no commitment.',
+}: CtaFormProps = {}) {
   const id = useId();
   const pathname = usePathname();
   const [f, setF] = useState<Fields>(EMPTY);
@@ -149,14 +167,9 @@ export function CtaFormSection({ formName = 'home-cta' }: { formName?: string } 
           id={`${id}-h`}
           className="text-[clamp(34px,3.9vw,62px)] font-extrabold! leading-[1.06]! tracking-[-.025em] text-[#14202c]!"
         >
-          How can we help?
-          <br />
-          <em className="text-green-bright not-italic">We&apos;ll do the legwork.</em>
+          {title}
         </h2>
-        <p className="mt-[14px] text-[clamp(16px,1.25vw,19px)] leading-[1.5] text-[#33475b]">
-          We find all carrier options, negotiate the quotes, and help you decide what meets your needs the best. No cost
-          to you, no commitment.
-        </p>
+        <p className="mt-[14px] text-[clamp(16px,1.25vw,19px)] leading-[1.5] text-[#33475b]">{sub}</p>
 
         <div className="relative mt-[max(7vh,64px)] mb-[max(13vh,130px)]">
           {CHIPS.map((c, i) => (
