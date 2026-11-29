@@ -15,7 +15,7 @@ const URGENCY_OPTIONS = [
 
 type UrgencyId = typeof URGENCY_OPTIONS[number]['id'];
 
-const COST_PER_LINE = 35;
+const COST_PER_LINE = 55;
 
 function fmt(n: number): string {
   return '$' + Math.round(n).toLocaleString();
@@ -39,11 +39,6 @@ export function PotsCostEstimator() {
     const diff3Year = cur3Year - repl3Year;
 
     const commentary: string[] = [];
-    if (costPerLine > 150) {
-      commentary.push("You're paying above the typical range for POTS today.");
-    } else if (costPerLine < 100) {
-      commentary.push("You're paying below the typical range for POTS today.");
-    }
     commentary.push("This is a rough estimate, not a quote. Actual pricing depends on your address, the provider, and what each line supports.");
 
     return { curMonthly, curAnnual, cur3Year, replMonthly, replAnnual, repl3Year, annualDiff, diff3Year, commentary };
@@ -72,7 +67,7 @@ export function PotsCostEstimator() {
         {/* Cost per line */}
         <div>
           <label className="block font-display font-bold text-[#1e293b] mb-2 text-lg">What are you currently paying per POTS line per month?</label>
-          <p className="text-sm text-[#64748b] mb-3">If you don&apos;t know, $100–$200 is typical in 2026.</p>
+          <p className="text-sm text-[#64748b] mb-3">Use the per-line amount from a recent bill.</p>
           <div className="flex items-center gap-3">
             <span className="text-lg font-semibold text-[#1e293b]">$</span>
             <input type="number" inputMode="numeric" min={0} max={500} value={costPerLine} onChange={e => setCostPerLine(Math.min(500, Math.max(0, Number(e.target.value) || 0)))} className="w-28 px-4 py-2 border-2 border-gray-200 rounded-xl font-semibold focus:border-[#008838] focus:outline-none" />
@@ -98,10 +93,10 @@ export function PotsCostEstimator() {
       <div className="mt-8 space-y-6">
 
         {/* Section 1: Current cost */}
-        <div className="rounded-2xl overflow-hidden border border-red-200 shadow-sm">
-          <div className="bg-red-50 px-6 lg:px-8 py-4 border-b border-red-200">
+        <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
+          <div className="bg-[#f8fafb] px-6 lg:px-8 py-4 border-b border-gray-200">
             <div className="flex items-center gap-2">
-              <CurrencyDollar weight="fill" className="w-5 h-5 text-red-500" />
+              <CurrencyDollar weight="fill" className="w-5 h-5 text-[#64748b]" />
               <h3 className="font-display font-bold text-[#1e293b]">What You&apos;re Paying Now</h3>
             </div>
           </div>
@@ -109,15 +104,15 @@ export function PotsCostEstimator() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <div className="text-sm text-[#64748b]">Monthly</div>
-                <div className="text-2xl font-display font-extrabold text-red-600">{fmt(result.curMonthly)}</div>
+                <div className="text-2xl font-display font-extrabold text-[#1e293b]">{fmt(result.curMonthly)}</div>
               </div>
               <div>
                 <div className="text-sm text-[#64748b]">Annual</div>
-                <div className="text-2xl font-display font-extrabold text-red-600">{fmt(result.curAnnual)}</div>
+                <div className="text-2xl font-display font-extrabold text-[#1e293b]">{fmt(result.curAnnual)}</div>
               </div>
               <div>
                 <div className="text-sm text-[#64748b]">3-Year</div>
-                <div className="text-2xl font-display font-extrabold text-red-600">{fmt(result.cur3Year)}</div>
+                <div className="text-2xl font-display font-extrabold text-[#1e293b]">{fmt(result.cur3Year)}</div>
               </div>
             </div>
           </div>

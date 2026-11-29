@@ -22,7 +22,8 @@ import { company as companyInfo } from '@/config/company';
  * `false`, not [], so anything that isn't an array means "no services".
  *
  * A bill review is sent as the service "Bill review". It deliberately does
- * not use the "[AUDIT]" prefix, which would route it to the /audit flow.
+ * not use the "[AUDIT]" prefix, which the portal reserves for the old
+ * /audit form (removed; /audit now redirects here).
  */
 
 export const CONTACT_SERVICES = [

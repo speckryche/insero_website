@@ -58,6 +58,12 @@ const nextConfig: NextConfig = {
         destination: 'https://insero.cloud/:path*',
         permanent: true,
       },
+      // The /audit page was folded into the Contact page's Bill review tab.
+      {
+        source: '/audit',
+        destination: '/contact?tab=bill-review',
+        permanent: true,
+      },
       // The "Welcome to Insero Resources" placeholder article was removed.
       {
         source: '/resources/welcome',

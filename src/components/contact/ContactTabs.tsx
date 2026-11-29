@@ -8,7 +8,8 @@ import { ContactForm } from './ContactForm';
  * "Choose one:" Talk to us / Bill review (prototype .tabs.big2). A real
  * tablist with arrow-key support. Both panes stay mounted (the inactive one is
  * hidden), so switching tabs never throws away what someone has typed.
- * /contact#bill-review opens the bill review tab, as in the prototype.
+ * /contact#bill-review or /contact?tab=bill-review opens the bill review tab
+ * and scrolls it into view. The old /audit page 308s to the ?tab= form.
  */
 
 const TABS = [
@@ -22,7 +23,12 @@ export function ContactTabs() {
 
   useEffect(() => {
     const fromHash = () => {
-      if (window.location.hash === '#bill-review') setActive(1);
+      const wantsBill =
+        window.location.hash === '#bill-review' ||
+        new URLSearchParams(window.location.search).get('tab') === 'bill-review';
+      if (!wantsBill) return;
+      setActive(1);
+      requestAnimationFrame(() => document.getElementById('ct-pick')?.scrollIntoView({ block: 'start' }));
     };
     fromHash();
     window.addEventListener('hashchange', fromHash);
