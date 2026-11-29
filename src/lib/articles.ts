@@ -45,7 +45,8 @@ export function getArticleBySlug(slug: string): Article | null {
       date: data.date,
       updated: data.updated || undefined,
       category: data.category || 'Uncategorized',
-      author: data.author || 'Speck Hansen',
+      // Not shown or used in metadata; articles are credited to Insero.
+      author: data.author || 'Insero',
       ogImage: data.ogImage || undefined,
     },
     content,

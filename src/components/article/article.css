@@ -245,6 +245,8 @@
 }
 .ar-prose ol {
   padding-left: 1.4em;
+  /* The base reset removes list markers; numbered lists need theirs back. */
+  list-style: decimal;
 }
 .ar-prose ol > li::marker {
   color: var(--gt);
@@ -508,6 +510,62 @@
   font-weight: 800;
 }
 
+/* Downloadable guide (MDX <GuideDownload>) */
+.ar-dl {
+  display: flex;
+  gap: 16px;
+  margin: 2em 0;
+  padding: 22px 24px;
+  border: 1.5px solid color-mix(in srgb, var(--g) 30%, #fff);
+  border-radius: 20px;
+  background: #f3faf5;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.ar-dl-ic {
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--g);
+  color: #fff;
+}
+.ar-dl-h {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+}
+.ar-dl p {
+  margin: 4px 0 0;
+  color: #33475b;
+}
+.ar-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--g);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+.ar-dl-btn:hover {
+  background: #178a3c;
+}
+.ar-dl-btn:focus-visible {
+  outline: 3px solid var(--gt);
+  outline-offset: 3px;
+}
+
 /* ───────────── Keep reading ───────────── */
 
 .ar-more {
@@ -597,8 +655,7 @@
     grid-template-columns: 1fr;
   }
   .ar-hero-cover {
-    max-width: 190px;
-    justify-self: start;
+    display: none;
   }
   .ar-prose {
     font-size: 17px;

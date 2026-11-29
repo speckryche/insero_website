@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, BookOpenText, Clock } from '@phosphor-icons/react/dist/ssr';
+import { ArrowLeft, ArrowRight, Clock } from '@phosphor-icons/react/dist/ssr';
 import type { Article } from '@/lib/articles';
 import { getAllArticles } from '@/lib/articles';
 import { renderMDX, type Heading } from '@/lib/mdx';
@@ -13,14 +13,16 @@ import { CopyLinkButton } from './CopyLinkButton';
 import { Callout } from './mdx/Callout';
 import { Comparison } from './mdx/Comparison';
 import { FAQ } from './mdx/FAQ';
+import { GuideDownload } from './mdx/GuideDownload';
 import '@/components/service-page/service-page.css';
 import './article.css';
 
 /*
  * The new Learn article template. Everything comes from the article's MDX and
  * frontmatter (src/lib/articles.ts) plus the hub's cover and topic data
- * (src/data/learn.ts): no invented dates, bylines or summaries. Rolled out
- * per slug from src/app/resources/[slug]/page.tsx (ARTICLE_TEMPLATE_SLUGS).
+ * (src/data/learn.ts): no invented bylines or summaries. The publish date
+ * lives in the structured data only, not on the page. Used for every article
+ * by src/app/resources/[slug]/page.tsx.
  */
 
 // Which service page an article's category points to.
@@ -43,27 +45,18 @@ function keepReading(current: Article, limit = 3) {
   return [...same, ...rest].slice(0, limit).map((a) => toLearnCard(a, all.indexOf(a)));
 }
 
-function formatDate(iso: string) {
-  const d = new Date(`${iso}T12:00:00Z`);
-  return Number.isNaN(d.getTime())
-    ? null
-    : d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-}
-
 export async function ArticleLayout({ article }: { article: Article }) {
   const { frontmatter, content, readingTime } = article;
   const { slug, title, excerpt, category, date, updated } = frontmatter;
 
   const headings: Heading[] = [];
-  const body = await renderMDX(content, { components: { Callout, Comparison, FAQ }, headings });
+  const body = await renderMDX(content, { components: { Callout, Comparison, FAQ, GuideDownload }, headings });
 
   const topic = topicFor(category);
   const cover = coverFor(slug, category);
   const serviceKey = CATEGORY_SERVICE[category];
   const service = serviceKey ? SERVICE_BY_KEY[serviceKey] : null;
   const related = keepReading(article);
-  const published = date ? formatDate(date) : null;
-  const revised = updated && updated !== date ? formatDate(updated) : null;
   const url = `${SITE}/resources/${slug}`;
 
   const schema = {
@@ -105,18 +98,6 @@ export async function ArticleLayout({ article }: { article: Article }) {
                 <span>
                   <Clock size={16} weight="bold" aria-hidden="true" /> {readingTime}
                 </span>
-                {published && (
-                  <span>
-                    <BookOpenText size={16} weight="bold" aria-hidden="true" />
-                    <time dateTime={date}>{published}</time>
-                    {revised && (
-                      <>
-                        {' · updated '}
-                        <time dateTime={updated}>{revised}</time>
-                      </>
-                    )}
-                  </span>
-                )}
                 <span>By Insero</span>
                 <CopyLinkButton />
               </div>
