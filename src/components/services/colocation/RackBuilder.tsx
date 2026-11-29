@@ -1,0 +1,126 @@
+'use client';
+
+import { useState } from 'react';
+import { ArrowCounterClockwise, Plus } from '@phosphor-icons/react';
+
+/*
+ * "Try it. Build your rack." (prototype .rk). Add equipment and watch a 42U
+ * rack fill up, with a rough read on whether that's a partial, half or full
+ * rack, or more. Rack units (U) are the standard measure of rack space.
+ *
+ * The prototype also showed a "rough power" meter built from guessed kW per
+ * device. The knowledge base has no power figures, so it's left out; the
+ * panel says power is the spec we confirm from the real equipment list.
+ */
+
+type Kind = { n: string; label: string; u: number; c: string };
+
+const KINDS: Kind[] = [
+  { n: '1U server', label: '1U server', u: 1, c: '#2dd4bf' },
+  { n: '2U server', label: '2U server', u: 2, c: '#14b8a6' },
+  { n: 'Storage', label: 'Storage', u: 2, c: '#a78bfa' },
+  { n: 'Switch', label: 'Network switch', u: 1, c: '#60a5fa' },
+  { n: 'Firewall', label: 'Firewall', u: 1, c: '#f472b6' },
+];
+
+const RACK_U = 42;
+const START: Kind[] = [KINDS[1], KINDS[3], KINDS[0], KINDS[0]];
+
+function fitFor(u: number, overflow: boolean) {
+  if (overflow) return { t: 'Multiple racks or a cage', d: "This rack is full. You'd need more than one, or a private cage." };
+  if (!u) return { t: 'Add some gear to see', d: 'Partial rack, half rack, full rack or a private cage.' };
+  if (u <= 10) return { t: 'A partial rack', d: 'A few rack units in a shared rack. The easiest way to start.' };
+  if (u <= 21) return { t: 'A half rack', d: 'Room for a small setup to grow, with its own locked door.' };
+  return { t: 'A full rack', d: 'A whole cabinet to yourself.' };
+}
+
+export function RackBuilder() {
+  const [items, setItems] = useState<Kind[]>(START);
+  const [overflow, setOverflow] = useState(false);
+  const used = items.reduce((a, i) => a + i.u, 0);
+  const fit = fitFor(used, overflow);
+
+  const add = (k: Kind) => {
+    if (used + k.u > RACK_U) {
+      setOverflow(true);
+      return;
+    }
+    setOverflow(false);
+    setItems((prev) => [...prev, k]);
+  };
+
+  return (
+    <div className="co-rk">
+      <div className="co-rkc">
+        <h3>Add equipment</h3>
+        <div className="co-adds">
+          {KINDS.map((k) => (
+            <button key={k.n} type="button" onClick={() => add(k)}>
+              <Plus size={14} weight="bold" aria-hidden="true" />
+              {k.label}
+              <span className="sr-only"> ({k.u}U)</span>
+            </button>
+          ))}
+        </div>
+        <div className="co-rst">
+          <button
+            type="button"
+            disabled={!items.length}
+            onClick={() => {
+              setOverflow(false);
+              setItems((prev) => prev.slice(0, -1));
+            }}
+          >
+            <ArrowCounterClockwise size={14} weight="bold" aria-hidden="true" />
+            Remove last
+          </button>
+          <button
+            type="button"
+            disabled={!items.length}
+            onClick={() => {
+              setOverflow(false);
+              setItems([]);
+            }}
+          >
+            Clear
+          </button>
+        </div>
+
+        <div className="co-meter" aria-live="polite">
+          <span>SPACE USED</span>
+          <b>
+            {used}U of {RACK_U}U
+          </b>
+          <i aria-hidden="true">
+            <em style={{ width: `${Math.min(100, (used / RACK_U) * 100)}%` }} />
+          </i>
+        </div>
+        <div className="co-fit" aria-live="polite">
+          <span>LOOKS LIKE</span>
+          <b>{fit.t}</b>
+          <p>{fit.d}</p>
+        </div>
+        <p className="co-power">
+          <b>Power is the real spec.</b> Data centers price around how much power your gear draws, not just the space
+          it takes. We confirm it from your actual equipment list.
+        </p>
+        <p className="co-fine">Rough guide to space only. Real needs depend on your exact equipment.</p>
+      </div>
+
+      <div className="co-rack" aria-hidden="true">
+        <div className="co-rtop">42U RACK</div>
+        <div className="co-slots">
+          {items.map((k, n) => (
+            <div key={n} className="co-dev" style={{ height: `${(k.u * 100) / RACK_U}%`, background: k.c }}>
+              <span>{k.n}</span>
+              <i />
+              <i />
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default RackBuilder;

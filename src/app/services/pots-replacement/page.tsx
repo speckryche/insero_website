@@ -154,7 +154,7 @@ const LOOK = [
 const FAQS: Faq[] = [
   {
     q: 'Is my copper line really going away?',
-    a: 'Carriers are retiring copper lines, and prices on the ones that are left have been going up in many areas. Timing varies by area, so it’s worth planning ahead.',
+    a: 'Carriers are retiring the copper lines that POTS service runs on, and timing varies by area. Knowing what’s on copper in your building now makes it easier to plan the switch on your schedule.',
   },
   {
     q: 'Will my alarm still work?',
@@ -303,7 +303,7 @@ export default function PotsReplacementPage() {
             <span className="sp-eb">A REAL SWITCH</span>
             <h2 id="pr-case-h">Coming Attractions Theatres</h2>
             <p>
-              The movie theater chain moved 17 analog phone lines to Ooma AirDial and cut their phone costs in half.
+              The movie theater chain moved 17 analog phone lines to Ooma AirDial and cut their costs on those lines in half.
             </p>
             <small>Shared with the customer&apos;s permission. Results depend on your lines and providers.</small>
           </div>
