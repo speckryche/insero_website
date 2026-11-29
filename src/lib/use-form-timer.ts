@@ -13,7 +13,7 @@ import { useCallback, useEffect, useRef } from 'react';
  * clock, which silently flagged anyone whose computer clock ran fast.
  *
  * Starts at mount, not render, so a server render never sets the start time.
- * Before mount it reports -1, which the server rejects as invalid.
+ * Before mount it reports -1, which the server ignores (src/lib/spam.ts).
  */
 export function useFormTimer(): () => number {
   const start = useRef<number | null>(null);

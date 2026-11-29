@@ -14,9 +14,8 @@ import '@/components/about/about.css';
 // business-model/partners-and-distributors.md). A company page, so it uses
 // the brand green.
 //
-// Per Speck's instruction for this pass, the visible copy doesn't name him;
-// the founder is "our founder". The knowledge base allows naming him here, so
-// that's his call to reverse.
+// Speck is named on the photo (caption, alt text) and in the Person entry
+// below; body copy says "our founder" (his call, Prompt 13).
 
 const description =
   'Insero is built by people who’ve run a phone company. Independent, no quota with any single carrier, and paid by the providers, not by you.';
@@ -36,18 +35,29 @@ export const metadata: Metadata = {
   },
 };
 
-const orgSchema = {
+const org = {
+  '@type': 'Organization',
+  '@id': 'https://insero.cloud/#organization',
+  name: 'Insero, LLC',
+  url: 'https://insero.cloud',
+  foundingDate: '1996',
+  address: { '@type': 'PostalAddress', addressLocality: 'Medford', addressRegion: 'OR', addressCountry: 'US' },
+  areaServed: 'US',
+};
+
+const aboutSchema = {
   '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  url: 'https://insero.cloud/about',
-  mainEntity: {
-    '@type': 'Organization',
-    name: 'Insero, LLC',
-    url: 'https://insero.cloud',
-    foundingDate: '1996',
-    address: { '@type': 'PostalAddress', addressLocality: 'Medford', addressRegion: 'OR', addressCountry: 'US' },
-    areaServed: 'US',
-  },
+  '@graph': [
+    { '@type': 'AboutPage', url: 'https://insero.cloud/about', mainEntity: { '@id': org['@id'] } },
+    org,
+    {
+      '@type': 'Person',
+      name: 'Speck Hansen',
+      jobTitle: 'Founder',
+      worksFor: { '@id': org['@id'] },
+      image: 'https://insero.cloud/about/founder.webp',
+    },
+  ],
 };
 
 const STATS = [
@@ -85,7 +95,7 @@ const quote = testimonials.find((t) => t.id === 'james-sandberg');
 export default function AboutPage() {
   return (
     <div className="sp-page ab-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }} />
 
       <section className="ab-hero" aria-labelledby="ab-h1">
         <div className="sp-w">
@@ -109,10 +119,10 @@ export default function AboutPage() {
             </p>
           </div>
           <figure className="ab-ph">
-            <Image src="/about/founder.webp" alt="Insero's founder" width={820} height={1131} priority sizes="(min-width: 900px) 480px, 80vw" />
+            <Image src="/about/founder.webp" alt="Speck Hansen, founder of Insero" width={820} height={1131} priority sizes="(min-width: 900px) 480px, 80vw" />
             <figcaption className="ab-tag">
-              <strong>Our founder</strong>
-              <span>25+ years in telecom</span>
+              <strong>Speck Hansen</strong>
+              <span>Founder · 25+ years in telecom</span>
             </figcaption>
           </figure>
         </div>

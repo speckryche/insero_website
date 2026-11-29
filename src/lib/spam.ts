@@ -15,8 +15,14 @@ export type SpamCheckInput = {
   honeypot?: string;
   /**
    * Milliseconds from the form mounting to it being submitted, measured in the
-   * browser. Untrusted: anything that is not a plausible duration is treated
-   * as suspicious.
+   * browser (sent as `_elapsed`). Untrusted input. A missing or implausible
+   * value is ignored rather than treated as spam, so a real lead is never
+   * dropped over a timing quirk; the other layers still apply.
+   *
+   * Pages served before this change send a render timestamp (`_t`) instead.
+   * That comparison against the server clock is what dropped leads from
+   * visitors whose clocks ran fast, so it is no longer used: those requests
+   * are accepted and simply skip the timing layer.
    */
   formElapsedMs?: unknown;
   /** Fields to check for gibberish (name, company, etc.) */
@@ -34,9 +40,9 @@ export type SpamCheckResult = {
 export const MIN_SUBMIT_MS = 3000;
 
 /**
- * Longest fill time accepted as genuine. A tab left open over a long weekend
- * is still a person; a value past a week is not a duration a real browser
- * reports, so it is treated like a missing one.
+ * Longest fill time treated as a real measurement. A tab left open over a long
+ * weekend is still a person; anything past a week isn't a duration a browser
+ * reports, so it's ignored like a missing value.
  */
 export const MAX_SUBMIT_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -159,13 +165,18 @@ export function checkForSpam(input: SpamCheckInput): SpamCheckResult {
     reasons.push('honeypot_filled');
   }
 
-  // 2. Timing check. A missing, non-numeric, negative or implausibly large
-  //    duration means the request did not come from our form as served (or
-  //    was tampered with), so it is flagged the same way as a fast one.
+  // 2. Timing check, on the browser-measured fill time only. Missing,
+  //    non-numeric, negative or implausibly large values are skipped, not
+  //    flagged: losing a real lead is worse than letting one bot through,
+  //    and the honeypot and content checks still run.
   const elapsed = input.formElapsedMs;
-  if (typeof elapsed !== 'number' || !Number.isFinite(elapsed) || elapsed < 0 || elapsed > MAX_SUBMIT_MS) {
-    reasons.push('invalid_timing');
-  } else if (elapsed < MIN_SUBMIT_MS) {
+  if (
+    typeof elapsed === 'number' &&
+    Number.isFinite(elapsed) &&
+    elapsed >= 0 &&
+    elapsed <= MAX_SUBMIT_MS &&
+    elapsed < MIN_SUBMIT_MS
+  ) {
     reasons.push('submitted_too_fast');
   }
 

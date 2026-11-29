@@ -18,6 +18,8 @@ export type AuditFormData = {
   _hp?: string;
   /** Milliseconds the visitor spent on the form, measured in the browser */
   _elapsed?: number;
+  /** Old pages (cached from before the timer fix) send a render timestamp. Accepted, not used. */
+  _t?: number;
 };
 
 export type SubmitResult = {
