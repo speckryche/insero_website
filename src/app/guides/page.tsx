@@ -3,15 +3,9 @@
 import { useState } from 'react';
 import { DownloadSimple } from '@phosphor-icons/react';
 import { DownloadModal } from '@/components/lead-magnets/DownloadModal';
+import { GUIDE_DOWNLOADS } from '@/data/guides';
 
-const guides = [
-  {
-    slug: 'pots-replacement-field-guide',
-    title: 'The POTS Replacement Field Guide',
-    description: 'A step-by-step guide for businesses still on copper phone lines. Covers inventory, prioritization, compliance requirements, pricing, and execution — everything you need to plan your POTS migration.',
-    category: 'POTS Replacement',
-  },
-];
+const guides = GUIDE_DOWNLOADS;
 
 export default function GuidesPage() {
   const [openGuide, setOpenGuide] = useState<string | null>(null);

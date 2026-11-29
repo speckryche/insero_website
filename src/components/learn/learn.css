@@ -1,0 +1,366 @@
+/* /resources (Learn hub). Ported from docs/prototype/learn.html. Sits inside
+   .sp-page for shared tokens and type; brand-green accent. Booklet covers are
+   the homepage's GuideBooklet. */
+
+.lr-lead {
+  max-width: 30em;
+  margin-top: 16px;
+  color: #33475b;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.5;
+}
+.lr-btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  background: var(--g);
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+}
+.lr-btn:hover {
+  background: #178a3c;
+}
+
+/* ───────────── Hero ───────────── */
+
+.lr-hero {
+  padding: 9vh 5vw 8vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 85% 30%, #d8f1e0, transparent 55%), #fbfaf6;
+}
+.lr-hero .sp-w {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  align-items: center;
+}
+.lr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.lr-badge .sp-si {
+  background: var(--g);
+  box-shadow: 0 10px 22px rgba(31, 166, 74, 0.25);
+}
+.lr-badge b {
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--g);
+}
+.sp-page .lr-hero h1 {
+  margin-top: 18px;
+  font-size: clamp(42px, 5.4vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.lr-hero h1 em {
+  color: var(--g);
+}
+.lr-stats {
+  display: flex;
+  gap: 28px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 800;
+}
+.lr-stats span {
+  display: block;
+  font-size: 30px;
+  color: var(--gt);
+}
+.lr-stats small {
+  color: var(--mut);
+  font-weight: 700;
+  font-size: 14px;
+}
+.lr-fanw {
+  position: relative;
+  height: 460px;
+}
+.lr-fan {
+  position: absolute;
+  top: 30px;
+  width: 260px;
+  transition: transform 0.4s;
+}
+.lr-fan.f0 {
+  left: 0;
+  transform: rotate(-10deg);
+}
+.lr-fan.f1 {
+  top: 0;
+  left: 22%;
+  z-index: 2;
+  transform: rotate(-2deg);
+}
+.lr-fan.f2 {
+  left: 44%;
+  z-index: 3;
+  transform: rotate(7deg);
+}
+.lr-fanw:hover .f0 {
+  transform: rotate(-14deg) translateX(-20px);
+}
+.lr-fanw:hover .f2 {
+  transform: rotate(11deg) translateX(20px);
+}
+
+/* ───────────── Featured ───────────── */
+
+.lr-feat {
+  padding: 10vh 5vw;
+  background: #fff;
+}
+.lr-fc {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 5vw;
+  align-items: center;
+  padding: 44px 52px;
+  border-radius: 32px;
+  background: #f6f8f9;
+}
+.sp-page .lr-fc h2 {
+  margin-top: 10px;
+  font-size: clamp(28px, 2.8vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.lr-fc p {
+  max-width: 34em;
+  margin-top: 12px;
+  color: #33475b;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+/* ───────────── Library ───────────── */
+
+.lr-lib {
+  padding: 10vh 5vw;
+  background: #fbfaf6;
+}
+.lr-ltop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+.lr-fls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.lr-fls button {
+  padding: 10px 16px;
+  border: 2px solid #9eabb6;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+.lr-fls button:hover {
+  border-color: var(--ink);
+}
+.lr-fls button.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.lr-fls button:focus-visible {
+  outline: 3px solid var(--g);
+  outline-offset: 2px;
+}
+.lr-lg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 40px;
+  margin: 6vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ───────────── Tools ───────────── */
+
+.lr-tools {
+  padding: 11vh 5vw;
+  background: #0f1c27;
+  color: #fff;
+}
+.lr-eb-dark {
+  color: #9fe0b4;
+}
+.sp-page .lr-tools h2 {
+  color: #fff;
+}
+.lr-tools h2 em {
+  color: #5cf774;
+}
+.lr-tg2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 6vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lr-tc {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  gap: 20px;
+  align-items: center;
+  height: 100%;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.lr-tc:hover {
+  border-color: #5cf774;
+  transform: translateY(-4px);
+}
+.lr-tc:focus-visible {
+  outline: 3px solid #5cf774;
+  outline-offset: 3px;
+}
+.lr-tc small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #9fe0b4;
+}
+.lr-tc b {
+  display: block;
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 800;
+}
+.lr-tc p {
+  margin-top: 8px;
+  color: #b8c4ce;
+  line-height: 1.5;
+}
+.lr-go {
+  display: inline-block;
+  margin-top: 16px;
+  color: #5cf774;
+  font-weight: 800;
+}
+.lr-gauge {
+  width: 170px;
+  height: 100px;
+}
+.lr-est {
+  padding: 16px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 800;
+}
+.lr-est div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--mut);
+  font-size: 13px;
+}
+
+/* ───────────── Field guide ───────────── */
+
+.lr-gdl {
+  padding: 11vh 5vw;
+  background: linear-gradient(180deg, #ecf8ef, #d8f1e0);
+}
+.lr-gdl .sp-w {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 5vw;
+  align-items: center;
+}
+.lr-s {
+  max-width: 34em;
+  margin-top: 12px;
+  color: #33475b;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+/* ───────────── Ask ───────────── */
+
+.lr-ask {
+  padding: 9vh 5vw;
+  background: #fff;
+  text-align: center;
+}
+.lr-ask p {
+  max-width: 34em;
+  margin: 10px auto 0;
+  color: var(--mut);
+  font-size: 19px;
+}
+
+@media (max-width: 1000px) {
+  .lr-lg {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .lr-hero .sp-w,
+  .lr-fc,
+  .lr-gdl .sp-w,
+  .lr-tg2,
+  .lr-tc {
+    grid-template-columns: 1fr;
+  }
+  .lr-fanw {
+    height: 380px;
+    max-width: 520px;
+  }
+  .lr-fc {
+    padding: 30px;
+  }
+  .lr-fc-cover,
+  .lr-gdl-cover {
+    max-width: 300px;
+  }
+}
+@media (max-width: 600px) {
+  .lr-lg {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+  /* Decorative only, and too cramped to read at phone width. */
+  .lr-fanw {
+    display: none;
+  }
+  .lr-tc {
+    padding: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lr-fan,
+  .lr-tc {
+    transition: none;
+  }
+  .lr-fanw:hover .f0,
+  .lr-fanw:hover .f2,
+  .lr-tc:hover {
+    transform: none;
+  }
+}

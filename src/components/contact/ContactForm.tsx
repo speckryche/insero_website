@@ -200,16 +200,9 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
           </div>
         </div>
         <label className="ct-lb" htmlFor={f('company')}>
-          Company <i aria-hidden="true">*</i>
+          Company <small>(optional)</small>
         </label>
-        <input
-          className="ct-inp"
-          autoComplete="organization"
-          required
-          {...aria('company')}
-          {...register('company', { required: 'Please enter your company name.' })}
-        />
-        {err('company')}
+        <input className="ct-inp" autoComplete="organization" {...aria('company')} {...register('company')} />
         <div className="ct-g2">
           <div>
             <label className="ct-lb" htmlFor={f('email')}>

@@ -53,7 +53,6 @@ const EMPTY: Fields = { company: '', firstName: '', lastName: '', email: '', pho
 
 function validate(f: Fields): Partial<Record<keyof Fields, string>> {
   const e: Partial<Record<keyof Fields, string>> = {};
-  if (!f.company.trim()) e.company = 'Please enter your company name.';
   if (!f.firstName.trim()) e.firstName = 'Please enter your first name.';
   if (!f.lastName.trim()) e.lastName = 'Please enter your last name.';
   if (!f.email.trim()) e.email = 'Please enter your email.';
@@ -103,7 +102,7 @@ export function CtaFormSection({ formName = 'home-cta' }: { formName?: string } 
     setSending(true);
     try {
       const result = await submitContactForm({
-        company: f.company.trim(),
+        company: f.company.trim() || undefined,
         firstName: f.firstName.trim(),
         lastName: f.lastName.trim(),
         email: f.email.trim(),
@@ -195,16 +194,14 @@ export function CtaFormSection({ formName = 'home-cta' }: { formName?: string } 
                 </div>
 
                 <label className={label} htmlFor={`${id}-company`}>
-                  Company name <b className="text-green-text">*</b>
+                  Company name <span className="font-semibold text-[#8a97a3]">(optional)</span>
                 </label>
                 <input
                   className={input}
-                  required
                   autoComplete="organization"
                   placeholder="Company name"
                   {...field('company')}
                 />
-                {err('company')}
 
                 <div className="mt-[16px] grid grid-cols-2 gap-[16px] max-[560px]:grid-cols-1">
                   <div>

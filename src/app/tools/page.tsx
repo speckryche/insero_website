@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WifiHigh, ArrowRight, PhoneDisconnect } from '@phosphor-icons/react/dist/ssr';
+import { TOOLS } from '@/data/tools';
 
 export const metadata: Metadata = {
   title: 'Tools',
@@ -9,22 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://insero.cloud/tools' },
 };
 
-const tools = [
-  {
-    title: 'Bandwidth Calculator',
-    description:
-      'Figure out how much internet bandwidth your business actually needs based on headcount, usage patterns, and reliability requirements.',
-    href: '/tools/bandwidth-calculator',
-    icon: WifiHigh,
-  },
-  {
-    title: 'POTS Replacement Cost Estimator',
-    description:
-      'Find out what you\'re really paying for POTS lines, what replacement would cost across realistic options, and how much you could save by migrating.',
-    href: '/tools/pots-cost-estimator',
-    icon: PhoneDisconnect,
-  },
-];
+const ICONS = { bandwidth: WifiHigh, pots: PhoneDisconnect } as const;
+const tools = TOOLS.map((t) => ({ ...t, icon: ICONS[t.icon] }));
 
 export default function ToolsPage() {
   return (

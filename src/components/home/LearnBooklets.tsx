@@ -13,7 +13,8 @@ export type Guide = {
   r: string;
   kicker: string;
   title: string;
-  img: string;
+  /** Cover art; without it the cover is the colour and title only. */
+  img?: string;
   alt: string;
   blurb: string;
 };
@@ -52,7 +53,7 @@ export const GUIDES: Guide[] = [
 ];
 
 /** One tilted guide cover with its blurb. Shared with the service pages. */
-export function GuideBooklet({ g, blurb = true }: { g: Guide; blurb?: boolean }) {
+export function GuideBooklet({ g, blurb = true, meta }: { g: Guide; blurb?: boolean; meta?: string }) {
   return (
     <Link
       href={g.href}
@@ -66,21 +67,24 @@ export function GuideBooklet({ g, blurb = true }: { g: Guide; blurb?: boolean })
         <b className="relative z-[2] pt-[12px] pr-[24px] pl-[40px] text-[clamp(20px,1.9vw,28px)] leading-[1.14] font-extrabold tracking-[-.02em]">
           {g.title}
         </b>
-        <div className="absolute right-0 bottom-0 left-0 h-[62%] [mask-image:linear-gradient(transparent,#000_22%)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={g.img}
-            alt={g.alt}
-            loading="lazy"
-            decoding="async"
-            className="block h-full w-full object-cover object-[50%_70%] transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-          />
-        </div>
+        {g.img && (
+          <div className="absolute right-0 bottom-0 left-0 h-[62%] [mask-image:linear-gradient(transparent,#000_22%)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={g.img}
+              alt={g.alt}
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-cover object-[50%_70%] transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            />
+          </div>
+        )}
         <span className="absolute bottom-[18px] left-[40px] z-[3] rounded-full bg-[rgba(255,255,255,.92)] px-[12px] py-[6px] text-[13px] font-extrabold text-(--bg)">
           insero · guide
         </span>
       </div>
       {blurb && <p className="mt-[22px] px-[6px] text-[16px] leading-[1.5] text-[#33475b]">{g.blurb}</p>}
+      {meta && <p className="mt-[16px] px-[6px] text-[14px] font-bold text-[#5b6875]">{meta}</p>}
     </Link>
   );
 }
