@@ -53,13 +53,21 @@ export const GUIDES: Guide[] = [
 ];
 
 /** One tilted guide cover with its blurb. Shared with the service pages. */
-export function GuideBooklet({ g, blurb = true, meta }: { g: Guide; blurb?: boolean; meta?: string }) {
-  return (
-    <Link
-      href={g.href}
-      style={{ '--bg': g.bg, '--r': g.r } as CSSProperties}
-      className="group text-inherit no-underline"
-    >
+export function GuideBooklet({
+  g,
+  blurb = true,
+  meta,
+  asLink = true,
+}: {
+  g: Guide;
+  blurb?: boolean;
+  meta?: string;
+  /** false renders the cover as a plain figure (e.g. on the article itself). */
+  asLink?: boolean;
+}) {
+  const style = { '--bg': g.bg, '--r': g.r } as CSSProperties;
+  const inner = (
+    <>
       <div className="relative flex aspect-[3/4.1] [transform:rotate(var(--r))] flex-col overflow-hidden rounded-[10px_22px_22px_10px] bg-(--bg) text-white shadow-[0_26px_50px_rgba(20,32,44,.22),inset_14px_0_0_rgba(0,0,0,.18)] transition-[transform,box-shadow] duration-[350ms] group-hover:[transform:rotate(0)_translateY(-8px)] group-hover:shadow-[0_34px_64px_rgba(20,32,44,.28),inset_14px_0_0_rgba(0,0,0,.18)] motion-reduce:transition-none motion-reduce:group-hover:[transform:rotate(0)]">
         <span className="pt-[28px] pr-[26px] pl-[40px] text-[12px] font-extrabold tracking-[.16em] opacity-85">
           {g.kicker}
@@ -85,7 +93,16 @@ export function GuideBooklet({ g, blurb = true, meta }: { g: Guide; blurb?: bool
       </div>
       {blurb && <p className="mt-[22px] px-[6px] text-[16px] leading-[1.5] text-[#33475b]">{g.blurb}</p>}
       {meta && <p className="mt-[16px] px-[6px] text-[14px] font-bold text-[#5b6875]">{meta}</p>}
+    </>
+  );
+  return asLink ? (
+    <Link href={g.href} style={style} className="group text-inherit no-underline">
+      {inner}
     </Link>
+  ) : (
+    <div style={style} className="text-inherit">
+      {inner}
+    </div>
   );
 }
 

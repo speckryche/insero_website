@@ -196,8 +196,13 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased">
         {GA_ID && <PageViewTracker />}
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

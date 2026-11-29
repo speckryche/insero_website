@@ -73,6 +73,12 @@ export function topicFor(category: string) {
   );
 }
 
+/** Cover for one article slug (colour and art), falling back to its topic colour. */
+export function coverFor(slug: string, category: string) {
+  const c = COVERS[slug];
+  return { bg: c?.bg ?? topicFor(category).bg, img: c?.img, alt: c?.alt ?? '' };
+}
+
 export type LearnCard = Guide & { slug: string; category: string; topic: string; readingTime: string };
 
 const TILTS = ['1.5deg', '-1deg', '2deg', '-1.5deg', '1deg', '-2deg'];

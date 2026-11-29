@@ -120,16 +120,21 @@ export const PENDING_ROUTES = new Set<string>([]);
 export const prefetchFor = (href: string) => (PENDING_ROUTES.has(href) ? false : undefined);
 
 /**
- * Service links for the header menu and footer, in nav order, with the short
- * page names. Descriptions are the hub taglines.
+ * Service links for the header menu and footer: the hub's order (SERVICES
+ * above), with the short page names. Descriptions are the hub taglines.
  */
-export const NAV_SERVICES: { key: ServiceKey; label: string }[] = [
-  { key: 'inet', label: 'Internet' },
-  { key: 'voice', label: 'Voice' },
-  { key: 'sdwan', label: 'SD-WAN' },
-  { key: 'sec', label: 'Security' },
-  { key: 'pots', label: 'POTS Replacement' },
-  { key: 'colo', label: 'Colocation & Data Center' },
-];
+const NAV_LABELS: Record<ServiceKey, string> = {
+  inet: 'Internet',
+  voice: 'Voice',
+  pots: 'POTS Replacement',
+  sdwan: 'SD-WAN',
+  colo: 'Colocation & Data Center',
+  sec: 'Security',
+};
+
+export const NAV_SERVICES: { key: ServiceKey; label: string }[] = SERVICES.map((s) => ({
+  key: s.key,
+  label: NAV_LABELS[s.key],
+}));
 
 export const SERVICE_BY_KEY = Object.fromEntries(SERVICES.map((s) => [s.key, s])) as Record<ServiceKey, HubService>;

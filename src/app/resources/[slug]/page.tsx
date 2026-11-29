@@ -5,6 +5,11 @@ import { ArrowLeft, CalendarBlank, Clock, User } from '@phosphor-icons/react/dis
 import { getArticleBySlug, getArticleSlugs, getRelatedArticles } from '@/lib/articles';
 import { renderMDX } from '@/lib/mdx';
 import { FinalCTA } from '@/components/sections/FinalCTA';
+import { ArticleLayout } from '@/components/article/ArticleLayout';
+
+// Articles on the new template (components/article/ArticleLayout). Add a slug
+// here to switch it over; the rest keep the original layout below.
+const ARTICLE_TEMPLATE_SLUGS = new Set(['fiber-vs-cable-business-internet']);
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -33,7 +38,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'article',
       publishedTime: frontmatter.date,
       modifiedTime: frontmatter.updated || frontmatter.date,
-      authors: [frontmatter.author],
+      // The new template credits Insero, not a person.
+      authors: [ARTICLE_TEMPLATE_SLUGS.has(slug) ? 'Insero' : frontmatter.author],
       images: [{ url: ogImage, width: 1200, height: 630, alt: frontmatter.title }],
     },
     twitter: {
@@ -48,6 +54,8 @@ export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article) notFound();
+
+  if (ARTICLE_TEMPLATE_SLUGS.has(slug)) return <ArticleLayout article={article} />;
 
   const { frontmatter, content, readingTime } = article;
   const related = getRelatedArticles(slug, frontmatter.category, 3);

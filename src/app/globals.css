@@ -605,3 +605,26 @@ h1, h2, h3, h4, h5, h6 {
   border-top: 1px solid var(--color-gray-200);
   margin: 2.5rem 0;
 }
+
+/* Skip link: first thing in the tab order, hidden until focused. */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #14202c;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+  outline: 3px solid #5cf774;
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+

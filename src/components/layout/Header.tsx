@@ -43,7 +43,7 @@ const services = [
   {
     name: 'RingCentral',
     href: '/ringcentral',
-    description: 'AI-powered business phone',
+    description: 'AI-powered business Voice',
     icon: Phone,
     // Insero green (--color-primary-dark), not a service colour: these two
     // are partner products, not service categories.
@@ -52,7 +52,7 @@ const services = [
   {
     name: 'Zoom',
     href: '/zoom',
-    description: 'AI-first business phone',
+    description: 'AI-first business Voice',
     icon: Phone,
     // See RingCentral above.
     color: '#005C28',
