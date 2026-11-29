@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type MouseEvent } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/ui/Logo';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -12,51 +13,41 @@ import {
   Microphone,
   Globe,
   GitBranch,
-  ShieldCheck
+  ShieldCheck,
+  PhoneDisconnect,
+  HardDrives,
+  type Icon,
 } from '@phosphor-icons/react';
+import { NAV_SERVICES, SERVICE_BY_KEY, type ServiceKey } from '@/components/services/services-data';
+
+// Service pages first (shared list and taglines from services-data, so the
+// header, footer and hub can't drift), then the two partner product pages.
+// Colours are hex because the icon tile appends a "15" alpha to them.
+const SERVICE_ICONS: Record<ServiceKey, Icon> = {
+  inet: Globe,
+  voice: Microphone,
+  sdwan: GitBranch,
+  sec: ShieldCheck,
+  pots: PhoneDisconnect,
+  colo: HardDrives,
+};
 
 const services = [
-  {
-    name: 'Voice Connectivity',
-    href: '/services/voice',
-    description: 'Modern phone systems that scale',
-    icon: Microphone,
-    color: 'var(--color-voice)'
-  },
-  {
-    name: 'Internet Connectivity',
-    href: '/services/internet',
-    description: 'Speed and reliability optimized',
-    icon: Globe,
-    color: 'var(--color-internet)'
-  },
-  {
-    name: 'SD-WAN & Redundancy',
-    href: '/services/sd-wan',
-    description: 'Never lose connection again',
-    icon: GitBranch,
-    color: 'var(--color-sdwan)'
-  },
-  {
-    name: 'Security',
-    href: '/services/security',
-    description: 'Protection without complexity',
-    icon: ShieldCheck,
-    color: 'var(--color-security)'
-  },
+  ...NAV_SERVICES.map(({ key, label }) => ({
+    name: label,
+    href: SERVICE_BY_KEY[key].href,
+    description: SERVICE_BY_KEY[key].tagline,
+    icon: SERVICE_ICONS[key],
+    color: SERVICE_BY_KEY[key].color,
+  })),
   {
     name: 'RingCentral',
     href: '/ringcentral',
     description: 'AI-powered business phone',
     icon: Phone,
-    // Insero green, not --color-voice. These two are partner products, not
-    // service categories, and the Voice token is a category signal -- it says
-    // "this is the Voice service" everywhere else on the site. Both pages
-    // render in green anyway: /ringcentral in PRIMARY_DARK, /zoom in constants
-    // named BLUE/BLUE_HOVER that resolve to the primary pair.
-    // primary-dark rather than primary because these are 20px marks on white:
-    // 8.20:1 against 4.59:1, the same reasoning as c9a9808.
-    color: 'var(--color-primary-dark)'
+    // Insero green (--color-primary-dark), not a service colour: these two
+    // are partner products, not service categories.
+    color: '#005C28',
   },
   {
     name: 'Zoom',
@@ -64,7 +55,7 @@ const services = [
     description: 'AI-first business phone',
     icon: Phone,
     // See RingCentral above.
-    color: 'var(--color-primary-dark)'
+    color: '#005C28',
   },
 ];
 
@@ -78,9 +69,37 @@ const navLinks = [
 /** The one header CTA, desktop and mobile alike. */
 const CTA = { label: "Let's Connect", href: '/contact' };
 
+/**
+ * On /contact the CTA's target is the page you're on, so instead of a no-op
+ * link it scrolls to the form (#get-started) and focuses its first visible
+ * field. Runs a beat later so a just-closed mobile menu has released its
+ * scroll lock first. Under prefers-reduced-motion it jumps instead.
+ */
+function jumpToForm() {
+  window.setTimeout(() => {
+    const form = document.getElementById('get-started');
+    if (!form) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    form.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
+    const first = Array.from(
+      form.querySelectorAll<HTMLInputElement>('input:not([type="hidden"]):not([tabindex="-1"])'),
+    ).find((el) => el.offsetParent !== null);
+    window.setTimeout(() => first?.focus({ preventScroll: true }), reduce ? 0 : 600);
+  }, 30);
+}
+
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const pathname = usePathname();
+
+  const onCtaClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    setIsMobileMenuOpen(false);
+    if (pathname === CTA.href) {
+      e.preventDefault();
+      jumpToForm();
+    }
+  };
 
   // Lock body scroll while the mobile panel is open, and restore whatever was
   // there before rather than assuming ''. Paired with overscroll-contain on the
@@ -262,6 +281,7 @@ export function Header() {
             {/* CTA Button */}
             <Link
               href={CTA.href}
+              onClick={onCtaClick}
               className="inline-flex items-center px-[22px] py-[13px] rounded-[10px] font-display font-bold text-[17px] text-white bg-[var(--color-accent-cta)] hover:bg-[var(--color-accent-cta-hover)] shadow-[0_10px_15px_-3px_rgba(201,80,0,0.25)] transition-colors whitespace-nowrap"
             >
               {CTA.label}
@@ -273,6 +293,7 @@ export function Header() {
           <div className="flex items-center gap-1 lg:hidden">
           <Link
             href={CTA.href}
+            onClick={onCtaClick}
             className="hidden min-[390px]:inline-flex items-center px-[14px] py-[10px] rounded-[10px] font-display font-bold text-[14px] text-white bg-[var(--color-accent-cta)] hover:bg-[var(--color-accent-cta-hover)] whitespace-nowrap"
           >
             {CTA.label}
@@ -379,7 +400,7 @@ export function Header() {
                 >
                   <Link
                     href={CTA.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
+                    onClick={onCtaClick}
                     className="flex items-center justify-center gap-2 w-full px-6 py-4 bg-[var(--color-accent-cta)] hover:bg-[var(--color-accent-cta-hover)] text-white font-display font-bold rounded-xl shadow-lg shadow-[var(--color-accent-cta)]/25"
                   >
                     <span>{CTA.label}</span>

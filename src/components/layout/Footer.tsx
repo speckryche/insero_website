@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useSyncExternalStore } from 'react';
 import { trackContactClick } from '@/lib/analytics';
 import { company as companyInfo } from '@/config/company';
+import { NAV_SERVICES, SERVICE_BY_KEY } from '@/components/services/services-data';
 
 /*
  * Site footer, every page (rendered from app/layout.tsx). Layout and styling
@@ -36,10 +37,9 @@ const columns = [
   {
     title: 'Services',
     links: [
-      { name: 'Voice Connectivity', href: '/services/voice' },
-      { name: 'Internet Connectivity', href: '/services/internet' },
-      { name: 'SD-WAN & Redundancy', href: '/services/sd-wan' },
-      { name: 'Security', href: '/services/security' },
+      // Same list and order as the header's Services menu (services-data.ts).
+      ...NAV_SERVICES.map(({ key, label }) => ({ name: label, href: SERVICE_BY_KEY[key].href })),
+      { name: 'All services', href: '/services' },
       { name: 'RingCentral', href: '/ringcentral' },
       { name: 'Zoom', href: '/zoom' },
     ],

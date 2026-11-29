@@ -21,8 +21,8 @@
   --hm-orange-cta-hover: #9a3412;
   --hm-grey: #e2e8ec;
   --hm-line: #dde4e8;
-  --hm-fd: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --hm-fb: 'Open Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hm-fd: var(--font-jakarta), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hm-fb: var(--font-open-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   color: var(--hm-body);
   font-family: var(--hm-fb);

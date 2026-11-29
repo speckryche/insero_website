@@ -119,4 +119,17 @@ export const PENDING_ROUTES = new Set<string>([]);
 /** `prefetch` value for a Link: off for routes that don't exist yet. */
 export const prefetchFor = (href: string) => (PENDING_ROUTES.has(href) ? false : undefined);
 
+/**
+ * Service links for the header menu and footer, in nav order, with the short
+ * page names. Descriptions are the hub taglines.
+ */
+export const NAV_SERVICES: { key: ServiceKey; label: string }[] = [
+  { key: 'inet', label: 'Internet' },
+  { key: 'voice', label: 'Voice' },
+  { key: 'sdwan', label: 'SD-WAN' },
+  { key: 'sec', label: 'Security' },
+  { key: 'pots', label: 'POTS Replacement' },
+  { key: 'colo', label: 'Colocation & Data Center' },
+];
+
 export const SERVICE_BY_KEY = Object.fromEntries(SERVICES.map((s) => [s.key, s])) as Record<ServiceKey, HubService>;

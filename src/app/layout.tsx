@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { jakarta, openSans } from './fonts';
 import Script from 'next/script';
 import { PageViewTracker } from '@/components/analytics/PageViewTracker';
 import './globals.css';
@@ -7,12 +7,6 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { company } from '@/config/company';
 import { carrierAccessPhrase } from '@/data/carrier-access';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
 
 const baseUrl = 'https://insero.cloud';
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -166,7 +160,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${jakarta.variable} ${openSans.variable}`}>
       <head>
         <script
           type="application/ld+json"

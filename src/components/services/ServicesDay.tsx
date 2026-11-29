@@ -53,7 +53,7 @@ export function ServicesDay() {
     const span = el.offsetHeight - (window.innerHeight - nh);
     const top = el.getBoundingClientRect().top + window.scrollY - nh + span * ((i + 0.5) / SCENES);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    window.scrollTo({ top, behavior: reduce ? 'instant' : 'smooth' });
   }, []);
 
   return (

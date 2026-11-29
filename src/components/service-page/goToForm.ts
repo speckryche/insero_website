@@ -12,7 +12,7 @@ export function goToForm(message: string) {
   const form = document.getElementById('get-started');
   if (!form) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  form.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' });
   window.setTimeout(
     () => form.querySelector<HTMLInputElement>('input:not([tabindex="-1"])')?.focus({ preventScroll: true }),
     reduce ? 0 : 600,

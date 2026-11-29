@@ -45,8 +45,8 @@ body:has(.ecential-landing) > footer { display: none !important; }
   --ec-error: #EF4444;
 
   /* Typography - uses same fonts already loaded */
-  --ec-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --ec-font-body: 'Open Sans', system-ui, sans-serif;
+  --ec-font-display: var(--font-jakarta), system-ui, sans-serif;
+  --ec-font-body: var(--font-open-sans), system-ui, sans-serif;
 
   /* Effects */
   --ec-shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.06);
