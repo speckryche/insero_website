@@ -18,9 +18,11 @@ type Props = {
   a: Card;
   b: Card;
   result: Card;
+  /** The two symbols between the cards; defaults to + and =. */
+  ops?: [string, string];
 };
 
-export function PairBand({ id, eyebrow, title, body, links, a, b, result }: Props) {
+export function PairBand({ id, eyebrow, title, body, links, a, b, result, ops = ['+', '='] }: Props) {
   const card = (c: Card, res = false) => (
     <li className={`sp-pc${res ? ' is-res' : ''}`}>
       <span className="sp-pc-ic" aria-hidden="true">
@@ -49,14 +51,14 @@ export function PairBand({ id, eyebrow, title, body, links, a, b, result }: Prop
             ))}
           </div>
         </div>
-        <ul className="sp-pair" aria-label={`${a.t} plus ${b.t} equals ${result.t}`}>
+        <ul className="sp-pair" aria-label={`${a.t}, ${b.t}: ${result.t}`}>
           {card(a)}
           <li className="sp-plus" aria-hidden="true">
-            +
+            {ops[0]}
           </li>
           {card(b)}
           <li className="sp-plus" aria-hidden="true">
-            =
+            {ops[1]}
           </li>
           {card(result, true)}
         </ul>

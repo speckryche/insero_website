@@ -71,7 +71,7 @@ export const SERVICES: HubService[] = [
     name: 'SD-WAN & Redundancy',
     short: 'SD-WAN',
     tagline: 'When one line drops, your backup takes over.',
-    desc: 'Two connections and one smart box that keeps you online.',
+    desc: 'Two connections and a smart box that switches when one drops.',
     href: '/services/sd-wan',
     cta: 'Explore SD-WAN',
     color: '#2f5fe0',
@@ -112,7 +112,7 @@ export const SERVICES: HubService[] = [
  * `prefetch={false}`: Next.js prefetches links in view, and a prefetch of a
  * missing route logs a 404 in the console. Remove an entry when its page ships.
  */
-export const PENDING_ROUTES = new Set(['/services/pots-replacement', '/services/colocation-data-center']);
+export const PENDING_ROUTES = new Set(['/services/colocation-data-center']);
 
 /** `prefetch` value for a Link: off for routes that don't exist yet. */
 export const prefetchFor = (href: string) => (PENDING_ROUTES.has(href) ? false : undefined);
