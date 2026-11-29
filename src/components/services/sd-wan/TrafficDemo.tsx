@@ -202,15 +202,15 @@ export function TrafficDemo() {
     <g>
       <rect x="40" y={y} width="150" height="8" rx="4" fill="rgba(0,0,0,.45)" />
       <rect x="40" y={y} width={bar(m[0])} height="8" rx="4" fill={m[1]} />
-      <text className="sw-ms" x="200" y={y + 9}>
+      <text className="dm-ms" x="200" y={y + 9}>
         {m[2]}
       </text>
     </g>
   );
 
   return (
-    <div className="sw-demo">
-      <div className="sw-scn" role="group" aria-label="Pick a scenario">
+    <div className="dm-demo">
+      <div className="dm-scn" role="group" aria-label="Pick a scenario">
         {ORDER.map((n) => {
           const S = SCENARIOS[n];
           return (
@@ -222,26 +222,26 @@ export function TrafficDemo() {
         })}
       </div>
 
-      <div className="sw-stage">
-        <Image src="/services/sd-wan/demo.webp" alt="" fill sizes="(min-width: 1300px) 1180px, 92vw" className="sw-bg" />
+      <div className="dm-stage">
+        <Image src="/services/sd-wan/demo.webp" alt="" fill sizes="(min-width: 1300px) 1180px, 92vw" className="dm-bg" />
         <svg ref={svgRef} viewBox="0 0 1000 424" aria-hidden="true">
           <defs>
             {(Object.keys(KINDS) as Kind[]).map((k) => {
               const I = KINDS[k].Icon;
               return (
-                <symbol key={k} id={`sw-ic-${k}`} viewBox="0 0 256 256">
+                <symbol key={k} id={`dm-ic-${k}`} viewBox="0 0 256 256">
                   <I size={256} weight="fill" color="#fff" />
                 </symbol>
               );
             })}
-            <symbol id="sw-ic-cut" viewBox="0 0 256 256">
+            <symbol id="dm-ic-cut" viewBox="0 0 256 256">
               <Lightning size={256} weight="fill" color="#ffd166" />
             </symbol>
           </defs>
-          <text className="sw-lbl" x="40" y="66">
+          <text className="dm-lbl" x="40" y="66">
             MAIN · FIBER
           </text>
-          <text className="sw-lbl" x="40" y="336">
+          <text className="dm-lbl" x="40" y="336">
             SECOND · 4G/5G
           </text>
           {meter(78, c.m1)}
@@ -257,23 +257,23 @@ export function TrafficDemo() {
           />
           <path ref={p2} d="M40 384 H400 C490 384 500 262 572 262" fill="none" stroke="#4f7cff" strokeWidth="10" strokeLinecap="round" />
           <path ref={p3} d="M572 262 H600" fill="none" stroke="none" />
-          <g opacity={scn === 'down' ? 1 : 0} className="sw-cut">
+          <g opacity={scn === 'down' ? 1 : 0} className="dm-cut">
             <circle cx="290" cy="120" r="24" fill="#ff6b4a" opacity=".3" />
             <use href="#sw-ic-cut" x="277" y="107" width="26" height="26" />
           </g>
-          <circle className="sw-pulse" cx="584" cy="262" r="22" fill="none" stroke="#7fa2ff" strokeWidth="3" />
+          <circle className="dm-pulse" cx="584" cy="262" r="22" fill="none" stroke="#7fa2ff" strokeWidth="3" />
           <circle cx="584" cy="262" r="15" fill="none" stroke="#9fb8ff" strokeWidth="3" />
-          <text className="sw-sdl" x="584" y="312" textAnchor="middle">
+          <text className="dm-sdl" x="584" y="312" textAnchor="middle">
             SD-WAN
           </text>
-          <text className="sw-sds" x="584" y="330" textAnchor="middle">
+          <text className="dm-sds" x="584" y="330" textAnchor="middle">
             routes every packet
           </text>
           <g ref={layer} />
         </svg>
       </div>
 
-      <ul className="sw-leg" aria-label="Traffic types">
+      <ul className="dm-leg" aria-label="Traffic types">
         {(Object.keys(KINDS) as Kind[]).map((k) => {
           const K = KINDS[k];
           return (
@@ -288,14 +288,14 @@ export function TrafficDemo() {
         })}
       </ul>
 
-      <div className="sw-dctl" aria-live="polite">
-        <div className="sw-stat">
+      <div className="dm-dctl" aria-live="polite">
+        <div className="dm-stat">
           <i style={{ background: c.dot, boxShadow: `0 0 12px ${c.dot}` }} aria-hidden="true" />
           <div>{c.head}</div>
         </div>
         <p>{c.exp}</p>
       </div>
-      <p className="sw-note">Illustration. Real speeds depend on your lines and provider.</p>
+      <p className="dm-note">Illustration. Real speeds depend on your lines and provider.</p>
     </div>
   );
 }

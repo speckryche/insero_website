@@ -3,18 +3,21 @@ import { GuideBooklet, type Guide } from '@/components/home/LearnBooklets';
 
 /*
  * "Go deeper" (prototype section.lr): one booklet cover (the homepage's
- * GuideBooklet) beside a list of related guide links.
+ * GuideBooklet) beside a list of related guide links. Without a cover the
+ * links sit alone in a narrower column.
  */
 
-type Props = { cover: Guide; links: { href: string; title: string }[] };
+type Props = { cover?: Guide; links: { href: string; title: string }[] };
 
 export function GuidesRow({ cover, links }: Props) {
   return (
-    <section className="sp-lr" aria-labelledby="sp-lr-h">
+    <section className={`sp-lr${cover ? '' : ' no-cover'}`} aria-labelledby="sp-lr-h">
       <div className="sp-w">
-        <div className="sp-lr-cover">
-          <GuideBooklet g={cover} blurb={false} />
-        </div>
+        {cover && (
+          <div className="sp-lr-cover">
+            <GuideBooklet g={cover} blurb={false} />
+          </div>
+        )}
         <div>
           <span className="sp-eb">GO DEEPER</span>
           <h2 id="sp-lr-h" className="sp-h2 sp-mt">

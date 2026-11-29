@@ -20,6 +20,7 @@ import { FaqGrid, type Faq } from '@/components/service-page/FaqGrid';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
 import { GUIDES } from '@/components/home/LearnBooklets';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
+import { DemoSection } from '@/components/service-page/DemoSection';
 import { TrafficDemo } from '@/components/services/sd-wan/TrafficDemo';
 import '@/components/service-page/service-page.css';
 import '@/components/services/sd-wan/sd-wan.css';
@@ -130,7 +131,7 @@ const TYPES: TabType[] = [
 
 const STEPS: Step[] = [
   { Icon: ArrowsLeftRight, t: 'You tell us your setup', d: 'Locations, current internet, the apps that matter most.' },
-  { Icon: MagnifyingGlass, t: 'We design the backup', d: "We pick a second path that doesn't share the same weak spots as your main line." },
+  { Icon: MagnifyingGlass, t: 'We plan the backup', d: 'We look for a second line that reaches you a different way than your main one, so one problem is less likely to take out both.' },
   { Icon: FileText, t: 'We get the quotes', d: 'SD-WAN providers and backup lines, priced together.' },
   { Icon: Check, t: 'You pick what fits', d: 'We lay it out, give you our honest pick, and coordinate the rollout with your provider.' },
 ];
@@ -145,8 +146,10 @@ const LOOK = [
 ];
 
 // SD-WAN providers in the knowledge base with logo files in the repo.
-// VeloCloud (our other main SD-WAN provider) has no logo file yet.
+// Arista acquired VeloCloud from Broadcom in July 2025, so VeloCloud shows
+// as the Arista mark with a caption.
 const LOGOS: CarrierLogo[] = [
+  { name: 'VeloCloud by Arista', src: '/home/carriers/arista.png', w: 800, h: 125, maxH: 18, caption: 'VeloCloud by Arista' },
   { name: 'Bigleaf Networks', src: '/home/carriers/bigleaf.png', w: 293, h: 98, maxH: 30 },
   { name: 'AireSpring', src: '/home/carriers/airespring.png', w: 278, h: 62, maxH: 28 },
 ];
@@ -222,34 +225,23 @@ export default function SdWanPage() {
         />
       </ServiceHero>
 
-      <section className="sw-try" aria-labelledby="sw-try-h">
-        <div className="sp-w">
-          <div className="sw-hd">
-            <h2 id="sw-try-h" className="sp-h2">
-              Try it.
-              <br />
-              <em>Give it a bad day.</em>
-            </h2>
-            <p className="sp-sub">
-              SD-WAN uses both lines at once and sends each kind of traffic down the best path, moment by moment. Pick a
-              scenario and watch.
-            </p>
-          </div>
-          <TrafficDemo />
-          <div className="sw-steps3">
-            {PILLARS.map((p) => (
-              <div key={p.k} className="sw-st3">
-                <b>{p.k}</b>
-                <h3>{p.t}</h3>
-                <p>{p.d}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <DemoSection
+        id="sw-try-h"
+        title={
+          <>
+            Try it.
+            <br />
+            <em>Give it a bad day.</em>
+          </>
+        }
+        sub="SD-WAN uses both lines at once and sends each kind of traffic down the best path, moment by moment. Pick a scenario and watch."
+        pillars={PILLARS}
+      >
+        <TrafficDemo />
+      </DemoSection>
 
       <TypeTabs
-        id="sw-tt-h"
+        id="dm-tt-h"
         eyebrow="TYPES OF BACKUP & SD-WAN"
         title={
           <>
@@ -270,7 +262,7 @@ export default function SdWanPage() {
         }
       />
       <StepsRow
-        id="sw-steps-h"
+        id="dm-steps-h"
         eyebrow="HOW WE SHOP IT"
         title={
           <>
@@ -283,7 +275,7 @@ export default function SdWanPage() {
         look={LOOK}
       />
       <PairBand
-        id="sw-pb-h"
+        id="dm-pb-h"
         eyebrow="PROTECT EVERY WAY IN"
         title={
           <>

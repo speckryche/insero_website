@@ -1,0 +1,47 @@
+/* /services/security. Ported from docs/prototype/security.html. Layout,
+   including the demo frame, lives in service-page.css; this page sets its
+   purple accent (the hub's Security colour) and the demo's few extras. */
+
+.sp-security {
+  --a: #7a3fe0;
+  --at: #5b2bb0;
+  --tint: #f5efff;
+  --ring: #e2d4fb;
+  --soft: #f8f5fe;
+  --wash: 255, 255, 255;
+  --a-light: #c9a8ff;
+  --line2: #e8def9;
+  --shadow-rgb: 40, 16, 90;
+  --demo-bg: linear-gradient(180deg, #15174a, #1a1a36);
+}
+
+.ld-gl {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.ld-gate {
+  transition: fill 0.3s, opacity 0.3s;
+}
+.ld-good,
+.ld-bad {
+  display: grid;
+  place-items: center;
+}
+.ld-good {
+  border: 2px solid #2bd45a;
+  background: #e9fff0;
+  color: #0f6b33;
+}
+.ld-bad {
+  background: #ff5a5a;
+}
+@media (max-width: 600px) {
+  .ld-gl {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld-gate {
+    transition: none;
+  }
+}

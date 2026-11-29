@@ -70,7 +70,7 @@ export const SERVICES: HubService[] = [
     key: 'sdwan',
     name: 'SD-WAN & Redundancy',
     short: 'SD-WAN',
-    tagline: "When one line goes down, you don't.",
+    tagline: 'When one line drops, your backup takes over.',
     desc: 'Two connections and one smart box that keeps you online.',
     href: '/services/sd-wan',
     cta: 'Explore SD-WAN',
