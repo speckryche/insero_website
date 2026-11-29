@@ -6,7 +6,7 @@ import { RelatedArticles } from '@/components/tools/RelatedArticles';
 export const metadata: Metadata = {
   title: 'POTS Replacement Cost Estimator',
   description:
-    "Compare what you pay for POTS lines today with what replacement options typically cost. No-cost tool. Get a personalized estimate in under two minutes.",
+    "Compare what you pay for POTS lines today with what replacement options typically cost. No-cost tool. Get a rough estimate in under two minutes.",
   alternates: { canonical: 'https://insero.cloud/tools/pots-cost-estimator' },
   openGraph: {
     title: 'POTS Replacement Cost Estimator | Insero',

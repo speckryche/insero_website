@@ -29,34 +29,31 @@ export function PotsCostEstimator() {
   const result = useMemo(() => {
     const curMonthly = lines * costPerLine;
     const curAnnual = curMonthly * 12;
-    const cur3Year = curAnnual + curAnnual * 1.2 + curAnnual * 1.44;
+    const cur3Year = curAnnual * 3;
 
     const replMonthly = lines * COST_PER_LINE;
     const replAnnual = replMonthly * 12;
     const repl3Year = replAnnual * 3;
 
-    const annualSavings = curAnnual - replAnnual;
-    const savings3Year = cur3Year - repl3Year;
+    const annualDiff = curAnnual - replAnnual;
+    const diff3Year = cur3Year - repl3Year;
 
     const commentary: string[] = [];
     if (costPerLine > 150) {
-      commentary.push("You're paying above market for POTS today.");
+      commentary.push("You're paying above the typical range for POTS today.");
     } else if (costPerLine < 100) {
-      commentary.push("You're paying below market for POTS today — but that won't last as carriers continue raising prices.");
+      commentary.push("You're paying below the typical range for POTS today.");
     }
-    commentary.push('Replacement pricing tends to stay flat year over year, while POTS pricing has been rising 15–30% annually. The longer you wait, the bigger the gap.');
-    if (lines >= 5) {
-      commentary.push('At your line count, the savings stack quickly.');
-    }
+    commentary.push("This is a rough estimate, not a quote. Actual pricing depends on your address, the provider, and what each line supports.");
 
-    return { curMonthly, curAnnual, cur3Year, replMonthly, replAnnual, repl3Year, annualSavings, savings3Year, commentary };
+    return { curMonthly, curAnnual, cur3Year, replMonthly, replAnnual, repl3Year, annualDiff, diff3Year, commentary };
   }, [lines, costPerLine]);
 
   const urgencyCta: Record<UrgencyId, string> = {
-    researching: "Want real numbers for your specific situation? Tell us your setup and we'll pull pricing from compliant replacement options. No cost, no commitment.",
-    sixMonths: "Pricing is rising fast on POTS lines. Let's get ahead of it before your next carrier price hike.",
-    ninetyDays: 'Time to move. We can have replacement options for you within a week.',
-    rightNow: "Let's go. We can have replacement options for you within 48 hours.",
+    researching: "Want real numbers for your situation? Tell us your setup and we'll line up quotes for replacement options. No cost to you, because providers pay us, and no commitment.",
+    sixMonths: "Planning ahead gives you more options. Tell us your setup and we'll line up quotes for replacement options.",
+    ninetyDays: "Tell us your setup and what each line supports, and we'll line up quotes for replacement options.",
+    rightNow: "Call us or send your details. We reply within one business day.",
   };
 
   return (
@@ -119,7 +116,7 @@ export function PotsCostEstimator() {
                 <div className="text-2xl font-display font-extrabold text-red-600">{fmt(result.curAnnual)}</div>
               </div>
               <div>
-                <div className="text-sm text-[#64748b]">3-Year (20%/yr rises)</div>
+                <div className="text-sm text-[#64748b]">3-Year</div>
                 <div className="text-2xl font-display font-extrabold text-red-600">{fmt(result.cur3Year)}</div>
               </div>
             </div>
@@ -134,7 +131,7 @@ export function PotsCostEstimator() {
                 unlayered CSS beats @layer utilities no matter the source order. The
                 plain utility was already here and was being silently dropped, which
                 rendered this heading #1a2530 on #008838 -- 3.39:1. */}
-            <h3 className="font-display font-bold text-white!">Replacement Cost Estimate</h3>
+            <h3 className="font-display font-bold text-white!">Replacement Cost: Rough Estimate</h3>
           </div>
           <div className="bg-white px-6 lg:px-8 py-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
@@ -147,7 +144,7 @@ export function PotsCostEstimator() {
                 <div className="text-2xl font-display font-extrabold text-[#008838]">{fmt(result.replAnnual)}</div>
               </div>
               <div>
-                <div className="text-sm text-[#64748b]">3-Year (flat)</div>
+                <div className="text-sm text-[#64748b]">3-Year</div>
                 <div className="text-2xl font-display font-extrabold text-[#008838]">{fmt(result.repl3Year)}</div>
               </div>
             </div>
@@ -157,17 +154,24 @@ export function PotsCostEstimator() {
           </div>
         </div>
 
-        {/* Section 3: Savings */}
+        {/* Section 3: Difference (rough estimate) */}
         <div className="bg-[#E6F5EC] rounded-2xl p-6 lg:p-8">
-          <h3 className="font-display font-bold text-[#1e293b] mb-4">Your Savings</h3>
+          <h3 className="font-display font-bold text-[#1e293b] mb-1">Compare</h3>
+          <p className="text-sm text-[#475569] mb-4">
+            {result.annualDiff > 0
+              ? 'Rough estimate: replacement comes in lower than what you pay now.'
+              : result.annualDiff < 0
+                ? 'Rough estimate: replacement comes in higher than what you pay now.'
+                : 'Rough estimate: about the same as what you pay now.'}
+          </p>
           <div className="grid grid-cols-2 gap-6">
             <div>
-              <div className="text-sm text-[#475569]">Annual Savings</div>
-              <div className="text-3xl font-display font-extrabold text-[#1e293b]">{result.annualSavings > 0 ? fmt(result.annualSavings) : '$0'}</div>
+              <div className="text-sm text-[#475569]">Annual difference</div>
+              <div className="text-3xl font-display font-extrabold text-[#1e293b]">{fmt(Math.abs(result.annualDiff))}</div>
             </div>
             <div>
-              <div className="text-sm text-[#475569]">3-Year Savings</div>
-              <div className="text-3xl font-display font-extrabold text-[#008838]">{result.savings3Year > 0 ? fmt(result.savings3Year) : '$0'}</div>
+              <div className="text-sm text-[#475569]">3-Year difference</div>
+              <div className="text-3xl font-display font-extrabold text-[#008838]">{fmt(Math.abs(result.diff3Year))}</div>
             </div>
           </div>
         </div>
@@ -211,7 +215,7 @@ export function PotsCostEstimator() {
 
         {/* Disclaimer */}
         <p className="text-xs text-[var(--color-gray-500)] text-center max-w-xl mx-auto">
-          Replacement pricing is a conservative estimate based on Insero&apos;s typical pricing for POTS replacement solutions. Actual quotes may vary based on line counts, hardware needs, and compliance requirements. We&apos;ll provide an exact quote on request.
+          All figures are a rough estimate, not a quote. Replacement pricing uses a typical per-line cost, and the 3-year figures assume today&apos;s prices. Actual quotes vary with your address, the provider, line count, hardware and what your alarm or elevator contractor requires. We&apos;ll line up real quotes on request.
         </p>
       </div>
     </div>
