@@ -29,7 +29,7 @@ export function FreeToYouBand() {
             better pricing and promotions.
           </p>
           <div className="sv-free-links">
-            <Link href="/#hm-paid-h">
+            <Link href="/how-it-works#hw-paid-h">
               How we get paid <span aria-hidden="true">→</span>
             </Link>
             <Link href="/how-it-works">

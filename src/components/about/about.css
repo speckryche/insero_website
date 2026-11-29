@@ -1,0 +1,395 @@
+/* /about. Ported from docs/prototype/about.html. Sits inside .sp-page
+   (service-page.css) for the shared tokens and type, brand-green accent. */
+
+.ab-lead {
+  max-width: 32em;
+  margin-top: 16px;
+  color: #33475b;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.5;
+}
+.ab-hdx {
+  max-width: 760px;
+}
+.ab-center {
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ───────────── Hero ───────────── */
+
+.ab-hero {
+  padding: 8vh 5vw 0;
+  overflow: hidden;
+  background: #fff;
+}
+.ab-hero .sp-w {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4vw;
+  align-items: center;
+}
+.ab-txt {
+  padding-bottom: 8vh;
+}
+.ab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.ab-badge .sp-si {
+  background: var(--g);
+  box-shadow: 0 10px 22px rgba(31, 166, 74, 0.25);
+}
+.ab-badge b {
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--g);
+}
+.sp-page .ab-hero h1 {
+  margin-top: 20px;
+  font-size: clamp(40px, 5.4vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.ab-hero h1 em {
+  color: var(--g);
+}
+.ab-ph {
+  position: relative;
+  margin: 0;
+  padding: 0 0 8vh;
+}
+.ab-ph::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: -14px;
+  bottom: calc(8vh - 14px);
+  width: calc(100% - 40px);
+  border-radius: 32px;
+  background: var(--g);
+}
+.ab-ph img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 0 0 0 auto;
+  border-radius: 32px;
+  box-shadow: 0 30px 60px rgba(20, 32, 44, 0.18);
+}
+.ab-tag {
+  position: absolute;
+  bottom: calc(8vh + 28px);
+  left: -10px;
+  z-index: 2;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(20, 32, 44, 0.18);
+}
+.ab-tag strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ab-tag span {
+  display: block;
+  margin-top: 2px;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ───────────── Stats band ───────────── */
+
+.ab-stats {
+  padding: 5vh 5vw;
+  background: #0f1c27;
+  color: #fff;
+}
+.ab-stats ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+.ab-stats b {
+  display: block;
+  font-size: clamp(34px, 3.4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #5cf774;
+}
+.ab-stats span {
+  color: #b8c4ce;
+  font-weight: 700;
+}
+
+/* ───────────── Timeline ───────────── */
+
+.ab-story {
+  padding: 12vh 5vw;
+  background: #f6f8f9;
+}
+.ab-tl {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 7vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ab-tl::before {
+  content: '';
+  position: absolute;
+  top: 66px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #cfd6dc, var(--g));
+}
+.ab-yr {
+  display: block;
+  font-size: clamp(36px, 3.4vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #6b7884;
+  line-height: 1.1;
+}
+.ab-tl i {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 8px 0 18px;
+  border: 4px solid #8a97a3;
+  border-radius: 50%;
+  background: #fff;
+}
+.ab-tl .is-now .ab-yr {
+  color: var(--gt);
+}
+.ab-tl .is-now i {
+  border-color: var(--g);
+  background: var(--g);
+}
+.ab-tl b {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+}
+.ab-tl p {
+  margin-top: 8px;
+  color: var(--mut);
+  line-height: 1.5;
+}
+
+/* ───────────── Why Insero exists ───────────── */
+
+.ab-why {
+  padding: 13vh 5vw;
+  background: #fff;
+}
+.ab-why .sp-w {
+  max-width: 980px;
+}
+.ab-big {
+  margin-top: 16px;
+  font-size: clamp(28px, 3.4vw, 50px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.ab-big span {
+  color: #6b7884;
+}
+.ab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 30px;
+}
+.ab-links a {
+  color: var(--gt);
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+}
+.ab-links a:hover {
+  text-decoration: underline;
+}
+
+/* ───────────── Who works your deal ───────────── */
+
+.ab-net {
+  padding: 12vh 5vw;
+  background: linear-gradient(180deg, #ecf8ef, #d8f1e0);
+}
+.ab-net .sp-w {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 5vw;
+  align-items: center;
+}
+.ab-ng {
+  display: grid;
+  gap: 16px;
+}
+.ab-nb {
+  padding: 24px 26px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(20, 32, 44, 0.07);
+}
+.ab-nb small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--gt);
+}
+.ab-nb b {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 800;
+}
+.ab-nb p {
+  margin-top: 4px;
+  color: var(--mut);
+}
+.ab-chs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ab-chs li {
+  padding: 8px 12px;
+  border: 1px solid #e3e8ec;
+  border-radius: 10px;
+  background: #f6f8f9;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* ───────────── What we won't do ───────────── */
+
+.ab-dont {
+  padding: 12vh 5vw;
+  background: #fff;
+}
+.ab-dg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 6vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ab-dc {
+  padding: 30px;
+  border: 1px solid #fbe0d9;
+  border-radius: 24px;
+  background: #fff6f4;
+}
+.ab-x {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #d9482b;
+  color: #fff;
+  font-size: 20px;
+}
+.ab-dc b {
+  display: block;
+  margin-top: 18px;
+  font-size: 24px;
+  font-weight: 800;
+}
+.ab-dc s {
+  text-decoration-color: #e8573a;
+  text-decoration-thickness: 3px;
+}
+.ab-dc p {
+  margin-top: 10px;
+  color: #33475b;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* ───────────── Customer quote ───────────── */
+
+.ab-quote {
+  padding: 12vh 5vw;
+  background: #f6f8f9;
+}
+.ab-quote .sp-w {
+  max-width: 980px;
+}
+.ab-quote figure {
+  margin: 16px 0 0;
+}
+.ab-quote blockquote {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.ab-quote figcaption {
+  margin-top: 22px;
+  font-weight: 800;
+}
+.ab-quote figcaption span {
+  display: block;
+  margin-top: 2px;
+  color: var(--mut);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .ab-hero .sp-w,
+  .ab-net .sp-w,
+  .ab-dg,
+  .ab-tl {
+    grid-template-columns: 1fr;
+  }
+  .ab-stats ul {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ab-tl::before {
+    display: none;
+  }
+  .ab-txt {
+    padding-bottom: 2vh;
+  }
+  .ab-ph {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .ab-tag {
+    left: 0;
+  }
+}
+@media (max-width: 420px) {
+  .ab-ph::before {
+    right: -8px;
+  }
+}
