@@ -7,7 +7,18 @@ import Link from 'next/link';
  * On hover a cover straightens and lifts. Each links to its article.
  */
 
-const GUIDES = [
+export type Guide = {
+  href: string;
+  bg: string;
+  r: string;
+  kicker: string;
+  title: string;
+  img: string;
+  alt: string;
+  blurb: string;
+};
+
+export const GUIDES: Guide[] = [
   {
     href: '/resources/how-a-telecom-broker-works',
     bg: '#028145',
@@ -40,6 +51,40 @@ const GUIDES = [
   },
 ];
 
+/** One tilted guide cover with its blurb. Shared with the service pages. */
+export function GuideBooklet({ g, blurb = true }: { g: Guide; blurb?: boolean }) {
+  return (
+    <Link
+      href={g.href}
+      style={{ '--bg': g.bg, '--r': g.r } as CSSProperties}
+      className="group text-inherit no-underline"
+    >
+      <div className="relative flex aspect-[3/4.1] [transform:rotate(var(--r))] flex-col overflow-hidden rounded-[10px_22px_22px_10px] bg-(--bg) text-white shadow-[0_26px_50px_rgba(20,32,44,.22),inset_14px_0_0_rgba(0,0,0,.18)] transition-[transform,box-shadow] duration-[350ms] group-hover:[transform:rotate(0)_translateY(-8px)] group-hover:shadow-[0_34px_64px_rgba(20,32,44,.28),inset_14px_0_0_rgba(0,0,0,.18)] motion-reduce:transition-none motion-reduce:group-hover:[transform:rotate(0)]">
+        <span className="pt-[28px] pr-[26px] pl-[40px] text-[12px] font-extrabold tracking-[.16em] opacity-85">
+          {g.kicker}
+        </span>
+        <b className="relative z-[2] pt-[12px] pr-[24px] pl-[40px] text-[clamp(20px,1.9vw,28px)] leading-[1.14] font-extrabold tracking-[-.02em]">
+          {g.title}
+        </b>
+        <div className="absolute right-0 bottom-0 left-0 h-[62%] [mask-image:linear-gradient(transparent,#000_22%)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={g.img}
+            alt={g.alt}
+            loading="lazy"
+            decoding="async"
+            className="block h-full w-full object-cover object-[50%_70%] transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        </div>
+        <span className="absolute bottom-[18px] left-[40px] z-[3] rounded-full bg-[rgba(255,255,255,.92)] px-[12px] py-[6px] text-[13px] font-extrabold text-(--bg)">
+          insero · guide
+        </span>
+      </div>
+      {blurb && <p className="mt-[22px] px-[6px] text-[16px] leading-[1.5] text-[#33475b]">{g.blurb}</p>}
+    </Link>
+  );
+}
+
 export function LearnBooklets() {
   return (
     <section aria-labelledby="hm-learn-h" className="bg-[#f6f8f9] px-[4vw] pt-[13vh] pb-[14vh] font-display text-[#14202c]">
@@ -61,35 +106,7 @@ export function LearnBooklets() {
 
         <div className="grid grid-cols-3 gap-[clamp(26px,3vw,48px)] max-[900px]:grid-cols-1">
           {GUIDES.map((g) => (
-            <Link
-              key={g.href}
-              href={g.href}
-              style={{ '--bg': g.bg, '--r': g.r } as CSSProperties}
-              className="group text-inherit no-underline"
-            >
-              <div className="relative flex aspect-[3/4.1] [transform:rotate(var(--r))] flex-col overflow-hidden rounded-[10px_22px_22px_10px] bg-(--bg) text-white shadow-[0_26px_50px_rgba(20,32,44,.22),inset_14px_0_0_rgba(0,0,0,.18)] transition-[transform,box-shadow] duration-[350ms] group-hover:[transform:rotate(0)_translateY(-8px)] group-hover:shadow-[0_34px_64px_rgba(20,32,44,.28),inset_14px_0_0_rgba(0,0,0,.18)] motion-reduce:transition-none motion-reduce:group-hover:[transform:rotate(0)]">
-                <span className="pt-[28px] pr-[26px] pl-[40px] text-[12px] font-extrabold tracking-[.16em] opacity-85">
-                  {g.kicker}
-                </span>
-                <b className="relative z-[2] pt-[12px] pr-[24px] pl-[40px] text-[clamp(20px,1.9vw,28px)] leading-[1.14] font-extrabold tracking-[-.02em]">
-                  {g.title}
-                </b>
-                <div className="absolute right-0 bottom-0 left-0 h-[62%] [mask-image:linear-gradient(transparent,#000_22%)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={g.img}
-                    alt={g.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="block h-full w-full object-cover object-[50%_70%] transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
-                </div>
-                <span className="absolute bottom-[18px] left-[40px] z-[3] rounded-full bg-[rgba(255,255,255,.92)] px-[12px] py-[6px] text-[13px] font-extrabold text-(--bg)">
-                  insero · guide
-                </span>
-              </div>
-              <p className="mt-[22px] px-[6px] text-[16px] leading-[1.5] text-[#33475b]">{g.blurb}</p>
-            </Link>
+            <GuideBooklet key={g.href} g={g} />
           ))}
         </div>
       </div>

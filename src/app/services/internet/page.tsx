@@ -1,31 +1,39 @@
 import type { Metadata } from 'next';
-import { carrierAccessPhrase } from '@/data/carrier-access';
-import { InternetPageClient } from './InternetPageClient';
+import { ServiceHero } from '@/components/service-page/ServiceHero';
+import { CarrierGrid, type CarrierLogo } from '@/components/service-page/CarrierGrid';
+import { FaqGrid, type Faq } from '@/components/service-page/FaqGrid';
+import { GuidesRow } from '@/components/service-page/GuidesRow';
+import { GUIDES } from '@/components/home/LearnBooklets';
+import { CtaFormSection } from '@/components/home/CtaFormSection';
+import { AddressCheck } from '@/components/services/internet/AddressCheck';
+import { BackupBand, CheckSteps, CompareTable, ThreeWays } from '@/components/services/internet/InternetSections';
+import '@/components/service-page/service-page.css';
+import '@/components/services/internet/internet.css';
+
+// Built from docs/prototype/internet.html. Header and footer come from the
+// root layout; the form is the shared CtaFormSection (#get-started).
+
+const description =
+  'Fiber, cable, 4G/5G fixed wireless and satellite. Tell us your business address and we’ll check every carrier that can serve it, side by side.';
 
 export const metadata: Metadata = {
-  // `absolute` bypasses the root layout's '%s | Insero' template. A plain
-  // string here would render with the suffix appended; this title is meant
-  // to stand alone. openGraph.title below is untemplated either way and
-  // keeps its own suffix.
-  title: { absolute: 'Business Internet: Compare Fiber, DIA & Broadband' },
-  description:
-    `Compare business internet providers across fiber, DIA, broadband, and 5G. See pricing from ${carrierAccessPhrase} — no-cost consultation.`,
+  // The layout template appends "| Insero".
+  title: 'Business Internet: Fiber, Cable, 5G & Satellite at Your Address',
+  description,
   keywords: [
-    'business internet provider comparison',
-    'dedicated internet access for business',
-    'business fiber internet providers',
-    'best business internet service',
-    'DIA',
-    'broadband',
+    'business internet',
+    'business fiber internet',
+    'dedicated internet access',
+    'business cable internet',
     '5G business internet',
-    'enterprise internet',
-    'ISP comparison',
-    'ethernet dedicated internet vs broadband',
+    'fixed wireless internet',
+    'Starlink for business',
+    'backup internet',
+    'business internet provider comparison',
   ],
   openGraph: {
-    title: 'Business Internet Provider Comparison | Insero',
-    description:
-      `Compare business internet providers across fiber, dedicated internet, broadband, and 5G from ${carrierAccessPhrase}. No-cost consultation.`,
+    title: 'Business Internet: Fiber, Cable, 5G & Satellite | Insero',
+    description,
     url: 'https://insero.cloud/services/internet',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
   },
@@ -34,98 +42,138 @@ export const metadata: Metadata = {
   },
 };
 
-// Breadcrumb Schema for better SERP appearance
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://insero.cloud',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: 'Services',
-      item: 'https://insero.cloud/services',
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Internet Connectivity',
-      item: 'https://insero.cloud/services/internet',
-    },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://insero.cloud' },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://insero.cloud/services' },
+    { '@type': 'ListItem', position: 3, name: 'Business Internet', item: 'https://insero.cloud/services/internet' },
   ],
 };
 
-// JSON-LD Service Schema
-const internetServiceSchema = {
+const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  name: 'Internet Connectivity Solutions',
-  provider: {
-    '@type': 'Organization',
-    name: 'Insero',
-    url: 'https://insero.cloud',
-  },
-  description:
-    'Business internet solutions including fiber, dedicated internet access, broadband, and 5G connectivity.',
+  name: 'Business Internet',
+  provider: { '@type': 'Organization', name: 'Insero', url: 'https://insero.cloud' },
+  description,
   serviceType: 'Internet Connectivity',
   areaServed: 'US',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Internet Solutions',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Fiber Internet',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Dedicated Internet Access',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Broadband Solutions',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Wireless & 5G',
-        },
-      },
-    ],
+    name: 'Business internet types',
+    itemListElement: ['Fiber Internet', 'Dedicated Internet Access', 'Cable Internet', '4G/5G Fixed Wireless', 'Satellite Internet'].map(
+      (name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } }),
+    ),
   },
 };
 
+// Carriers named for internet in the knowledge base (services/internet.md).
+// Verizon and Starlink are on that list too but have no logo files yet.
+const LOGOS: CarrierLogo[] = [
+  { name: 'AT&T', src: '/home/carriers/att.svg', w: 1000, h: 411, maxH: 28 },
+  { name: 'Comcast Business', src: '/home/carriers/comcast.svg', w: 1001, h: 347, maxH: 28 },
+  { name: 'Lumen', src: '/home/carriers/lumen.png', w: 257, h: 36, maxH: 18 },
+  { name: 'Spectrum Business', src: '/home/carriers/spectrum.png', w: 384, h: 109, maxH: 28 },
+  { name: 'Ziply Fiber', src: '/home/carriers/ziply.svg', w: 1170, h: 722, maxH: 28 },
+  { name: 'Zayo', src: '/home/carriers/zayo.png', w: 288, h: 92, maxH: 26 },
+  { name: 'Hunter Communications', src: '/home/carriers/hunter.png', w: 300, h: 59, maxH: 22 },
+  { name: 'Fatbeam Fiber', src: '/home/carriers/fatbeam.png', w: 236, h: 229, maxH: 44 },
+];
+
+const FAQS: Faq[] = [
+  {
+    q: 'How fast do I really need?',
+    a: 'Depends on your team and what they do online. Video calls and cloud apps add up fast. We recommend what fits, not the biggest number on the menu.',
+  },
+  {
+    q: 'Fiber or cable?',
+    a: "Fiber is usually the better pick when it reaches you. Cable can still win on price or availability. If both serve your address, we'll show you both.",
+  },
+  {
+    q: 'How long does install take?',
+    a: "It varies a lot. Cable and wireless are usually quick; new fiber can need construction. You'll see each carrier's timeline up front.",
+  },
+  {
+    q: 'Still under contract?',
+    a: 'Tell us when it ends. We can line up the switch for then, or show what switching early would cost.',
+  },
+  {
+    q: 'Does using Insero cost more?',
+    a: 'No. The carrier pays us. Your price is never higher than going to the carrier yourself, and we often find better pricing and promotions.',
+  },
+  {
+    q: 'Can I keep my current provider?',
+    a: "Absolutely. Sometimes the best option is staying put, on a better plan. We'll tell you if that's the case.",
+  },
+];
+
+const fiberGuide = GUIDES.find((g) => g.href === '/resources/fiber-vs-cable-business-internet')!;
+
+const WifiIcon = (
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 9a15 15 0 0 1 20 0" />
+    <path d="M5.5 12.5a10 10 0 0 1 13 0" />
+    <path d="M9 16a5 5 0 0 1 6 0" />
+    <circle cx="12" cy="19.5" r="1" />
+  </svg>
+);
+
 export default function InternetPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
-        }}
+    <div className="sp-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+
+      <ServiceHero
+        name="Business Internet"
+        color="#1fa64a"
+        icon={WifiIcon}
+        img="/services/inet.webp"
+        alt="A small business storefront with fiber under the sidewalk, cable on a pole, a 5G antenna and a satellite dish"
+        title={
+          <>
+            What&apos;s available
+            <br />
+            at <em>your address?</em>
+          </>
+        }
+        desc="Wired, wireless or satellite. Every address is different. Tell us yours and we'll check every carrier that can serve it."
+      >
+        <AddressCheck />
+      </ServiceHero>
+
+      <ThreeWays />
+      <CompareTable />
+      <CheckSteps />
+      <BackupBand />
+      <CarrierGrid
+        title={
+          <>
+            Carriers <em>we shop.</em>
+          </>
+        }
+        sub="National carriers and local fiber providers, plus 4G/5G and satellite options."
+        logos={LOGOS}
+        more="And many more, depending on your address."
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(internetServiceSchema),
-        }}
+      <FaqGrid
+        title={
+          <>
+            Internet <em>questions.</em>
+          </>
+        }
+        faqs={FAQS}
       />
-      <InternetPageClient />
-    </>
+      <GuidesRow
+        cover={fiberGuide}
+        links={[
+          { href: '/resources/fiber-vs-cable-business-internet', title: 'Fiber vs Cable for Business: An Honest Comparison' },
+          { href: '/resources/business-internet-buyers-guide', title: "The Business Internet Buyer's Guide: What Actually Matters" },
+        ]}
+      />
+      <CtaFormSection formName="internet-cta" />
+    </div>
   );
 }
