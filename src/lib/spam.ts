@@ -3,7 +3,9 @@
  *
  * Layers:
  * 1. Honeypot — hidden field that bots fill but humans leave empty
- * 2. Timing — bots submit in < 3 seconds; humans rarely do
+ * 2. Timing — bots submit in < 3 seconds; humans rarely do. The form reports
+ *    its own fill time, measured in the browser (src/lib/use-form-timer.ts),
+ *    so no server clock is compared with a browser clock.
  * 3. Gibberish detection — random mixed-case letter strings
  * 4. Suspicious email patterns — Gmail dot-stuffing, disposable domains
  */
@@ -11,8 +13,18 @@
 export type SpamCheckInput = {
   /** Hidden honeypot field value — should be empty */
   honeypot?: string;
-  /** Timestamp (ms) when the form was rendered */
-  formLoadedAt?: number;
+  /**
+   * Milliseconds from the form mounting to it being submitted, measured in the
+   * browser (sent as `_elapsed`). Untrusted input. A missing or implausible
+   * value is ignored rather than treated as spam, so a real lead is never
+   * dropped over a timing quirk; the other layers still apply.
+   *
+   * Pages served before this change send a render timestamp (`_t`) instead.
+   * That comparison against the server clock is what dropped leads from
+   * visitors whose clocks ran fast, so it is no longer used: those requests
+   * are accepted and simply skip the timing layer.
+   */
+  formElapsedMs?: unknown;
   /** Fields to check for gibberish (name, company, etc.) */
   textFields: string[];
   /** Email address */
@@ -24,8 +36,15 @@ export type SpamCheckResult = {
   reasons: string[];
 };
 
-/** Minimum seconds a human would take to fill the form */
-const MIN_SUBMIT_SECONDS = 3;
+/** Minimum time a human would take to fill the form */
+export const MIN_SUBMIT_MS = 3000;
+
+/**
+ * Longest fill time treated as a real measurement. A tab left open over a long
+ * weekend is still a person; anything past a week isn't a duration a browser
+ * reports, so it's ignored like a missing value.
+ */
+export const MAX_SUBMIT_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
  * Returns true if a string looks like random gibberish.
@@ -146,12 +165,19 @@ export function checkForSpam(input: SpamCheckInput): SpamCheckResult {
     reasons.push('honeypot_filled');
   }
 
-  // 2. Timing check
-  if (input.formLoadedAt) {
-    const elapsedSeconds = (Date.now() - input.formLoadedAt) / 1000;
-    if (elapsedSeconds < MIN_SUBMIT_SECONDS) {
-      reasons.push('submitted_too_fast');
-    }
+  // 2. Timing check, on the browser-measured fill time only. Missing,
+  //    non-numeric, negative or implausibly large values are skipped, not
+  //    flagged: losing a real lead is worse than letting one bot through,
+  //    and the honeypot and content checks still run.
+  const elapsed = input.formElapsedMs;
+  if (
+    typeof elapsed === 'number' &&
+    Number.isFinite(elapsed) &&
+    elapsed >= 0 &&
+    elapsed <= MAX_SUBMIT_MS &&
+    elapsed < MIN_SUBMIT_MS
+  ) {
+    reasons.push('submitted_too_fast');
   }
 
   // 3. Gibberish detection on text fields

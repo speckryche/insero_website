@@ -16,7 +16,9 @@ export type EcentialFormData = {
   challenge?: string;
   /** Hidden honeypot field — should be empty for real users */
   _hp?: string;
-  /** Timestamp when the form was rendered (ms) */
+  /** Milliseconds the visitor spent on the form, measured in the browser */
+  _elapsed?: number;
+  /** Old pages (cached from before the timer fix) send a render timestamp. Accepted, not used. */
   _t?: number;
 };
 
@@ -39,7 +41,7 @@ export async function submitEcentialForm(data: EcentialFormData): Promise<Submit
     // Spam detection
     const spamCheck = checkForSpam({
       honeypot: data._hp,
-      formLoadedAt: data._t,
+      formElapsedMs: data._elapsed,
       textFields: [data.fullName, data.centerName],
       email: data.email,
     });
