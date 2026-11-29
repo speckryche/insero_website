@@ -10,8 +10,9 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform 
  * picked. Under prefers-reduced-motion the card is flat from the start and
  * the swap is instant.
  *
- * This is #how-it-works, the header and footer "How It Works" target. Its
- * scroll margin lands the section top just under the fixed header.
+ * Its id is still #how-it-works, so old /#how-it-works links land here. The
+ * header and footer "How It Works" links now go to the /how-it-works page.
+ * Its scroll margin lands the section top just under the fixed header.
  *
  * Deviation from the spec: at 640px and below the TERM and INSTALL columns are
  * hidden and cells are tighter, so the table fits the card instead of being

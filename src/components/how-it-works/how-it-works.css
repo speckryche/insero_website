@@ -1,0 +1,444 @@
+/* /how-it-works. Ported from docs/prototype/how-it-works.html. Sits inside
+   .sp-page (service-page.css) for the shared tokens and type, with the
+   default brand-green accent. */
+
+.hw-lead {
+  max-width: 34em;
+  margin: 16px auto 0;
+  color: #33475b;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.5;
+}
+
+/* ───────────── Hero + before/after slider ───────────── */
+
+.hw-hero {
+  padding: 8vh 4vw 10vh;
+  background: linear-gradient(180deg, #fff, #f6f8f9);
+  text-align: center;
+}
+.hw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.hw-badge .sp-si {
+  background: var(--g);
+  box-shadow: 0 10px 22px rgba(31, 166, 74, 0.25);
+}
+.hw-badge b {
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--g);
+}
+.sp-page .hw-hero h1 {
+  margin-top: 18px;
+  font-size: clamp(44px, 5.6vw, 92px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.hw-hero h1 em {
+  color: var(--g);
+}
+
+.hw-cmp {
+  --x: 50%;
+  position: relative;
+  max-width: 1300px;
+  margin: 5vh auto 0;
+  aspect-ratio: 1600 / 893;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 30px 70px rgba(20, 32, 44, 0.16);
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Vertical swipes scroll the page; sideways drags move the slider. */
+  touch-action: pan-y;
+}
+.hw-cmp img {
+  object-fit: cover;
+  pointer-events: none;
+}
+.hw-cmp .hw-bf {
+  clip-path: inset(0 calc(100% - var(--x)) 0 0);
+}
+.hw-cmp .hw-af {
+  clip-path: inset(0 0 0 var(--x));
+}
+.hw-tag {
+  position: absolute;
+  top: 18px;
+  z-index: 2;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  font-weight: 800;
+  font-size: 15px;
+}
+.hw-tag-l {
+  left: 18px;
+  color: var(--mut);
+}
+.hw-tag-r {
+  right: 18px;
+  color: #0f6b33;
+}
+.hw-hand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  z-index: 3;
+  width: 6px;
+  margin-left: -3px;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+.hw-hand i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  border: 4px solid var(--g);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--g);
+  font-style: normal;
+  animation: hw-pulse 1.8s infinite;
+}
+.hw-drag {
+  position: absolute;
+  top: calc(50% + 50px);
+  left: 50%;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--g);
+  color: #fff;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transform: translateX(-50%);
+  transition: opacity 0.4s;
+}
+.hw-cmp.is-used .hw-hand i {
+  animation: none;
+}
+.hw-cmp.is-used .hw-drag {
+  opacity: 0;
+}
+/* The keyboard / screen-reader control: visually hidden, focus shown on the handle. */
+.hw-range {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.hw-cmp:has(.hw-range:focus-visible) .hw-hand i {
+  outline: 4px solid #14202c;
+  outline-offset: 4px;
+}
+@keyframes hw-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(31, 166, 74, 0.55), 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+  70% {
+    box-shadow: 0 0 0 22px rgba(31, 166, 74, 0), 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(31, 166, 74, 0), 0 6px 18px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* ───────────── Step by step ───────────── */
+
+.hw-story {
+  padding: 12vh 4vw;
+  background: #fffaf4;
+  text-align: center;
+}
+.hw-caps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  max-width: 1400px;
+  margin: 6vh auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.hw-panel {
+  overflow: hidden;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  box-shadow: 0 20px 44px rgba(74, 40, 10, 0.14);
+}
+.hw-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 418 / 600;
+  object-fit: cover;
+}
+.hw-sn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--g);
+  color: #fff;
+  font-weight: 800;
+}
+.hw-caps b {
+  display: block;
+  margin-top: 10px;
+  font-size: 22px;
+  font-weight: 800;
+}
+.hw-caps p {
+  margin-top: 6px;
+  color: var(--mut);
+  line-height: 1.5;
+}
+
+/* ───────────── Who does what ───────────── */
+
+.hw-split {
+  padding: 12vh 4vw;
+  background: #fff;
+}
+.hw-hdx {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+.hw-sg {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 22px;
+  max-width: 1100px;
+  margin: 6vh auto 0;
+}
+.hw-sc {
+  padding: 32px;
+  border-radius: 26px;
+}
+.hw-sc small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+.sp-page .hw-sc h3 {
+  margin-top: 6px;
+  font-size: 30px;
+  font-weight: 800;
+}
+.hw-sc ul {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hw-sc li {
+  display: flex;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.hw-you {
+  background: #f6f8f9;
+}
+.hw-you small {
+  color: var(--mut);
+}
+.hw-you li::before {
+  content: '•';
+  color: #8a97a3;
+  font-weight: 800;
+}
+.hw-we {
+  background: #0f1c27;
+  color: #fff;
+}
+.hw-we small {
+  color: #9fe0b4;
+}
+.sp-page .hw-we h3 {
+  color: #fff;
+}
+.hw-we li::before {
+  content: '✓';
+  color: #5cf774;
+  font-weight: 800;
+}
+.hw-svcs {
+  max-width: 1100px;
+  margin: 5vh auto 0;
+  color: var(--mut);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.9;
+}
+.hw-svcs a {
+  color: var(--gt);
+  font-weight: 800;
+  text-decoration: none;
+}
+.hw-svcs a:hover {
+  text-decoration: underline;
+}
+
+/* ───────────── How we get paid ───────────── */
+
+.hw-paid {
+  padding: 11vh 4vw;
+  background: linear-gradient(180deg, #ecf8ef, #d8f1e0);
+}
+.hw-paid .sp-w {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 5vw;
+  align-items: center;
+}
+.hw-paid .hw-lead {
+  margin-left: 0;
+}
+.hw-note {
+  margin-top: 22px;
+  color: #0f6b33;
+  font-weight: 700;
+}
+.hw-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hw-fn {
+  padding: 22px 16px;
+  border-radius: 20px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(20, 32, 44, 0.08);
+}
+.hw-ic {
+  display: inline-grid;
+  place-items: center;
+  color: var(--g);
+  font-size: 30px;
+  line-height: 0;
+}
+.hw-fn b {
+  display: block;
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.hw-fn span:not(.hw-ic) {
+  display: block;
+  margin-top: 4px;
+  color: var(--mut);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.hw-you-n {
+  outline: 3px solid var(--g);
+}
+.hw-fa {
+  color: var(--gt);
+  font-weight: 800;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.2;
+}
+.hw-fa i {
+  display: block;
+  font-style: normal;
+  font-size: 24px;
+}
+
+@media (max-width: 1000px) {
+  .hw-caps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .hw-sg,
+  .hw-paid .sp-w {
+    grid-template-columns: 1fr;
+  }
+  .hw-flow {
+    grid-template-columns: 1fr;
+  }
+  .hw-fa i {
+    transform: rotate(90deg);
+  }
+}
+@media (max-width: 600px) {
+  .hw-hero {
+    padding: 6vh 4vw 8vh;
+  }
+  .hw-cmp {
+    border-radius: 18px;
+  }
+  .hw-hand i {
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-width: 3px;
+  }
+  .hw-drag {
+    top: calc(50% + 38px);
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .hw-tag {
+    top: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .hw-tag-l {
+    left: 10px;
+  }
+  .hw-tag-r {
+    right: 10px;
+  }
+  .hw-caps {
+    grid-template-columns: 1fr;
+  }
+  /* Stacked full-height portraits make a long scroll; crop to 4:3 on phones. */
+  .hw-panel img {
+    aspect-ratio: 4 / 3;
+    object-position: 50% 30%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hw-hand i {
+    animation: none;
+  }
+  .hw-drag {
+    transition: none;
+  }
+}

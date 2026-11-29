@@ -1,14 +1,17 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 
 /*
  * "Questions? Answers." (spec section.faq). One open at a time, first open
  * by default; opening another closes the rest, and clicking the open one
  * closes it. Each question is a real button with aria-expanded.
+ *
+ * Props are optional: with none it renders the homepage's questions; the How
+ * It Works page passes its own title, intro and questions.
  */
 
-const QA = [
+const HOME_QA = [
   {
     q: 'What does Insero cost?',
     a: 'Nothing. Carriers pay us when we help you find the right solution. Your price is never higher than going to the carrier yourself.',
@@ -31,7 +34,17 @@ const QA = [
   },
 ];
 
-export function FaqAccordion() {
+type Props = { qa?: { q: string; a: string }[]; title?: ReactNode; sub?: string };
+
+export function FaqAccordion({
+  qa = HOME_QA,
+  title = (
+    <>
+      Questions? <span className="text-green-bright">Answers.</span>
+    </>
+  ),
+  sub = 'The stuff people usually ask first.',
+}: Props = {}) {
   const [open, setOpen] = useState<number | null>(0);
   const id = useId();
 
@@ -43,15 +56,13 @@ export function FaqAccordion() {
             id={`${id}-h`}
             className="text-[clamp(34px,4vw,64px)] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!"
           >
-            Questions? <span className="text-green-bright">Answers.</span>
+            {title}
           </h2>
-          <p className="mt-[14px] text-[clamp(16px,1.2vw,19px)] leading-[1.5] text-[#5b6875]">
-            The stuff people usually ask first.
-          </p>
+          <p className="mt-[14px] text-[clamp(16px,1.2vw,19px)] leading-[1.5] text-[#5b6875]">{sub}</p>
         </div>
 
         <div className="relative z-[5] rounded-[28px] border-[1.5px] border-[#e3e8ec] bg-white px-[clamp(24px,2.6vw,44px)] py-[clamp(10px,1.4vw,22px)] shadow-[0_16px_40px_rgba(20,32,44,.08)]">
-          {QA.map((item, i) => {
+          {qa.map((item, i) => {
             const isOpen = open === i;
             return (
               <div key={item.q} className="border-b-[1.5px] border-[#e3e8ec] last:border-b-0">

@@ -70,7 +70,7 @@ const services = [
 
 const navLinks = [
   { name: 'Services', href: '/services', hasDropdown: true },
-  { name: 'How It Works', href: '/#how-it-works' },
+  { name: 'How It Works', href: '/how-it-works' },
   { name: 'Learn', href: '/resources' },
   { name: 'About', href: '/about' },
 ];

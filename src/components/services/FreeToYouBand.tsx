@@ -32,7 +32,7 @@ export function FreeToYouBand() {
             <Link href="/#hm-paid-h">
               How we get paid <span aria-hidden="true">→</span>
             </Link>
-            <Link href="/#how-it-works">
+            <Link href="/how-it-works">
               How it works <span aria-hidden="true">→</span>
             </Link>
           </div>
