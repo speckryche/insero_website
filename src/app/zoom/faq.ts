@@ -26,7 +26,7 @@ export const zoomFaq: ZoomFAQ[] = [
   },
   {
     q: 'Can Insero get me better Zoom Phone pricing than going direct?',
-    a: "Often, yes. We buy through technology services distributors, which gives us channel access to current promotions and pricing programs that aren't always surfaced to direct buyers. The bigger lever is usually structural: sizing the configuration to what you'll actually use, getting the license bundling right, and setting the contract term, so add-on costs don't surprise you later. Even when the per-seat rate matches, that structure can save real money. And if Zoom Phone isn't the best fit for you, we'll say so — we're not their sales team.",
+    a: "Often, yes. We source through technology services distributors, which gives us channel access to current promotions and pricing programs that aren't always surfaced to direct buyers. The bigger lever is usually structural: sizing the configuration to what you'll actually use, getting the license bundling right, and setting the contract term, so add-on costs don't surprise you later. Even when the per-seat rate matches, that structure can save real money. And if Zoom Phone isn't the best fit for you, we'll say so — we're not their sales team.",
   },
   {
     q: 'Zoom Phone vs RingCentral for business?',
