@@ -1,15 +1,15 @@
 import Link from 'next/link';
 
 /*
- * Dark "One request. Every provider." band (prototype section.free).
- * Prototype copy ended "...and you get one person to call for all of it";
- * that implies Insero is the contact for every carrier after the sale, which
- * the knowledge base rules out, so it uses the approved pricing line instead.
+ * Dark "free to you" band (prototype section.free). The prototype's headline
+ * and closing line claimed more than the knowledge base allows (that we shop
+ * every provider, and that Insero is the one contact for all of them after
+ * the sale), so it uses a narrower headline and the approved pricing line.
  */
 
 const STEPS = [
   { t: 'You tell us what you need', d: 'One quick request, any service' },
-  { t: 'We shop every provider', d: 'Real quotes, lined up for you' },
+  { t: 'We shop the carriers at your address', d: 'Real quotes, lined up for you' },
   { t: 'You pick what fits', d: 'We coordinate the rollout with your carrier' },
 ];
 
@@ -22,7 +22,7 @@ export function FreeToYouBand() {
           <h2 id="sv-free-h">
             One request.
             <br />
-            <em>Every provider.</em>
+            <em>We do the shopping.</em>
           </h2>
           <p>
             The providers pay us, never you. Your price is never higher than going to them yourself, and we often find

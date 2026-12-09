@@ -32,7 +32,7 @@ export const SERVICES: HubService[] = [
     name: 'Business Internet',
     short: 'Internet',
     tagline: "What's available at your address?",
-    desc: 'Wired, wireless or satellite. We check every carrier that can serve you.',
+    desc: 'Wired, wireless or satellite. We check the carriers available at your address.',
     href: '/services/internet',
     cta: 'Explore Internet',
     color: '#1fa64a',
