@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 
 // Section wrapper component
 function Section({
@@ -202,12 +203,12 @@ export default function StyleGuidePage() {
                 Design system documentation &amp; component reference
               </p>
             </div>
-            <a
+            <Link
               href="/"
               className="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm font-medium text-gray-700 transition-colors"
             >
               Back to Home
-            </a>
+            </Link>
           </div>
         </div>
       </div>

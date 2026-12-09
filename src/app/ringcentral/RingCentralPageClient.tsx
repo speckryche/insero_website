@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { trackContactClick } from '@/lib/analytics';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -1881,16 +1881,18 @@ function heroSegmentAt(time: number): number {
  * Revisit if WebKit ships VP9 alpha compositing: this will keep them on the
  * still until the test is loosened.
  */
+const noSubscribe = () => () => {};
+
 function useCompositesVideoAlpha(): boolean {
   // Starts false so the server render and the first client render agree, and —
   // more importantly — so the <video> is never in the server HTML. A source in
   // the initial markup starts fetching at parse time, which would put 2.1 MB on
   // a Safari user's connection before any check could run.
-  const [ok, setOk] = useState(false);
-  useEffect(() => {
-    setOk(!/apple/i.test(navigator.vendor || ''));
-  }, []);
-  return ok;
+  return useSyncExternalStore(
+    noSubscribe,
+    () => !/apple/i.test(navigator.vendor || ''),
+    () => false,
+  );
 }
 
 function HeroVideo() {

@@ -1,23 +1,26 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 
 const CORRECT_PASSWORD = 'Ecential2026';
 const STORAGE_KEY = 'ec-access';
 
+// Browser-only reads: false on the server and during hydration, the real
+// value right after, as the old mount effect did.
+const noSubscribe = () => () => {};
+
 export function PasswordGate({ children }: { children: React.ReactNode }) {
-  const [authorized, setAuthorized] = useState(false);
+  const [granted, setAuthorized] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    if (sessionStorage.getItem(STORAGE_KEY) === 'granted') {
-      setAuthorized(true);
-    }
-  }, []);
+  const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const stored = useSyncExternalStore(
+    noSubscribe,
+    () => sessionStorage.getItem(STORAGE_KEY) === 'granted',
+    () => false,
+  );
+  const authorized = granted || stored;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
