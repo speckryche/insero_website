@@ -183,9 +183,9 @@ const inseroValue = [
   },
   {
     icon: Handshake,
-    title: 'One relationship, not one per carrier',
+    title: 'We shop it again at renewal',
     description:
-      'Add a provider later, or change one, and it is the same team and the same contact — not a new account manager and a new process each time.',
+      "When your contract comes up, we check the market again so you're not stuck on old pricing. If something goes wrong in between, we help you escalate with the carrier.",
   },
 ];
 
