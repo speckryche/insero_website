@@ -142,7 +142,7 @@ export function FinalScene() {
         preload="auto"
         poster="/home/final/poster.jpg"
         aria-hidden="true"
-        className="block aspect-[854/480] w-full bg-[#7cb6ee] object-fill"
+        className="block aspect-[1920/1080] w-full bg-[#7cb6ee] object-fill"
       >
         <source src="/home/final/main.webm" type="video/webm" />
         <source src="/home/final/main.mp4" type="video/mp4" />
@@ -154,7 +154,7 @@ export function FinalScene() {
         playsInline
         preload="auto"
         aria-hidden="true"
-        className="absolute top-0 left-0 z-[1] block aspect-[854/480] w-full object-fill opacity-0 transition-opacity duration-[900ms] ease-in-out"
+        className="absolute top-0 left-0 z-[1] block aspect-[1920/1080] w-full object-fill opacity-0 transition-opacity duration-[900ms] ease-in-out"
       >
         <source src="/home/final/loop.webm" type="video/webm" />
         <source src="/home/final/loop.mp4" type="video/mp4" />

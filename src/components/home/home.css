@@ -1271,7 +1271,7 @@
 
 /* Placeholder at the final CTA video's 854:480 frame. */
 .hm .hm-final {
-  aspect-ratio: 854 / 480;
+  aspect-ratio: 1920 / 1080;
   display: flex;
   flex-direction: column;
   justify-content: center;
