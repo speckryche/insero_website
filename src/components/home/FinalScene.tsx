@@ -13,6 +13,10 @@ import { useEffect, useRef, useState } from 'react';
  *
  * Under prefers-reduced-motion nothing plays by itself: the poster stays up,
  * and the Replay button (shown from the start) plays it on request.
+ *
+ * Both clips start with preload="none" so they cost nothing on first load.
+ * They start loading about one viewport before the scene arrives, or when
+ * play is first asked for, whichever comes first; play waits for canplay.
  */
 
 // The cable from the top edge of the clip down to the building, in the
@@ -50,6 +54,19 @@ export function FinalScene() {
     let played = false;
     let left = false;
     let raf = 0;
+    let loaded = false;
+    let waiting: (() => void) | null = null;
+
+    // Lazy load: switch both clips to preload="auto" and call load() once
+    // (Safari will not fetch after preload="none" without the explicit load).
+    const ensureLoaded = () => {
+      if (loaded) return;
+      loaded = true;
+      for (const v of [main, loop]) {
+        v.preload = 'auto';
+        v.load();
+      }
+    };
 
     const tick = (t0: number) => (now: number) => {
       const scale = main.clientWidth / 854; // clip px -> page px
@@ -78,11 +95,23 @@ export function FinalScene() {
       stopPackets();
       loop.style.opacity = '0';
       loop.pause();
-      main.currentTime = 0;
-      main.play().catch(() => {
-        played = false;
-        setCanReplay(true);
-      });
+      ensureLoaded();
+      const start = () => {
+        waiting = null;
+        main.currentTime = 0;
+        main.play().catch(() => {
+          played = false;
+          setCanReplay(true);
+        });
+      };
+      if (waiting) main.removeEventListener('canplay', waiting);
+      // Not loaded far enough yet: wait for canplay rather than fail silently.
+      if (main.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+        start();
+      } else {
+        waiting = start;
+        main.addEventListener('canplay', start, { once: true });
+      }
     };
     playRef.current = play;
 
@@ -95,12 +124,36 @@ export function FinalScene() {
     };
     main.addEventListener('ended', onEnded);
 
+    const dropWaiting = () => {
+      if (waiting) main.removeEventListener('canplay', waiting);
+      waiting = null;
+    };
+
     if (reduce) {
       return () => {
         cancelAnimationFrame(showReplay);
         main.removeEventListener('ended', onEnded);
+        dropWaiting();
         stopPackets();
       };
+    }
+
+    // Start loading about one viewport before the scene arrives. Without
+    // IntersectionObserver, load right away.
+    let near: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver === 'undefined') {
+      ensureLoaded();
+    } else {
+      near = new IntersectionObserver(
+        ([e]) => {
+          if (e.isIntersecting) {
+            ensureLoaded();
+            near?.disconnect();
+          }
+        },
+        { rootMargin: '100% 0px' },
+      );
+      near.observe(scene);
     }
 
     // First play: when the scene's top passes the middle of the screen.
@@ -129,6 +182,8 @@ export function FinalScene() {
       main.removeEventListener('ended', onEnded);
       window.removeEventListener('scroll', check);
       io.disconnect();
+      near?.disconnect();
+      dropWaiting();
       stopPackets();
     };
   }, []);
@@ -139,7 +194,7 @@ export function FinalScene() {
         ref={mainRef}
         muted
         playsInline
-        preload="auto"
+        preload="none"
         poster="/home/final/poster.jpg"
         aria-hidden="true"
         className="block aspect-[1920/1080] w-full bg-[#7cb6ee] object-fill"
@@ -152,7 +207,7 @@ export function FinalScene() {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         aria-hidden="true"
         className="absolute top-0 left-0 z-[1] block aspect-[1920/1080] w-full object-fill opacity-0 transition-opacity duration-[900ms] ease-in-out"
       >
