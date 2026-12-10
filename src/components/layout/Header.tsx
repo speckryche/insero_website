@@ -57,6 +57,14 @@ const services = [
     // See RingCentral above.
     color: '#005C28',
   },
+  {
+    name: 'Nextiva',
+    href: '/nextiva',
+    description: 'Business Voice, texting and video',
+    icon: Phone,
+    // See RingCentral above.
+    color: '#005C28',
+  },
 ];
 
 const navLinks = [

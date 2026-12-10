@@ -14,6 +14,7 @@
 export const LEAD_SOURCES = {
   'ringcentral-page': 'RingCentral',
   'zoom-page': 'Zoom',
+  'nextiva-page': 'Nextiva',
   'internet-page': 'Business Internet',
   'voice-page': 'Business Voice',
   'pots-replacement-page': 'POTS Replacement',

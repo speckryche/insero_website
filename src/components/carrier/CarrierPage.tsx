@@ -13,7 +13,7 @@ import '@/components/service-page/service-page.css';
 import './carrier.css';
 
 /*
- * Shared carrier landing page (/ringcentral today; Zoom and Nextiva next),
+ * Shared carrier landing page (/ringcentral, /zoom and /nextiva),
  * built from the v3 service-page system: same tokens, hero, FAQ grid, guides
  * row and lead form as /services/*. Everything carrier-specific comes from
  * one CarrierPageConfig.
@@ -267,6 +267,22 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
               </li>
             ))}
           </ul>
+          {c.testimonial && (
+            <figure className="cp-quote">
+              <blockquote>
+                <p>{c.testimonial.quote}</p>
+              </blockquote>
+              <figcaption>
+                {c.testimonial.headshot && (
+                  <Image src={c.testimonial.headshot} alt="" width={56} height={56} className="cp-quote-img" />
+                )}
+                <span>
+                  <b>{c.testimonial.name}</b>
+                  {c.testimonial.title}, {c.testimonial.company}
+                </span>
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
 
@@ -279,12 +295,13 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           </h2>
           <p className="cp-vs-sub">{c.vs.sub}</p>
           <div className="cp-vs-scroll">
-            <table className="cp-vs-table">
+            <table className={`cp-vs-table${c.vs.columns.length === 3 ? ' is-3' : ''}`}>
               <thead>
                 <tr>
                   <td />
                   <th scope="col">{c.vs.columns[0]}</th>
                   <th scope="col">{c.vs.columns[1]}</th>
+                  {c.vs.columns[2] && <th scope="col">{c.vs.columns[2]}</th>}
                 </tr>
               </thead>
               <tbody>
@@ -293,6 +310,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
                     <th scope="row">{r.label}</th>
                     <td>{r.a}</td>
                     <td>{r.b}</td>
+                    {c.vs.columns[2] && <td>{r.c}</td>}
                   </tr>
                 ))}
               </tbody>
@@ -302,6 +320,11 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           <Link href={c.vs.link.href} className="cp-vs-link">
             {c.vs.link.label} <span aria-hidden="true">→</span>
           </Link>
+          {c.vs.extraLink && (
+            <Link href={c.vs.extraLink.href} className="cp-vs-link cp-vs-link2">
+              {c.vs.extraLink.label} <span aria-hidden="true">→</span>
+            </Link>
+          )}
         </div>
       </section>
 

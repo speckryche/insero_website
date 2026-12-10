@@ -29,6 +29,7 @@ const ALSO = [
   { name: 'SIP Trunking', href: '/services/voice' },
   { name: 'RingCentral', href: '/ringcentral' },
   { name: 'Zoom', href: '/zoom' },
+  { name: 'Nextiva', href: '/nextiva' },
 ];
 
 export function ProblemChecklist() {

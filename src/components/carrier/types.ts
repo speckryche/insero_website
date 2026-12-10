@@ -162,11 +162,16 @@ export type CarrierPageConfig = {
     menu: string;
     title: [string, string];
     sub: string;
-    columns: [string, string];
-    rows: { label: string; a: string; b: string }[];
+    /** Two columns on most pages; a third is optional (used on /nextiva). */
+    columns: [string, string] | [string, string, string];
+    rows: { label: string; a: string; b: string; c?: string }[];
     footnote: string;
     link: { href: string; label: string };
+    /** Optional second link, for a three-way comparison. */
+    extraLink?: { href: string; label: string };
   };
+  /** Optional customer quote, shown after the "go direct?" cards. Taken verbatim from src/data/testimonials.ts. */
+  testimonial?: { quote: string; name: string; title: string; company: string; headshot?: string };
   faqs: Faq[];
   guides: { cover?: string; links: { href: string; title: string }[] };
   formName: string;

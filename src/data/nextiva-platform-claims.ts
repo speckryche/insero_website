@@ -111,7 +111,7 @@ export const nextivaPlatformClaims = {
       'Network page: "Eight points of presence and carrier-grade data centers with 99.999% uptime". The contact center page labels the figure "Nextiva SLA", but the SLA terms aren\'t published on these pages; keep it as a published figure, not a guarantee.',
   },
   compliance: {
-    text: 'Nextiva publishes SOC 2 (Service Organization Control 2) reports, an ISO/IEC 27001 certificate and a HIPAA (US health privacy law) attestation, and signs BAAs (business associate agreements) on HIPAA-compliant plans; PCI (payment card industry) compliance and HITRUST e1 certification cover specific products',
+    text: 'Nextiva publishes a SOC 2 (Service Organization Control 2) report, an ISO/IEC 27001 certificate and a HIPAA (US health privacy law) attestation, and signs a BAA (business associate agreement) for HIPAA-eligible service. PCI (payment card industry) compliance and HITRUST e1 (Health Information Trust Alliance) certification apply to specific Nextiva products',
     availability: 'not-plan-based',
     sourceUrl: TRUST_CENTER,
     caveat:

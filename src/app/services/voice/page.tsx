@@ -334,6 +334,7 @@ export default function VoicePage() {
           <>
             And many more. Deep dives: <Link href="/ringcentral">RingCentral →</Link>
             <Link href="/zoom">Zoom →</Link>
+            <Link href="/nextiva">Nextiva →</Link>
           </>
         }
       />

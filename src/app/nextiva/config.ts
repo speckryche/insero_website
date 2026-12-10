@@ -1,0 +1,362 @@
+import {
+  ArrowsClockwise,
+  Brain,
+  ChatCircleText,
+  ChatsCircle,
+  CheckCircle,
+  Printer,
+  Globe,
+  Headset,
+  LockKey,
+  PhoneCall,
+  PuzzlePiece,
+  Robot,
+  Scales,
+  ShieldCheck,
+  Sparkle,
+  UsersThree,
+  VideoCamera,
+  WhatsappLogo,
+} from '@phosphor-icons/react/dist/ssr';
+import type { CarrierPageConfig, CarrierPlanTier, IncludedItem } from '@/components/carrier/types';
+import { formatVerifiedDate } from '@/lib/dates';
+import {
+  formatUsd,
+  lastVerified,
+  nextivaAddOns,
+  nextivaPlans,
+  planMatrix,
+  pricingSourceUrl,
+  xbert,
+} from '@/data/nextiva-pricing';
+import { nextivaStats, nextivaStatsAttribution } from '@/data/nextiva-stats';
+import { nextivaPlatformClaims as claims, type Availability, type NextivaClaim } from '@/data/nextiva-platform-claims';
+import {
+  aiReceptionist as rcAiReceptionist,
+  formatUsd as rcUsd,
+  lastVerified as rcLastVerified,
+  ringCx,
+  ringEx,
+  ringExTierFeatures,
+} from '@/data/ringcentral-pricing';
+import { lastVerified as zoomLastVerified, zoomContactCenter, zoomPhone } from '@/data/zoom-pricing';
+import { testimonials } from '@/data/testimonials';
+import { nextivaFaq } from './faq';
+
+/*
+ * /nextiva on the shared carrier template. Every price below is read from
+ * src/data/nextiva-pricing.ts (and the RingCentral and Zoom data files for the
+ * comparison), so this file holds copy and structure, never a typed-in rate.
+ */
+
+const range = (tiers: readonly { annual: number }[]) => {
+  const rates = tiers.map((t) => t.annual);
+  return `${formatUsd(Math.min(...rates))}–${formatUsd(Math.max(...rates))}`;
+};
+const cheapest = <T extends { annual: number }>(tiers: readonly T[]) =>
+  tiers.reduce((a, b) => (b.annual < a.annual ? b : a));
+
+const plans = nextivaPlans.tiers;
+const go = plans[0];
+
+/** Tier cards: Nextiva's own audience line and tagline, and its card bullets verbatim. */
+const tiers: CarrierPlanTier[] = plans.map((t, i) => ({
+  name: t.name,
+  annual: t.annual,
+  monthly: t.monthly,
+  description: `${t.audience}. ${t.tagline}`,
+  // No "Most popular" badge: Nextiva's pricing page doesn't flag one.
+  features: {
+    inherits: i > 0 ? plans[i - 1].name : undefined,
+    items: t.inclusions.flatMap((g) => g.items),
+  },
+}));
+
+const TAG: Record<Availability, string> = {
+  'every-plan': 'Every plan',
+  'business-and-cx': 'Business and CX',
+  'cx-only': 'CX plan',
+  'add-on': 'Add-on',
+  'not-plan-based': 'Published by Nextiva',
+};
+/** An "included" card whose description is the data file's claim, verbatim. */
+const item = (name: string, Icon: IncludedItem['Icon'], c: NextivaClaim, tag?: string): IncludedItem => ({
+  name,
+  Icon,
+  tag: tag ?? TAG[c.availability],
+  tone: c.availability === 'add-on' ? 'extra' : 'included',
+  desc: `${c.text}.`,
+});
+
+const superPack = (name: string) => {
+  const a = nextivaAddOns.find((x) => x.name === name);
+  if (!a) throw new Error(`Unknown Nextiva add-on: ${name}`);
+  return a;
+};
+const aiPack = superPack('AI Super Pack');
+
+/** "25, 100, 200" SMS per user per month across the RingEX tiers, read from the tier lists. */
+const rcSms = ringEx.tiers
+  .map((t) => ringExTierFeatures[t.name]?.base.find((f) => /SMS user\/month/.test(f))?.match(/^\d[\d,]*/)?.[0])
+  .filter(Boolean)
+  .join(', ');
+
+const quote = testimonials.find((t) => t.id === 'tom-pepple' && t.approved);
+
+export const nextivaConfig: CarrierPageConfig = {
+  name: 'Nextiva',
+  slug: 'nextiva',
+  service: { name: 'Voice', href: '/services/voice' },
+  logo: { src: '/home/carriers/nextiva.svg', w: 1450, h: 410, alt: 'Nextiva' },
+  chip: 'Cloud business Voice',
+  scene: {
+    src: '/carriers/nextiva-hero.webp',
+    // The towers start at ~43% of the width; the default fade (clear at 58%) hazes them.
+    wash: 'short',
+    alt: 'Animated city skyline at sunrise where teams in office towers help customers by call and text, with icons rising to the cloud',
+  },
+  hero: {
+    line1: 'Nextiva pricing,',
+    line2: 'in plain English.',
+    sub: "What every Nextiva plan costs, what's included and whether it fits your business. If something else fits you better, we'll say so.",
+    note: "Insero isn't Nextiva. We're an independent advisor. The provider pays us, never you, and you never pay more than going direct.",
+  },
+  stats: {
+    items: nextivaStats.map(({ value, label }) =>
+      // A figure Nextiva publishes, not an SLA (service level agreement) we can point to.
+      value === '99.999%' ? { value, label: 'Published network uptime' } : { value, label },
+    ),
+    note: nextivaStatsAttribution,
+    sourceUrl: nextivaStats[0]?.sourceUrl,
+  },
+
+  pricing: {
+    sub: 'Nextiva publishes three plans, with AI and messaging add-ons and its XBert AI agent priced on top. Here are the published rates on one page, monthly and annual, so you can price the whole setup.',
+    ariaLabel: 'Nextiva pricing categories',
+    tabs: [
+      {
+        kind: 'plans',
+        id: 'plans',
+        label: 'Plans',
+        tiers,
+        quoted: [],
+        // Both rates show on every card, so no "saves up to" headline.
+        savingsPercent: 0,
+        footnote: `${nextivaPlans.billingNote} ${nextivaPlans.hardwareNote}`,
+        glossary:
+          "In the plan lists: SMS means text messages, CRM means customer relationship management software, SSO means single sign-on, and NextIQ is Nextiva's AI for transcripts, summaries and business insights.",
+        included: {
+          eyebrow: 'On every plan',
+          title: 'XBert AI receptionist',
+          value: `${xbert.includedConversations} conversations at no charge`,
+          note: `After that, ${formatUsd(xbert.options[0].price)} per conversation, or a monthly XBert package (see Add-ons).`,
+        },
+      },
+      {
+        kind: 'lines',
+        id: 'addons',
+        label: 'Add-ons',
+        groups: [
+          {
+            title: 'Super Packs',
+            subtitle: 'Per user, per month · annual billing (monthly billing in the note)',
+            items: nextivaAddOns.map((a) => ({
+              name: a.name,
+              price: a.annual === null ? 'Quote-based' : formatUsd(a.annual),
+              note: [
+                a.monthly !== null ? `${formatUsd(a.monthly)} on monthly billing.` : '',
+                a.requirement ? `${a.requirement}.` : '',
+                `${a.includes.join(', ')}.`,
+                a.note ?? '',
+              ]
+                .filter(Boolean)
+                .join(' '),
+            })),
+          },
+          {
+            title: 'XBert™ AI agent',
+            subtitle: `${xbert.includedConversations} conversations come with every plan · beyond that`,
+            items: xbert.options.map((o) => ({
+              name: o.name,
+              price: formatUsd(o.price),
+              unit: o.unit === 'per interaction' ? 'per conversation' : o.unit,
+              note: o.details.filter((d) => !/free/i.test(d)).join('. ') + '.',
+            })),
+          },
+        ],
+      },
+    ],
+    estimator: {
+      plans: plans.map((t) => ({ name: t.name, annual: t.annual })),
+      defaultPlan: 'Business',
+      maxUsers: 200,
+      defaultUsers: 25,
+      quoteMessage: 'Nextiva quote: {plan} plan, {users} users. List estimate {total}/month, billed annually.',
+    },
+    howWePrice: [
+      "We publish Nextiva's list pricing because you should be able to see it before you talk to anyone. Those rates are Nextiva's to set. What we add is the fit: requesting pricing on your behalf, matching each person to the plan their role needs (Nextiva lets you mix plans), and sizing the add-ons and AI to what your team will actually use.",
+      "Voice is only as good as the internet connection underneath it. We source that too: internet, a backup connection and SD-WAN (software-defined wide area network), matched to what your Voice service needs. Tell us what you have and we'll price the whole setup.",
+    ],
+    source: { label: "Nextiva's published pricing", url: pricingSourceUrl, checked: lastVerified },
+  },
+
+  included: {
+    title: ["What's in Nextiva.", 'And what costs extra.'],
+    sub: "Nextiva is a cloud business communications platform: Voice, video, texting, team chat and customer messaging in one app, on the hosted UCaaS (unified communications as a service) model with no PBX (private branch exchange) in a closet. Some AI comes with every plan; more AI and unlimited messaging are add-ons, and the contact center tools sit on the CX plan.",
+    groups: [
+      {
+        title: 'The platform',
+        items: [
+          item('Business Voice', PhoneCall, claims.voice),
+          item('Video meetings', VideoCamera, claims.video),
+          item('Business texting', ChatCircleText, claims.texting),
+          item('Team chat', ChatsCircle, claims.teamChat),
+          item('Live chat and WhatsApp', WhatsappLogo, claims.liveChatAndWhatsApp),
+          item('Contact center tools', Headset, claims.contactCenter),
+          item('Workforce management', UsersThree, claims.workforceManagement, 'Add-on, CX only'),
+          item('Integrations', PuzzlePiece, claims.integrations),
+          item('Virtual fax', Printer, claims.fax),
+          item('Reliability', Globe, claims.reliability),
+          item('Security and compliance', LockKey, claims.compliance),
+        ],
+      },
+      {
+        title: 'The AI',
+        items: [
+          item('XBert receptionist and NextIQ', Robot, claims.aiIncluded, `Every plan, ${xbert.includedConversations} conversations`),
+          {
+            name: aiPack.name,
+            Icon: Sparkle,
+            tag: aiPack.annual !== null ? `Add-on, ${formatUsd(aiPack.annual)}/user` : 'Add-on',
+            tone: 'extra',
+            desc: `${aiPack.includes.join(', ')}.`,
+          },
+          {
+            name: 'XBert Premium and Premium+',
+            Icon: Brain,
+            tag: `Add-on, from ${formatUsd(xbert.options[1].price)}/month`,
+            tone: 'extra',
+            desc: `More XBert conversations and skills: Premium adds the Lead and Reservation Agent; Premium+ adds all five skills, including Advanced Skills.`,
+          },
+        ],
+      },
+    ],
+  },
+
+  fit: {
+    title: ['Is Nextiva', 'right for you?'],
+    sub: "We'd rather you land on the right platform than the one this page is about. Here's the straight version.",
+    good: [
+      'You want calling, texting and video in one app',
+      'You text customers a lot',
+      'You need HIPAA-eligible service with a BAA (business associate agreement)',
+      'You want to mix plans by role, so not everyone pays for the same one',
+    ],
+    maybeNot: [
+      `A busy team would outgrow Go's included allowances (${planMatrix.smsPerUserPerMonth[0]} texts and ${planMatrix.aiTranscriptionPerUserPerMonth[0]} AI transcriptions per user each month)`,
+      'You need published contact center pricing beyond the CX plan',
+      'Your team already lives in Microsoft Teams or Zoom',
+    ],
+  },
+
+  why: {
+    title: ['Why not just', 'go direct?'],
+    sub: "A fair question. The provider pays us, not you: no markup, no fee, nothing added to your bill. The rates above are Nextiva's published rates, the same ones you'd be quoted going direct. What we add is everything around them: we gather the requirements, request the quotes and negotiate, using current promotions and competing quotes from other platforms.",
+    cards: [
+      {
+        Icon: Scales,
+        title: 'Carrier-agnostic by default',
+        desc: "We're not Nextiva's sales team. We compare it against the other providers we source, and if one of them is the better fit for you, we say so.",
+      },
+      {
+        Icon: CheckCircle,
+        title: 'From contract to rollout',
+        desc: 'Paperwork, ordering and number porting: we coordinate the rollout with Nextiva, so what gets built matches what you signed for.',
+      },
+      {
+        Icon: ShieldCheck,
+        title: 'Escalation and advocacy',
+        desc: 'When a ticket stalls, we escalate it and push on your behalf, for as long as you have the service. Front-line support still comes from Nextiva. What we add is someone with leverage.',
+      },
+      {
+        Icon: ArrowsClockwise,
+        title: 'We shop it again at renewal',
+        desc: "When your contract comes up, we check the market again so you're not stuck on old pricing.",
+      },
+    ],
+  },
+
+  testimonial: quote && {
+    quote: quote.quote,
+    name: quote.name,
+    title: quote.title,
+    company: quote.company,
+    headshot: quote.headshot,
+  },
+
+  vs: {
+    menu: 'Compare',
+    title: ['Nextiva vs RingCentral vs Zoom Phone.', 'An honest side-by-side.'],
+    sub: 'All three are mature cloud Voice platforms that package things differently. Nextiva puts calling, texting, video and customer messaging into three plans, with contact center tools on its CX plan. RingCentral and Zoom Phone price Voice and the contact center separately, and each packages its AI its own way.',
+    columns: ['Nextiva', 'RingCentral', 'Zoom Phone'],
+    rows: [
+      {
+        label: 'Entry plan',
+        a: `${go.name}: ${formatUsd(go.annual)} per user / month`,
+        b: `${ringEx.name} ${cheapest(ringEx.tiers).name}: ${rcUsd(cheapest(ringEx.tiers).annual)} per user / month`,
+        c: `${cheapest(zoomPhone.tiers).name}: ${formatUsd(cheapest(zoomPhone.tiers).annual)} per user / month`,
+      },
+      {
+        label: 'Plan range',
+        a: `${plans.map((t) => t.name).join(', ')}: ${range(plans)} per user / month`,
+        b: `${ringEx.name}: ${range(ringEx.tiers)} per user / month`,
+        c: `${zoomPhone.name}: ${range(zoomPhone.tiers)} per user / month`,
+      },
+      {
+        label: 'Contact center',
+        a: `Contact center tools on the CX plan (${formatUsd(plans[plans.length - 1].annual)} per user / month); Nextiva's separate contact center product is quote-only`,
+        b: `${ringCx.name}: ${range(ringCx.tiers)} per user / month`,
+        c: `${zoomContactCenter.name}: from ${range(zoomContactCenter.tiers)} per user / month`,
+      },
+      {
+        label: 'Included AI',
+        a: `XBert AI receptionist with ${xbert.includedConversations} conversations, plus AI transcription and summaries (${planMatrix.aiTranscriptionPerUserPerMonth.join(' / ')} per user each month by plan)`,
+        b: `Captions, transcripts, notes and summaries on every ${ringEx.name} plan; ${rcAiReceptionist.name} is ${rcUsd(rcAiReceptionist.withRingEx)} ${rcAiReceptionist.billingUnit}`,
+        c: `AI features on eligible paid Workplace plans; ${zoomPhone.includedFeature.name} with ${zoomPhone.includedFeature.allowance} included`,
+      },
+      {
+        label: 'Texting',
+        a: `${planMatrix.smsPerUserPerMonth.join(' / ')} texts per user each month by plan, US only`,
+        b: `${rcSms} texts per user each month by ${ringEx.name} plan`,
+        c: '—',
+      },
+    ],
+    footnote: `Annual list prices from each provider's published pricing, per user per month unless noted. "—" means no texting allowance appears in the published pricing we track. Nextiva checked ${formatVerifiedDate(lastVerified)}; RingCentral checked ${formatVerifiedDate(rcLastVerified)}; Zoom checked ${formatVerifiedDate(zoomLastVerified)}.`,
+    link: { href: '/ringcentral', label: 'See the RingCentral page' },
+    extraLink: { href: '/zoom', label: 'See the Zoom Phone page' },
+  },
+
+  faqs: nextivaFaq,
+  guides: {
+    cover: '/resources/how-a-telecom-broker-works',
+    links: [
+      { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration' },
+      { href: '/resources/how-a-telecom-broker-works', title: 'How a Telecom Broker Actually Works (And Why It Costs You Nothing)' },
+    ],
+  },
+  formName: 'nextiva-cta',
+  leadSource: 'nextiva-page',
+  trademark:
+    'Nextiva and XBert are trademarks of Nextiva, Inc. Insero is an independent advisor and is not affiliated with, endorsed by or sponsored by Nextiva, Inc. RingCentral, RingEX and RingCX are trademarks of RingCentral, Inc. Zoom and Zoom Phone are trademarks of Zoom Communications, Inc. Other marks belong to their respective owners.',
+  seo: {
+    url: 'https://insero.cloud/nextiva',
+    webPageName: 'Nextiva Pricing, in Plain English',
+    webPageDescription:
+      "Nextiva's published plan pricing, what's included and whether it fits your business, from an independent advisor.",
+    brandSameAs: 'https://www.nextiva.com',
+    serviceDescription:
+      'Independent advisory and sourcing for cloud business Voice and contact center services, including Nextiva plans such as Go, Business and CX. Insero is an independent advisor and is not affiliated with or endorsed by Nextiva, Inc.',
+    providerDisclaimer:
+      'Independent telecom advisor. Insero is not affiliated with, endorsed by, sponsored by, or authorized by Nextiva, Inc.',
+  },
+};

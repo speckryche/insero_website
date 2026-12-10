@@ -42,6 +42,7 @@ const columns = [
       { name: 'All services', href: '/services' },
       { name: 'RingCentral', href: '/ringcentral' },
       { name: 'Zoom', href: '/zoom' },
+      { name: 'Nextiva', href: '/nextiva' },
     ],
   },
   {

@@ -1,8 +1,5 @@
-// DRAFT: FAQ data for a future /nextiva landing page (WEB 20). Not imported
-// anywhere yet; awaiting review before the page is built.
-//
-// Once rendered by the carrier template's FAQ grid (FaqGrid), the same array
-// also becomes the FAQPage JSON-LD, so every rate below is interpolated from
+// FAQ data for the /nextiva landing page. The carrier template's FAQ grid
+// (FaqGrid) renders it and also emits it as FAQPage JSON-LD, so every rate below is interpolated from
 // @/data/nextiva-pricing rather than typed in. annualRate() and monthlyRate()
 // throw on an unknown plan name, so a rename in the data file fails the build
 // instead of shipping a stale price as structured data.
@@ -55,16 +52,16 @@ export const nextivaFaq: NextivaFAQ[] = [
       'so not everyone needs the same one.',
   },
   {
-    q: 'Is Nextiva HIPAA compliant?',
+    q: 'Is Nextiva HIPAA-eligible?',
     a:
-      'Nextiva offers HIPAA (US health privacy law) compliant plans and signs a BAA (business associate agreement) for healthcare ' +
-      'organizations. It publishes a SOC 2 (Service Organization Control 2) report and an ISO/IEC 27001 certificate through its Trust ' +
-      "Center, and PCI (payment card industry) compliance for specific products. The reports themselves are shared under a non-disclosure agreement. If you're " +
-      "in a regulated industry, we'll make sure the plan and paperwork match what your compliance team needs.",
+      'Nextiva offers HIPAA-eligible service and signs a BAA (business associate agreement) for healthcare organizations. It publishes a ' +
+      'SOC 2 (Service Organization Control 2) report and an ISO/IEC 27001 certificate through its Trust Center, and PCI (payment card ' +
+      "industry) compliance for specific products. The reports themselves are shared under a non-disclosure agreement. If you're in a " +
+      "regulated industry, we'll make sure the plan and paperwork match what your compliance team needs.",
   },
   {
     q: 'Does using Insero cost extra?',
-    a: 'No. Insero is an independent advisor, and the providers compensate us, so you pay the same as going direct, and often less once current promotions are applied. You get a second set of expert eyes, honest guidance, and an advocate for contracts and support, at zero added cost.',
+    a: 'No. Insero is an independent advisor, and the provider pays us, never you. You never pay more than going direct, and we often find better pricing and promotions. You also get honest guidance and someone in your corner for contracts and support.',
   },
   {
     q: 'Is Nextiva a good fit for a small business?',

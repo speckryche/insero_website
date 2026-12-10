@@ -1300,6 +1300,15 @@
   width: 39%;
   color: #dbe3ea;
 }
+.cp-vs-table.is-3 {
+  min-width: 820px;
+}
+.cp-vs-table.is-3 tbody th {
+  width: 19%;
+}
+.cp-vs-table.is-3 tbody td {
+  width: 27%;
+}
 .cp-vs-table tbody tr:hover td,
 .cp-vs-table tbody tr:hover th {
   background: rgba(255, 255, 255, 0.03);
@@ -1319,6 +1328,66 @@
 }
 .cp-vs-link:hover {
   text-decoration: underline;
+}
+.cp-vs-link2 {
+  margin-left: 28px;
+}
+
+/* Optional customer quote under the "go direct?" cards. */
+.cp-quote {
+  max-width: 860px;
+  margin: 40px auto 0;
+  padding: 30px 34px;
+  border-radius: 22px;
+  border: 1px solid var(--line2);
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(15, 30, 45, 0.06);
+}
+.cp-quote blockquote {
+  margin: 0;
+}
+.cp-quote blockquote p {
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.55;
+}
+.cp-quote blockquote p::before {
+  content: '\201C';
+}
+.cp-quote blockquote p::after {
+  content: '\201D';
+}
+.cp-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  color: var(--mut);
+  font-size: 15px;
+}
+.cp-quote figcaption b {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+}
+.cp-quote-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+@media (max-width: 560px) {
+  .cp-quote {
+    padding: 24px 22px;
+  }
+  .cp-quote blockquote p {
+    font-size: 17px;
+  }
+  .cp-vs-link2 {
+    margin-left: 0;
+    display: block;
+    margin-top: 12px;
+  }
 }
 
 /* ───────────── Trademark line ───────────── */

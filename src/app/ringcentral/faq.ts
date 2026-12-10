@@ -55,7 +55,7 @@ export const ringCentralFaq: RingCentralFAQ[] = [
   },
   {
     q: 'Does using Insero cost extra?',
-    a: "No. Insero is an independent advisor, and the providers compensate us — so you pay the same as going direct, and often less once current promotions are applied. You get a second set of expert eyes, honest guidance, and someone in your corner for contracts and support, at zero added cost.",
+    a: 'No. Insero is an independent advisor, and the provider pays us, never you. You never pay more than going direct, and we often find better pricing and promotions. You also get honest guidance and someone in your corner for contracts and support.',
   },
   {
     q: 'Can Insero get me better RingCentral pricing than going direct?',
