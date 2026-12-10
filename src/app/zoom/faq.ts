@@ -22,10 +22,6 @@ const ccRates = zoomContactCenter.tiers.map((t) => formatUsd(t.annual));
 
 export const zoomFaq: ZoomFAQ[] = [
   {
-    q: 'Does Zoom Phone include AI?',
-    a: "Yes. The AI features are native to Zoom Workplace and included at no extra cost with eligible paid plans, so call and meeting summaries, voicemail prioritization and task extraction come standard rather than as a line-item add-on. The most advanced pieces (the AI Concierge for voice, ZoomMate and the deeper sales-intelligence tiers) are paid add-ons.",
-  },
-  {
     q: 'How much does Zoom Phone cost?',
     a:
       `Zoom Phone plans start at ${phone('US & CA Unlimited')} per user, per month on annual billing for US & CA Unlimited, ` +
@@ -36,6 +32,10 @@ export const zoomFaq: ZoomFAQ[] = [
       'is laid out in the pricing cards on this page, under the Business Voice, Contact Center and Add-ons tabs, so you can add up ' +
       `your own configuration. Zoom Phone plans also come with a free trial of the ${zoomPhone.receptionistTrial.name} ` +
       `(${zoomPhone.receptionistTrial.allowance}). Where the number moves is the advanced add-ons. Those are list prices; ask us for a quote and we'll price your real configuration.`,
+  },
+  {
+    q: 'Does Zoom Phone include AI?',
+    a: "Yes. The AI features are native to Zoom Workplace and included at no extra cost with eligible paid plans, so call and meeting summaries, voicemail prioritization and task extraction come standard rather than as a line-item add-on. The most advanced pieces (the AI Concierge for voice, ZoomMate and the deeper sales-intelligence tiers) are paid add-ons.",
   },
   {
     q: 'Is the AI in Zoom Workplace really included?',

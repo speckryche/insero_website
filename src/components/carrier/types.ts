@@ -74,6 +74,9 @@ export type LinesTab = {
 export type PricingTab = PlansTab | UsageTab | LinesTab;
 
 export type TierMath = {
+  /** Id of the pricing tab this belongs to; it shows only under that tab.
+   *  Without it, the card shows under every tab. */
+  tab?: string;
   title: string;
   intro: string;
   rows: {
@@ -90,6 +93,8 @@ export type TierMath = {
 
 /** Packaging callout, used in place of tier math (e.g. Zoom's included AI). */
 export type PricingCallout = {
+  /** Id of the pricing tab this belongs to (see TierMath.tab). */
+  tab?: string;
   title: string;
   intro: string;
   cards: { eyebrow: string; value: string; desc: string }[];

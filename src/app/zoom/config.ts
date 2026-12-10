@@ -85,7 +85,7 @@ export const zoomConfig: CarrierPageConfig = {
   chip: 'Cloud business Voice + video',
   scene: {
     src: '/carriers/zoom-hero-v2.webp',
-    vignette: '/carriers/zoom-vignette.webp',
+    vignette: '/carriers/zoom-vignette-v2.webp',
     // Phones: 4:3 crop aimed at the subject.
     mobileFocus: '100% 50%',
     alt: 'Animated coworking space where a team joins a video meeting on a wall screen',
@@ -153,6 +153,8 @@ export const zoomConfig: CarrierPageConfig = {
       },
     ],
     callout: {
+      // About Zoom Phone's receptionist, so it shows under Business Voice only.
+      tab: 'phone',
       title: 'How each prices an AI receptionist',
       intro: `${zoomPhone.name} plans come with a free trial of the ${receptionistPackaging.zoomFeature}, and Zoom's pricing page shows no rate after it. RingCentral sells its equivalent as a separate license. That's a difference in packaging, not a verdict on either platform. The everyday Zoom AI features are still included on eligible paid Workplace plans.`,
       cards: [
@@ -196,7 +198,7 @@ export const zoomConfig: CarrierPageConfig = {
 
   included: {
     title: ["What's in Zoom.", 'And what costs extra.'],
-    sub: `Most people know Zoom for video. Zoom Workplace is a cloud business communications platform that brings Voice, meetings, team chat and a contact center into one place. ${zoomPhone.name} adds business calling: the hosted UCaaS (unified communications as a service) model, in one familiar app, with no PBX (private branch exchange) in a closet. Zoom's AI features come with eligible paid Workplace plans at no extra cost; the most advanced agentic pieces are add-ons.`,
+    sub: `Most people know Zoom for video. Zoom Workplace brings Voice, meetings, team chat and a contact center into one app, and ${zoomPhone.name} runs as hosted UCaaS (unified communications as a service), with no PBX (private branch exchange) in a closet. Zoom's AI features come with eligible paid Workplace plans at no extra cost.`,
     groups: [
       {
         title: 'The platform',
@@ -306,7 +308,7 @@ export const zoomConfig: CarrierPageConfig = {
 
   why: {
     title: ['Why not just', 'go direct?'],
-    sub: "A fair question. The provider pays us, not you: no markup, no fee, nothing added to your bill. The rates above are Zoom's published rates, the same ones you'd be quoted going direct. What we add is everything around them: we gather the requirements, request the quotes and negotiate, using current promotions and competing quotes from other platforms.",
+    sub: "A fair question. The provider pays us, not you: no markup, no fee. Zoom's published rates (in the pricing section) are the same ones you'd be quoted going direct. What we add is the work around them: gathering requirements, requesting quotes and negotiating, using current promotions and competing quotes.",
     cards: [
       {
         Icon: Scales,

@@ -79,11 +79,14 @@ export function CarrierPricing({ pricing, carrier }: { pricing: Pricing; carrier
           {t.kind === 'plans' && <PlansPanel tab={t} annual={annual} onToggle={setAnnual} />}
           {t.kind === 'usage' && <UsagePanel tab={t} />}
           {t.kind === 'lines' && <LinesPanel tab={t} />}
+          {pricing.tierMath?.tab === t.id && <TierMathCard math={pricing.tierMath} />}
+          {pricing.callout?.tab === t.id && <CalloutCard callout={pricing.callout} />}
         </div>
       ))}
 
-      {pricing.tierMath && <TierMathCard math={pricing.tierMath} />}
-      {!pricing.tierMath && pricing.callout && <CalloutCard callout={pricing.callout} />}
+      {/* Cards without a tab show under every tab. */}
+      {pricing.tierMath && !pricing.tierMath.tab && <TierMathCard math={pricing.tierMath} />}
+      {pricing.callout && !pricing.callout.tab && <CalloutCard callout={pricing.callout} />}
 
       <Estimator pricing={pricing} carrier={carrier} />
 
@@ -375,7 +378,14 @@ function Estimator({ pricing, carrier }: { pricing: Pricing; carrier: string }) 
           What would your team pay?
         </h3>
         <p className="cp-est-label">List price before discounts, taxes and fees. We&apos;ll get your real quote.</p>
-        {e.capNote && <p className="cp-est-cap">{e.capNote}</p>}
+        {e.capNote && (
+          <p className="cp-est-cap">
+            {e.capNote}{' '}
+            <a href="#get-started">
+              Talk to us about your seat count <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        )}
       </div>
       <div className="cp-est" role="group" aria-labelledby={`${uid}-est-h`}>
         <fieldset className="cp-est-plans">

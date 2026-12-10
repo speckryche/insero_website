@@ -131,7 +131,7 @@ export const ringCentralConfig: CarrierPageConfig = {
   chip: 'Cloud business Voice',
   scene: {
     src: '/carriers/ringcentral-hero-v3.webp',
-    vignette: '/carriers/ringcentral-vignette.webp',
+    vignette: '/carriers/ringcentral-vignette-v2.webp',
     // Phones: 4:3 crop aimed at the subject.
     mobileFocus: '85% 50%',
     // Dusk scene: a shorter fade keeps the white wash off the dark sky and street.
@@ -171,11 +171,6 @@ export const ringCentralConfig: CarrierPageConfig = {
         footnote: ringEx.seatBandNote,
         glossary:
           'In the plan lists: SMS means text messages, HD means high definition, and CRM means customer relationship management software (your sales and customer database).',
-        notice: {
-          title: `More than ${ringEx.publishedSeatCap} seats?`,
-          body: `The rates above are RingCentral's published pricing for 1–${ringEx.publishedSeatCap} users. Past ${ringEx.publishedSeatCap} seats, RingCentral prices each setup individually and publishes no rate, so a quote is the only way to know your number. It isn't the published price with a discount applied.`,
-          link: 'Talk to us about your seat count.',
-        },
       },
       {
         kind: 'plans',
@@ -244,6 +239,8 @@ export const ringCentralConfig: CarrierPageConfig = {
       },
     ],
     tierMath: {
+      // About RingCX, so it shows under the Contact Center tab only.
+      tab: 'ringcx',
       title: 'Sometimes the higher tier costs less',
       intro: `RingCentral bundles several AI features into the higher ${ringCx.name} tiers, so the tier you need can cost less than building up from a lower one.`,
       rows: tierComparisons.map((c) => ({
@@ -271,7 +268,7 @@ export const ringCentralConfig: CarrierPageConfig = {
       quoteMessage: 'RingCentral quote: {plan} plan, {users} users. List estimate {total}/month, billed annually.',
     },
     howWePrice: [
-      `We publish RingCentral's list pricing because you should be able to see it before you talk to anyone. Those rates are RingCentral's to set. What we add is the fit: requesting pricing on your behalf, setting the contract term and plan mix around how your team works, and matching each tier to what you'll use so you're not licensing the same capability twice. Above ${ringEx.publishedSeatCap} seats, pricing is quote-based, so a quote is the only way to see your number.`,
+      `We publish RingCentral's list pricing because you should be able to see it before you talk to anyone. Those rates are RingCentral's to set. What we add is the fit: requesting pricing on your behalf, setting the contract term and plan mix around how your team works, and matching each tier to what you'll use so you're not licensing the same capability twice.`,
       "Voice is only as good as the internet connection underneath it. We source that too: internet, a backup connection and SD-WAN (software-defined wide area network), matched to what your Voice service needs. Tell us what you have and we'll price the whole setup.",
     ],
     source: { label: "RingCentral's published pricing", url: pricingSourceUrl, checked: lastVerified },
@@ -279,7 +276,7 @@ export const ringCentralConfig: CarrierPageConfig = {
 
   included: {
     title: ["What's in RingCentral.", 'And what costs extra.'],
-    sub: "RingCentral is a cloud business communications platform: Voice, video meetings, team messaging and business texting in one subscription and one app. There's no PBX (private branch exchange) in a closet; it's the hosted UCaaS (unified communications as a service) model. Some AI comes with every RingEX plan. The deeper AI tools are add-ons or part of the RingCX contact center.",
+    sub: "RingCentral puts Voice, video meetings, team messaging and business texting in one app. It's hosted UCaaS (unified communications as a service), so there's no PBX (private branch exchange) in a closet. Some AI comes with every RingEX plan; deeper AI tools are add-ons or part of RingCX.",
     groups: [
       {
         title: 'The platform',
@@ -294,7 +291,7 @@ export const ringCentralConfig: CarrierPageConfig = {
             name: 'Video meetings',
             Icon: VideoCamera,
             tag: `Included with ${ringEx.name}`,
-            desc: 'High-definition video meetings with captions, transcripts and AI summaries.',
+            desc: 'High-definition video meetings with transcripts and AI summaries.',
           },
           {
             name: 'Team messaging',
@@ -387,7 +384,7 @@ export const ringCentralConfig: CarrierPageConfig = {
 
   why: {
     title: ['Why not just', 'go direct?'],
-    sub: "A fair question. The provider pays us, not you: no markup, no fee, nothing added to your bill. The rates above are RingCentral's published rates, the same ones you'd be quoted going direct. What we add is everything around them: we gather the requirements, request the quotes and negotiate, using current promotions and competing quotes from other platforms.",
+    sub: "A fair question. The provider pays us, not you: no markup, no fee. RingCentral's published rates (in the pricing section) are the same ones you'd be quoted going direct. What we add is the work around them: gathering requirements, requesting quotes and negotiating, using current promotions and competing quotes.",
     cards: [
       {
         Icon: Scales,

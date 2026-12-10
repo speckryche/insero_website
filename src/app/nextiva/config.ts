@@ -111,7 +111,7 @@ export const nextivaConfig: CarrierPageConfig = {
   chip: 'Cloud business Voice',
   scene: {
     src: '/carriers/nextiva-hero.webp',
-    vignette: '/carriers/nextiva-vignette.webp',
+    vignette: '/carriers/nextiva-vignette-v2.webp',
     // Phones: 4:3 crop aimed at the subject.
     mobileFocus: '85% 50%',
     // The towers start at ~43% of the width; the default fade (clear at 58%) hazes them.
@@ -205,7 +205,7 @@ export const nextivaConfig: CarrierPageConfig = {
 
   included: {
     title: ["What's in Nextiva.", 'And what costs extra.'],
-    sub: "Nextiva is a cloud business communications platform: Voice, video, texting, team chat and customer messaging in one app, on the hosted UCaaS (unified communications as a service) model with no PBX (private branch exchange) in a closet. Some AI comes with every plan; more AI and unlimited messaging are add-ons, and the contact center tools sit on the CX plan.",
+    sub: "Nextiva puts Voice, video, texting, team chat and customer messaging in one app, as hosted UCaaS (unified communications as a service) with no PBX (private branch exchange) in a closet. Some AI comes with every plan; more AI and unlimited messaging are add-ons, and contact center tools sit on the CX plan.",
     groups: [
       {
         title: 'The platform',
@@ -264,7 +264,7 @@ export const nextivaConfig: CarrierPageConfig = {
 
   why: {
     title: ['Why not just', 'go direct?'],
-    sub: "A fair question. The provider pays us, not you: no markup, no fee, nothing added to your bill. The rates above are Nextiva's published rates, the same ones you'd be quoted going direct. What we add is everything around them: we gather the requirements, request the quotes and negotiate, using current promotions and competing quotes from other platforms.",
+    sub: "A fair question. The provider pays us, not you: no markup, no fee. Nextiva's published rates (in the pricing section) are the same ones you'd be quoted going direct. What we add is the work around them: gathering requirements, requesting quotes and negotiating, using current promotions and competing quotes.",
     cards: [
       {
         Icon: Scales,
