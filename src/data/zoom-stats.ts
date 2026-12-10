@@ -17,7 +17,7 @@ import type { Stat } from '@/components/carrier/types';
  * post below, published 2025-10-09. Recorded, not independently re-fetched —
  * re-check the source before relying on it in new material.
  */
-export const lastVerified = '2026-08-07';
+export const lastVerified = '2026-12-10';
 
 const SEATS_RELEASE = 'https://news.zoom.com/zoom-phone-hits-10-million-seats/';
 /** June 2026 rebrand: AI Companion retired, features native under Zoom AI. */

@@ -278,7 +278,7 @@ export const zoomConfig: CarrierPageConfig = {
             Icon: Sparkle,
             tag: zoomMate?.price != null ? `Add-on, from ${formatUsd(zoomMate.price)}/user` : 'Add-on',
             tone: 'extra',
-            desc: 'A separate paid product, launched June 2026: an agentic work surface for searching your data and completing tasks. Zoom positions it as an addition to the included AI, not a replacement.',
+            desc: 'A separate paid product: an agentic work surface for searching your data and completing tasks. Zoom positions it as an addition to the included AI, not a replacement.',
             note: zoomMate?.note?.includes('credit') ? 'Includes a monthly AI credit allocation; advanced capabilities meter against those credits, so the effective cost depends on usage.' : undefined,
           },
         ],

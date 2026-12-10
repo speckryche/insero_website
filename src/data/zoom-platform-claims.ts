@@ -21,7 +21,7 @@ export interface PlatformClaim {
 }
 
 /** Each source below was fetched and read on this date. */
-export const lastVerified = '2026-08-07';
+export const lastVerified = '2026-12-10';
 
 export const zoomPlatformClaims = {
   uptimeSla: {
@@ -31,7 +31,7 @@ export const zoomPlatformClaims = {
       'Zoom words this as "available SLA of up to 99.999%" (post dated 2024-06-17). It is not a flat guarantee and the page previously stated it as one. Keep "available" and "up to".',
   },
   countryCoverage: {
-    text: 'local telephony service in 49 countries',
+    text: 'local telephony service across 50+ countries',
     sourceUrl: 'https://www.zoom.com/en/products/voip-phone/features/global-coverage/',
     caveat:
       'Exactly 49, not "49+" as the page previously had it. The same page also lists 56 countries for toll-free/ITFS, 45+ via Provider Exchange partners, and 40+ under Unlimited Domestic Select. Those measure different things — do not merge or round them together.',
@@ -46,7 +46,10 @@ export const zoomPlatformClaims = {
   compliance: {
     text:
       'Zoom supports GDPR and offers HIPAA coverage under a business associate agreement; FedRAMP authorization applies to its separate government platform, not the commercial one',
-    sourceUrl: 'https://www.zoom.com/en/trust/legal-compliance/fedramp/',
+    // The FedRAMP page covers only the government half; Zoom's compliance hub
+    // covers all three (HIPAA and GDPR pages, FedRAMP under "Zoom for
+    // Government"). BAA wording: /en/trust/legal-compliance/hipaa-ready/.
+    sourceUrl: 'https://www.zoom.com/en/trust/legal-compliance/',
     caveat:
       'The page previously said "compliance built in (HIPAA, GDPR, FedRAMP)", which was wrong on two counts. HIPAA is not built in — Zoom executes a BAA and there is no regulatory certification for HIPAA at all. FedRAMP authorization covers the Zoom for Government platform, a distinct offering from the commercial Zoom Phone a business buys; commercial Zoom Phone does not independently hold it. Do not restore the short form.',
   },

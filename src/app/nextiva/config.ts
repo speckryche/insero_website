@@ -330,10 +330,11 @@ export const nextivaConfig: CarrierPageConfig = {
         label: 'Texting',
         a: `${planMatrix.smsPerUserPerMonth.join(' / ')} texts per user each month by plan, US only`,
         b: `${rcSms} texts per user each month by ${ringEx.name} plan`,
-        c: '—',
+        // Zoom publishes per-message rates, not an allowance (zoomPhone.texting).
+        c: `Texting and picture messages (MMS) on all plans, US and Canada. No per-user allowance published; Zoom's US rate card lists $${zoomPhone.texting.usRates.smsPerSegment} per text segment and $${zoomPhone.texting.usRates.mmsPerMessage} per picture message`,
       },
     ],
-    footnote: `Annual list prices from each provider's published pricing, per user per month unless noted. "—" means no texting allowance appears in the published pricing we track. Nextiva checked ${formatVerifiedDate(lastVerified)}; RingCentral checked ${formatVerifiedDate(rcLastVerified)}; Zoom checked ${formatVerifiedDate(zoomLastVerified)}.`,
+    footnote: `Annual list prices from each provider's published pricing, per user per month unless noted. Nextiva checked ${formatVerifiedDate(lastVerified)}; RingCentral checked ${formatVerifiedDate(rcLastVerified)}; Zoom checked ${formatVerifiedDate(zoomLastVerified)}.`,
     link: { href: '/ringcentral', label: 'See the RingCentral page' },
     extraLink: { href: '/zoom', label: 'See the Zoom Phone page' },
   },

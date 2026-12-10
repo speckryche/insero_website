@@ -1,7 +1,8 @@
 // Zoom published US list pricing — voice only.
 //
 // Zoom publishes phone and contact center pricing on separate pages, with the
-// add-ons tucked into horizontally-scrolling carousels. This file consolidates
+// add-ons tucked into horizontally-scrolling carousels. Both pages default to
+// annual billing; the monthly rates sit behind the "Annually" switch. This file consolidates
 // them so the /zoom page can render one all-in voice reference, and so every
 // number on that page has exactly one source.
 //
@@ -26,18 +27,22 @@ import {
   addOnPrice as rcAddOnPrice,
 } from './ringcentral-pricing';
 
-export const lastVerified = '2026-08-06';
+export const lastVerified = '2026-12-10';
 
-export const pricingSourceUrl = 'https://www.zoom.com/en/products/voip-phone/pricing/';
+// Moved by 2026-12-10: the old www.zoom.com/en/products/voip-phone/pricing/
+// URL now returns 404.
+export const pricingSourceUrl = 'https://zoom.us/pricing/zoom-phone';
+export const contactCenterPricingSourceUrl = 'https://zoom.us/pricing/zoom-contact-center';
 
 /**
- * June 2026: Zoom sunset Custom AI Companion on 1 June and ZoomMate succeeds
- * it — confirmed by Zoom to No Jitter. ZoomMate is a separate paid product and
- * is explicitly NOT a replacement for the AI features that remain included on
- * paid Workplace plans.
+ * ZoomMate is a separate paid product and is explicitly NOT a replacement for
+ * the AI features that remain included on paid Workplace plans (Zoom's own
+ * blog, zoom-stats.ts REBRAND_POST). Price from Zoom's product page:
+ * "ZoomMate plans starting at $20 /month/user", with a recurring monthly AI
+ * credit allocation. Previously sourced to a trade-press article; replaced
+ * with Zoom's own page on 2026-12-10.
  */
-export const zoomMateSourceUrl =
-  'https://www.nojitter.com/digital-workplace/how-zoommate-succeeds-zoom-s-custom-ai-companion';
+export const zoomMateSourceUrl = 'https://www.zoom.com/en/products/ai-assistant/';
 
 // --- Shared shapes --------------------------------------------------------
 
@@ -114,6 +119,21 @@ export const zoomPhone = {
     monthly: 12,
     note: 'Selected at checkout rather than sold as a separate tier.',
   },
+  /**
+   * Domestic texting. Zoom publishes no per-user text allowance: every plan
+   * lists "Domestic SMS & MMS", "Available in United States & Canada", and
+   * the US per-message rates sit on Zoom's separate rate card (SMS/MMS tab,
+   * United States row). Nextiva and RingCentral publish allowances instead.
+   */
+  texting: {
+    planFeature: 'Domestic SMS & MMS',
+    availability: 'Available in United States & Canada',
+    allowance: null,
+    /** USD. SMS is per message segment, MMS per message (Zoom's wording). */
+    usRates: { smsPerSegment: 0.0085, mmsPerMessage: 0.013 },
+    sourceUrl: 'https://zoom.us/pricing/zoom-phone',
+    ratesSourceUrl: 'https://zoom.us/billing/pbx/rates',
+  },
   /** The reason this page exists. See IncludedFeature. */
   includedFeature: {
     name: 'Virtual Agent Receptionist',
@@ -146,13 +166,15 @@ export const addOnGroups: AddOnGroup[] = [
     group: 'Zoom Phone add-ons',
     unit: 'Per month',
     // No trailing period: this one is joined mid-list with ' \u00b7 '.
-    annualSavingsNote: 'Annual billing saves up to 27%',
+    // No annual savings note: on 2026-12-10 every Phone add-on showed the same
+    // price in both billing views, so the old "saves up to 27%" was removed.
     requirement: 'All add-ons require a paid base plan.',
     items: [
-      { name: 'Zoom Phone Customer Engagement', price: 25 },
+      { name: 'Zoom Phone Customer Engagement Pack', price: 25 },
       { name: 'Additional phone numbers', price: 5 },
       { name: 'International calling', price: 10 },
-      { name: 'Zoom Compliance Manager', price: 6 },
+      // Zoom Compliance Manager ($6) removed 2026-12-10: Zoom now lists it under
+      // "Add-ons to Workplace", which is outside this file's scope.
       { name: 'Desk phones and headsets', price: null, note: 'Quote-based.' },
     ],
   },
@@ -167,7 +189,7 @@ export const addOnGroups: AddOnGroup[] = [
       {
         name: 'ZoomMate\u2122',
         price: 20,
-        note: 'Starting at. Launched 1 June 2026. Includes a monthly AI credit allocation; advanced capabilities meter against those credits, so the effective cost depends on usage.',
+        note: 'Starting at. Includes a monthly AI credit allocation; advanced capabilities meter against those credits, so the effective cost depends on usage.',
       },
     ],
   },
