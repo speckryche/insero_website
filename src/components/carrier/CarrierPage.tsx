@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Check, Clock, X } from '@phosphor-icons/react/dist/ssr';
+import { Check, CheckCircle, Clock, PlusCircle, X } from '@phosphor-icons/react/dist/ssr';
 import { CarrierFaq } from './CarrierFaq';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
 import { GUIDES } from '@/components/home/LearnBooklets';
@@ -221,32 +221,76 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
             </div>
             <p className="sp-sub">{c.included.sub}</p>
           </div>
-          {c.included.groups.map((g) => (
-            <div key={g.title} className="cp-inc-group">
-              <h3 className="cp-divider">
-                <span>{g.title}</span>
-              </h3>
-              <ul className="cp-inc-grid">
-                {g.items.map(({ Icon, ...it }) => (
-                  <li key={it.name} className="cp-inc-card">
-                    <div className="cp-inc-top">
-                      <span className="cp-ic" aria-hidden="true">
-                        <Icon weight="duotone" />
-                      </span>
-                      <span className={`cp-tag is-${it.tone ?? 'included'}`}>{it.tag}</span>
+          <div className="cp-split">
+            <div className="cp-split-panel is-in" role="group" aria-labelledby="cp-split-in-h">
+              <div className="cp-split-hd">
+                <h3 id="cp-split-in-h" className="cp-split-h">
+                  <CheckCircle weight="fill" aria-hidden="true" />
+                  Included in your plan
+                </h3>
+                <p className="cp-split-sub">{c.included.plan.sub}</p>
+              </div>
+              <ul className="cp-split-rows">
+                {c.included.plan.items.map(({ Icon, name, desc }) => (
+                  <li key={name} className="cp-split-row">
+                    <span className="cp-split-ic" aria-hidden="true">
+                      <Icon weight="duotone" />
+                    </span>
+                    <div className="cp-split-txt">
+                      <p className="cp-split-name">{name}</p>
+                      <p className="cp-split-desc">{desc}</p>
                     </div>
-                    <p className="cp-inc-name">{it.name}</p>
-                    <p className="cp-inc-desc">{it.desc}</p>
-                    {it.note && (
-                      <p className="cp-inc-note">
-                        <Clock weight="fill" aria-hidden="true" /> {it.note}
-                      </p>
-                    )}
+                    <Check className="cp-split-tick" weight="bold" aria-hidden="true" />
                   </li>
                 ))}
               </ul>
+              {c.included.plan.note && (
+                <p className="cp-split-note">
+                  <Clock weight="fill" aria-hidden="true" />
+                  <span>
+                    <strong>{c.included.plan.note.title}</strong> {c.included.plan.note.body}
+                  </span>
+                </p>
+              )}
             </div>
-          ))}
+            <div className="cp-split-panel is-extra" role="group" aria-labelledby="cp-split-ex-h">
+              <div className="cp-split-hd">
+                <h3 id="cp-split-ex-h" className="cp-split-h">
+                  <PlusCircle weight="fill" aria-hidden="true" />
+                  Costs extra
+                </h3>
+                <p className="cp-split-sub">Add only what your team will actually use.</p>
+              </div>
+              <ul className="cp-split-rows">
+                {c.included.extra.items.map(({ Icon, name, desc, price, from, unit }) => (
+                  <li key={name} className="cp-split-row">
+                    <span className="cp-split-ic" aria-hidden="true">
+                      <Icon weight="duotone" />
+                    </span>
+                    <div className="cp-split-txt">
+                      <p className="cp-split-name">{name}</p>
+                      <p className="cp-split-desc">{desc}</p>
+                    </div>
+                    <p className={`cp-split-price${/^\$/.test(price) ? '' : ' is-word'}`}>
+                      <strong>
+                        {from && <small>from </small>}
+                        {price}
+                      </strong>
+                      <span>{unit}</span>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              {c.included.extra.note && (
+                <p className="cp-split-note">
+                  <Clock weight="fill" aria-hidden="true" />
+                  <span>
+                    <strong>{c.included.extra.note.title}</strong> {c.included.extra.note.body}
+                  </span>
+                </p>
+              )}
+            </div>
+          </div>
         </div>
       </section>
 

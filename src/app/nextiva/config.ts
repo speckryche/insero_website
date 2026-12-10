@@ -18,7 +18,7 @@ import {
   VideoCamera,
   WhatsappLogo,
 } from '@phosphor-icons/react/dist/ssr';
-import type { CarrierPageConfig, CarrierPlanTier, IncludedItem } from '@/components/carrier/types';
+import type { CarrierPageConfig, CarrierPlanTier, ExtraRow, IncludedRow } from '@/components/carrier/types';
 import { formatVerifiedDate } from '@/lib/dates';
 import {
   formatUsd,
@@ -30,7 +30,7 @@ import {
   xbert,
 } from '@/data/nextiva-pricing';
 import { nextivaStats, nextivaStatsAttribution } from '@/data/nextiva-stats';
-import { nextivaPlatformClaims as claims, type Availability, type NextivaClaim } from '@/data/nextiva-platform-claims';
+import { nextivaPlatformClaims as claims, type NextivaClaim } from '@/data/nextiva-platform-claims';
 import {
   aiReceptionist as rcAiReceptionist,
   formatUsd as rcUsd,
@@ -72,21 +72,8 @@ const tiers: CarrierPlanTier[] = plans.map((t, i) => ({
   },
 }));
 
-const TAG: Record<Availability, string> = {
-  'every-plan': 'Every plan',
-  'business-and-cx': 'Business and CX',
-  'cx-only': 'CX plan',
-  'add-on': 'Add-on',
-  'not-plan-based': 'Published by Nextiva',
-};
-/** An "included" card whose description is the data file's claim, verbatim. */
-const item = (name: string, Icon: IncludedItem['Icon'], c: NextivaClaim, tag?: string): IncludedItem => ({
-  name,
-  Icon,
-  tag: tag ?? TAG[c.availability],
-  tone: c.availability === 'add-on' ? 'extra' : 'included',
-  desc: `${c.text}.`,
-});
+/** An "included" row whose description is the data file's claim, verbatim. */
+const row = (name: string, Icon: IncludedRow['Icon'], c: NextivaClaim): IncludedRow => ({ name, Icon, desc: `${c.text}.` });
 
 const superPack = (name: string) => {
   const a = nextivaAddOns.find((x) => x.name === name);
@@ -94,6 +81,17 @@ const superPack = (name: string) => {
   return a;
 };
 const aiPack = superPack('AI Super Pack');
+const messagingPack = superPack('Messaging Super Pack');
+const cxPack = superPack('CX Super Pack');
+
+/** A "costs extra" row for a Super Pack: its own list of inclusions and its annual rate. */
+const superPackRow = (a: (typeof nextivaAddOns)[number], Icon: IncludedRow['Icon']): ExtraRow => ({
+  name: a.name,
+  Icon,
+  desc: `${a.includes.join(', ')}.`,
+  price: a.annual === null ? 'Quote-based' : formatUsd(a.annual),
+  unit: 'per user / month',
+});
 
 /** "25, 100, 200" SMS per user per month across the RingEX tiers, read from the tier lists. */
 const rcSms = ringEx.tiers
@@ -206,44 +204,49 @@ export const nextivaConfig: CarrierPageConfig = {
   included: {
     title: ["What's in Nextiva.", 'And what costs extra.'],
     sub: "Nextiva puts Voice, video, texting, team chat and customer messaging in one app, as hosted UCaaS (unified communications as a service) with no PBX (private branch exchange) in a closet. Some AI comes with every plan; more AI and unlimited messaging are add-ons, and contact center tools sit on the CX plan.",
-    groups: [
-      {
-        title: 'The platform',
-        items: [
-          item('Business Voice', PhoneCall, claims.voice),
-          item('Video meetings', VideoCamera, claims.video),
-          item('Business texting', ChatCircleText, claims.texting),
-          item('Team chat', ChatsCircle, claims.teamChat),
-          item('Live chat and WhatsApp', WhatsappLogo, claims.liveChatAndWhatsApp),
-          item('Contact center tools', Headset, claims.contactCenter),
-          item('Workforce management', UsersThree, claims.workforceManagement, 'Add-on, CX only'),
-          item('Integrations', PuzzlePiece, claims.integrations),
-          item('Virtual fax', Printer, claims.fax),
-          item('Reliability', Globe, claims.reliability),
-          item('Security and compliance', LockKey, claims.compliance),
-        ],
-      },
-      {
-        title: 'The AI',
-        items: [
-          item('XBert receptionist and NextIQ', Robot, claims.aiIncluded, `Every plan, ${xbert.includedConversations} conversations`),
-          {
-            name: aiPack.name,
-            Icon: Sparkle,
-            tag: aiPack.annual !== null ? `Add-on, ${formatUsd(aiPack.annual)}/user` : 'Add-on',
-            tone: 'extra',
-            desc: `${aiPack.includes.join(', ')}.`,
-          },
-          {
-            name: 'XBert Premium and Premium+',
-            Icon: Brain,
-            tag: `Add-on, from ${formatUsd(xbert.options[1].price)}/month`,
-            tone: 'extra',
-            desc: `More XBert conversations and skills: Premium adds the Lead and Reservation Agent; Premium+ adds all five skills, including Advanced Skills.`,
-          },
-        ],
-      },
-    ],
+    plan: {
+      sub: `In your Nextiva seat price (${range(plans)} per user, per month, billed annually).`,
+      items: [
+        row('Business Voice', PhoneCall, claims.voice),
+        row('Video meetings', VideoCamera, claims.video),
+        row('Team chat', ChatsCircle, claims.teamChat),
+        row('Business texting', ChatCircleText, claims.texting),
+        row('Live chat and WhatsApp', WhatsappLogo, claims.liveChatAndWhatsApp),
+        row('XBert receptionist and NextIQ', Robot, claims.aiIncluded),
+        row('Integrations', PuzzlePiece, claims.integrations),
+        row('Contact center tools', Headset, claims.contactCenter),
+        row('Reliability', Globe, claims.reliability),
+        row('Security and compliance', LockKey, claims.compliance),
+      ],
+    },
+    extra: {
+      items: [
+        {
+          name: 'XBert Premium and Premium+',
+          Icon: Brain,
+          desc: 'More XBert conversations and skills: Premium adds the Lead and Reservation Agent; Premium+ adds all five skills, including Advanced Skills.',
+          price: formatUsd(xbert.options[1].price),
+          from: true,
+          unit: 'per month',
+        },
+        superPackRow(aiPack, Sparkle),
+        {
+          name: 'Workforce management',
+          Icon: UsersThree,
+          desc: `${claims.workforceManagement.text}.`,
+          price: cxPack.annual === null ? 'Quote-based' : formatUsd(cxPack.annual),
+          unit: 'CX plans only',
+        },
+        superPackRow(messagingPack, ChatsCircle),
+        {
+          name: 'Virtual fax',
+          Icon: Printer,
+          desc: `${claims.fax.text}.`,
+          price: 'Add-on',
+          unit: 'no published rate',
+        },
+      ],
+    },
   },
 
   fit: {

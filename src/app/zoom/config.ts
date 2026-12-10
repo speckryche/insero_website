@@ -199,96 +199,90 @@ export const zoomConfig: CarrierPageConfig = {
   included: {
     title: ["What's in Zoom.", 'And what costs extra.'],
     sub: `Most people know Zoom for video. Zoom Workplace brings Voice, meetings, team chat and a contact center into one app, and ${zoomPhone.name} runs as hosted UCaaS (unified communications as a service), with no PBX (private branch exchange) in a closet. Zoom's AI features come with eligible paid Workplace plans at no extra cost.`,
-    groups: [
-      {
-        title: 'The platform',
-        items: [
-          {
-            name: zoomPhone.name,
-            Icon: PhoneCall,
-            tag: `From ${formatUsd(Math.min(...zoomPhone.tiers.map((t) => t.annual)))}/user`,
-            desc: 'Cloud calling with routing and voicemail, on desk phones, a desktop app and a smartphone app, in the same Zoom app your team already knows.',
-          },
-          {
-            name: 'Meetings and video',
-            Icon: VideoCamera,
-            tag: 'Zoom Workplace',
-            desc: 'Zoom video meetings and webinars, with AI summaries on eligible paid plans.',
-          },
-          {
-            name: 'Team Chat',
-            Icon: ChatsCircle,
-            tag: 'Zoom Workplace',
-            desc: 'Messaging, channels and file sharing that tie straight into meetings and calls.',
-          },
-          {
-            name: 'Business texting',
-            Icon: ChatCircleText,
-            tag: zoomPhone.name,
-            desc: 'Send and receive SMS and MMS (text and picture messages) from your business numbers.',
-          },
-          {
-            name: zoomContactCenter.name,
-            Icon: Headset,
-            tag: 'Licensed separately',
-            tone: 'extra',
-            desc: `An omnichannel contact center in the same Zoom Workplace experience, on its own license from ${formatUsd(Math.min(...zoomContactCenter.tiers.map((t) => t.annual)))} per user, per month.`,
-          },
-          {
-            name: 'Integrations',
-            Icon: PuzzlePiece,
-            tag: 'By plan',
-            desc: 'Microsoft Teams (through Operator Connect), Salesforce and a catalog of CRM (customer relationship management) and productivity tools.',
-          },
-          {
-            name: 'Reliability and coverage',
-            Icon: Globe,
-            tag: 'Published by Zoom',
-            desc: `Zoom publishes ${claims.uptimeSla.text.replace('SLA', 'SLA (service level agreement)')}, ${claims.countryCoverage.text}, and ${claims.byoc.text}.`,
-          },
-          {
-            name: 'Compliance',
-            Icon: LockKey,
-            tag: 'Published by Zoom',
-            desc: 'Zoom supports GDPR (the EU General Data Protection Regulation) and offers HIPAA (US health privacy law) coverage under a business associate agreement. FedRAMP (US federal cloud security) authorization applies to its separate government platform, not the commercial one.',
-          },
-        ],
+    plan: {
+      sub: `In your ${zoomPhone.name} seat price (${range(zoomPhone.tiers)} per user, per month, billed annually).`,
+      items: [
+        {
+          name: zoomPhone.name,
+          Icon: PhoneCall,
+          desc: 'Cloud calling with routing and voicemail, on desk phones, a desktop app and a smartphone app, in the same Zoom app.',
+        },
+        {
+          name: 'Meetings and video',
+          Icon: VideoCamera,
+          desc: 'Zoom video meetings and webinars on Zoom Workplace, with AI summaries on eligible paid plans.',
+        },
+        {
+          name: 'Team Chat',
+          Icon: ChatsCircle,
+          desc: 'Messaging, channels and file sharing tied into meetings and calls, on Zoom Workplace.',
+        },
+        {
+          name: 'Business texting',
+          Icon: ChatCircleText,
+          desc: 'Send and receive SMS and MMS (text and picture messages) from your business numbers.',
+        },
+        {
+          name: 'Zoom AI in Workplace',
+          Icon: Sparkle,
+          desc: 'Call and meeting summaries, voicemail prioritization, task extraction into Zoom Tasks and on-demand answers, on eligible paid Workplace plans.',
+        },
+        {
+          name: 'Integrations',
+          Icon: PuzzlePiece,
+          desc: 'Microsoft Teams (through Operator Connect), Salesforce and a catalog of CRM (customer relationship management) and productivity tools, by plan.',
+        },
+        {
+          name: 'Reliability and coverage',
+          Icon: Globe,
+          desc: `Zoom publishes ${claims.uptimeSla.text.replace('SLA', 'SLA (service level agreement)')}, ${claims.countryCoverage.text}, and ${claims.byoc.text}.`,
+        },
+        {
+          name: 'Compliance',
+          Icon: LockKey,
+          desc: 'Zoom supports GDPR (the EU General Data Protection Regulation) and offers HIPAA (US health privacy law) coverage under a business associate agreement. FedRAMP (US federal cloud security) authorization applies to its separate government platform, not the commercial one.',
+        },
+      ],
+    },
+    extra: {
+      items: [
+        {
+          name: trial.name,
+          Icon: Robot,
+          desc: 'Answers, routes and covers after-hours calls. No published rate after the trial.',
+          price: 'Free trial',
+          unit: trial.allowance,
+        },
+        {
+          name: 'AI Concierge',
+          Icon: Brain,
+          desc: `A 24/7 natural-voice agent that answers, routes and books appointments, on the same ${zoomPhone.name} platform.`,
+          price: 'Add-on',
+          unit: 'no published rate',
+        },
+        {
+          name: 'ZoomMate™',
+          Icon: Sparkle,
+          desc: `An agentic work surface for searching your data and completing tasks, which Zoom positions as an addition to the included AI.${zoomMate?.note?.includes('credit') ? ' Advanced capabilities meter against a monthly AI credit allocation, so the effective cost depends on usage.' : ''}`,
+          price: zoomMate?.price != null ? formatUsd(zoomMate.price) : 'Add-on',
+          from: zoomMate?.price != null,
+          unit: zoomMate?.price != null ? 'per user / month' : 'no published rate',
+        },
+        {
+          name: zoomContactCenter.name,
+          Icon: Headset,
+          desc: 'An omnichannel contact center in the same Zoom Workplace experience, on its own license.',
+          price: formatUsd(Math.min(...zoomContactCenter.tiers.map((t) => t.annual))),
+          from: true,
+          unit: 'per user / month',
+        },
+      ],
+      note: {
+        title: 'Receptionist trial:',
+        body: `${zoomPhone.name} plans come with a free trial of the ${trial.name}, ${trial.allowance}. ${trial.note}`,
       },
-      {
-        title: 'The AI',
-        items: [
-          {
-            name: 'Zoom AI in Workplace',
-            Icon: Sparkle,
-            tag: 'Included',
-            desc: 'On eligible paid Workplace plans at no extra cost: call and meeting summaries, voicemail prioritization, task extraction that creates Zoom Tasks with owners and deadlines, and on-demand answers during and after calls.',
-          },
-          {
-            name: trial.name,
-            Icon: Robot,
-            tag: `Free trial, ${trial.allowance}`,
-            desc: `Answers, routes and covers after-hours calls. ${zoomPhone.name} plans come with a free trial of ${trial.allowance}; Zoom's pricing page shows no rate after that.`,
-          },
-          {
-            name: 'AI Concierge',
-            Icon: Brain,
-            tag: 'Add-on',
-            tone: 'extra',
-            desc: `A 24/7 natural-voice agent that answers, routes and books appointments, on the same ${zoomPhone.name} platform.`,
-          },
-          {
-            name: 'ZoomMate™',
-            Icon: Sparkle,
-            tag: zoomMate?.price != null ? `Add-on, from ${formatUsd(zoomMate.price)}/user` : 'Add-on',
-            tone: 'extra',
-            desc: 'A separate paid product: an agentic work surface for searching your data and completing tasks. Zoom positions it as an addition to the included AI, not a replacement.',
-            note: zoomMate?.note?.includes('credit') ? 'Includes a monthly AI credit allocation; advanced capabilities meter against those credits, so the effective cost depends on usage.' : undefined,
-          },
-        ],
-      },
-    ],
+    },
   },
-
   fit: {
     title: ['Is Zoom Phone', 'right for you?'],
     sub: "We'd rather you land on the right platform than the one this page is about. Here's the straight version.",

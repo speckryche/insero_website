@@ -122,6 +122,7 @@ const ringCxAi = addOnGroups.find((g) => g.group === 'RingCX AI add-ons')!.items
 const ringCxAiRange = range(ringCxAi.map((a) => ({ annual: a.price })));
 const professionalBundles = tierComparisons.find((c) => c.targetTier === 'Professional')?.addOns.length ?? 0;
 const air = ringCentralAiAvailability;
+const webinar = lineItem('RingCentral Webinar');
 
 export const ringCentralConfig: CarrierPageConfig = {
   name: 'RingCentral',
@@ -277,94 +278,85 @@ export const ringCentralConfig: CarrierPageConfig = {
   included: {
     title: ["What's in RingCentral.", 'And what costs extra.'],
     sub: "RingCentral puts Voice, video meetings, team messaging and business texting in one app. It's hosted UCaaS (unified communications as a service), so there's no PBX (private branch exchange) in a closet. Some AI comes with every RingEX plan; deeper AI tools are add-ons or part of RingCX.",
-    groups: [
-      {
-        title: 'The platform',
-        items: [
-          {
-            name: `Business Voice (${ringEx.name})`,
-            Icon: PhoneCall,
-            tag: `Every ${ringEx.name} plan`,
-            desc: 'Cloud calling with an auto-attendant, call routing and voicemail, on desk phones, a desktop app and a smartphone app. Unlimited domestic calling on every plan.',
-          },
-          {
-            name: 'Video meetings',
-            Icon: VideoCamera,
-            tag: `Included with ${ringEx.name}`,
-            desc: 'High-definition video meetings with transcripts and AI summaries.',
-          },
-          {
-            name: 'Team messaging',
-            Icon: ChatsCircle,
-            tag: `Included with ${ringEx.name}`,
-            desc: 'Team chat, file sharing and tasks in the same app as your calls.',
-          },
-          {
-            name: 'Business texting',
-            Icon: ChatCircleText,
-            tag: 'Allowance by plan',
-            desc: `Text from your business numbers. Each plan includes a monthly text allowance per user (${smsAllowances}); high-volume texting is metered.`,
-          },
-          {
-            name: 'Webinars, rooms and events',
-            Icon: Presentation,
-            tag: 'Priced separately',
-            tone: 'extra',
-            desc: `RingCentral Webinar is included on ${webinarIn ?? 'the top plan'} and otherwise ${lineItem('RingCentral Webinar').price.toLowerCase()} per organizer. Rooms and Events are separate licenses.`,
-          },
-          {
-            name: `Contact center (${ringCx.name})`,
-            Icon: Headset,
-            tag: 'Licensed separately',
-            tone: 'extra',
-            desc: `An omnichannel contact center for voice and digital channels, on its own license from ${formatUsd(Math.min(...ringCx.tiers.map((t) => t.annual)))} per user, per month.`,
-          },
-          {
-            name: 'Integrations',
-            Icon: PuzzlePiece,
-            tag: crmFrom ? `CRM from ${crmFrom}` : 'By plan',
-            desc: 'Microsoft Teams, Salesforce and a catalog of CRM (customer relationship management) and productivity tools.',
-          },
-        ],
-      },
-      {
-        title: 'The AI',
-        items: [
-          {
-            name: 'AI Virtual Assistant (AVA)',
-            Icon: Sparkle,
-            tag: 'Partly early access',
-            tone: 'early',
-            desc: `Everyday help is included on every ${ringEx.name} plan: call and meeting notes, summaries, transcription, message translation and help writing texts. The real-time guidance during calls is the early-access part.`,
-            note: air.aiVirtualAssistant.note,
-          },
-          {
-            name: `${aiReceptionist.name} (${aiReceptionist.abbreviation})`,
-            Icon: Robot,
-            tag: `Add-on, from ${formatUsd(aiReceptionist.withRingEx)}`,
-            tone: 'extra',
-            desc: 'Answers calls 24/7, works out what the caller wants, routes them, books appointments and captures lead details.',
-            note: air.aiReceptionist.note,
-          },
-          {
-            name: ACE,
-            Icon: Brain,
-            tag: `Add-on, ${formatUsd(addOnPrice(ACE))}/user`,
-            tone: 'extra',
-            desc: "Listed on RingCentral's pricing page as Conversational Intelligence. Formerly RingSense. Summarizes calls and meetings, scores conversations for coaching, tracks topics and sentiment, and updates your CRM.",
-            note: air.aiConversationExpert.note,
-          },
-          {
-            name: `${ringCx.name} AI`,
-            Icon: Lightning,
-            tag: `In higher ${ringCx.name} tiers`,
-            desc: `AI quality management, agent assist, supervisor assist, interaction analytics and workforce management. Professional includes ${NUMBER_WORDS[professionalBundles] ?? professionalBundles} and Elite includes all ${NUMBER_WORDS[ringCxAi.length] ?? ringCxAi.length}; otherwise each is a ${ringCxAiRange} per user add-on.`,
-          },
-        ],
-      },
-    ],
+    plan: {
+      sub: `In your ${ringEx.name} seat price (${range(ringEx.tiers)} per user, per month, billed annually).`,
+      items: [
+        {
+          name: `Business Voice (${ringEx.name})`,
+          Icon: PhoneCall,
+          desc: 'Auto-attendant, call routing and voicemail on desk phones, a desktop app and a smartphone app. Unlimited domestic calling on every plan.',
+        },
+        {
+          name: 'Video meetings',
+          Icon: VideoCamera,
+          desc: 'High-definition video meetings with transcripts and AI summaries.',
+        },
+        {
+          name: 'Team messaging',
+          Icon: ChatsCircle,
+          desc: 'Team chat, file sharing and tasks in the same app as your calls.',
+        },
+        {
+          name: 'Business texting',
+          Icon: ChatCircleText,
+          desc: `${smsAllowances.split(', ').join(' / ')} texts per user per month by plan; high-volume texting is metered.`,
+        },
+        {
+          name: 'AI Virtual Assistant (AVA)',
+          Icon: Sparkle,
+          desc: 'Call and meeting notes, summaries, transcription, message translation and help writing texts.',
+        },
+        {
+          name: 'Integrations',
+          Icon: PuzzlePiece,
+          desc: `Microsoft Teams, Salesforce and a catalog of CRM (customer relationship management) and productivity tools.${crmFrom ? ` CRM integrations from ${crmFrom}.` : ''}`,
+        },
+      ],
+      note: { title: 'AVA early access:', body: air.aiVirtualAssistant.note },
+    },
+    extra: {
+      items: [
+        {
+          name: `${aiReceptionist.name} (${aiReceptionist.abbreviation})`,
+          Icon: Robot,
+          desc: ['Answers calls 24/7, routes callers, books appointments and captures lead details.', air.aiReceptionist.note].filter(Boolean).join(' '),
+          price: formatUsd(aiReceptionist.withRingEx),
+          from: true,
+          unit: 'per receptionist / month',
+        },
+        {
+          name: ACE,
+          Icon: Brain,
+          desc: ["Listed on RingCentral's pricing page as Conversational Intelligence; formerly RingSense. Call and meeting summaries, coaching scores, topics and sentiment, CRM updates.", air.aiConversationExpert.note].filter(Boolean).join(' '),
+          price: formatUsd(addOnPrice(ACE)),
+          unit: 'per user / month',
+        },
+        {
+          name: `Contact center (${ringCx.name})`,
+          Icon: Headset,
+          desc: 'An omnichannel contact center for voice and digital channels, on its own license.',
+          price: formatUsd(Math.min(...ringCx.tiers.map((t) => t.annual))),
+          from: true,
+          unit: 'per user / month',
+        },
+        {
+          name: `${ringCx.name} AI`,
+          Icon: Lightning,
+          desc: `AI quality management, agent assist, supervisor assist, interaction analytics and workforce management. Professional includes ${NUMBER_WORDS[professionalBundles] ?? professionalBundles}, Elite all ${NUMBER_WORDS[ringCxAi.length] ?? ringCxAi.length}.`,
+          price: ringCxAiRange,
+          unit: 'per user / month, each',
+        },
+        {
+          name: 'RingCentral Webinar',
+          Icon: Presentation,
+          desc: `Included on ${webinarIn ?? 'the top plan'}. Rooms and Events are separate licenses.`,
+          price: webinar.price.replace(/^From /, ''),
+          from: /^From /.test(webinar.price),
+          unit: 'per organizer / month',
+        },
+      ],
+    },
   },
-
   fit: {
     title: ['Is RingCentral', 'right for you?'],
     sub: "We'd rather you land on the right platform than the one this page is about. Here's the straight version.",

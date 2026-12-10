@@ -128,16 +128,21 @@ export type CarrierPricing = {
   source: { label: string; url: string; checked: string };
 };
 
-export type IncludedItem = {
-  name: string;
-  Icon: Icon;
-  /** Short status chip: "Included with RingEX", "Add-on", "Licensed separately". */
-  tag: string;
-  tone?: 'included' | 'extra' | 'early';
-  desc: string;
-  /** Availability qualifier from the carrier's data file. Rendered when non-empty. */
-  note?: string;
+/** A row in the "Included in your plan" panel. Plan qualifiers go in `desc`. */
+export type IncludedRow = { name: string; Icon: Icon; desc: string };
+
+/** A row in the "Costs extra" panel, with its price as the data file has it. */
+export type ExtraRow = IncludedRow & {
+  /** Display price, e.g. "$39", "$25–$60" or "Free trial". */
+  price: string;
+  /** Prefix the price with "from" (the data publishes a floor). */
+  from?: boolean;
+  /** Small line under the price, e.g. "per user / month". */
+  unit: string;
 };
+
+/** Early-access or trial note at the foot of the panel it belongs to. */
+export type PanelNote = { title: string; body: string };
 
 export type CarrierPageConfig = {
   name: string;
@@ -163,7 +168,10 @@ export type CarrierPageConfig = {
   included: {
     title: [string, string];
     sub: string;
-    groups: { title: string; items: IncludedItem[] }[];
+    /** "Included in your plan": `sub` names the seat price range from the data. */
+    plan: { sub: string; items: IncludedRow[]; note?: PanelNote };
+    /** "Costs extra": paid add-ons, separate licenses, anything with its own price. */
+    extra: { items: ExtraRow[]; note?: PanelNote };
   };
   fit: { title: [string, string]; sub: string; good: string[]; maybeNot: string[] };
   why: { title: [string, string]; sub: string; cards: { Icon: Icon; title: string; desc: string }[] };
