@@ -325,7 +325,7 @@ export default function PotsReplacementPage() {
           { href: '/tools/pots-cost-estimator', title: 'POTS cost tool' },
         ]}
       />
-      <CtaFormSection formName="pots-cta" />
+      <CtaFormSection formName="pots-cta" source="pots-replacement-page" />
     </div>
   );
 }

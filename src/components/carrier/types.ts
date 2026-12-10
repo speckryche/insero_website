@@ -1,5 +1,6 @@
 import type { Icon } from '@phosphor-icons/react';
 import type { Faq } from '@/components/service-page/FaqGrid';
+import type { LeadSource } from '@/lib/lead-source';
 
 /*
  * One config object per carrier drives the whole landing page
@@ -146,6 +147,8 @@ export type CarrierPageConfig = {
   faqs: Faq[];
   guides: { cover?: string; links: { href: string; title: string }[] };
   formName: string;
+  /** Lead source key (src/lib/lead-source.ts), e.g. "ringcentral-page". */
+  leadSource: LeadSource;
   trademark: string;
   seo: {
     url: string;

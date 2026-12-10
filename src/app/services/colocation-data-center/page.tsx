@@ -335,7 +335,7 @@ export default function ColocationPage() {
           { href: '/resources/do-you-need-sdwan', title: 'Do You Actually Need SD-WAN? A Decision Framework' },
         ]}
       />
-      <CtaFormSection formName="colo-cta" />
+      <CtaFormSection formName="colo-cta" source="colocation-data-center-page" />
     </div>
   );
 }

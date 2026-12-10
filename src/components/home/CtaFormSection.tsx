@@ -67,6 +67,12 @@ const errText = 'mt-[6px] block text-[13px] font-semibold text-[#b42318]';
 
 type CtaFormProps = {
   formName?: string;
+  /**
+   * Page source key saved with the lead (e.g. "voice-page"). The server only
+   * accepts keys on its allowlist (src/lib/lead-source.ts); omit it for the
+   * default "contact" behavior.
+   */
+  source?: string;
   /** Heading; defaults to "How can we help? We'll do the legwork." */
   title?: ReactNode;
   /** Lead-in under the heading. */
@@ -75,6 +81,7 @@ type CtaFormProps = {
 
 export function CtaFormSection({
   formName = 'home-cta',
+  source,
   title = (
     <>
       How can we help?
@@ -126,6 +133,7 @@ export function CtaFormSection({
         email: f.email.trim(),
         phone: f.phone.trim() || undefined,
         message: f.message.trim() || undefined,
+        source,
         _hp: f._hp,
         _elapsed: formElapsed(),
       });
@@ -205,6 +213,8 @@ export function CtaFormSection({
                   <label htmlFor={`${id}-_hp`}>Website</label>
                   <input type="text" tabIndex={-1} autoComplete="off" {...field('_hp')} />
                 </div>
+
+                {source && <input type="hidden" name="source" value={source} />}
 
                 <label className={label} htmlFor={`${id}-company`}>
                   Company name <span className="font-semibold text-[#8a97a3]">(optional)</span>
