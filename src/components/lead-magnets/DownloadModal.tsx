@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle, ArrowRight, DownloadSimple } from '@phosphor-icons/react';
 import { submitLeadMagnetDownload } from '@/app/api/lead-magnets/download/actions';
+import { SAVE_FAILED_MESSAGE } from '@/lib/lead-magnets/messages';
 import { trackDownload } from '@/lib/analytics';
 
 interface DownloadModalProps {
@@ -38,22 +39,27 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
 
     const sourceUrl = typeof window !== 'undefined' ? window.location.href : undefined;
 
-    const result = await submitLeadMagnetDownload({
-      firstName,
-      lastName,
-      company,
-      email,
-      phone: phone || undefined,
-      guideSlug,
-      sourceUrl,
-    });
+    // A thrown action (network drop, server crash) is a failed save too:
+    // never fall through to the success view without the server saying so.
+    let result: Awaited<ReturnType<typeof submitLeadMagnetDownload>>;
+    try {
+      result = await submitLeadMagnetDownload({
+        firstName,
+        lastName,
+        company,
+        email,
+        phone: phone || undefined,
+        guideSlug,
+        sourceUrl,
+      });
+    } catch {
+      result = { success: false, error: SAVE_FAILED_MESSAGE };
+    }
 
     setSubmitting(false);
     if (result.success) {
-      // `ref`, not `success`: the download row is written non-fatally, so a
-      // visitor still gets the guide when the insert fails — that is not a
-      // captured lead. Fired from the handler, not the success view, which
-      // re-renders whenever the modal reopens.
+      // Fired from the handler, not the success view, which re-renders
+      // whenever the modal reopens.
       if (result.ref) {
         trackDownload({ file_name: guideSlug, page_path: sourceUrl });
       }

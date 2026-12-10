@@ -68,7 +68,6 @@ function ColorSwatch({
 // Typography sample
 function TypeSample({
   name,
-  variable,
   size,
   sample
 }: {
@@ -121,7 +120,7 @@ function ShadowSample({ name, variable, value }: { name: string; variable: strin
 }
 
 // Radius sample
-function RadiusSample({ name, variable, value }: { name: string; variable: string; value: string }) {
+function RadiusSample({ name, value }: { name: string; variable: string; value: string }) {
   return (
     <div className="text-center">
       <div

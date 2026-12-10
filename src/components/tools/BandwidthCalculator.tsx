@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { ArrowRight, WifiHigh, Monitor, Cloud, VideoCamera, Headset, FilmStrip, HardDrives, Users } from '@phosphor-icons/react';
+import { ArrowRight, WifiHigh, Monitor, Cloud, VideoCamera, Headset, FilmStrip, HardDrives } from '@phosphor-icons/react';
 
 const ACTIVITIES = [
   { id: 'baseline' as const, label: 'Email, browsing, basic office work', icon: Monitor, always: true },

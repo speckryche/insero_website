@@ -259,7 +259,7 @@ export default function HowItWorksPage() {
         }
         sub="The stuff people usually ask before their first call."
       />
-      <GuidesRow cover={brokerGuide} links={[{ href: '/resources/how-a-telecom-broker-works', title: 'How a Telecom Broker Actually Works' }]} />
+      <GuidesRow cover={brokerGuide} links={[{ href: '/resources/how-a-telecom-broker-works', title: 'How a Telecom Broker Actually Works (And Why It Costs You Nothing)' }]} />
       <CtaFormSection formName="how-it-works-cta" />
     </div>
   );

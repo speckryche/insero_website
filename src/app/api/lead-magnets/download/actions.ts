@@ -4,6 +4,7 @@ import { supabaseServer } from '@/lib/supabase-server';
 import { Resend } from 'resend';
 import { generateToken } from '@/lib/lead-magnets/token';
 import { newLeadRef } from '@/lib/lead-ref';
+import { SAVE_FAILED_MESSAGE } from '@/lib/lead-magnets/messages';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
@@ -54,9 +55,8 @@ export async function submitLeadMagnetDownload(data: LeadMagnetFormData): Promis
   downloadUrl?: string;
   error?: string;
   /**
-   * Present only when the download row was actually written. The insert below
-   * is deliberately non-fatal — a visitor still gets their guide if the write
-   * fails — so success alone does not mean a lead was captured. Conversion
+   * The lead reference for the saved download row. Success is only returned
+   * after that row is written, so it is always set on success. Conversion
    * tracking keys off this field. See src/lib/lead-ref.ts.
    */
   ref?: string;
@@ -75,8 +75,9 @@ export async function submitLeadMagnetDownload(data: LeadMagnetFormData): Promis
     return { success: false, error: 'Please enter a valid email address.' };
   }
 
-  // Insert into Supabase. Non-fatal on purpose: a failed write must not cost
-  // the visitor the guide they just asked for.
+  // Insert into Supabase. The visitor sees success only once this write is
+  // confirmed; if it fails they get an error and can retry, rather than a
+  // "Check your email!" for a lead that was never saved.
   let ref: string | undefined;
   try {
     if (!supabaseServer) throw new Error('Supabase not configured');
@@ -94,6 +95,7 @@ export async function submitLeadMagnetDownload(data: LeadMagnetFormData): Promis
     ref = newLeadRef();
   } catch (err) {
     console.error('Failed to insert lead magnet download:', err);
+    return { success: false, error: SAVE_FAILED_MESSAGE };
   }
 
   // Generate download token
@@ -135,5 +137,5 @@ export async function submitLeadMagnetDownload(data: LeadMagnetFormData): Promis
     console.error('Failed to send lead magnet email:', err);
   }
 
-  return ref ? { success: true, downloadUrl, ref } : { success: true, downloadUrl };
+  return { success: true, downloadUrl, ref };
 }

@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: 'https://insero.cloud/nextiva',
-    images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'Nextiva pricing, sourced through Insero' }],
+    images: [{ url: '/og/nextiva.jpg', width: 1200, height: 630, alt: 'Nextiva pricing, in plain English.' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/og-default.png'],
+    images: ['/og/nextiva.jpg'],
   },
   alternates: {
     canonical: 'https://insero.cloud/nextiva',

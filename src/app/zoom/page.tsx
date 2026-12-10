@@ -30,14 +30,14 @@ export const metadata: Metadata = {
     description:
       'Zoom Phone and Zoom Contact Center pricing in one place, with Workplace AI included at no extra cost. Sourced through Insero at zero cost.',
     url: 'https://insero.cloud/zoom',
-    images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'Zoom Phone for Business — sourced through Insero' }],
+    images: [{ url: '/og/zoom.jpg', width: 1200, height: 630, alt: 'Zoom Phone pricing, in plain English.' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Zoom Phone for Business: AI Phone, Contact Center & Pricing | Insero',
     description:
       'Zoom Phone with Workplace AI included — explained honestly, with published pricing. Source it through Insero at zero cost.',
-    images: ['/og-default.png'],
+    images: ['/og/zoom.jpg'],
   },
   alternates: {
     canonical: 'https://insero.cloud/zoom',

@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     description:
       'RingEX and RingCX list pricing in one place, with the AI add-ons and where a higher tier costs less. Sourced through Insero at zero cost.',
     url: 'https://insero.cloud/ringcentral',
-    images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'RingCentral for Business — sourced through Insero' }],
+    images: [{ url: '/og/ringcentral.jpg', width: 1200, height: 630, alt: 'RingCentral pricing, in plain English.' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'RingCentral Pricing: What It Actually Costs, All in One Place | Insero',
     description: 'RingEX and RingCX list pricing in one place, explained honestly. Sourced through Insero at zero cost.',
-    images: ['/og-default.png'],
+    images: ['/og/ringcentral.jpg'],
   },
   alternates: {
     canonical: 'https://insero.cloud/ringcentral',

@@ -146,6 +146,8 @@ export type CarrierPageConfig = {
     alt: string;
     /** "short": the hero's white fade clears by ~45% of the width instead of 58% (for darker scenes). */
     wash?: 'short';
+    /** Phones only: CSS object-position for the 4:3 crop under the copy, e.g. "90% 50%". */
+    mobileFocus?: string;
   };
   hero: { line1: string; line2: string; sub: string; note: string };
   stats: { items: CarrierStat[]; note: string; sourceUrl?: string };

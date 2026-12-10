@@ -11,7 +11,6 @@ import {
   WarningCircle,
   ArrowRight,
   ArrowDown,
-  Phone,
   PhoneCall,
   DeviceMobile,
   Envelope,
@@ -22,8 +21,6 @@ import {
   MoonStars,
   SmileyNervous,
   CaretDown,
-  ShieldCheck,
-  WifiHigh,
 } from '@phosphor-icons/react';
 import { submitEcentialForm, EcentialFormData } from './actions';
 import { useFormTimer } from '@/lib/use-form-timer';

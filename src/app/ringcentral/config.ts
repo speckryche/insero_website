@@ -134,6 +134,8 @@ export const ringCentralConfig: CarrierPageConfig = {
   chip: 'Cloud business Voice',
   scene: {
     src: '/carriers/ringcentral-hero-v3.webp',
+    // Phones: 4:3 crop aimed at the subject.
+    mobileFocus: '85% 50%',
     // Dusk scene: a shorter fade keeps the white wash off the dark sky and street.
     wash: 'short',
     alt: 'Animated street of modern office buildings at dusk where people in each window join calls, with call and chat icons rising to the cloud',

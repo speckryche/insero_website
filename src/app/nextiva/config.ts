@@ -111,6 +111,8 @@ export const nextivaConfig: CarrierPageConfig = {
   chip: 'Cloud business Voice',
   scene: {
     src: '/carriers/nextiva-hero.webp',
+    // Phones: 4:3 crop aimed at the subject.
+    mobileFocus: '85% 50%',
     // The towers start at ~43% of the width; the default fade (clear at 58%) hazes them.
     wash: 'short',
     alt: 'Animated city skyline at sunrise where teams in office towers help customers by call and text, with icons rising to the cloud',
@@ -347,7 +349,7 @@ export const nextivaConfig: CarrierPageConfig = {
   formName: 'nextiva-cta',
   leadSource: 'nextiva-page',
   trademark:
-    'Nextiva and XBert are trademarks of Nextiva, Inc. Insero is an independent advisor and is not affiliated with, endorsed by or sponsored by Nextiva, Inc. RingCentral, RingEX and RingCX are trademarks of RingCentral, Inc. Zoom and Zoom Phone are trademarks of Zoom Communications, Inc. Other marks belong to their respective owners.',
+    'Nextiva, XBert and NextIQ are trademarks of Nextiva, Inc. Insero is an independent advisor and is not affiliated with, endorsed by or sponsored by Nextiva, Inc. RingCentral, RingEX and RingCX are trademarks of RingCentral, Inc. Zoom and Zoom Phone are trademarks of Zoom Communications, Inc. Other marks belong to their respective owners.',
   seo: {
     url: 'https://insero.cloud/nextiva',
     webPageName: 'Nextiva Pricing, in Plain English',

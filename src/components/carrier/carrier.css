@@ -117,6 +117,28 @@
   height: 18px;
   background: var(--line2);
 }
+
+/* Phones: a tighter chip so the label stays on one line, and a 4:3 crop of
+   the scene (instead of the full 16:9) aimed at each carrier's subject via
+   scene.mobileFocus. Desktop is untouched. */
+@media (max-width: 760px) {
+  .cp-chip {
+    gap: 9px;
+    padding: 9px 13px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .cp-chip-logo {
+    height: 16px;
+  }
+  .cp-hero {
+    padding-bottom: calc(75vw + 20px);
+  }
+  .cp-hero .sp-hero-img {
+    aspect-ratio: 4 / 3;
+    object-position: var(--mobile-focus, 70% 50%);
+  }
+}
 .cp-ctas {
   display: flex;
   flex-wrap: wrap;

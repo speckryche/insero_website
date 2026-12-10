@@ -3,7 +3,7 @@
 import { motion, useInView } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRef, type ReactNode, type ComponentType } from 'react';
+import { useRef, type ComponentType } from 'react';
 import {
   ArrowLeft,
   ArrowRight,

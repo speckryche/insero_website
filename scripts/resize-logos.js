@@ -48,7 +48,7 @@ function getImageDimensions(filePath) {
         height: parseInt(heightMatch[1], 10)
       };
     }
-  } catch (e) {
+  } catch {
     // Ignore errors
   }
   return null;
@@ -60,7 +60,7 @@ function resizeImage(filePath) {
       encoding: 'utf-8'
     });
     return true;
-  } catch (e) {
+  } catch {
     return false;
   }
 }
