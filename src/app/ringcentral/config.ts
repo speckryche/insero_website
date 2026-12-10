@@ -133,8 +133,8 @@ export const ringCentralConfig: CarrierPageConfig = {
   logo: { src: '/home/carriers/ringcentral.svg', w: 961, h: 146, alt: 'RingCentral' },
   chip: 'Cloud business Voice',
   scene: {
-    src: '/carriers/ringcentral-hero.webp',
-    alt: 'Animated small-town shop where a team takes calls and video meetings, with call signals rising to the cloud',
+    src: '/carriers/ringcentral-hero-v2.webp',
+    alt: 'Animated small-town main street at dusk where people in each window join calls, with call and chat icons rising to the cloud',
   },
   hero: {
     line1: 'RingCentral pricing,',
