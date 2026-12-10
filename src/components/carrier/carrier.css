@@ -83,6 +83,12 @@
 .cp-hero .sp-hero-in {
   max-width: 600px;
 }
+/* Optional shorter fade for darker scenes (scene.wash = 'short'). Same
+   stops as service-page.css's .sp-hero::before, pulled in from 58% to 45%.
+   Phones hide the fade entirely, so this only applies above 760px. */
+.cp-hero.cp-wash-short::before {
+  background: linear-gradient(90deg, rgba(var(--wash), 0.9), rgba(var(--wash), 0.6) 28%, rgba(var(--wash), 0) 45%);
+}
 .cp-chip {
   display: inline-flex;
   align-items: center;

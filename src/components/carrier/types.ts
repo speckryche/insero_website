@@ -141,7 +141,12 @@ export type CarrierPageConfig = {
   service: { name: string; href: string };
   logo: { src: string; w: number; h: number; alt: string };
   chip: string;
-  scene: { src: string; alt: string };
+  scene: {
+    src: string;
+    alt: string;
+    /** "short": the hero's white fade clears by ~45% of the width instead of 58% (for darker scenes). */
+    wash?: 'short';
+  };
   hero: { line1: string; line2: string; sub: string; note: string };
   stats: { items: CarrierStat[]; note: string; sourceUrl?: string };
   pricing: CarrierPricing;

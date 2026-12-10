@@ -96,7 +96,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
       ))}
 
       {/* ───── Hero ───── */}
-      <section className="sp-hero cp-hero" aria-labelledby="sp-h1">
+      <section className={`sp-hero cp-hero${c.scene.wash === 'short' ? ' cp-wash-short' : ''}`} aria-labelledby="sp-h1">
         <Image src={c.scene.src} alt={c.scene.alt} fill priority sizes="100vw" className="sp-hero-img" />
         <div className="sp-hero-in">
           <nav aria-label="Breadcrumb" className="sp-crumb">

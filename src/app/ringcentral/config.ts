@@ -134,6 +134,8 @@ export const ringCentralConfig: CarrierPageConfig = {
   chip: 'Cloud business Voice',
   scene: {
     src: '/carriers/ringcentral-hero-v2.webp',
+    // Dusk scene: a shorter fade keeps the white wash off the dark sky and street.
+    wash: 'short',
     alt: 'Animated small-town main street at dusk where people in each window join calls, with call and chat icons rising to the cloud',
   },
   hero: {
