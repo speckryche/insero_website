@@ -60,6 +60,8 @@ export async function submitLeadMagnetDownload(data: LeadMagnetFormData): Promis
    * tracking keys off this field. See src/lib/lead-ref.ts.
    */
   ref?: string;
+  /** True only when Resend accepted the email, so the UI can say it was sent. */
+  emailSent?: boolean;
 }> {
   const { firstName, lastName, company, email, phone, guideSlug, sourceUrl } = data;
   const name = `${firstName} ${lastName}`.trim();
@@ -106,10 +108,12 @@ export async function submitLeadMagnetDownload(data: LeadMagnetFormData): Promis
   // Fetch Speck's email signature from user_settings
   const signatureHtml = await getEmailSignature();
 
-  // Send email
+  // Send email. Resend reports most failures as a returned `error` rather than
+  // a throw, so both are checked before telling the visitor it was sent.
+  let emailSent = false;
   try {
     if (resend) {
-      await resend.emails.send({
+      const { error: sendError } = await resend.emails.send({
         from: 'Insero Guides <guides@mail.insero.cloud>',
         replyTo: 'sales@insero.cloud',
         to: email,
@@ -132,10 +136,12 @@ export async function submitLeadMagnetDownload(data: LeadMagnetFormData): Promis
           </div>
         `,
       });
+      if (sendError) throw sendError;
+      emailSent = true;
     }
   } catch (err) {
     console.error('Failed to send lead magnet email:', err);
   }
 
-  return { success: true, downloadUrl, ref };
+  return { success: true, downloadUrl, ref, emailSent };
 }

@@ -27,6 +27,7 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const [emailSent, setEmailSent] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const uid = useId();
   const titleId = `${uid}-title`;
@@ -65,6 +66,7 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
       }
       setSuccess(true);
       setDownloadUrl(result.downloadUrl || null);
+      setEmailSent(result.emailSent === true);
     } else {
       setError(result.error || 'Something went wrong. Please try again.');
     }
@@ -76,6 +78,7 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
     setTimeout(() => {
       setSuccess(false);
       setDownloadUrl(null);
+      setEmailSent(false);
       setError(null);
       setFirstName('');
       setLastName('');
@@ -207,10 +210,20 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
                   <div className="w-16 h-16 bg-[#E6F5EC] rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle weight="fill" className="w-8 h-8 text-[#008838]" />
                   </div>
-                  <h3 id={titleId} className="font-display font-bold text-xl text-[#1e293b] mb-2">Check your email!</h3>
-                  <p className="text-sm text-[#64748b] mb-6">
-                    We&apos;ve sent <strong>{guideTitle}</strong> to <strong>{email}</strong>. It may take a minute.
-                  </p>
+                  {/* Only claim the email went out when Resend accepted it. */}
+                  {emailSent ? (
+                    <>
+                      <h3 id={titleId} className="font-display font-bold text-xl text-[#1e293b] mb-2">Check your email!</h3>
+                      <p className="text-sm text-[#64748b] mb-6">
+                        We&apos;ve sent <strong>{guideTitle}</strong> to <strong>{email}</strong>. It may take a minute.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <h3 id={titleId} className="font-display font-bold text-xl text-[#1e293b] mb-2">You&apos;re all set.</h3>
+                      <p className="text-sm text-[#64748b] mb-6">Use the button below to download the guide.</p>
+                    </>
+                  )}
                   {/* Always rendered with its label. It used to be wrapped in
                       `downloadUrl && (...)`, which hid the whole control rather
                       than explaining itself on the one path where the action
@@ -232,7 +245,9 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
                       <span>Download now</span>
                     </span>
                   )}
-                  <p className="text-xs text-[var(--color-gray-500)] mt-4">Or download from the link in your email within 7 days.</p>
+                  {emailSent && (
+                    <p className="text-xs text-[var(--color-gray-500)] mt-4">Or download from the link in your email within 7 days.</p>
+                  )}
                 </div>
               ) : (
                 /* Form */
