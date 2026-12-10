@@ -84,7 +84,7 @@ export const zoomConfig: CarrierPageConfig = {
   logo: { src: '/home/carriers/zoom.png', w: 384, h: 87, alt: 'Zoom' },
   chip: 'Cloud business Voice + video',
   scene: {
-    src: '/carriers/zoom-hero.webp',
+    src: '/carriers/zoom-hero-v2.webp',
     alt: 'Animated coworking space where a team joins a video meeting on a wall screen',
   },
   hero: {
