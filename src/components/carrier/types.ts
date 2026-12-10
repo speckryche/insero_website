@@ -1,0 +1,158 @@
+import type { Icon } from '@phosphor-icons/react';
+import type { Faq } from '@/components/service-page/FaqGrid';
+
+/*
+ * One config object per carrier drives the whole landing page
+ * (CarrierPage). Everything the client-side pieces receive (pricing tabs,
+ * estimator, in-page menu) is plain data, so a config can hold Phosphor icon
+ * components for the server-rendered sections without crossing the
+ * server/client boundary.
+ *
+ * Prices are never typed into a config by hand: each carrier's config maps
+ * its sourced data file (src/data/<carrier>-pricing.ts) into these shapes.
+ */
+
+export type CarrierStat = { value: string; label: string };
+
+export type CarrierAiFeature = { name: string; addOn?: boolean };
+
+export type CarrierPlanTier = {
+  name: string;
+  /** Per user, per month, billed annually. */
+  annual: number;
+  /** Per user, per month, billed month to month. */
+  monthly: number;
+  description?: string;
+  popular?: boolean;
+  /** Short per-tier list; `inherits` renders as "Everything in X, plus:". */
+  features?: { inherits?: string; items: string[]; ai?: CarrierAiFeature[]; more?: string };
+};
+
+export type CarrierQuotedPlan = { name: string; description?: string; note: string; features: string[] };
+
+export type PlansTab = {
+  kind: 'plans';
+  id: string;
+  label: string;
+  tiers: CarrierPlanTier[];
+  quoted: CarrierQuotedPlan[];
+  /** Computed from the tiers in the data file, never read off marketing copy. */
+  savingsPercent: number;
+  footnote: string;
+  /** Plain-English definitions for acronyms inside the carrier's own tier lists. */
+  glossary?: string;
+  /** Card-weight notice under the cards (e.g. the published seat cap). */
+  notice?: { title: string; body: string; link: string };
+};
+
+export type UsageTab = {
+  kind: 'usage';
+  id: string;
+  label: string;
+  title: string;
+  intro: string;
+  cards: { amount: string; unit: string; title: string; desc: string }[];
+  bullets: string[];
+  note?: { lead: string; body: string };
+};
+
+export type LinesTab = {
+  kind: 'lines';
+  id: string;
+  label: string;
+  groups: { title: string; subtitle: string; items: { name: string; price: string; unit?: string; note?: string }[] }[];
+};
+
+export type PricingTab = PlansTab | UsageTab | LinesTab;
+
+export type TierMath = {
+  title: string;
+  intro: string;
+  rows: {
+    from: string;
+    to: string;
+    lines: { label: string; value: string }[];
+    total: string;
+    target: string;
+    targetPrice: string;
+    savings: string;
+  }[];
+  close: string;
+};
+
+export type CarrierEstimator = {
+  /** Plans the visitor can pick, with their published annual per-user rate. */
+  plans: { name: string; annual: number }[];
+  defaultPlan: string;
+  maxUsers: number;
+  defaultUsers: number;
+  /** Past this seat count the carrier publishes no rate. */
+  capSeats?: number;
+  capNote?: string;
+  /** Message pre-filled into the lead form: {plan}, {users} and {total} are replaced. */
+  quoteMessage: string;
+};
+
+export type CarrierPricing = {
+  sub: string;
+  ariaLabel: string;
+  tabs: PricingTab[];
+  tierMath?: TierMath;
+  estimator: CarrierEstimator;
+  /** "How Insero prices this": short paragraphs under the cards. */
+  howWePrice: string[];
+  source: { label: string; url: string; checked: string };
+};
+
+export type IncludedItem = {
+  name: string;
+  Icon: Icon;
+  /** Short status chip: "Included with RingEX", "Add-on", "Licensed separately". */
+  tag: string;
+  tone?: 'included' | 'extra' | 'early';
+  desc: string;
+  /** Availability qualifier from the carrier's data file. Rendered when non-empty. */
+  note?: string;
+};
+
+export type CarrierPageConfig = {
+  name: string;
+  slug: string;
+  /** Service page the carrier sits under, for the breadcrumb. */
+  service: { name: string; href: string };
+  logo: { src: string; w: number; h: number; alt: string };
+  chip: string;
+  scene: { src: string; alt: string };
+  hero: { line1: string; line2: string; sub: string; note: string };
+  stats: { items: CarrierStat[]; note: string; sourceUrl?: string };
+  pricing: CarrierPricing;
+  included: {
+    title: [string, string];
+    sub: string;
+    groups: { title: string; items: IncludedItem[] }[];
+  };
+  fit: { title: [string, string]; sub: string; good: string[]; maybeNot: string[] };
+  why: { title: [string, string]; sub: string; cards: { Icon: Icon; title: string; desc: string }[] };
+  vs: {
+    /** In-page menu label, e.g. "vs Zoom". */
+    menu: string;
+    title: [string, string];
+    sub: string;
+    columns: [string, string];
+    rows: { label: string; a: string; b: string }[];
+    footnote: string;
+    link: { href: string; label: string };
+  };
+  faqs: Faq[];
+  guides: { cover?: string; links: { href: string; title: string }[] };
+  formName: string;
+  trademark: string;
+  seo: {
+    url: string;
+    webPageName: string;
+    webPageDescription: string;
+    brandSameAs: string;
+    serviceDescription: string;
+    providerDisclaimer: string;
+  };
+};
