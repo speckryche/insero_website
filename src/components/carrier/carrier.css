@@ -249,8 +249,12 @@
     padding: 0 0 0 4vw;
     gap: 8px;
   }
-  /* The site header already carries Let's Connect on phones; the row keeps
-     the room for section links. */
+}
+/* Exactly one Let's Connect on screen: the site header shows its own from
+   390px up (desktop bar from 1024px, mobile bar from 390px; Header.tsx
+   min-[390px] and lg), so this one appears only below 390px, where the
+   header's sits inside its menu. The links (flex: 1) take the space. */
+@media (min-width: 390px) {
   .cp-sub-cta {
     display: none;
   }
