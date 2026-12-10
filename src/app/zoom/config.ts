@@ -200,7 +200,7 @@ export const zoomConfig: CarrierPageConfig = {
     title: ["What's in Zoom.", 'And what costs extra.'],
     sub: `Most people know Zoom for video. Zoom Workplace brings Voice, meetings, team chat and a contact center into one app, and ${zoomPhone.name} runs as hosted UCaaS (unified communications as a service), with no PBX (private branch exchange) in a closet. Zoom's AI features come with eligible paid Workplace plans at no extra cost.`,
     plan: {
-      sub: `In your ${zoomPhone.name} seat price (${range(zoomPhone.tiers)} per user, per month, billed annually).`,
+      sub: 'In your Zoom Phone or Zoom Workplace plan.',
       items: [
         {
           name: zoomPhone.name,
@@ -232,16 +232,6 @@ export const zoomConfig: CarrierPageConfig = {
           Icon: PuzzlePiece,
           desc: 'Microsoft Teams (through Operator Connect), Salesforce and a catalog of CRM (customer relationship management) and productivity tools, by plan.',
         },
-        {
-          name: 'Reliability and coverage',
-          Icon: Globe,
-          desc: `Zoom publishes ${claims.uptimeSla.text.replace('SLA', 'SLA (service level agreement)')}, ${claims.countryCoverage.text}, and ${claims.byoc.text}.`,
-        },
-        {
-          name: 'Compliance',
-          Icon: LockKey,
-          desc: 'Zoom supports GDPR (the EU General Data Protection Regulation) and offers HIPAA (US health privacy law) coverage under a business associate agreement. FedRAMP (US federal cloud security) authorization applies to its separate government platform, not the commercial one.',
-        },
       ],
     },
     extra: {
@@ -258,7 +248,7 @@ export const zoomConfig: CarrierPageConfig = {
           Icon: Brain,
           desc: `A 24/7 natural-voice agent that answers, routes and books appointments, on the same ${zoomPhone.name} platform.`,
           price: 'Add-on',
-          unit: 'no published rate',
+          unit: 'Quote-based',
         },
         {
           name: 'ZoomMate™',
@@ -266,7 +256,7 @@ export const zoomConfig: CarrierPageConfig = {
           desc: `An agentic work surface for searching your data and completing tasks, which Zoom positions as an addition to the included AI.${zoomMate?.note?.includes('credit') ? ' Advanced capabilities meter against a monthly AI credit allocation, so the effective cost depends on usage.' : ''}`,
           price: zoomMate?.price != null ? formatUsd(zoomMate.price) : 'Add-on',
           from: zoomMate?.price != null,
-          unit: zoomMate?.price != null ? 'per user / month' : 'no published rate',
+          unit: zoomMate?.price != null ? 'per user / month' : 'Quote-based',
         },
         {
           name: zoomContactCenter.name,
@@ -281,6 +271,28 @@ export const zoomConfig: CarrierPageConfig = {
         title: 'Receptionist trial:',
         body: `${zoomPhone.name} plans come with a free trial of the ${trial.name}, ${trial.allowance}. ${trial.note}`,
       },
+    },
+    // Short forms of zoom-platform-claims.ts, qualifiers kept ("available",
+    // "up to"; FedRAMP only on the government platform). Country coverage is
+    // left out: its text and caveat disagree (50+ vs exactly 49).
+    trust: {
+      items: [
+        { Icon: Globe, text: 'Up to 99.999% SLA available', abbr: { SLA: 'service level agreement' } },
+        { Icon: ArrowsClockwise, text: 'Bring-your-own-carrier option' },
+        { Icon: ShieldCheck, text: 'GDPR support', abbr: { GDPR: 'EU General Data Protection Regulation' } },
+        {
+          Icon: LockKey,
+          text: 'HIPAA coverage with a BAA',
+          abbr: { HIPAA: 'US health privacy law', BAA: 'business associate agreement' },
+        },
+        {
+          Icon: LockKey,
+          text: 'FedRAMP on Zoom for Government only',
+          abbr: { FedRAMP: 'US federal cloud security authorization' },
+        },
+      ],
+      sourceUrl: claims.compliance.sourceUrl,
+      sourceLabel: "Zoom's trust and compliance page",
     },
   },
   fit: {

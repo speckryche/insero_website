@@ -141,6 +141,10 @@ export type ExtraRow = IncludedRow & {
   unit: string;
 };
 
+/** One short item in the trust strip under the panels. `abbr` expands the
+ *  acronyms in `text` (rendered as <abbr title>). */
+export type TrustItem = { Icon: Icon; text: string; abbr?: Record<string, string> };
+
 /** Early-access or trial note at the foot of the panel it belongs to. */
 export type PanelNote = { title: string; body: string };
 
@@ -172,6 +176,8 @@ export type CarrierPageConfig = {
     plan: { sub: string; items: IncludedRow[]; note?: PanelNote };
     /** "Costs extra": paid add-ons, separate licenses, anything with its own price. */
     extra: { items: ExtraRow[]; note?: PanelNote };
+    /** Slim strip under both panels, built from the platform-claims data. */
+    trust?: { items: TrustItem[]; sourceUrl: string; sourceLabel: string };
   };
   fit: { title: [string, string]; sub: string; good: string[]; maybeNot: string[] };
   why: { title: [string, string]; sub: string; cards: { Icon: Icon; title: string; desc: string }[] };

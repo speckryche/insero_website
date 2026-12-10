@@ -215,8 +215,6 @@ export const nextivaConfig: CarrierPageConfig = {
         row('XBert receptionist and NextIQ', Robot, claims.aiIncluded),
         row('Integrations', PuzzlePiece, claims.integrations),
         row('Contact center tools', Headset, claims.contactCenter),
-        row('Reliability', Globe, claims.reliability),
-        row('Security and compliance', LockKey, claims.compliance),
       ],
     },
     extra: {
@@ -243,9 +241,32 @@ export const nextivaConfig: CarrierPageConfig = {
           Icon: Printer,
           desc: `${claims.fax.text}.`,
           price: 'Add-on',
-          unit: 'no published rate',
+          unit: 'Quote-based',
         },
       ],
+    },
+    // Short forms of nextiva-platform-claims.ts (reliability and compliance),
+    // qualifiers kept: "published" uptime, a SOC 2 report (not "Type 2
+    // certified"), PCI and HITRUST only for specific products. The
+    // points-of-presence and data-center detail is left out to keep one row.
+    trust: {
+      items: [
+        { Icon: Globe, text: '99.999% published uptime' },
+        { Icon: ShieldCheck, text: 'SOC 2 report', abbr: { 'SOC 2': 'Service Organization Control 2' } },
+        { Icon: ShieldCheck, text: 'ISO/IEC 27001' },
+        {
+          Icon: LockKey,
+          text: 'HIPAA-eligible with a BAA',
+          abbr: { HIPAA: 'US health privacy law', BAA: 'business associate agreement' },
+        },
+        {
+          Icon: LockKey,
+          text: 'PCI and HITRUST e1 for specific products',
+          abbr: { PCI: 'payment card industry', HITRUST: 'Health Information Trust Alliance' },
+        },
+      ],
+      sourceUrl: claims.compliance.sourceUrl,
+      sourceLabel: "Nextiva's Trust Center",
     },
   },
 

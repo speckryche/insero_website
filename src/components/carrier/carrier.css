@@ -1417,21 +1417,15 @@
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 560px) {
-  .cp-split-panel {
-    padding: 24px 20px;
-  }
-  .cp-split-row {
-    align-items: flex-start;
-    gap: 12px;
-  }
-  /* Price drops under the description, aligned with the text, so the
-     description keeps the full width. */
-  .cp-split-row {
+/* Below 1200px the panels are too narrow for a price column: the price drops
+   under the description, aligned with the text, so the description keeps the
+   full row width. */
+@media (max-width: 1199px) {
+  .is-extra .cp-split-row {
     flex-wrap: wrap;
   }
   .is-extra .cp-split-txt {
-    flex-basis: calc(100% - 56px);
+    flex-basis: calc(100% - 60px);
   }
   .cp-split-price {
     display: flex;
@@ -1439,7 +1433,7 @@
     align-items: baseline;
     gap: 2px 8px;
     max-width: none;
-    margin-left: 56px;
+    margin-left: 60px;
     text-align: left;
   }
   .cp-split-price strong,
@@ -1448,6 +1442,75 @@
   }
   .cp-split-price span {
     margin-top: 0;
+  }
+}
+@media (max-width: 560px) {
+  .cp-split-panel {
+    padding: 24px 20px;
+  }
+  .cp-split-row {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .is-extra .cp-split-txt {
+    flex-basis: calc(100% - 56px);
+  }
+  .cp-split-price {
+    margin-left: 56px;
+  }
+}
+
+/* Trust strip: one slim row under both panels (items, then the Source link,
+   in one flow); wraps on narrow screens. */
+.cp-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 20px;
+  padding: 13px 20px;
+  border: 1px solid #e3e9ee;
+  border-radius: 18px;
+  background: var(--cp-grey);
+  color: #33475b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.cp-trust-list {
+  display: contents;
+}
+.cp-trust-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  list-style: none;
+}
+.cp-trust-list svg {
+  flex: 0 0 auto;
+  color: var(--gt);
+  font-size: 17px;
+}
+.cp-trust abbr {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.cp-trust-src {
+  margin-left: auto;
+  color: var(--gt);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .cp-trust {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 18px;
+  }
+  .cp-trust-src {
+    margin-left: 0;
   }
 }
 

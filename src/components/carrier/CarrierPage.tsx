@@ -33,6 +33,26 @@ function TwoTone({ title }: { title: [string, string] }) {
   );
 }
 
+/** Wraps each acronym listed in `abbr` in an <abbr> with its expansion. */
+function WithAbbr({ text, abbr }: { text: string; abbr?: Record<string, string> }) {
+  const keys = Object.keys(abbr ?? {});
+  if (!abbr || keys.length === 0) return <>{text}</>;
+  const re = new RegExp(`(${keys.map((k) => k.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join('|')})`);
+  return (
+    <>
+      {text.split(re).map((part, i) =>
+        abbr[part] ? (
+          <abbr key={i} title={abbr[part]}>
+            {part}
+          </abbr>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
   const breadcrumb = [
     { name: 'Home', item: SITE },
@@ -291,6 +311,29 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
               )}
             </div>
           </div>
+          {c.included.trust && (
+            <div className="cp-trust">
+              <ul className="cp-trust-list">
+                {c.included.trust.items.map(({ Icon, text, abbr }) => (
+                  <li key={text}>
+                    <Icon weight="duotone" aria-hidden="true" />
+                    <span>
+                      <WithAbbr text={text} abbr={abbr} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                className="cp-trust-src"
+                href={c.included.trust.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Source: ${c.included.trust.sourceLabel} (opens in a new tab)`}
+              >
+                Source
+              </a>
+            </div>
+          )}
         </div>
       </section>
 
