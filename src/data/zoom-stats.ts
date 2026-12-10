@@ -10,7 +10,7 @@
 //    source. Update it in the same edit as any value change.
 //  - Never edit a number without also updating where it came from.
 
-import type { Stat } from '@/components/sections/StatsBand';
+import type { Stat } from '@/components/carrier/types';
 
 /**
  * The seat-count and launch-year figures were recorded from Zoom's newsroom

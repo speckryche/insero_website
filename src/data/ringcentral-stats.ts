@@ -17,7 +17,7 @@
 //  - `lastVerified` is when this repo last recorded the figures against the
 //    source. Update it in the same edit as any value change.
 
-import type { Stat } from '@/components/sections/StatsBand';
+import type { Stat } from '@/components/carrier/types';
 
 /** The source below was fetched and read on this date. */
 export const lastVerified = '2026-08-15';

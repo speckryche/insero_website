@@ -81,8 +81,9 @@ export function CarrierPricing({ pricing, carrier }: { pricing: Pricing; carrier
         </div>
       ))}
 
-      <div className={`cp-price-pair${pricing.tierMath ? '' : ' is-single'}`}>
+      <div className={`cp-price-pair${pricing.tierMath || pricing.callout ? '' : ' is-single'}`}>
         {pricing.tierMath && <TierMathCard math={pricing.tierMath} />}
+        {!pricing.tierMath && pricing.callout && <CalloutCard callout={pricing.callout} />}
         <Estimator pricing={pricing} carrier={carrier} />
       </div>
 
@@ -119,13 +120,14 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
         {tab.savingsPercent > 0 && <span className="cp-bill-save">Annual saves up to {tab.savingsPercent}%</span>}
       </div>
 
-      <ul className="cp-plans">
+      <ul className="cp-plans" style={{ '--cols': Math.min(4, tab.tiers.length + tab.quoted.length) } as CSSProperties}>
         {tab.tiers.map((t) => (
           <li key={t.name} className={`cp-plan${t.popular ? ' is-pop' : ''}`}>
             {t.popular && <span className="cp-pop">Most popular</span>}
             <h3 className="cp-plan-name">{t.name}</h3>
             {t.description && <p className="cp-plan-desc">{t.description}</p>}
             <p className="cp-plan-price">
+              {tab.startingAt && <small>from</small>}
               <b>{usd(annual ? t.annual : t.monthly)}</b>
               {annual && <s>{usd(t.monthly)}</s>}
             </p>
@@ -178,6 +180,19 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
           </li>
         ))}
       </ul>
+
+      {tab.included && (
+        <div className="cp-incl">
+          <Sparkle weight="fill" aria-hidden="true" />
+          <div>
+            <small>{tab.included.eyebrow}</small>
+            <p>
+              <b>{tab.included.title}</b> <span>{tab.included.value}</span>
+            </p>
+            <p className="cp-incl-note">{tab.included.note}</p>
+          </div>
+        </div>
+      )}
 
       <p className="cp-foot">{tab.footnote}</p>
       {tab.glossary && <p className="cp-gloss">{tab.glossary}</p>}
@@ -292,6 +307,45 @@ function TierMathCard({ math }: { math: NonNullable<Pricing['tierMath']> }) {
         ))}
       </div>
       <p className="cp-card-close">{math.close}</p>
+    </div>
+  );
+}
+
+function CalloutCard({ callout }: { callout: NonNullable<Pricing['callout']> }) {
+  return (
+    <div className="cp-card cp-callout">
+      <p className="cp-card-h">
+        <Sparkle weight="duotone" aria-hidden="true" /> {callout.title}
+      </p>
+      <p className="cp-card-intro">{callout.intro}</p>
+      <div className="cp-callout-cards">
+        {callout.cards.map((c) => (
+          <div key={c.eyebrow}>
+            <small>{c.eyebrow}</small>
+            <b>{c.value}</b>
+            <p>{c.desc}</p>
+          </div>
+        ))}
+      </div>
+      {callout.caveat && <p className="cp-callout-caveat">{callout.caveat}</p>}
+      {callout.sub && (
+        <div className="cp-callout-sub">
+          <p className="cp-callout-sub-h">{callout.sub.title}</p>
+          <p className="cp-card-intro">{callout.sub.intro}</p>
+          <ul>
+            {callout.sub.rows.map((r) => (
+              <li key={r.label}>
+                <span>{r.label}</span>
+                <span>
+                  {r.value}
+                  {r.tag && <em>{r.tag}</em>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {callout.close && <p className="cp-card-close">{callout.close}</p>}
     </div>
   );
 }

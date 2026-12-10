@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Clock, X } from '@phosphor-icons/react/dist/ssr';
@@ -131,7 +132,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
       {/* ───── Facts ───── */}
       <section className="cp-facts" aria-label={`${c.name} at a glance`}>
         <div className="sp-w">
-          <dl className="cp-facts-row">
+          <dl className="cp-facts-row" style={{ '--n': c.stats.items.length } as CSSProperties}>
             {c.stats.items.map((s) => (
               <div key={s.label}>
                 <dt>{s.label}</dt>

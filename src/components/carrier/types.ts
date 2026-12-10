@@ -15,6 +15,9 @@ import type { LeadSource } from '@/lib/lead-source';
 
 export type CarrierStat = { value: string; label: string };
 
+/** A published headline figure with its first-party source (src/data/*-stats.ts). */
+export type Stat = { value: string; label: string; sourceUrl: string };
+
 export type CarrierAiFeature = { name: string; addOn?: boolean };
 
 export type CarrierPlanTier = {
@@ -44,6 +47,10 @@ export type PlansTab = {
   glossary?: string;
   /** Card-weight notice under the cards (e.g. the published seat cap). */
   notice?: { title: string; body: string; link: string };
+  /** Prefix every rate with "from" (the carrier publishes floors, not fixed prices). */
+  startingAt?: boolean;
+  /** Something the carrier bundles into every plan, shown as a banner under the cards. */
+  included?: { eyebrow: string; title: string; value: string; note: string };
 };
 
 export type UsageTab = {
@@ -81,6 +88,16 @@ export type TierMath = {
   close: string;
 };
 
+/** Packaging callout, used in place of tier math (e.g. Zoom's included AI). */
+export type PricingCallout = {
+  title: string;
+  intro: string;
+  cards: { eyebrow: string; value: string; desc: string }[];
+  caveat?: string;
+  sub?: { title: string; intro: string; rows: { label: string; value: string; tag?: string }[] };
+  close?: string;
+};
+
 export type CarrierEstimator = {
   /** Plans the visitor can pick, with their published annual per-user rate. */
   plans: { name: string; annual: number }[];
@@ -99,6 +116,7 @@ export type CarrierPricing = {
   ariaLabel: string;
   tabs: PricingTab[];
   tierMath?: TierMath;
+  callout?: PricingCallout;
   estimator: CarrierEstimator;
   /** "How Insero prices this": short paragraphs under the cards. */
   howWePrice: string[];
