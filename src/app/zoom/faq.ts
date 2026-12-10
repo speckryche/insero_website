@@ -32,10 +32,10 @@ export const zoomFaq: ZoomFAQ[] = [
       `${phone('Pro Plus')} for Pro Plus and ${phone('Business Plus')} for Business Plus; a metered option is ` +
       `${formatUsd(zoomPhone.metered.annual)}, selected at checkout rather than sold as a separate tier. ` +
       `Zoom Contact Center is licensed separately, starting at ${ccRates.slice(0, -1).join(', ')}, or ${ccRates[ccRates.length - 1]} per user, per month. ` +
-      `The full published rate card (every tier, the add-on groups, and the ${zoomPhone.includedFeature.name} that comes with the seat) ` +
+      `The full published rate card (every tier and the add-on groups) ` +
       'is laid out in the pricing cards on this page, under the Business Voice, Contact Center and Add-ons tabs, so you can add up ' +
-      `your own configuration. The headline is that the ${zoomPhone.includedFeature.name} is included with Zoom Phone plans rather ` +
-      "than billed separately. Where the number moves is the advanced add-ons. Those are list prices; ask us for a quote and we'll price your real configuration.",
+      `your own configuration. Zoom Phone plans also come with a free trial of the ${zoomPhone.receptionistTrial.name} ` +
+      `(${zoomPhone.receptionistTrial.allowance}). Where the number moves is the advanced add-ons. Those are list prices; ask us for a quote and we'll price your real configuration.`,
   },
   {
     q: 'Is the AI in Zoom Workplace really included?',

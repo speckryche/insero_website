@@ -295,6 +295,10 @@
     grid-template-columns: 1fr 1fr;
     row-gap: 24px;
   }
+  /* Odd count (e.g. 3 stats): the last one spans the row, so no empty slot. */
+  .cp-facts-row > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ───────────── Pricing ───────────── */

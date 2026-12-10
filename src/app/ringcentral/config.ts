@@ -70,7 +70,7 @@ const ringExDescriptions: Record<string, string> = {
   Core: 'Cloud Voice, video and messaging for teams coming off legacy lines.',
   Advanced: 'More depth for teams that spend the day on calls.',
   Ultra: 'The top of the platform, for the most demanding setups.',
-  'Customer Engagement Bundle': 'Packaged pricing RingCentral quotes case by case.',
+  'AI Customer Engagement Bundle': 'Packaged pricing RingCentral quotes case by case.',
 };
 
 const ringCxDescriptions: Record<string, string> = {
@@ -96,30 +96,27 @@ const ringCxFeatures = (tier: string) => [
   ...(tierComparisons.find((c) => c.targetTier === tier)?.addOns.map((a) => `${a.name} included`) ?? []),
 ];
 
-const popular = (i: number, n: number) => i === Math.floor((n - 1) / 2);
-
-const ringExTiers: CarrierPlanTier[] = ringEx.tiers.map((t, i) => {
+const ringExTiers: CarrierPlanTier[] = ringEx.tiers.map((t) => {
   const f = ringExTierFeatures[t.name];
   return {
     name: t.name,
     annual: t.annual,
     monthly: t.monthly,
     description: ringExDescriptions[t.name],
-    popular: popular(i, ringEx.tiers.length),
+    // No "Most popular" badge: RingCentral's pricing page doesn't flag one.
     features: f && { inherits: f.inheritsFrom, items: f.base, ai: f.ai },
   };
 });
 
-const ringCxTiers: CarrierPlanTier[] = ringCx.tiers.map((t, i) => ({
+const ringCxTiers: CarrierPlanTier[] = ringCx.tiers.map((t) => ({
   name: t.name,
   annual: t.annual,
   monthly: t.monthly,
   description: ringCxDescriptions[t.name],
-  popular: popular(i, ringCx.tiers.length),
   features: { items: ringCxFeatures(t.name) },
 }));
 
-const ceb = ringExTierFeatures['Customer Engagement Bundle'];
+const ceb = ringExTierFeatures['AI Customer Engagement Bundle'];
 const ACE = 'AI Conversation Expert (ACE)';
 const ringCxAi = addOnGroups.find((g) => g.group === 'RingCX AI add-ons')!.items;
 const ringCxAiRange = range(ringCxAi.map((a) => ({ annual: a.price })));
@@ -340,7 +337,7 @@ export const ringCentralConfig: CarrierPageConfig = {
             Icon: Sparkle,
             tag: 'Partly early access',
             tone: 'early',
-            desc: `Everyday help is included on ${ringEx.name} plans: captions, transcripts, notes and summaries, plus AI Writer from Advanced. The real-time guidance during calls is the early-access part.`,
+            desc: `Everyday help is included on every ${ringEx.name} plan: call and meeting notes, summaries, transcription, message translation and help writing texts. The real-time guidance during calls is the early-access part.`,
             note: air.aiVirtualAssistant.note,
           },
           {
@@ -433,11 +430,11 @@ export const ringCentralConfig: CarrierPageConfig = {
       {
         label: 'AI receptionist',
         a: `${aiReceptionist.name}: ${formatUsd(aiReceptionist.withRingEx)} ${aiReceptionist.billingUnit} with ${ringEx.name}, ${aiReceptionist.includedMinutes} minutes included`,
-        b: `${zoomPhone.includedFeature.name}: ${zoomPhone.includedFeature.allowance} included with ${zoomPhone.name} plans`,
+        b: `${zoomPhone.receptionistTrial.name}: free trial with ${zoomPhone.receptionistTrial.allowance} on ${zoomPhone.name} plans`,
       },
       {
         label: 'Everyday AI',
-        a: `Captions, transcripts, notes and summaries on every ${ringEx.name} plan; deeper AI tools are add-ons`,
+        a: `AI notes, summaries and transcription on every ${ringEx.name} plan; deeper AI tools are add-ons`,
         b: 'Included at no extra cost on eligible paid Workplace plans',
       },
       {

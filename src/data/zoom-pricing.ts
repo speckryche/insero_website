@@ -83,18 +83,20 @@ export interface AddOnGroup {
 }
 
 /**
- * A capability bundled into the seat rather than licensed separately.
+ * A capability Zoom Phone plans come with as a free trial.
  *
- * Modelled as its own type rather than an AddOn with price 0: the fact that it
- * is included is the point of the page, and an entry in the add-on table would
- * bury exactly the thing that distinguishes Zoom Phone plans.
+ * Until 2026-12-10 this was modelled as permanently included. Zoom's plan
+ * cards now read "Free trial with 100 minutes - included with Phone plans",
+ * and the pricing page shows no rate after the trial, so the page treats it
+ * as a trial only. Do not describe it as included at no charge.
  */
-export interface IncludedFeature {
+export interface TrialFeature {
   name: string;
-  /** What comes with the seat at no additional charge. */
+  /** The trial allowance. */
   allowance: string;
+  /** Zoom's own wording, verbatim from the plan cards. */
+  publishedWording: string;
   note: string;
-  trialNote: string;
 }
 
 // --- Zoom Phone -----------------------------------------------------------
@@ -134,13 +136,13 @@ export const zoomPhone = {
     sourceUrl: 'https://zoom.us/pricing/zoom-phone',
     ratesSourceUrl: 'https://zoom.us/billing/pbx/rates',
   },
-  /** The reason this page exists. See IncludedFeature. */
-  includedFeature: {
+  /** See TrialFeature. */
+  receptionistTrial: {
     name: 'Virtual Agent Receptionist',
     allowance: '100 minutes',
-    note: 'Included with Zoom Phone plans at no additional charge.',
-    trialNote: 'A free trial is available.',
-  } satisfies IncludedFeature,
+    publishedWording: 'Free trial with 100 minutes - included with Phone plans.',
+    note: "Zoom's pricing page shows no rate after the trial.",
+  } satisfies TrialFeature,
 } as const;
 
 // --- Zoom Contact Center --------------------------------------------------
@@ -235,39 +237,29 @@ export function addOnPrice(name: string): number {
 //
 // This is a packaging difference, not a verdict on either platform.
 
-/** How each vendor bills its always-on receptionist capability. */
+/** How each vendor packages its AI receptionist. */
 export interface ReceptionistPackaging {
   zoomFeature: string;
-  zoomAllowance: string;
-  /** Zoom bundles it, so there is no separate line to price. */
-  zoomIncluded: true;
+  /** Zoom's free-trial allowance, not an ongoing inclusion. */
+  zoomTrialAllowance: string;
   rcFeature: string;
   /** RingCentral's published rate when attached to its own phone service. */
   rcMonthly: number;
   rcAllowance: string;
   /** RingCentral's billing unit, which is NOT per user — see the caveat. */
   rcBillingUnit: string;
-  /** Twelve months of the RingCentral line item. */
-  rcAnnualized: number;
-  /**
-   * The allowances match, the billing units do not. Zoom bundles the
-   * capability into the plan; RingCentral licenses a receptionist instance.
-   * Stating the gap without this caveat would overstate how like-for-like it is.
-   */
   caveat: string;
 }
 
 export const receptionistPackaging: ReceptionistPackaging = {
-  zoomFeature: zoomPhone.includedFeature.name,
-  zoomAllowance: zoomPhone.includedFeature.allowance,
-  zoomIncluded: true,
+  zoomFeature: zoomPhone.receptionistTrial.name,
+  zoomTrialAllowance: zoomPhone.receptionistTrial.allowance,
   rcFeature: rcAiReceptionist.name,
   rcMonthly: rcAiReceptionist.withRingEx,
   rcAllowance: `${rcAiReceptionist.includedMinutes} minutes`,
   rcBillingUnit: rcAiReceptionist.billingUnit,
-  rcAnnualized: rcAiReceptionist.withRingEx * 12,
   caveat:
-    'The included allowances match, but the billing units differ: a Zoom Phone plan bundles the capability, while RingCentral licenses a receptionist instance separately.',
+    "Both list 100 minutes, but they aren't the same thing: Zoom's are a free trial with no published rate after it, while RingCentral's come with each paid receptionist license, every month.",
 };
 
 /** One comparable contact center AI capability, priced by both vendors. */

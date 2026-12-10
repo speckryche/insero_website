@@ -11,9 +11,11 @@
 //  - All USD, paid annually unless the field says otherwise.
 //  - When you re-check the source pages, update `lastVerified` in the same edit.
 
-export const lastVerified = '2026-08-05';
+export const lastVerified = '2026-12-10';
 
-export const pricingSourceUrl = 'https://www.ringcentral.com/office/plansandpricing.html';
+// Moved by 2026-12-10: the old /office/plansandpricing.html and /pricing/*.html
+// URLs redirect to these extensionless paths.
+export const pricingSourceUrl = 'https://www.ringcentral.com/pricing/business-phone';
 
 /**
  * The separate pricing pages this file consolidates.
@@ -37,10 +39,10 @@ export interface PricingPage {
 
 export const pricingPages: PricingPage[] = [
   { product: 'RingEX', url: pricingSourceUrl },
-  { product: 'RingCX', url: 'https://www.ringcentral.com/pricing/contact-center.html' },
-  { product: 'AI Receptionist', url: 'https://www.ringcentral.com/pricing/ai-receptionist.html' },
-  { product: 'Events', url: 'https://www.ringcentral.com/pricing/events.html' },
-  { product: 'AI Meetings', url: 'https://www.ringcentral.com/pricing/video.html' },
+  { product: 'RingCX', url: 'https://www.ringcentral.com/pricing/contact-center' },
+  { product: 'AI Receptionist', url: 'https://www.ringcentral.com/pricing/ai-receptionist' },
+  { product: 'Events', url: 'https://www.ringcentral.com/pricing/events' },
+  { product: 'AI Meetings', url: 'https://www.ringcentral.com/pricing/video' },
   { product: 'SMS rates', url: 'https://www.ringcentral.com/support/new-sms-rates.html' },
 ];
 
@@ -120,7 +122,7 @@ export const ringEx = {
   ] satisfies PlanTier[],
   quoted: [
     {
-      name: 'Customer Engagement Bundle',
+      name: 'AI Customer Engagement Bundle',
       note: 'Quote-based pricing.',
     },
   ] satisfies QuotedPlan[],
@@ -146,11 +148,12 @@ export const ringExTierFeatures: Record<string, TierFeatures> = {
       'On-demand call recording',
       '100 toll-free minutes',
       '25 SMS user/month',
-      'HD meetings (200 participants)',
+      'HD meetings (300 participants)',
+      'LLM plugins & MCP connectors',
     ],
     ai: [
       { name: 'AI Receptionist (AIR)', addOn: true },
-      { name: 'AI Virtual Assistant — captions & transcriptions, notes & summaries' },
+      { name: 'AI Virtual Assistant (AVA)' },
     ],
     sourceNote: publishedTierNote,
   },
@@ -170,7 +173,7 @@ export const ringExTierFeatures: Record<string, TierFeatures> = {
     // the tiers look cumulative; this add-on genuinely spans all of them.
     ai: [
       { name: 'AI Receptionist (AIR)', addOn: true },
-      { name: 'AI Virtual Assistant — adds AI Writer' },
+      { name: 'AI Virtual Assistant (AVA)' },
     ],
     sourceNote: publishedTierNote,
   },
@@ -186,17 +189,28 @@ export const ringExTierFeatures: Record<string, TierFeatures> = {
     ],
     ai: [
       { name: 'AI Receptionist (AIR)', addOn: true },
-      { name: 'All AI Virtual Assistant features' },
+      { name: 'AI Virtual Assistant (AVA)' },
     ],
     sourceNote: publishedTierNote,
   },
-  'Customer Engagement Bundle': {
+  // Renamed from "Customer Engagement Bundle" by 2026-12-10, when RingCentral
+  // also moved AIR and ACE into it as included.
+  'AI Customer Engagement Bundle': {
     inheritsFrom: 'Ultra',
     base: [
-      'Business SMS Booster — shared SMS inbox, company reply templates, SMS compliance management',
-      'Call Queues Booster — call back from queue, wait time and place alerts, live reports',
+      'Multi-level insights and reporting',
+      'Coaching and performance analysis',
+      'Explainable deal and call scoring',
+      'Automated summary and highlights',
+      'CRM and productivity integrations',
+      'Call Queues Booster',
+      'Business SMS Booster',
     ],
-    ai: [],
+    ai: [
+      { name: 'AI Receptionist (AIR)' },
+      { name: 'AI Virtual Assistant (AVA)' },
+      { name: 'AI Conversation Expert (ACE)' },
+    ],
     sourceNote: publishedTierNote,
   },
 };
@@ -205,9 +219,10 @@ export const ringExTierFeatures: Record<string, TierFeatures> = {
 
 export const ringCx = {
   name: 'RingCX',
-  /** RingCentral's own wording, verified on their RingCX pricing page. It does
-   *  NOT follow from the rates below — see maxAnnualSavingPercent. */
-  publishedAnnualSavingsClaim: 'Save up to 15% by paying annually',
+  /** RingCentral's own wording, verified on their RingCX pricing page. Until
+   *  2026 it read "up to 15%", which did not follow from the rates; it now
+   *  matches the computed figure — see maxAnnualSavingPercent. */
+  publishedAnnualSavingsClaim: 'Save up to 13% by paying annually',
   tiers: [
     { name: 'Standard', annual: 65, monthly: 75 },
     {

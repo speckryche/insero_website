@@ -323,8 +323,8 @@ export const nextivaConfig: CarrierPageConfig = {
       {
         label: 'Included AI',
         a: `XBert AI receptionist with ${xbert.includedConversations} conversations, plus AI transcription and summaries (${planMatrix.aiTranscriptionPerUserPerMonth.join(' / ')} per user each month by plan)`,
-        b: `Captions, transcripts, notes and summaries on every ${ringEx.name} plan; ${rcAiReceptionist.name} is ${rcUsd(rcAiReceptionist.withRingEx)} ${rcAiReceptionist.billingUnit}`,
-        c: `AI features on eligible paid Workplace plans; ${zoomPhone.includedFeature.name} with ${zoomPhone.includedFeature.allowance} included`,
+        b: `AI notes, summaries and transcription on every ${ringEx.name} plan; ${rcAiReceptionist.name} is ${rcUsd(rcAiReceptionist.withRingEx)} ${rcAiReceptionist.billingUnit}`,
+        c: `AI features on eligible paid Workplace plans; ${zoomPhone.receptionistTrial.name} free trial with ${zoomPhone.receptionistTrial.allowance}`,
       },
       {
         label: 'Texting',

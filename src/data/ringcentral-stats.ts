@@ -20,20 +20,23 @@
 import type { Stat } from '@/components/carrier/types';
 
 /** The source below was fetched and read on this date. */
-export const lastVerified = '2026-08-15';
+export const lastVerified = '2026-12-10';
 
 /**
- * RingCentral publishes all four figures as a single stats block here.
+ * Re-checked 2026-12-10. The RingEX product page no longer carries the stats
+ * block; RingCentral's homepage now does: "600k+ Customers worldwide",
+ * "100+ Countries supported", "99.999% Availability". The fourth figure,
+ * "Billions of AI-enabled minutes processed per month", is no longer published
+ * on ringcentral.com (homepage, RingEX, company and trust pages checked), so
+ * it was removed.
  *
- * Worth knowing before editing: the company page at ringcentral.com/company.html
- * carries a DIFFERENT country figure — "46" available countries — against this
- * page's "100+ countries supported". They measure different things (where the
- * platform can replace a PBX outright, versus where service reaches at all),
- * and RingCentral publishes both. Do not merge, average, or "correct" one
- * against the other; this band cites the RingEX page, so it uses the RingEX
- * page's figure.
+ * Worth knowing before editing: the company page at ringcentral.com/company
+ * carries a DIFFERENT country figure — "46" available countries — against the
+ * homepage's "100+ countries supported". They measure different things, and
+ * RingCentral publishes both. Do not merge, average, or "correct" one against
+ * the other; this band cites the homepage, so it uses the homepage's figure.
  */
-const RINGEX_PAGE = 'https://www.ringcentral.com/ringex.html';
+const HOME_PAGE = 'https://www.ringcentral.com/';
 
 export const ringCentralStats: Stat[] = [
   {
@@ -42,7 +45,7 @@ export const ringCentralStats: Stat[] = [
     // around the world"), but there is no reason to paraphrase.
     value: '600K+',
     label: 'Customers worldwide',
-    sourceUrl: RINGEX_PAGE,
+    sourceUrl: HOME_PAGE,
   },
   {
     // The one that was overstated. RingCentral publishes "99.999% Availability"
@@ -57,20 +60,14 @@ export const ringCentralStats: Stat[] = [
     // here with its own source — but it has to come from them, not from us.
     value: '99.999%',
     label: 'Platform availability',
-    sourceUrl: RINGEX_PAGE,
-  },
-  {
-    // "Billions of AI-enabled minutes processed per month" on the source.
-    value: 'Billions',
-    label: 'AI-enabled minutes processed per month',
-    sourceUrl: RINGEX_PAGE,
+    sourceUrl: HOME_PAGE,
   },
   {
     // "100+ countries supported" on the source, verbatim. See the note on
-    // RINGEX_PAGE about the company page's conflicting "46".
+    // HOME_PAGE about the company page's conflicting "46".
     value: '100+',
     label: 'Countries supported',
-    sourceUrl: RINGEX_PAGE,
+    sourceUrl: HOME_PAGE,
   },
 ];
 

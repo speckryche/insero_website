@@ -73,7 +73,7 @@ const toTiers = (tiers: readonly { name: string; annual: number; monthly: number
     description: desc?.[t.name],
   }));
 
-const incl = zoomPhone.includedFeature;
+const trial = zoomPhone.receptionistTrial;
 const zoomMate = addOnGroups.flatMap((g) => g.items).find((i) => i.name.startsWith('ZoomMate'));
 const claims = zoomPlatformClaims;
 
@@ -120,10 +120,10 @@ export const zoomConfig: CarrierPageConfig = {
         footnote: `${zoomPhone.metered.name}: ${formatUsd(zoomPhone.metered.annual)} per user, per month billed annually, ${formatUsd(zoomPhone.metered.monthly)} month to month. ${zoomPhone.metered.note}`,
         glossary: 'US & CA means the United States and Canada.',
         included: {
-          eyebrow: 'Included with the seat',
-          title: incl.name,
-          value: `${incl.allowance} at no additional charge`,
-          note: incl.note,
+          eyebrow: `Free trial with ${zoomPhone.name} plans`,
+          title: trial.name,
+          value: `${trial.allowance} free trial`,
+          note: trial.note,
         },
       },
       {
@@ -152,13 +152,13 @@ export const zoomConfig: CarrierPageConfig = {
       },
     ],
     callout: {
-      title: 'The AI is already in the price',
-      intro: `The two platforms package voice AI differently. ${zoomPhone.name} plans bundle the ${receptionistPackaging.zoomFeature} into the seat; RingCentral licenses its equivalent separately. That's a difference in packaging, not a verdict on either platform, and it favors buyers who want capable AI without assembling add-ons.`,
+      title: 'How each prices an AI receptionist',
+      intro: `${zoomPhone.name} plans come with a free trial of the ${receptionistPackaging.zoomFeature}, and Zoom's pricing page shows no rate after it. RingCentral sells its equivalent as a separate license. That's a difference in packaging, not a verdict on either platform. The everyday Zoom AI features are still included on eligible paid Workplace plans.`,
       cards: [
         {
           eyebrow: zoomPhone.name,
-          value: 'Included',
-          desc: `${receptionistPackaging.zoomFeature}, ${receptionistPackaging.zoomAllowance}, at no additional charge with a ${zoomPhone.name} plan.`,
+          value: 'Free trial',
+          desc: `${receptionistPackaging.zoomFeature}, ${receptionistPackaging.zoomTrialAllowance}, as a free trial with a ${zoomPhone.name} plan. No published rate after that.`,
         },
         {
           eyebrow: 'RingCentral',
@@ -168,8 +168,8 @@ export const zoomConfig: CarrierPageConfig = {
       ],
       caveat: receptionistPackaging.caveat,
       sub: {
-        title: 'On the contact center side, the comparison narrows',
-        intro: `The included-AI advantage is a ${zoomPhone.name} story. Among the contact center AI capabilities both providers publish a rate for, ${word(contactCenterAiDeltasFavouringRc.length)} of ${word(contactCenterAiDeltas.length)} cost more on the ${zoomContactCenter.name} side.`,
+        title: 'On the contact center side',
+        intro: `Among the contact center AI capabilities both providers publish a rate for, ${word(contactCenterAiDeltasFavouringRc.length)} of ${word(contactCenterAiDeltas.length)} cost more on the ${zoomContactCenter.name} side.`,
         rows: contactCenterAiDeltas.map((d) => ({
           label: d.capability,
           value: `Zoom ${formatUsd(d.zoomMonthly)} · RingCentral ${formatUsd(d.rcMonthly)}`,
@@ -261,10 +261,10 @@ export const zoomConfig: CarrierPageConfig = {
             desc: 'On eligible paid Workplace plans at no extra cost: call and meeting summaries, voicemail prioritization, task extraction that creates Zoom Tasks with owners and deadlines, and on-demand answers during and after calls.',
           },
           {
-            name: incl.name,
+            name: trial.name,
             Icon: Robot,
-            tag: `Included, ${incl.allowance}`,
-            desc: `Answers, routes and covers after-hours calls. ${incl.allowance} come with ${zoomPhone.name} plans at no additional charge.`,
+            tag: `Free trial, ${trial.allowance}`,
+            desc: `Answers, routes and covers after-hours calls. ${zoomPhone.name} plans come with a free trial of ${trial.allowance}; Zoom's pricing page shows no rate after that.`,
           },
           {
             name: 'AI Concierge',
@@ -348,13 +348,13 @@ export const zoomConfig: CarrierPageConfig = {
       },
       {
         label: 'AI receptionist',
-        a: `${incl.name}: ${incl.allowance} included with ${zoomPhone.name} plans`,
+        a: `${trial.name}: free trial with ${trial.allowance} on ${zoomPhone.name} plans`,
         b: `${rcAiReceptionist.name}: ${formatUsd(rcAiReceptionist.withRingEx)} ${rcAiReceptionist.billingUnit} with ${ringEx.name}, ${rcAiReceptionist.includedMinutes} minutes included`,
       },
       {
         label: 'Everyday AI',
         a: 'Included at no extra cost on eligible paid Workplace plans',
-        b: `Captions, transcripts, notes and summaries on every ${ringEx.name} plan; deeper AI tools are add-ons`,
+        b: `AI notes, summaries and transcription on every ${ringEx.name} plan; deeper AI tools are add-ons`,
       },
       {
         label: 'Contact center AI add-ons',

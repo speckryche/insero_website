@@ -45,7 +45,7 @@ export interface ProductAvailability {
 }
 
 /** Each source below was fetched and read on this date. */
-export const lastVerified = '2026-08-07';
+export const lastVerified = '2026-12-10';
 
 /**
  * Dated first-party post covering all four products in one place, used to
@@ -60,7 +60,7 @@ export const ringCentralAiAvailability = {
     product: 'AI Receptionist (AIR)',
     status: 'ga',
     note: '',
-    sourceUrl: 'https://www.ringcentral.com/ai-receptionist.html',
+    sourceUrl: 'https://www.ringcentral.com/products/ai-receptionist',
     caveat:
       'Generally available, and the footprint has grown since the November 2025 launch — that shipped US/UK/Canada, the product page now reads "available as a standalone or add-on license for both new and existing RingCentral customers in the U.S. and Canada" and "as an add-on in the U.K., Australia, and EU". No waitlist. One sub-feature, answering text messages, is still marked "Coming soon" — the page does not claim it, and should not start. Note also that AIR Pro, a separate and newer product, IS in early access; do not conflate the two.',
   },
@@ -68,7 +68,7 @@ export const ringCentralAiAvailability = {
     product: 'AI Virtual Assistant (AVA)',
     status: 'partial',
     note: 'The everyday assistance is live on RingEX plans. The real-time agentic guidance is still early access — US and Canada, by waitlist — so treat it as something to plan for rather than switch on.',
-    sourceUrl: 'https://www.ringcentral.com/products/ai-virtual-assistant.html',
+    sourceUrl: 'https://www.ringcentral.com/products/ai-virtual-assistant',
     caveat:
       'The one product on this page whose copy outran what shipped. RingCentral splits AVA in two: "AI help for everyday work" — call and meeting notes, message translation, text composition — is available now on RingEX plans, while "Agentic AI for complex workflows" is marked "Coming soon" with "Join early access" and "Join the waitlist". The page\'s AVA card describes only the second half. The product page states no geography; the 2026-06-29 flywheel post does, and is strict about it: "Advanced AVA capabilities are currently in Early Access" and are "strictly available for current RingEX customers (across any plan) based in the US and Canada". That is wider than the US-only launch but is still not GA. Do not drop the early-access qualifier until the product page stops saying "Coming soon".',
   },
@@ -76,7 +76,7 @@ export const ringCentralAiAvailability = {
     product: 'AI Conversation Expert (ACE)',
     status: 'ga',
     note: '',
-    sourceUrl: 'https://www.ringcentral.com/products/ai-conversation-expert.html',
+    sourceUrl: 'https://www.ringcentral.com/products/ai-conversation-expert',
     caveat:
       'Generally available as an add-on for RingEX Advanced/Ultra or RingCX. The Insights module, which was select-customers-only at launch with GA expected early 2026, now appears on the product page badged "NEW" rather than "Coming soon" — that gate has cleared. No waitlist or early-access language anywhere on the page.',
   },
