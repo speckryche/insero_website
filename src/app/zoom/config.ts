@@ -83,8 +83,10 @@ export const zoomConfig: CarrierPageConfig = {
   service: { name: 'Voice', href: '/services/voice' },
   logo: { src: '/home/carriers/zoom.png', w: 384, h: 87, alt: 'Zoom' },
   chip: 'Cloud business Voice + video',
-  // TEMPORARY: shared Voice scene until the dedicated Zoom image lands (WEB 19b).
-  scene: { src: '/services/voice.webp', alt: 'Animated small-town office with a team on a video meeting' },
+  scene: {
+    src: '/carriers/zoom-hero.webp',
+    alt: 'Animated coworking space where a team joins a video meeting on a wall screen',
+  },
   hero: {
     line1: 'Zoom Phone pricing,',
     line2: 'in plain English.',
