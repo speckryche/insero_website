@@ -1,11 +1,13 @@
 import {
   ArrowsClockwise,
   Brain,
+  Globe,
   ChatsCircle,
   CheckCircle,
   ChatCircleText,
   Headset,
   Lightning,
+  LockKey,
   PhoneCall,
   PuzzlePiece,
   Robot,
@@ -34,6 +36,7 @@ import {
 } from '@/data/ringcentral-pricing';
 import { ringCentralStats, ringCentralStatsAttribution } from '@/data/ringcentral-stats';
 import { ringCentralAiAvailability } from '@/data/ringcentral-ai-availability';
+import { ringCentralPlatformClaims as rcClaims } from '@/data/ringcentral-platform-claims';
 import { zoomContactCenter, zoomPhone, lastVerified as zoomLastVerified } from '@/data/zoom-pricing';
 import { ringCentralFaq } from './faq';
 
@@ -355,6 +358,23 @@ export const ringCentralConfig: CarrierPageConfig = {
           unit: 'per organizer / month',
         },
       ],
+    },
+    // Short forms of ringcentral-platform-claims.ts, qualifiers kept: the SLA
+    // as RingCentral words it, PCI for RingCX only. No HIPAA BAA item: no
+    // ringcentral.com page says one is signed.
+    trust: {
+      items: [
+        { Icon: Globe, text: '99.999% SLA uptime for Phone', abbr: { SLA: 'service level agreement' } },
+        {
+          Icon: ShieldCheck,
+          text: 'SOC 2+ (with HIPAA) and SOC 3 reports',
+          abbr: { 'SOC 2+': 'Service Organization Control 2, extended', 'SOC 3': 'Service Organization Control 3', HIPAA: 'US health privacy law' },
+        },
+        { Icon: ShieldCheck, text: 'ISO/IEC 27001, 27017 and 27018' },
+        { Icon: LockKey, text: 'PCI DSS for RingCX', abbr: { 'PCI DSS': 'Payment Card Industry Data Security Standard' } },
+      ],
+      sourceUrl: rcClaims.iso.sourceUrl,
+      sourceLabel: "RingCentral's Trust Center compliance page",
     },
   },
   fit: {

@@ -14,6 +14,7 @@ import {
   Sparkle,
   VideoCamera,
   LockKey,
+  MapPin,
 } from '@phosphor-icons/react/dist/ssr';
 import type { CarrierPageConfig, CarrierPlanTier } from '@/components/carrier/types';
 import { formatVerifiedDate } from '@/lib/dates';
@@ -273,11 +274,11 @@ export const zoomConfig: CarrierPageConfig = {
       },
     },
     // Short forms of zoom-platform-claims.ts, qualifiers kept ("available",
-    // "up to"; FedRAMP only on the government platform). Country coverage is
-    // left out: its text and caveat disagree (50+ vs exactly 49).
+    // "up to"; FedRAMP only on the government platform; "50+" as Zoom words it).
     trust: {
       items: [
         { Icon: Globe, text: 'Up to 99.999% SLA available', abbr: { SLA: 'service level agreement' } },
+        { Icon: MapPin, text: 'Local telephony in 50+ countries' },
         { Icon: ArrowsClockwise, text: 'Bring-your-own-carrier option' },
         { Icon: ShieldCheck, text: 'GDPR support', abbr: { GDPR: 'EU General Data Protection Regulation' } },
         {

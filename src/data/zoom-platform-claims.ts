@@ -34,7 +34,7 @@ export const zoomPlatformClaims = {
     text: 'local telephony service across 50+ countries',
     sourceUrl: 'https://www.zoom.com/en/products/voip-phone/features/global-coverage/',
     caveat:
-      'Exactly 49, not "49+" as the page previously had it. The same page also lists 56 countries for toll-free/ITFS, 45+ via Provider Exchange partners, and 40+ under Unlimited Domestic Select. Those measure different things — do not merge or round them together.',
+      'Re-checked 2026-12-10: the intro reads "Zoom Phone provides local telephony service across 50+ countries" and the hero "Domestic calling available in 50+ countries and territories". The Local PSTN table on the same page lists 49 entries (US and Puerto Rico as one), so the published figure is "50+" and the itemized list is 49; Zoom does not reconcile them. Use Zoom\'s "50+" wording, not a count of the list. The page also gives "up to 56 countries" for toll-free, ITFS (international toll-free service), virtual, national and shared-cost numbers, and "40+" countries under Unlimited Domestic Select. Those measure different things; do not merge them.',
   },
   byoc: {
     text: 'a bring-your-own-carrier option if you want to keep existing carrier relationships',
