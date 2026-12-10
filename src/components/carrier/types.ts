@@ -148,6 +148,9 @@ export type CarrierPageConfig = {
     wash?: 'short';
     /** Phones only: CSS object-position for the 4:3 crop under the copy, e.g. "90% 50%". */
     mobileFocus?: string;
+    /** Optional crop of the hero scene for the "How we price it" band, e.g.
+     *  /carriers/<slug>-vignette.webp (1200x900). */
+    vignette?: string;
   };
   hero: { line1: string; line2: string; sub: string; note: string };
   stats: { items: CarrierStat[]; note: string; sourceUrl?: string };

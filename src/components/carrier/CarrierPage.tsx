@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Check, Clock, X } from '@phosphor-icons/react/dist/ssr';
-import { FaqGrid } from '@/components/service-page/FaqGrid';
+import { CarrierFaq } from './CarrierFaq';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
 import { GUIDES } from '@/components/home/LearnBooklets';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
@@ -131,9 +131,9 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
         </div>
       </section>
 
-      <CarrierSubnav items={menu} />
-
-      {/* ───── Facts ───── */}
+      {/* ───── Facts: one card that overlaps the bottom of the hero on desktop.
+           Rendered before the in-page menu so the menu doesn't sit between
+           the hero and the card. ───── */}
       <section className="cp-facts" aria-label={`${c.name} at a glance`}>
         <div className="sp-w">
           <dl className="cp-facts-row" style={{ '--n': c.stats.items.length } as CSSProperties}>
@@ -158,6 +158,8 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
         </div>
       </section>
 
+      <CarrierSubnav items={menu} />
+
       {/* ───── Pricing ───── */}
       <section id="pricing" className="cp-sec cp-pricing" aria-labelledby="cp-pricing-h">
         <div className="sp-w">
@@ -174,6 +176,39 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
         </div>
       </section>
 
+      {/* ───── How we price it (navy band, wave edges) ───── */}
+      {c.pricing.howWePrice.length > 0 && (
+        <section className={`cp-band${c.scene.vignette ? '' : ' no-vignette'}`} aria-labelledby="cp-band-h">
+          <svg className="cp-wave cp-wave-top" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 64V30C240 2 480 2 720 22s480 42 720 8V64Z" />
+          </svg>
+          <div className="sp-w cp-band-in">
+            <div className="cp-band-tx">
+              <span className="sp-eb">HOW WE PRICE IT</span>
+              <h2 id="cp-band-h" className="sp-h2 sp-mt">
+                You see the list price.
+                <br />
+                <em>We find the fit.</em>
+              </h2>
+              {c.pricing.howWePrice.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <a href="#get-started" className="cp-btn">
+                Let&apos;s Connect <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            {c.scene.vignette && (
+              <div className="cp-band-pic">
+                <Image src={c.scene.vignette} alt="" width={1200} height={900} sizes="(max-width: 900px) 90vw, 560px" />
+              </div>
+            )}
+          </div>
+          <svg className="cp-wave cp-wave-bot" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 0V34c240 28 480 28 720 8s480-42 720-8V0Z" />
+          </svg>
+        </section>
+      )}
+
       {/* ───── What's included ───── */}
       <section id="included" className="cp-sec cp-inc" aria-labelledby="cp-inc-h">
         <div className="sp-w">
@@ -188,7 +223,9 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           </div>
           {c.included.groups.map((g) => (
             <div key={g.title} className="cp-inc-group">
-              <h3 className="cp-h3">{g.title}</h3>
+              <h3 className="cp-divider">
+                <span>{g.title}</span>
+              </h3>
               <ul className="cp-inc-grid">
                 {g.items.map(({ Icon, ...it }) => (
                   <li key={it.name} className="cp-inc-card">
@@ -261,8 +298,11 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
             <p className="sp-sub">{c.why.sub}</p>
           </div>
           <ul className="cp-why-grid">
-            {c.why.cards.map(({ Icon, title, desc }) => (
+            {c.why.cards.map(({ Icon, title, desc }, i) => (
               <li key={title} className="cp-why-card">
+                <span className="cp-why-n" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
                 <span className="cp-ic" aria-hidden="true">
                   <Icon weight="duotone" />
                 </span>
@@ -271,24 +311,35 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
               </li>
             ))}
           </ul>
-          {c.testimonial && (
-            <figure className="cp-quote">
-              <blockquote>
-                <p>{c.testimonial.quote}</p>
-              </blockquote>
-              <figcaption>
-                {c.testimonial.headshot && (
-                  <Image src={c.testimonial.headshot} alt="" width={56} height={56} className="cp-quote-img" />
-                )}
-                <span>
-                  <b>{c.testimonial.name}</b>
-                  {c.testimonial.title}, {c.testimonial.company}
-                </span>
-              </figcaption>
-            </figure>
-          )}
         </div>
       </section>
+
+      {/* ───── Quote moment (only when the carrier has an approved testimonial) ───── */}
+      {c.testimonial && (
+        <section className="cp-sec cp-qm" aria-label="What a client says">
+          <div className="sp-w">
+            <figure className="cp-quote">
+              <span className="cp-quote-mark" aria-hidden="true">
+                &ldquo;
+              </span>
+              <div>
+                <blockquote>
+                  <p>{c.testimonial.quote}</p>
+                </blockquote>
+                <figcaption>
+                  {c.testimonial.headshot && (
+                    <Image src={c.testimonial.headshot} alt="" width={56} height={56} className="cp-quote-img" />
+                  )}
+                  <span>
+                    <b>{c.testimonial.name}</b>
+                    {c.testimonial.title}, {c.testimonial.company}
+                  </span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </section>
+      )}
 
       {/* ───── vs ───── */}
       <section id="vs" className="cp-sec cp-vs" aria-labelledby="cp-vs-h">
@@ -334,7 +385,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
 
       {/* ───── FAQ (emits FAQPage JSON-LD from the same data) ───── */}
       <div id="faq" className="cp-anchor">
-        <FaqGrid
+        <CarrierFaq
           title={
             <>
               {c.name} <em>questions.</em>

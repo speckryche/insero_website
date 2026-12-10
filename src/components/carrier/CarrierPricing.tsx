@@ -8,7 +8,8 @@ import type { CarrierPricing as Pricing, LinesTab, PlansTab, UsageTab } from './
 
 /*
  * Pricing block for a carrier page: tabbed plan cards, the "higher tier can
- * cost less" math, and a cost estimator. Every figure arrives from the
+ * cost less" math (or a packaging callout), and a cost estimator in a navy
+ * slab. The "How Insero prices this" text lives in CarrierPage's band. Every figure arrives from the
  * carrier's data file through its config; nothing is priced here.
  *
  * All tab panels stay mounted and are hidden with the `hidden` attribute, so
@@ -81,20 +82,10 @@ export function CarrierPricing({ pricing, carrier }: { pricing: Pricing; carrier
         </div>
       ))}
 
-      <div className={`cp-price-pair${pricing.tierMath || pricing.callout ? '' : ' is-single'}`}>
-        {pricing.tierMath && <TierMathCard math={pricing.tierMath} />}
-        {!pricing.tierMath && pricing.callout && <CalloutCard callout={pricing.callout} />}
-        <Estimator pricing={pricing} carrier={carrier} />
-      </div>
+      {pricing.tierMath && <TierMathCard math={pricing.tierMath} />}
+      {!pricing.tierMath && pricing.callout && <CalloutCard callout={pricing.callout} />}
 
-      {pricing.howWePrice.length > 0 && (
-        <div className="cp-how">
-          <p className="cp-how-h">How Insero prices this for you</p>
-          {pricing.howWePrice.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-        </div>
-      )}
+      <Estimator pricing={pricing} carrier={carrier} />
 
       <p className="cp-source">
         Prices from{' '}
@@ -182,8 +173,10 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
       </ul>
 
       {tab.included && (
-        <div className="cp-incl">
-          <Sparkle weight="fill" aria-hidden="true" />
+        <div className="cp-co cp-incl">
+          <span className="cp-ic" aria-hidden="true">
+            <Sparkle weight="duotone" />
+          </span>
           <div>
             <small>{tab.included.eyebrow}</small>
             <p>
@@ -198,8 +191,10 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
       {tab.glossary && <p className="cp-gloss">{tab.glossary}</p>}
 
       {tab.notice && (
-        <div className="cp-notice">
-          <WarningCircle weight="fill" aria-hidden="true" />
+        <div className="cp-co cp-notice">
+          <span className="cp-ic" aria-hidden="true">
+            <WarningCircle weight="duotone" />
+          </span>
           <p>
             <b>{tab.notice.title}</b> {tab.notice.body}{' '}
             <a href="#get-started">{tab.notice.link}</a>
@@ -273,79 +268,85 @@ function LinesPanel({ tab }: { tab: LinesTab }) {
 
 function TierMathCard({ math }: { math: NonNullable<Pricing['tierMath']> }) {
   return (
-    <div className="cp-card cp-math">
-      <p className="cp-card-h">
-        <Calculator weight="duotone" aria-hidden="true" /> {math.title}
-      </p>
-      <p className="cp-card-intro">{math.intro}</p>
-      <div className="cp-math-rows">
-        {math.rows.map((r) => (
-          <div key={`${r.from}-${r.to}`} className="cp-math-row">
-            <p className="cp-math-eb">
-              {r.from} → {r.to}
-            </p>
-            <ul>
-              {r.lines.map((l) => (
-                <li key={l.label}>
-                  <span>{l.label}</span>
-                  <span>{l.value}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="cp-math-total">
-              <span>Built à la carte</span>
-              <span>{r.total}</span>
-            </p>
-            <div className="cp-math-win">
-              <p>
-                <span>{r.target}</span>
-                <b>{r.targetPrice}</b>
+    <div className="cp-co cp-co-big cp-math">
+      <span className="cp-ic" aria-hidden="true">
+        <Calculator weight="duotone" />
+      </span>
+      <div className="cp-co-body">
+        <p className="cp-card-h">{math.title}</p>
+        <p className="cp-card-intro">{math.intro}</p>
+        <div className="cp-math-rows">
+          {math.rows.map((r) => (
+            <div key={`${r.from}-${r.to}`} className="cp-math-row">
+              <p className="cp-math-eb">
+                {r.from} → {r.to}
               </p>
-              <small>Saves {r.savings}</small>
+              <ul>
+                {r.lines.map((l) => (
+                  <li key={l.label}>
+                    <span>{l.label}</span>
+                    <span>{l.value}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="cp-math-total">
+                <span>Built à la carte</span>
+                <span>{r.total}</span>
+              </p>
+              <div className="cp-math-win">
+                <p>
+                  <span>{r.target}</span>
+                  <b>{r.targetPrice}</b>
+                </p>
+                <small>Saves {r.savings}</small>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+        <p className="cp-card-close">{math.close}</p>
       </div>
-      <p className="cp-card-close">{math.close}</p>
     </div>
   );
 }
 
 function CalloutCard({ callout }: { callout: NonNullable<Pricing['callout']> }) {
   return (
-    <div className="cp-card cp-callout">
-      <p className="cp-card-h">
-        <Sparkle weight="duotone" aria-hidden="true" /> {callout.title}
-      </p>
-      <p className="cp-card-intro">{callout.intro}</p>
-      <div className="cp-callout-cards">
-        {callout.cards.map((c) => (
-          <div key={c.eyebrow}>
-            <small>{c.eyebrow}</small>
-            <b>{c.value}</b>
-            <p>{c.desc}</p>
-          </div>
-        ))}
-      </div>
-      {callout.caveat && <p className="cp-callout-caveat">{callout.caveat}</p>}
-      {callout.sub && (
-        <div className="cp-callout-sub">
-          <p className="cp-callout-sub-h">{callout.sub.title}</p>
-          <p className="cp-card-intro">{callout.sub.intro}</p>
-          <ul>
-            {callout.sub.rows.map((r) => (
-              <li key={r.label}>
-                <span>{r.label}</span>
-                <span>
-                  {r.value}
-                  {r.tag && <em>{r.tag}</em>}
-                </span>
-              </li>
-            ))}
-          </ul>
+    <div className="cp-co cp-co-big cp-callout">
+      <span className="cp-ic" aria-hidden="true">
+        <Sparkle weight="duotone" />
+      </span>
+      <div className="cp-co-body">
+        <p className="cp-card-h">{callout.title}</p>
+        <p className="cp-card-intro">{callout.intro}</p>
+        <div className="cp-callout-cards">
+          {callout.cards.map((c) => (
+            <div key={c.eyebrow}>
+              <small>{c.eyebrow}</small>
+              <b>{c.value}</b>
+              <p>{c.desc}</p>
+            </div>
+          ))}
         </div>
-      )}
-      {callout.close && <p className="cp-card-close">{callout.close}</p>}
+        {callout.caveat && <p className="cp-callout-caveat">{callout.caveat}</p>}
+        {callout.sub && (
+          <div className="cp-callout-sub">
+            <p className="cp-callout-sub-h">{callout.sub.title}</p>
+            <p className="cp-card-intro">{callout.sub.intro}</p>
+            <ul>
+              {callout.sub.rows.map((r) => (
+                <li key={r.label}>
+                  <span>{r.label}</span>
+                  <span>
+                    {r.value}
+                    {r.tag && <em>{r.tag}</em>}
+                </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {callout.close && <p className="cp-card-close">{callout.close}</p>}
+      </div>
     </div>
   );
 }
@@ -357,7 +358,6 @@ function Estimator({ pricing, carrier }: { pricing: Pricing; carrier: string }) 
   const [users, setUsers] = useState(e.defaultUsers);
   const rate = e.plans.find((p) => p.name === plan)?.annual ?? e.plans[0].annual;
   const total = rate * users;
-  const overCap = e.capSeats !== undefined && users > e.capSeats;
 
   const ask = () =>
     goToForm(
@@ -368,49 +368,53 @@ function Estimator({ pricing, carrier }: { pricing: Pricing; carrier: string }) 
     );
 
   return (
-    <div className="cp-card cp-est">
-      <p className="cp-card-h">
-        <Calculator weight="duotone" aria-hidden="true" /> Estimate your monthly cost
-      </p>
+    <div className="cp-slab">
+      <div className="cp-slab-tx">
+        <span className="sp-eb">ESTIMATE</span>
+        <h3 id={`${uid}-est-h`} className="cp-slab-h">
+          What would your team pay?
+        </h3>
+        <p className="cp-est-label">List price before discounts, taxes and fees. We&apos;ll get your real quote.</p>
+        {e.capNote && <p className="cp-est-cap">{e.capNote}</p>}
+      </div>
+      <div className="cp-est" role="group" aria-labelledby={`${uid}-est-h`}>
+        <fieldset className="cp-est-plans">
+          <legend>Plan</legend>
+          <div>
+            {e.plans.map((p) => (
+              <label key={p.name} className={plan === p.name ? 'is-on' : undefined}>
+                <input type="radio" name={`${uid}-plan`} value={p.name} checked={plan === p.name} onChange={() => setPlan(p.name)} />
+                {p.name}
+                <small>{usd(p.annual)}</small>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-      <fieldset className="cp-est-plans">
-        <legend>Plan</legend>
-        <div>
-          {e.plans.map((p) => (
-            <label key={p.name} className={plan === p.name ? 'is-on' : undefined}>
-              <input type="radio" name={`${uid}-plan`} value={p.name} checked={plan === p.name} onChange={() => setPlan(p.name)} />
-              {p.name}
-              <small>{usd(p.annual)}</small>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+        <label className="cp-est-users" htmlFor={`${uid}-users`}>
+          <span>Users</span>
+          <output htmlFor={`${uid}-users`}>{users}</output>
+        </label>
+        <input
+          id={`${uid}-users`}
+          type="range"
+          min={1}
+          max={e.maxUsers}
+          value={users}
+          onChange={(ev) => setUsers(Number(ev.target.value))}
+          className="cp-range"
+          style={{ '--p': `${((users - 1) / (e.maxUsers - 1)) * 100}%` } as CSSProperties}
+        />
 
-      <label className="cp-est-users" htmlFor={`${uid}-users`}>
-        <span>Users</span>
-        <output htmlFor={`${uid}-users`}>{users}</output>
-      </label>
-      <input
-        id={`${uid}-users`}
-        type="range"
-        min={1}
-        max={e.maxUsers}
-        value={users}
-        onChange={(ev) => setUsers(Number(ev.target.value))}
-        className="cp-range"
-        style={{ '--p': `${((users - 1) / (e.maxUsers - 1)) * 100}%` } as CSSProperties}
-      />
+        <p className="cp-est-total" aria-live="polite">
+          <b>{usd(total)}</b> <span>/ month, billed annually</span>
+        </p>
 
-      <p className="cp-est-total" aria-live="polite">
-        <b>{usd(total)}</b> <span>/ month, billed annually</span>
-      </p>
-      <p className="cp-est-label">List price before discounts, taxes and fees. We&apos;ll get your real quote.</p>
-      {overCap && e.capNote && <p className="cp-est-cap">{e.capNote}</p>}
-
-      <button type="button" className="cp-btn cp-btn-full" onClick={ask}>
-        Let&apos;s Connect for a real quote <span aria-hidden="true">→</span>
-      </button>
-      <p className="sr-only">Opens the contact form below with your {carrier} plan and user count filled in.</p>
+        <button type="button" className="cp-btn cp-btn-full" onClick={ask}>
+          Let&apos;s Connect for a real quote <span aria-hidden="true">→</span>
+        </button>
+        <p className="sr-only">Opens the contact form below with your {carrier} plan and user count filled in.</p>
+      </div>
     </div>
   );
 }

@@ -85,6 +85,7 @@ export const zoomConfig: CarrierPageConfig = {
   chip: 'Cloud business Voice + video',
   scene: {
     src: '/carriers/zoom-hero-v2.webp',
+    vignette: '/carriers/zoom-vignette.webp',
     // Phones: 4:3 crop aimed at the subject.
     mobileFocus: '100% 50%',
     alt: 'Animated coworking space where a team joins a video meeting on a wall screen',

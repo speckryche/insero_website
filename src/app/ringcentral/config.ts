@@ -131,6 +131,7 @@ export const ringCentralConfig: CarrierPageConfig = {
   chip: 'Cloud business Voice',
   scene: {
     src: '/carriers/ringcentral-hero-v3.webp',
+    vignette: '/carriers/ringcentral-vignette.webp',
     // Phones: 4:3 crop aimed at the subject.
     mobileFocus: '85% 50%',
     // Dusk scene: a shorter fade keeps the white wash off the dark sky and street.
@@ -353,7 +354,7 @@ export const ringCentralConfig: CarrierPageConfig = {
             Icon: Brain,
             tag: `Add-on, ${formatUsd(addOnPrice(ACE))}/user`,
             tone: 'extra',
-            desc: 'Formerly RingSense. Summarizes calls and meetings, scores conversations for coaching, tracks topics and sentiment, and updates your CRM.',
+            desc: "Listed on RingCentral's pricing page as Conversational Intelligence. Formerly RingSense. Summarizes calls and meetings, scores conversations for coaching, tracks topics and sentiment, and updates your CRM.",
             note: air.aiConversationExpert.note,
           },
           {

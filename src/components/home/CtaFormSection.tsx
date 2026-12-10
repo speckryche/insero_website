@@ -89,7 +89,7 @@ export function CtaFormSection({
       <em className="text-green-bright not-italic">We&apos;ll do the legwork.</em>
     </>
   ),
-  sub = 'We find all carrier options, negotiate the quotes, and help you decide what meets your needs the best. No cost to you, no commitment.',
+  sub = 'We check the carriers available at your address, negotiate the quotes and help you decide what fits best. It costs you nothing, because the carriers pay us.',
 }: CtaFormProps = {}) {
   const id = useId();
   const pathname = usePathname();

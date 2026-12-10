@@ -111,6 +111,7 @@ export const nextivaConfig: CarrierPageConfig = {
   chip: 'Cloud business Voice',
   scene: {
     src: '/carriers/nextiva-hero.webp',
+    vignette: '/carriers/nextiva-vignette.webp',
     // Phones: 4:3 crop aimed at the subject.
     mobileFocus: '85% 50%',
     // The towers start at ~43% of the width; the default fade (clear at 58%) hazes them.
