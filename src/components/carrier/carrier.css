@@ -89,6 +89,11 @@
 .cp-hero.cp-wash-short::before {
   background: linear-gradient(90deg, rgba(var(--wash), 0.9), rgba(var(--wash), 0.6) 28%, rgba(var(--wash), 0) 45%);
 }
+/* Keep the subtitle inside the shorter fade so its last words don't sit on
+   the unwashed scene. */
+.cp-hero.cp-wash-short .sp-d {
+  max-width: 560px;
+}
 .cp-chip {
   display: inline-flex;
   align-items: center;
