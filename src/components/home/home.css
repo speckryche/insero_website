@@ -246,27 +246,25 @@
   color: var(--color-green-text);
 }
 
-/* The row wraps inside the panel and on phones, and a wrapped line would
-   start with a dot, so the gap separates the items instead. */
-.hm .hm-hero .hm-trust-dot {
-  display: none;
-}
 
 .hm .hm-hero .hm-hero-copy .hm-btn {
   margin-top: 24px;
 }
 
-/* Desktop (1100px+): the copy sits on one frosted panel, the same treatment
-   as the four-pieces card panel, so it reads over any frame of the footage.
-   It replaces the white wash and the text glows on the subtitle and trust
-   row.
+/* Desktop (1100px+): a compact glass panel in the open sky, top left, so the
+   city below it stays in view. Glass at white 65% with an 8px blur: the
+   medium-glass target was 55%/6px, raised to the agreed ceiling because the
+   H1's green line sits over deep-blue sky (body text passes at any of these).
+   The text needs no glow on it.
 
-   The panel must end left of INZO. With the clip covering a landscape hero,
-   INZO's left edge lands at about 50vw - 11.6vh (the frame is 16:9, INZO
-   starts at 43.5% of it), so the panel is 44vw - 11.6vh - 16px wide at most
-   (6vw left inset). The H1 then scales to the panel: its longest line ("We
-   chase the") is about 6.4em. The hero grows instead of clipping when a
-   short window can't hold the panel. */
+   Width: about 41vw, 600px at most, and never past INZO. With the clip
+   covering a landscape hero, INZO's left edge lands at about 50vw - 11.6vh
+   (the frame is 16:9, INZO starts at 43.5% of it), so with the 6vw left inset
+   the panel is 44vw - 11.6vh - 16px wide at most.
+   Height: the panel ends above the main building cluster (61% of the hero).
+   The H1 is two lines, sized so "We chase the carriers." (about 10.8em) fits
+   the panel's inner width. The hero grows instead of clipping when a short
+   window can't hold the panel. */
 @media (min-width: 1100px) {
   .hm .hm-hero {
     height: auto;
@@ -274,43 +272,75 @@
     min-height: 100dvh;
     display: flex;
     align-items: flex-start;
-    padding: calc(var(--header-h) + clamp(24px, 5vh, 64px)) 0 clamp(32px, 6vh, 72px) 6%;
+    padding: calc(var(--header-h) + clamp(10px, 3vh, 40px)) 0 clamp(32px, 6vh, 72px) 6%;
   }
   .hm .hm-hero .hm-hero-wash {
     display: none;
   }
+  /* Padding and gaps also shrink with the window's height, so short laptop
+     windows keep the panel above the buildings. */
   .hm .hm-hero .hm-hero-copy {
-    --pw: min(560px, calc(44vw - 11.6vh - 16px));
+    --pw: min(600px, 41vw, calc(44vw - 11.6vh - 16px));
+    --pad: clamp(22px, min(2.4vw, 3.8vh), 35px);
     position: relative;
     left: auto;
     top: auto;
     width: var(--pw);
-    padding: 36px;
+    padding: var(--pad);
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 28px;
-    background: rgba(255, 255, 255, 0.8);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.65);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
   .hm .hm-hero h1 {
-    font-size: min(clamp(38px, 5.2vw, 96px), calc((var(--pw) - 72px) / 6.4));
+    max-width: none;
+    font-size: calc((var(--pw) - 2 * var(--pad)) / 10.9);
+    line-height: 1.06;
+    text-shadow: none;
   }
   .hm .hm-hero .hm-lead {
-    max-width: none;
+    max-width: 34vw;
+    margin-top: clamp(10px, 1.8vh, 16px);
+    font-size: clamp(15px, 1.18vw, 19px);
+    line-height: 1.55;
     color: #1a2530;
     text-shadow: none;
   }
+  .hm .hm-hero .hm-hero-row {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 22px;
+    margin-top: clamp(14px, 2.4vh, 22px);
+  }
+  .hm .hm-hero .hm-hero-copy .hm-btn {
+    margin-top: 0;
+    flex: none;
+  }
   .hm .hm-hero .hm-trust {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 3px;
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.35;
     color: #1a2530;
     text-shadow: none;
+  }
+  .hm .hm-hero .hm-trust svg {
+    width: 15px;
+    height: 15px;
   }
 }
 
-/* No backdrop-filter: a near-opaque panel instead of a blurred one. */
+/* No backdrop-filter: a denser panel instead of a blurred one. */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   @media (min-width: 1100px) {
     .hm .hm-hero .hm-hero-copy {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.75);
     }
   }
 }

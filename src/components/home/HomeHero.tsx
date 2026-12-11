@@ -42,22 +42,21 @@ export function HomeHero() {
           options from the carriers at your address, negotiate the pricing and coordinate the switch. The
           carriers pay us, never you.
         </p>
-        <ul className="hm-trust">
-          {TRUST.map(({ icon: Icon, text }, i) => (
-            <li key={text}>
-              {i > 0 && (
-                <span className="hm-trust-dot" aria-hidden="true">
-                  ·
-                </span>
-              )}
-              <Icon weight="bold" aria-hidden="true" />
-              {text}
-            </li>
-          ))}
-        </ul>
-        <a className="hm-btn" href="#get-started">
-          Let&apos;s Connect <span aria-hidden="true">→</span>
-        </a>
+        {/* Trust row and button. On the desktop panel they sit side by side,
+            button first (row-reverse); stacked elsewhere, trust row first. */}
+        <div className="hm-hero-row">
+          <ul className="hm-trust">
+            {TRUST.map(({ icon: Icon, text }) => (
+              <li key={text}>
+                <Icon weight="bold" aria-hidden="true" />
+                {text}
+              </li>
+            ))}
+          </ul>
+          <a className="hm-btn" href="#get-started">
+            Let&apos;s Connect <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </section>
   );
