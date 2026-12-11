@@ -12,7 +12,7 @@ export function FieldGuidePromo() {
       <div className="max-w-3xl mx-auto mt-10 bg-[#f8fafb] rounded-2xl border border-gray-200 p-6 lg:p-8 text-center">
         <h3 className="font-display font-bold text-xl text-[#1e293b] mb-2">Want the full field guide?</h3>
         <p className="text-sm text-[#475569] mb-5 max-w-md mx-auto">
-          Get the POTS Replacement Field Guide as a four-page PDF, with the main replacement options and typical pricing for each.
+          Get the POTS Replacement Field Guide as a three-page PDF, with the main replacement options and typical pricing for each.
         </p>
         <button
           onClick={() => setOpen(true)}
@@ -28,7 +28,7 @@ export function FieldGuidePromo() {
         onClose={() => setOpen(false)}
         guideSlug="pots-replacement-field-guide"
         guideTitle="The POTS Replacement Field Guide"
-        guideDescription="A four-page guide for businesses still on copper phone lines: what still runs on POTS, the main replacement options, and typical pricing for each."
+        guideDescription="A three-page guide for businesses still on copper phone lines: what still runs on POTS, the main replacement options, and typical pricing for each."
       />
     </>
   );
