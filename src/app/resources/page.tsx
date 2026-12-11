@@ -69,7 +69,7 @@ export default function LearnPage() {
   const stats = [
     { n: cards.length, s: cards.length === 1 ? 'guide' : 'guides' },
     { n: TOOLS.length, s: TOOLS.length === 1 ? 'tool' : 'tools' },
-    { n: GUIDE_DOWNLOADS.length, s: GUIDE_DOWNLOADS.length === 1 ? 'free guide' : 'free guides' },
+    { n: GUIDE_DOWNLOADS.length, s: GUIDE_DOWNLOADS.length === 1 ? 'download' : 'downloads' },
   ];
 
   return (
