@@ -260,24 +260,25 @@
    covering a landscape hero, INZO's left edge lands at about 50vw - 11.6vh
    (the frame is 16:9, INZO starts at 43.5% of it), so with the 6vw left inset
    the panel is 44vw - 11.6vh - 16px wide at most.
-   Height: the panel ends above the main building cluster (61% of the hero).
-   The H1 is two lines, sized so "We chase the carriers." (about 10.8em) fits
-   the panel's inner width. The hero grows instead of clipping when a short
-   window can't hold the panel. */
+   Height: centred in the visible hero (below the fixed header), at least 3vh
+   from the header and from the hero's bottom; it sits over the city on
+   purpose. The H1 is two lines, sized so "We chase the carriers." (about 10.8em) fits
+   the panel's inner width. The hero grows instead of clipping (or riding
+   under the header) when a short window can't hold the panel. */
 @media (min-width: 1100px) {
   .hm .hm-hero {
     height: auto;
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
-    align-items: flex-start;
-    padding: calc(var(--header-h) + clamp(10px, 3vh, 40px)) 0 clamp(32px, 6vh, 72px) 6%;
+    align-items: center;
+    padding: calc(var(--header-h) + 3vh) 0 3vh 6%;
   }
   .hm .hm-hero .hm-hero-wash {
     display: none;
   }
-  /* Padding and gaps also shrink with the window's height, so short laptop
-     windows keep the panel above the buildings. */
+  /* Padding and gaps also shrink with the window's height, so the panel
+     stays compact on short laptop windows. */
   .hm .hm-hero .hm-hero-copy {
     --pw: min(600px, 41vw, calc(44vw - 11.6vh - 16px));
     --pad: clamp(22px, min(2.4vw, 3.8vh), 35px);
@@ -311,15 +312,18 @@
     color: #1a2530;
     text-shadow: none;
   }
+  /* Button first, trust list to its right; on the narrowest panels
+     (about 1100-1200px) the list drops below the button instead of
+     running past the panel's edge. */
   .hm .hm-hero .hm-hero-row {
     display: flex;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
+    flex-wrap: wrap;
     align-items: center;
     gap: 22px;
     margin-top: clamp(14px, 2.4vh, 22px);
   }
   .hm .hm-hero .hm-hero-copy .hm-btn {
+    order: -1;
     margin-top: 0;
     flex: none;
   }

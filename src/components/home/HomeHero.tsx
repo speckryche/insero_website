@@ -43,7 +43,7 @@ export function HomeHero() {
           carriers pay us, never you.
         </p>
         {/* Trust row and button. On the desktop panel they sit side by side,
-            button first (row-reverse); stacked elsewhere, trust row first. */}
+            button first (CSS order); stacked elsewhere, trust row first. */}
         <div className="hm-hero-row">
           <ul className="hm-trust">
             {TRUST.map(({ icon: Icon, text }) => (
