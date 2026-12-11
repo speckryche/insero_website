@@ -19,7 +19,7 @@ import { StepsRow, type Step } from '@/components/service-page/StepsRow';
 import { PairBand } from '@/components/service-page/PairBand';
 import { FaqGrid, type Faq } from '@/components/service-page/FaqGrid';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
-import { GUIDES } from '@/components/home/LearnBooklets';
+import { guideCover } from '@/lib/guide-cover';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { HotspotFinder } from '@/components/services/pots-replacement/HotspotFinder';
 import '@/components/service-page/service-page.css';
@@ -179,7 +179,7 @@ const FAQS: Faq[] = [
   },
 ];
 
-const potsGuide = GUIDES.find((g) => g.href === '/resources/pots-line-replacement-options')!;
+const potsGuide = guideCover('pots-line-replacement-options', '2deg');
 
 const PotsIcon = (
   <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -321,7 +321,7 @@ export default function PotsReplacementPage() {
       <GuidesRow
         cover={potsGuide}
         links={[
-          { href: '/resources/pots-line-replacement-options', title: 'POTS Lines Are Going Away. Here Are Your Replacement Options.' },
+          { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration' },
           { href: '/tools/pots-cost-estimator', title: 'POTS cost tool' },
         ]}
       />

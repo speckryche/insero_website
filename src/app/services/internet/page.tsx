@@ -3,7 +3,7 @@ import { ServiceHero } from '@/components/service-page/ServiceHero';
 import { CarrierGrid, type CarrierLogo } from '@/components/service-page/CarrierGrid';
 import { FaqGrid, type Faq } from '@/components/service-page/FaqGrid';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
-import { GUIDES } from '@/components/home/LearnBooklets';
+import { guideCover } from '@/lib/guide-cover';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { AddressCheck } from '@/components/services/internet/AddressCheck';
 import { WaysTrack } from '@/components/service-page/WaysTrack';
@@ -117,7 +117,7 @@ const FAQS: Faq[] = [
   },
 ];
 
-const fiberGuide = GUIDES.find((g) => g.href === '/resources/fiber-vs-cable-business-internet')!;
+const buyersGuide = guideCover('business-internet-buyers-guide');
 
 const WifiIcon = (
   <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -199,10 +199,10 @@ export default function InternetPage() {
         faqs={FAQS}
       />
       <GuidesRow
-        cover={fiberGuide}
+        cover={buyersGuide}
         links={[
           { href: '/resources/fiber-vs-cable-business-internet', title: 'Fiber vs Cable for Business: An Honest Comparison' },
-          { href: '/resources/business-internet-buyers-guide', title: "The Business Internet Buyer's Guide: What Actually Matters" },
+          { href: '/resources/do-you-need-sdwan', title: 'Do You Actually Need SD-WAN? A Decision Framework' },
         ]}
       />
       <CtaFormSection formName="internet-cta" source="internet-page" />

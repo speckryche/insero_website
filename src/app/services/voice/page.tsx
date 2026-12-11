@@ -17,7 +17,7 @@ import { StepsRow, type Step } from '@/components/service-page/StepsRow';
 import { CarrierGrid, type CarrierLogo } from '@/components/service-page/CarrierGrid';
 import { FaqGrid, type Faq } from '@/components/service-page/FaqGrid';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
-import { GUIDES } from '@/components/home/LearnBooklets';
+import { guideCover } from '@/lib/guide-cover';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { ChoiceAsk } from '@/components/service-page/ChoiceAsk';
 import { TypeTabs, type TabType } from '@/components/service-page/TypeTabs';
@@ -222,7 +222,7 @@ const FAQS: Faq[] = [
   },
 ];
 
-const potsGuide = GUIDES.find((g) => g.href === '/resources/pots-line-replacement-options')!;
+const ucaasGuide = guideCover('ucaas-explained');
 
 const PhoneIcon = (
   <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -347,10 +347,10 @@ export default function VoicePage() {
         faqs={FAQS}
       />
       <GuidesRow
-        cover={potsGuide}
+        cover={ucaasGuide}
         links={[
           { href: '/resources/pots-line-replacement-options', title: 'POTS Lines Are Going Away. Here Are Your Replacement Options.' },
-          { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration' },
+          { href: '/tools/pots-cost-estimator', title: 'POTS cost tool' },
         ]}
       />
       <CtaFormSection formName="voice-cta" source="voice-page" />
