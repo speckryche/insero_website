@@ -6,7 +6,7 @@ import { PillarStack } from '@/components/home/PillarStack';
 import { ProposalPick } from '@/components/home/ProposalPick';
 import { ReceiptSection } from '@/components/home/ReceiptSection';
 import { ServicesSquares } from '@/components/home/ServicesSquares';
-import { TestimonialRotator } from '@/components/home/TestimonialRotator';
+import { TestimonialCards } from '@/components/home/TestimonialCards';
 import { FaqAccordion } from '@/components/home/FaqAccordion';
 import { LearnBooklets } from '@/components/home/LearnBooklets';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
@@ -118,7 +118,7 @@ export default function HomePage() {
         <ProposalPick />
         <ReceiptSection />
         <ServicesSquares />
-        <TestimonialRotator />
+        <TestimonialCards />
         <FaqAccordion />
         <LearnBooklets />
         {/* Holds #get-started, the target of every Let's Connect / Let's talk
