@@ -29,7 +29,7 @@ export function TestimonialCards() {
   return (
     <section
       aria-labelledby="hm-tst-h"
-      className="border-t border-[#edf1f3] bg-[#f6f8f9] px-[4vw] pt-[12vh] pb-[13vh] font-display text-[#14202c]"
+      className="border-t-[3px] border-gray-300 bg-gray-200 px-[4vw] pt-[12vh] pb-[13vh] font-display text-[#14202c]"
     >
       <div className="mb-[5vh] text-center">
         <h2
@@ -38,7 +38,7 @@ export function TestimonialCards() {
         >
           Don&apos;t take our word for it
         </h2>
-        <p className="mt-[14px] text-[clamp(16px,1.25vw,20px)] text-[#5b6875]">
+        <p className="mt-[14px] text-[clamp(16px,1.25vw,20px)] text-[var(--color-gray-600)]">
           A few of the businesses we work with, in their words.
         </p>
       </div>
