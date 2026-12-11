@@ -3,7 +3,7 @@
    designed headline. */
 export function HomeIntro() {
   return (
-    <section className="px-[6vw] pt-[calc(12vh+56px)] pb-[2vh] max-[600px]:pt-[calc(12vh+24px)] text-center font-display text-[#14202c]">
+    <section className="px-[6vw] pt-[calc(12vh+32px)] pb-[2vh] max-[600px]:pt-[calc(12vh+24px)] text-center font-display text-[#14202c]">
       <h2 className="mb-[14px] text-[13px] font-extrabold! uppercase leading-[1.4]! tracking-[.16em] text-green-text!">
         Business internet, voice, SD-WAN and security
       </h2>
