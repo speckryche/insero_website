@@ -88,7 +88,7 @@ const LOGOS: CarrierLogo[] = [
   { name: 'Hunter Communications', src: '/home/carriers/hunter.png', w: 300, h: 59, maxH: 22 },
   { name: 'Fatbeam Fiber', src: '/home/carriers/fatbeam.png', w: 236, h: 229, maxH: 44 },
   { name: 'Verizon', src: '/home/carriers/verizon.png', w: 800, h: 180, maxH: 22 },
-  { name: 'Starlink', src: '/home/carriers/starlink.svg', w: 993, h: 488, maxH: 50 },
+  { name: 'Starlink', src: '/home/carriers/starlink-wordmark.png', w: 587, h: 72, maxH: 16 },
 ];
 
 const FAQS: Faq[] = [
