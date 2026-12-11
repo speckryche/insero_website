@@ -32,7 +32,7 @@ export const GUIDES: Guide[] = [
   },
   {
     href: '/resources/pots-line-replacement-options',
-    bg: '#c05a1f',
+    bg: '#bd581e',
     r: '2deg',
     kicker: 'POTS REPLACEMENT',
     title: 'POTS Lines Are Going Away. Here Are Your Replacement Options.',
@@ -69,7 +69,7 @@ export function GuideBooklet({
   const inner = (
     <>
       <div className="relative flex aspect-[3/4.1] [transform:rotate(var(--r))] flex-col overflow-hidden rounded-[10px_22px_22px_10px] bg-(--bg) text-white shadow-[0_26px_50px_rgba(20,32,44,.22),inset_14px_0_0_rgba(0,0,0,.18)] transition-[transform,box-shadow] duration-[350ms] group-hover:[transform:rotate(0)_translateY(-8px)] group-hover:shadow-[0_34px_64px_rgba(20,32,44,.28),inset_14px_0_0_rgba(0,0,0,.18)] motion-reduce:transition-none motion-reduce:group-hover:[transform:rotate(0)]">
-        <span className="pt-[28px] pr-[26px] pl-[40px] text-[12px] font-extrabold tracking-[.16em] opacity-85">
+        <span className="pt-[28px] pr-[26px] pl-[40px] text-[12px] font-extrabold tracking-[.16em]">
           {g.kicker}
         </span>
         <b className="relative z-[2] pt-[12px] pr-[24px] pl-[40px] text-[clamp(20px,1.9vw,28px)] leading-[1.14] font-extrabold tracking-[-.02em]">

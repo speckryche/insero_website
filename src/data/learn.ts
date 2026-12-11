@@ -20,7 +20,7 @@ const COVERS: Record<string, Cover> = {
     alt: 'INZO the robot at a workbench comparing a glowing fiber optic strand with a coaxial cable',
   },
   'pots-line-replacement-options': {
-    bg: '#c05a1f',
+    bg: '#bd581e',
     img: '/home/learn/pots.jpg',
     alt: 'INZO the robot holding an old rotary telephone in one hand and a small modern router in the other',
   },
@@ -55,7 +55,7 @@ const COVERS: Record<string, Cover> = {
 export const TOPICS: { slug: string; label: string; categories: string[]; bg: string }[] = [
   { slug: 'internet', label: 'Internet', categories: ['Internet'], bg: '#1f4398' },
   { slug: 'voice', label: 'Voice', categories: ['Voice'], bg: '#34495e' },
-  { slug: 'pots', label: 'POTS', categories: ['POTS Replacement'], bg: '#c05a1f' },
+  { slug: 'pots', label: 'POTS', categories: ['POTS Replacement'], bg: '#bd581e' },
   { slug: 'sd-wan', label: 'SD-WAN', categories: ['SD-WAN'], bg: '#5b2bb0' },
   { slug: 'security', label: 'Security', categories: ['Security'], bg: '#7a3fe0' },
   { slug: 'how-we-work', label: 'How we work', categories: ['How We Work'], bg: '#028145' },

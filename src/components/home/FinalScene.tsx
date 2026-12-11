@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { Phone } from '@phosphor-icons/react';
 import { company } from '@/config/company';
 import { trackContactClick } from '@/lib/analytics';
@@ -254,12 +253,12 @@ export function FinalScene() {
           16:9 frame is too short to hold both. The top is the headline's top
           (28%) plus its two lines (2 x 1.05 x font size) plus a gap. */}
       <div className="absolute top-[calc(28%+2.1*clamp(28px,3.6vw,60px)+clamp(18px,2vw,30px))] left-[6vw] z-[2] flex flex-wrap items-center gap-x-[22px] gap-y-[12px] max-[600px]:static max-[600px]:px-[6vw] max-[600px]:pt-[22px] max-[600px]:pb-[30px]">
-        <Link
-          href="/contact"
+        <a
+          href="#get-started"
           className="inline-flex min-h-[48px] items-center gap-[8px] rounded-[12px] bg-[var(--color-accent-cta)] px-[22px] text-[18px] font-bold text-white no-underline shadow-[0_10px_15px_-3px_rgba(201,80,0,0.25)] transition-colors hover:bg-[var(--color-accent-cta-hover)]"
         >
           Let&apos;s Connect <span aria-hidden="true">→</span>
-        </Link>
+        </a>
         <a
           href={company.phoneLink}
           onClick={() => trackContactClick({ method: 'phone' })}

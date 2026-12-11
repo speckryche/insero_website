@@ -56,7 +56,7 @@ export default function LearnPage() {
   const fieldGuideCover: Guide | null = fieldGuide
     ? {
         href: '/guides',
-        bg: '#c05a1f',
+        bg: '#bd581e',
         r: '-3deg',
         kicker: 'FIELD GUIDE',
         title: fieldGuide.title,
