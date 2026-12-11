@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { logoSize } from './carrier-logo-size';
 
 /*
  * Pinned proposal scene (spec section.prop). The section is 300vh with a
@@ -45,7 +46,7 @@ export function ProposalPick() {
   useMotionValueEvent(scrollYProgress, 'change', (p) => setPick(p > 0.6));
 
   const fade = reduce ? '' : 'transition-[opacity,transform] duration-[350ms]';
-  const rowFx = reduce ? '' : 'transition-[transform,opacity] duration-[400ms]';
+  const rowFx = reduce ? '' : 'transition-[transform,color] duration-[400ms] [&_img]:transition-[opacity,filter] [&_img]:duration-[400ms]';
   const th = 'px-[14px] text-left font-bold max-[640px]:px-[8px]';
   const sm = 'max-[640px]:hidden';
 
@@ -61,13 +62,13 @@ export function ProposalPick() {
             aria-hidden={pick}
             className={`absolute inset-0 text-[clamp(34px,4.4vw,72px)] font-extrabold! leading-[1.1]! tracking-[-.025em] text-[#14202c]! ${fade} ${pick ? '-translate-y-[14px] opacity-0' : ''}`}
           >
-            No more <em className="text-green-bright not-italic">chasing quotes.</em>
+            No more <em className="text-green-text not-italic">chasing quotes.</em>
           </h2>
           <h2
             aria-hidden={!pick}
             className={`absolute inset-0 text-[clamp(34px,4.4vw,72px)] font-extrabold! leading-[1.1]! tracking-[-.025em] text-[#14202c]! ${fade} ${pick ? '' : 'translate-y-[14px] opacity-0'}`}
           >
-            Just pick <em className="text-green-bright not-italic">what fits.</em>
+            Just pick <em className="text-green-text not-italic">what fits.</em>
           </h2>
         </div>
 
@@ -110,13 +111,14 @@ export function ProposalPick() {
                 return (
                   <tr
                     key={r.name}
-                    className={`${rowFx} ${pick && !r.win ? 'opacity-[.32]' : ''} ${won ? 'scale-[1.03] rounded-[10px] shadow-[0_10px_24px_rgba(31,166,74,.18)] outline-2 -outline-offset-1 outline-green-bright' : ''}`}
+                    className={`${rowFx} ${pick && !r.win ? 'text-[#5b6875] [&_img]:opacity-45 [&_img]:grayscale' : ''} ${won ? 'scale-[1.03] rounded-[10px] shadow-[0_10px_24px_rgba(31,166,74,.18)] outline-2 -outline-offset-1 outline-green-bright' : ''}`}
                   >
                     <td className={`${base} rounded-l-[10px] py-[10px] font-extrabold`}>
                       {/* Plain <img>: several of these are SVG, which next/image won't optimise. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={r.src}
+                        {...logoSize(r.src)}
                         alt={r.name}
                         style={{ height: r.h }}
                         className="block w-auto max-w-[110px] object-contain"

@@ -68,6 +68,8 @@ const columns = [
   },
 ];
 
+// Column labels are styled <p>, not headings: the footer has no section
+// heading above them, so h4 broke the page's heading order.
 const heading = 'mb-[16px] text-[13px] font-extrabold! uppercase tracking-[.14em] text-white!';
 const link =
   'flex items-center gap-[10px] py-[6px] leading-[1.35] text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774]';
@@ -94,7 +96,7 @@ export function Footer() {
             />
           </Link>
           <p className="mt-[18px] max-w-[22em] leading-[1.6]">
-            Expert cloud and connectivity consulting at zero cost to you. We simplify complexity.
+            Independent technology sourcing for businesses nationwide. No cost to you, because the carriers pay us.
           </p>
           <a
             href={companyInfo.social.linkedin}
@@ -104,7 +106,7 @@ export function Footer() {
           >
             <span
               aria-hidden="true"
-              className="grid h-[34px] w-[34px] place-items-center rounded-[8px] bg-green-bright text-[15px] font-extrabold text-white"
+              className="grid h-[34px] w-[34px] place-items-center rounded-[8px] bg-green-text text-[15px] font-extrabold text-white"
             >
               in
             </span>
@@ -114,7 +116,7 @@ export function Footer() {
 
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <h4 className={heading}>{col.title}</h4>
+            <p className={heading}>{col.title}</p>
             {col.links.map((l) => (
               <Link key={l.name} href={l.href} className={link}>
                 {l.name}
@@ -124,7 +126,7 @@ export function Footer() {
         ))}
 
         <div>
-          <h4 className={heading}>Contact</h4>
+          <p className={heading}>Contact</p>
           <a href={companyInfo.phoneLink} onClick={() => trackContactClick({ method: 'phone' })} className={link}>
             <svg viewBox="0 0 24 24" aria-hidden="true" className={icon}>
               <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
@@ -148,18 +150,18 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-[clamp(40px,5vw,72px)] flex max-w-[1320px] flex-wrap justify-between gap-[16px] border-t border-white/10 pt-[22px] pb-[30px] text-[13px] text-[#8a97a3]">
+      <div className="mx-auto mt-[clamp(40px,5vw,72px)] flex max-w-[1320px] flex-wrap items-center justify-between gap-x-[16px] gap-y-[4px] border-t border-white/10 pt-[10px] pb-[18px] text-[13px] text-[#8a97a3]">
         <span>&copy; {year} Insero, LLC. All rights reserved.</span>
         <span>
           <Link
             href="/privacy"
-            className="ml-[22px] text-[#8a97a3] no-underline hover:text-white max-[560px]:mr-[18px] max-[560px]:ml-0"
+            className="ml-[22px] inline-flex min-h-[44px] items-center text-[#8a97a3] no-underline hover:text-white max-[560px]:mr-[18px] max-[560px]:ml-0"
           >
             Privacy Policy
           </Link>
           <Link
             href="/terms"
-            className="ml-[22px] text-[#8a97a3] no-underline hover:text-white max-[560px]:mr-[18px] max-[560px]:ml-0"
+            className="ml-[22px] inline-flex min-h-[44px] items-center text-[#8a97a3] no-underline hover:text-white max-[560px]:mr-[18px] max-[560px]:ml-0"
           >
             Terms of Service
           </Link>

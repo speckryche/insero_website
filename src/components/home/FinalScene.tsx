@@ -1,6 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { Phone } from '@phosphor-icons/react';
+import { company } from '@/config/company';
+import { trackContactClick } from '@/lib/analytics';
 
 /*
  * Final scene (spec section.final). The main clip plays once when the scene
@@ -245,6 +249,26 @@ export function FinalScene() {
           <br />
           Let&apos;s find yours.
         </h2>
+      </div>
+      {/* Under the headline on the footage; below the clip on phones, where the
+          16:9 frame is too short to hold both. The top is the headline's top
+          (28%) plus its two lines (2 x 1.05 x font size) plus a gap. */}
+      <div className="absolute top-[calc(28%+2.1*clamp(28px,3.6vw,60px)+clamp(18px,2vw,30px))] left-[6vw] z-[2] flex flex-wrap items-center gap-x-[22px] gap-y-[12px] max-[600px]:static max-[600px]:px-[6vw] max-[600px]:pt-[22px] max-[600px]:pb-[30px]">
+        <Link
+          href="/contact"
+          className="inline-flex min-h-[48px] items-center gap-[8px] rounded-[12px] bg-[var(--color-accent-cta)] px-[22px] text-[18px] font-bold text-white no-underline shadow-[0_10px_15px_-3px_rgba(201,80,0,0.25)] transition-colors hover:bg-[var(--color-accent-cta-hover)]"
+        >
+          Let&apos;s Connect <span aria-hidden="true">→</span>
+        </Link>
+        <a
+          href={company.phoneLink}
+          onClick={() => trackContactClick({ method: 'phone' })}
+          aria-label={`Call Insero at ${company.phoneFormatted}`}
+          className="inline-flex min-h-[44px] items-center gap-[8px] text-[18px] font-bold text-[#14202c] no-underline [text-shadow:0_0_14px_#fff,0_0_6px_#fff] hover:text-green-text"
+        >
+          <Phone weight="bold" aria-hidden="true" className="h-[20px] w-[20px] text-green-text" />
+          {company.phoneFormatted}
+        </a>
       </div>
       {canReplay && (
         <button

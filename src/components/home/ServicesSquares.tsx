@@ -17,8 +17,9 @@ const SQUARES = [
 
 const ALSO = ['Contact Center', 'POTS Replacement', 'Colocation', 'SIP Trunking'];
 
+// py + negative my grows the hit area to 44px without moving the row.
 const alsoLink =
-  'border-b-2 border-[#e3e8ec] text-[18px] font-bold text-[#14202c] no-underline transition-[border-color,color] duration-[250ms] hover:border-green-bright hover:text-green-text';
+  'inline-block py-[8px] -my-[8px] border-b-2 border-[#e3e8ec] text-[18px] font-bold text-[#14202c] no-underline transition-[border-color,color] duration-[250ms] hover:border-green-bright hover:text-green-text';
 
 export function ServicesSquares() {
   return (
@@ -68,7 +69,7 @@ export function ServicesSquares() {
       </div>
 
       <div className="mx-auto mt-[7vh] flex max-w-[960px] flex-wrap items-center justify-center gap-x-[28px] gap-y-[10px] border-t border-[#e9edf0] pt-[4vh]">
-        <span className="text-[13px] font-extrabold tracking-[.16em] text-[#8a97a3]">ALSO</span>
+        <span className="text-[13px] font-extrabold tracking-[.16em] text-[var(--color-gray-500)]">ALSO</span>
         {ALSO.map((name) => (
           <a key={name} href="#get-started" className={alsoLink}>
             {name}
@@ -76,7 +77,7 @@ export function ServicesSquares() {
         ))}
         <a
           href="#get-started"
-          className="border-b-2 border-green-bright text-[18px] font-bold text-green-text no-underline"
+          className="inline-block py-[8px] -my-[8px] border-b-2 border-green-bright text-[18px] font-bold text-green-text no-underline"
         >
           Ask us anything →
         </a>

@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { submitContactForm } from '@/app/contact/actions';
 import { trackLead } from '@/lib/analytics';
 import { useFormTimer } from '@/lib/use-form-timer';
+import { logoSize } from './carrier-logo-size';
 
 /*
  * "How can we help?" with the lead form (spec section.cta3). This is the
@@ -86,7 +87,7 @@ export function CtaFormSection({
     <>
       How can we help?
       <br />
-      <em className="text-green-bright not-italic">We&apos;ll do the legwork.</em>
+      <em className="text-green-text not-italic">We&apos;ll do the legwork.</em>
     </>
   ),
   sub = 'We check the carriers available at your address, negotiate the quotes and help you decide what fits best. It costs you nothing, because the carriers pay us.',
@@ -189,7 +190,7 @@ export function CtaFormSection({
             >
               {/* Decorative: the same carriers are named in the logo band above. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.src} alt="" className="max-h-[26px] max-w-[104px]" loading="lazy" decoding="async" />
+              <img src={c.src} {...logoSize(c.src)} alt="" className="h-auto w-auto max-h-[26px] max-w-[104px]" loading="lazy" decoding="async" />
             </span>
           ))}
 
@@ -217,7 +218,7 @@ export function CtaFormSection({
                 {source && <input type="hidden" name="source" value={source} />}
 
                 <label className={label} htmlFor={`${id}-company`}>
-                  Company name <span className="font-semibold text-[#8a97a3]">(optional)</span>
+                  Company name <span className="font-semibold text-[var(--color-gray-500)]">(optional)</span>
                 </label>
                 <input
                   className={input}
@@ -272,7 +273,7 @@ export function CtaFormSection({
                   </div>
                   <div>
                     <label className={label} htmlFor={`${id}-phone`}>
-                      Phone <span className="font-semibold text-[#8a97a3]">(optional)</span>
+                      Phone <span className="font-semibold text-[var(--color-gray-500)]">(optional)</span>
                     </label>
                     <input
                       className={input}

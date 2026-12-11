@@ -169,7 +169,7 @@
 .hm .hm-hero .hm-hero-copy {
   position: absolute;
   left: 6%;
-  top: 19%;
+  top: 15%;
   z-index: 2;
 }
 
@@ -203,13 +203,54 @@
 }
 
 .hm .hm-hero .hm-lead {
-  font-size: clamp(16px, 1.4vw, 24px);
+  font-size: clamp(16px, 1.3vw, 22px);
   line-height: 1.5;
-  margin: 18px 0 26px;
-  max-width: 27em;
+  margin: 20px 0 0;
+  max-width: 30em;
   color: #14202c;
   font-weight: 500;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.9),
+    0 0 4px rgba(255, 255, 255, 0.7);
+}
+
+/* Trust row: quiet facts, not badges. */
+.hm .hm-hero .hm-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--hm-fd);
+  font-size: 15px;
+  font-weight: 600;
+  color: #14202c;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+}
+
+.hm .hm-hero .hm-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.hm .hm-hero .hm-trust svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--color-green-text);
+}
+
+.hm .hm-hero .hm-trust-dot {
+  margin: 0 10px;
+  color: #5f7282;
+}
+
+.hm .hm-hero .hm-hero-copy .hm-btn {
+  margin-top: 24px;
 }
 
 @media (max-width: 760px) {
@@ -223,6 +264,49 @@
   }
   .hm .hm-hero .hm-hero-video {
     object-position: 42% center;
+  }
+}
+
+/* Phones: copy on a sky wash, then the footage as a near-square band. The
+   portrait full-bleed crop showed only INZO; this crop (about 37%-93% of the
+   frame's width) keeps INZO and the cable knot in view. Same clip, no new
+   media. */
+@media (max-width: 600px) {
+  .hm .hm-hero {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--header-h);
+    background: linear-gradient(180deg, #dcebfb 0%, #eaf3fc 70%, #f4f9fd 100%);
+  }
+  .hm .hm-hero .hm-hero-wash {
+    display: none;
+  }
+  .hm .hm-hero .hm-hero-copy {
+    position: static;
+    order: 1;
+    padding: 36px 6% 28px;
+  }
+  .hm .hm-hero .hm-trust {
+    gap: 8px 18px;
+    font-size: 14px;
+  }
+  /* Wrapped lines would start with a dot; the gap separates them instead. */
+  .hm .hm-hero .hm-trust-dot {
+    display: none;
+  }
+  .hm .hm-hero .hm-hero-video,
+  .hm .hm-hero::after {
+    position: static;
+    order: 2;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-position: 85% center;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 14%);
   }
 }
 
@@ -1325,7 +1409,7 @@
     display: none;
   }
   .hm .hm-hero {
-    background: url('/hero/hero-poster.jpg') center 40% / cover no-repeat;
+    background: url('/hero/hero-poster.webp') center 40% / cover no-repeat;
   }
   .hm .hm-hero .hm-hero-video {
     display: none;
@@ -1333,6 +1417,16 @@
   @media (max-width: 760px) {
     .hm .hm-hero {
       background-position: 42% center;
+    }
+  }
+  /* Phones: the stacked hero has no video, so the poster takes the band. */
+  @media (max-width: 600px) {
+    .hm .hm-hero {
+      background: linear-gradient(180deg, #dcebfb 0%, #eaf3fc 70%, #f4f9fd 100%);
+    }
+    .hm .hm-hero::after {
+      content: '';
+      background: url('/hero/hero-poster.webp') 85% center / cover no-repeat;
     }
   }
   .hm .hm-pin-city,

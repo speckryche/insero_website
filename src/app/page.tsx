@@ -4,6 +4,7 @@ import { CarrierBand } from '@/components/home/CarrierBand';
 import { HomeIntro } from '@/components/home/HomeIntro';
 import { PillarStack } from '@/components/home/PillarStack';
 import { ProposalPick } from '@/components/home/ProposalPick';
+import { WhyInsero } from '@/components/home/WhyInsero';
 import { ReceiptSection } from '@/components/home/ReceiptSection';
 import { ServicesSquares } from '@/components/home/ServicesSquares';
 import { TestimonialCards } from '@/components/home/TestimonialCards';
@@ -13,30 +14,35 @@ import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { FinalScene } from '@/components/home/FinalScene';
 import '@/components/home/home.css';
 
-// The hero subtitle, verbatim, so the search snippet says what the page says.
+// Positioning line, shared by the title, Open Graph and Twitter cards. The
+// footer tagline says the same thing.
+const title = 'Insero — Independent Technology Sourcing for Businesses';
 const description =
-  'Internet, voice and the rest of your tech. We compare the carriers available at your address and line up the quotes side by side. Free to you, because the carriers pay us.';
+  'Insero compares internet, voice, SD-WAN and security options from the carriers at your address, for businesses nationwide. The carriers pay us, never you.';
+const ogImage = {
+  url: '/og-image.png',
+  width: 1200,
+  height: 630,
+  alt: 'Insero — independent technology sourcing for businesses nationwide',
+};
 
 export const metadata: Metadata = {
-  title: 'Insero — Independent Telecom & Technology Advisors | Zero Cost',
+  // absolute: the root layout's "%s | Insero" template would repeat the name.
+  title: { absolute: title },
   description,
-  keywords: [
-    'telecom broker',
-    'telecom consultant',
-    'vendor agnostic telecom consulting',
-    'compare telecom providers for business',
-    'telecom cost reduction consultant',
-    'cloud consulting',
-    'connectivity consulting',
-    'telecom brokerage services',
-    'carrier comparison',
-    'no-cost telecom consultation',
-  ],
+  // The root layout sets keywords for every page; null drops the tag here.
+  keywords: null,
   openGraph: {
-    title: 'Insero — Independent Telecom & Technology Advisors',
+    title,
     description,
     url: 'https://insero.cloud',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [ogImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [ogImage.url],
   },
   alternates: {
     canonical: 'https://insero.cloud',
@@ -51,8 +57,13 @@ const homepageSchema = {
   description:
     'Expert cloud and connectivity consulting at zero cost. We help businesses find the best voice, internet, SD-WAN, and security solutions.',
   url: 'https://insero.cloud',
-  priceRange: '$0',
-  areaServed: 'US',
+  areaServed: { '@type': 'Country', name: 'United States' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Medford',
+    addressRegion: 'OR',
+    addressCountry: 'US',
+  },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Cloud & Connectivity Services',
@@ -116,6 +127,7 @@ export default function HomePage() {
         <HomeIntro />
         <PillarStack />
         <ProposalPick />
+        <WhyInsero />
         <ReceiptSection />
         <ServicesSquares />
         <TestimonialCards />

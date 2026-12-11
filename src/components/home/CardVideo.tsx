@@ -7,6 +7,10 @@ import { useEffect, useRef } from 'react';
  * while on screen, the video pauses once the next card covers more than half
  * of this one, and resumes when it is uncovered. Never plays under
  * prefers-reduced-motion (the poster stays up instead).
+ *
+ * Lazy: preload="none" until the card is about one viewport away, so the four
+ * clips cost nothing on first load. The label sits on a wrapper, because
+ * role="img" is not allowed on <video>.
  */
 export function CardVideo({
   name,
@@ -30,6 +34,25 @@ export function CardVideo({
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let onScreen = false;
     let raf = 0;
+    let loaded = false;
+
+    // Safari will not fetch after preload="none" without an explicit load().
+    const ensureLoaded = () => {
+      if (loaded) return;
+      loaded = true;
+      v.preload = 'auto';
+      v.load();
+    };
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          ensureLoaded();
+          near.disconnect();
+        }
+      },
+      { rootMargin: '100% 0px' },
+    );
+    near.observe(v);
 
     const check = () => {
       raf = 0;
@@ -40,6 +63,7 @@ export function CardVideo({
         covered = Math.max(0, a.bottom - Math.max(a.top, b.top)) / a.height;
       }
       if (onScreen && covered < 0.5 && !reduce.matches) {
+        ensureLoaded();
         if (v.paused) v.play().catch(() => {});
       } else if (!v.paused) {
         v.pause();
@@ -61,6 +85,7 @@ export function CardVideo({
     window.addEventListener('resize', schedule);
     return () => {
       io.disconnect();
+      near.disconnect();
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
       cancelAnimationFrame(raf);
@@ -68,21 +93,22 @@ export function CardVideo({
   }, []);
 
   return (
-    <video
-      ref={ref}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      poster={`/home/cards-v2/${name}-poster.jpg`}
-      role="img"
-      aria-label={label}
-      style={{ objectPosition: pos }}
-      className="absolute inset-0 h-full w-full object-cover"
-    >
-      <source src={`/home/cards-v2/${name}.webm`} type="video/webm" />
-      <source src={`/home/cards-v2/${name}.mp4`} type="video/mp4" />
-    </video>
+    <div role="img" aria-label={label} className="absolute inset-0">
+      <video
+        ref={ref}
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster={`/home/cards-v2/${name}-poster.webp`}
+        aria-hidden="true"
+        style={{ objectPosition: pos }}
+        className="absolute inset-0 h-full w-full object-cover"
+      >
+        <source src={`/home/cards-v2/${name}.webm`} type="video/webm" />
+        <source src={`/home/cards-v2/${name}.mp4`} type="video/mp4" />
+      </video>
+    </div>
   );
 }
 

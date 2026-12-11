@@ -116,11 +116,11 @@ export function LearnBooklets() {
               id="hm-learn-h"
               className="text-[clamp(34px,4vw,64px)] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!"
             >
-              Learn the <em className="text-green-bright not-italic">basics.</em>
+              Learn the <em className="text-green-text not-italic">basics.</em>
             </h2>
             <p className="mt-[10px] text-[18px] text-[#5b6875]">Plain-English guides. No sales pitch.</p>
           </div>
-          <Link href="/resources" className="text-[17px] font-extrabold text-green-text no-underline">
+          <Link href="/resources" className="text-[17px] font-extrabold text-[var(--color-primary-dark)] no-underline">
             Browse all guides →
           </Link>
         </div>

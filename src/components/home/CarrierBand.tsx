@@ -1,3 +1,5 @@
+import { logoSize } from './carrier-logo-size';
+
 /*
  * "We shop carriers like" marquee, ported from the v3 spec (section.carriers).
  * One row, rendered twice back to back so translateX(-50%) loops seamlessly.
@@ -27,7 +29,7 @@ export function CarrierBand() {
       aria-label="Carriers we shop"
       className="overflow-hidden border-b border-[#e9edf0] bg-[#f6f8f9] pt-[28px] pb-[30px] font-display"
     >
-      <p className="mb-[20px] text-center text-[13px] font-extrabold tracking-[.18em] text-[#8a97a3]">
+      <p className="mb-[20px] text-center text-[13px] font-extrabold tracking-[.18em] text-[var(--color-gray-500)]">
         WE SHOP CARRIERS LIKE
       </p>
       <div className="group overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_9%,#000_91%,transparent)]">
@@ -43,9 +45,10 @@ export function CarrierBand() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={c.src}
+                  {...logoSize(c.src)}
                   alt={`${c.name} logo`}
                   style={{ maxHeight: c.h }}
-                  className="max-w-[165px] max-[600px]:max-w-[115px]"
+                  className="h-auto w-auto max-w-[165px] max-[600px]:max-w-[115px]"
                   loading="lazy"
                   decoding="async"
                 />

@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { CardVideo } from './CardVideo';
+import { logoSize } from './carrier-logo-size';
 
 /*
  * The four pillar cards, layout "A + C" (WEB 38). Every card sticks at the
@@ -59,7 +60,7 @@ const PILLARS: Pillar[] = [
     title: 'Voice.',
     lead: 'Business voice,',
     leadEm: 'minus the guesswork.',
-    body: 'Hosted PBX, contact center, SIP trunks and POTS replacement. We line up voice options that fit how your team actually works.',
+    body: 'Hosted PBX (a phone system run in the cloud), contact center, SIP trunks (internet lines for the phone system you already have) and POTS replacement (for old copper phone lines). We line up voice options that fit how your team actually works.',
     logos: [
       { name: 'Nextiva', src: '/home/carriers/nextiva.svg' },
       { name: 'RingCentral', src: '/home/carriers/ringcentral.svg' },
@@ -78,7 +79,7 @@ const PILLARS: Pillar[] = [
     title: 'SD-WAN.',
     lead: 'Stay online',
     leadEm: 'when a line goes down.',
-    body: "Redundancy built in. Backup connections and SD-WAN switch over on their own, so one outage doesn't stop the business.",
+    body: "Redundancy built in. Backup connections and SD-WAN (software that steers your traffic across more than one line) switch over on their own, so one outage doesn't stop the business.",
     logos: [
       { name: 'AireSpring', src: '/home/carriers/airespring.png', h: 28 },
       { name: 'Bigleaf Networks', src: '/home/carriers/bigleaf.png' },
@@ -194,9 +195,10 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={l.src}
+                    {...logoSize(l.src)}
                     alt={`${l.name} logo`}
                     style={{ maxHeight: Math.round((l.h ?? 26) * 0.85) }}
-                    className="max-w-[74px]"
+                    className="h-auto w-auto max-w-[74px]"
                     loading="lazy"
                     decoding="async"
                   />
@@ -213,7 +215,7 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
               </a>
               <Link
                 href={p.href}
-                className="inline-flex items-center gap-[6px] rounded-[4px] text-[15px] font-bold whitespace-nowrap text-(--c1) no-underline underline-offset-[4px] hover:underline focus-visible:underline"
+                className="inline-flex min-h-[44px] items-center gap-[6px] rounded-[4px] text-[15px] font-bold whitespace-nowrap text-(--c1) no-underline underline-offset-[4px] hover:underline focus-visible:underline"
               >
                 {p.explore} <span aria-hidden="true">→</span>
               </Link>

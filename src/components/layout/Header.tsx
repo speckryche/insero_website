@@ -19,6 +19,8 @@ import {
   type Icon,
 } from '@phosphor-icons/react';
 import { NAV_SERVICES, SERVICE_BY_KEY, type ServiceKey } from '@/components/services/services-data';
+import { company } from '@/config/company';
+import { trackContactClick } from '@/lib/analytics';
 
 // Service pages first (shared list and taglines from services-data, so the
 // header, footer and hub can't drift), then the two partner product pages.
@@ -73,6 +75,10 @@ const navLinks = [
   { name: 'Learn', href: '/resources' },
   { name: 'About', href: '/about' },
 ];
+
+/** Click-to-call, beside the CTA: text link on wide desktops, icon elsewhere. */
+const CALL_LABEL = `Call Insero at ${company.phoneFormatted}`;
+const onCallClick = () => trackContactClick({ method: 'phone' });
 
 /** The one header CTA, desktop and mobile alike. */
 const CTA = { label: "Let's Connect", href: '/contact' };
@@ -286,6 +292,18 @@ export function Header() {
               </div>
             ))}
 
+            {/* Click-to-call. The number as text from 1280px; between 1024 and
+                1279 the nav is too tight for it, so the phone icon alone. */}
+            <a
+              href={company.phoneLink}
+              onClick={onCallClick}
+              aria-label={CALL_LABEL}
+              className="-mr-5 inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 font-display font-semibold text-[17px] text-[#1A2530] whitespace-nowrap hover:text-[#008838] transition-colors duration-300"
+            >
+              <Phone weight="bold" aria-hidden="true" className="h-5 w-5 shrink-0" />
+              <span className="hidden xl:inline">{company.phoneFormatted}</span>
+            </a>
+
             {/* CTA Button */}
             <Link
               href={CTA.href}
@@ -299,6 +317,14 @@ export function Header() {
           {/* Mobile: the CTA stays in the bar wherever it fits, beside the
               menu toggle. Below 390px it lives in the menu panel only. */}
           <div className="flex items-center gap-1 lg:hidden">
+          <a
+            href={company.phoneLink}
+            onClick={onCallClick}
+            aria-label={CALL_LABEL}
+            className="grid h-[44px] w-[44px] place-items-center rounded-xl text-[#1A2530] hover:bg-gray-100 transition-colors duration-300"
+          >
+            <Phone weight="bold" aria-hidden="true" className="w-6 h-6" />
+          </a>
           <Link
             href={CTA.href}
             onClick={onCtaClick}
@@ -398,6 +424,23 @@ export function Header() {
                     )}
                   </motion.div>
                 ))}
+
+                {/* Click-to-call */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: navLinks.length * 0.1 }}
+                >
+                  <a
+                    href={company.phoneLink}
+                    onClick={onCallClick}
+                    aria-label={CALL_LABEL}
+                    className="flex items-center gap-3 px-4 py-3 text-lg font-semibold text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-gray-50)] rounded-xl transition-all"
+                  >
+                    <Phone weight="bold" aria-hidden="true" className="w-5 h-5 text-[var(--color-primary)]" />
+                    {company.phoneFormatted}
+                  </a>
+                </motion.div>
 
                 {/* Mobile CTA */}
                 <motion.div

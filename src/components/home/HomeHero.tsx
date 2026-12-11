@@ -1,7 +1,19 @@
+import { Medal, Handshake, Broadcast } from '@phosphor-icons/react/dist/ssr';
+
 /**
  * Homepage hero. Full-viewport looping video; INZO is inside the footage, so
  * there is no separate INZO image anywhere on the page. All text stays HTML.
+ *
+ * Below 600px the copy and the footage stack: the copy sits on a sky wash and
+ * the video becomes a near-square band cropped to INZO and the cable knot,
+ * which a full-height portrait crop of the 16:9 clip cannot show together.
  */
+const TRUST = [
+  { icon: Medal, text: '25+ years in telecom' },
+  { icon: Handshake, text: 'Former carrier owner' },
+  { icon: Broadcast, text: '100+ carriers' },
+];
+
 export function HomeHero() {
   return (
     <section className="hm-hero" data-line="start" aria-labelledby="hm-hero-title">
@@ -12,7 +24,7 @@ export function HomeHero() {
         loop
         playsInline
         preload="metadata"
-        poster="/hero/hero-poster.jpg"
+        poster="/hero/hero-poster.webp"
         aria-hidden="true"
       >
         <source src="/hero/hero-loop.webm" type="video/webm" />
@@ -25,6 +37,24 @@ export function HomeHero() {
           <br />
           <em>We chase the carriers.</em>
         </h1>
+        <p className="hm-lead">
+          Independent technology advisors for businesses nationwide. We compare internet, voice and backup
+          options from the carriers at your address, negotiate the pricing and coordinate the switch. The
+          carriers pay us, never you.
+        </p>
+        <ul className="hm-trust">
+          {TRUST.map(({ icon: Icon, text }, i) => (
+            <li key={text}>
+              {i > 0 && (
+                <span className="hm-trust-dot" aria-hidden="true">
+                  ·
+                </span>
+              )}
+              <Icon weight="bold" aria-hidden="true" />
+              {text}
+            </li>
+          ))}
+        </ul>
         <a className="hm-btn" href="#get-started">
           Let&apos;s Connect <span aria-hidden="true">→</span>
         </a>

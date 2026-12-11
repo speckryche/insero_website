@@ -1,7 +1,12 @@
-/* Lead-in to the four pillar cards (spec section.intro). */
+/* Lead-in to the four pillar cards (spec section.intro). The small eyebrow
+   is a plain-language H2 for search ("what does Insero do") above the
+   designed headline. */
 export function HomeIntro() {
   return (
     <section className="px-[6vw] pt-[12vh] pb-[2vh] text-center font-display text-[#14202c]">
+      <h2 className="mb-[14px] text-[13px] font-extrabold! uppercase leading-[1.4]! tracking-[.16em] text-green-text!">
+        Business internet, voice, SD-WAN and security
+      </h2>
       <h2 className="text-[clamp(34px,4.2vw,68px)] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!">
         Your tech, in <em className="text-green-bright not-italic">four simple pieces.</em>
       </h2>
