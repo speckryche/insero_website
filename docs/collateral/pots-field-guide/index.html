@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insero POTS Replacement Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#008838; --green-dk:#005c28; --green-br:#1fa64a; --mint:#e6f5ec; --mint2:#c6e8d3;
+  --navy:#1a2530; --navy2:#2d3b47; --grey:#e2e8ec; --grey1:#eef2f4; --grey2:#dde4e8;
+  --muted:#455563; --orange:#c95000; --voice:#1a62d3; --teal:#007569; --purple:#7946e0;
+  --d:'Plus Jakarta Sans',system-ui,sans-serif; --b:'Open Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:var(--b);color:var(--navy);-webkit-font-smoothing:antialiased}
+.page{width:8.5in;height:11in;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;break-after:page}
+.page:last-of-type{break-after:auto}
+.pad{padding:44px 56px}
+h1,h2,h3,.d{font-family:var(--d)}
+.eyebrow{font:700 11.5px var(--d);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.step{display:inline-flex;align-items:center;gap:10px}
+.step i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:800 13px var(--d);letter-spacing:0}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);padding:14px 56px;border-top:1px solid var(--grey2)}
+p{font-size:13.5px;line-height:1.55}
+.small{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* page 1 */
+.cover{background:linear-gradient(160deg,var(--mint) 0%,#f4fbf7 55%,#fff 100%);flex:0 0 auto;position:relative;padding:40px 56px 0;height:560px}
+.cover .top{display:flex;justify-content:space-between;align-items:center}
+.cover .top img{height:46px}
+.pill{font:700 11px var(--d);letter-spacing:.06em;color:var(--green-dk);background:#fff;border:1px solid var(--mint2);border-radius:99px;padding:7px 14px}
+.cover h1{font-size:46px;line-height:1.04;letter-spacing:-.02em;margin:46px 0 18px;max-width:440px}
+.cover h1 em{font-style:normal;color:var(--green)}
+.cover .lede{max-width:390px;font-size:15px;color:var(--navy2)}
+.cover .inzo{position:absolute;right:18px;bottom:-6px;width:330px}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 56px;transform:translateY(-34px);background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(26,37,48,.12);overflow:hidden}
+.toc div{padding:16px 16px 18px;border-right:1px solid var(--grey1)}
+.toc div:last-child{border-right:0}
+.toc b{display:block;font:800 22px var(--d);color:var(--green)}
+.toc span{font:700 13px var(--d);display:block;margin-top:4px}
+.toc small{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
+.facts{padding:0 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:-6px}
+.facts h2{font-size:20px;margin:8px 0 12px}
+.facts ul{list-style:none}
+.facts li{font-size:13px;line-height:1.5;padding:9px 0 9px 26px;position:relative;border-bottom:1px solid var(--grey1)}
+.facts li:before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:3px;background:var(--green-br)}
+.glossary{background:var(--grey1);border-radius:16px;padding:18px 20px}
+.glossary h3{font-size:13px;margin-bottom:8px}
+.glossary dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:11.5px;line-height:1.4}
+.glossary dt{font:800 11.5px var(--d);color:var(--green-dk)}
+
+/* page 2 */
+.head2{padding:44px 56px 0}
+.head2 h2{font-size:32px;letter-spacing:-.015em;line-height:1.1;margin:12px 0 10px}
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px 56px 0}
+.eq{border:1px solid var(--grey2);border-radius:14px;padding:12px 12px 13px}
+.eq svg{width:26px;height:26px;color:var(--green)}
+.eq b{display:block;font:700 13px var(--d);margin:6px 0 3px}
+.eq small{font-size:10.8px;color:var(--muted);line-height:1.35;display:block}
+.tip{margin:16px 56px 0;background:var(--mint);border-radius:12px;padding:11px 16px;font-size:12.5px;color:var(--green-dk);display:flex;gap:10px;align-items:center}
+.tip b{font-family:var(--d)}
+table.inv{margin:18px 56px 0;border-collapse:separate;border-spacing:0;width:calc(100% - 112px);font-size:11.5px}
+table.inv th{font:700 10.5px var(--d);letter-spacing:.08em;text-transform:uppercase;text-align:left;color:#fff;background:var(--navy);padding:9px 10px}
+table.inv th:first-child{border-radius:10px 0 0 0}
+table.inv th:last-child{border-radius:0 10px 0 0}
+table.inv td{height:31px;border-bottom:1px solid var(--grey2);border-right:1px solid var(--grey1);padding:0 10px;color:#7c8c98}
+table.inv td:last-child{border-right:0}
+table.inv tr:nth-child(even) td{background:#fafcfc}
+.ex td{color:var(--navy)!important;font-style:italic}
+
+/* page 3 */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:20px 56px 0}
+.path{border-radius:16px;padding:16px 18px;border:1px solid var(--grey2);position:relative}
+.path .tag{font:700 10px var(--d);letter-spacing:.1em;text-transform:uppercase}
+.path h3{font-size:17px;margin:4px 0 6px}
+.path p{font-size:12px;line-height:1.5;color:var(--navy2)}
+.path .best{margin-top:9px;font-size:11.5px;line-height:1.45}
+.path .best b{font-family:var(--d)}
+.path .price{margin-top:9px;font:700 12px var(--d);display:inline-block;padding:4px 10px;border-radius:99px;background:var(--grey1)}
+.path.feat{background:var(--mint);border-color:var(--mint2);padding-right:150px}
+.path.feat img{position:absolute;right:4px;bottom:0;width:140px}
+.match{margin:16px 56px 0;border-radius:16px;overflow:hidden;border:1px solid var(--grey2)}
+.match .mh{background:var(--grey);padding:10px 16px;font:700 13px var(--d);display:flex;justify-content:space-between}
+.match .mh span{font:400 11px var(--b);color:var(--muted)}
+.match table{width:100%;border-collapse:collapse;font-size:12px}
+.match td{padding:7px 16px;border-top:1px solid var(--grey1)}
+.match td:first-child{font-weight:600;width:38%}
+.chip{display:inline-block;font:700 10.5px var(--d);padding:3px 9px;border-radius:99px;margin-right:4px}
+.c-dev{background:#e3f4ea;color:var(--green-dk)} .c-fax{background:#e8f1fc;color:var(--voice)} .c-voice{background:#efe9fc;color:var(--purple)} .c-cell{background:#e1f2f0;color:var(--teal)} .c-ask{background:var(--grey1);color:var(--muted)}
+
+/* page 4 */
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;padding:20px 56px 0}
+.check{list-style:none;counter-reset:c}
+.check li{counter-increment:c;display:grid;grid-template-columns:24px 1fr;gap:10px;padding:5px 0;border-bottom:1px solid var(--grey1);font-size:12px;line-height:1.4}
+.check li:before{content:"";width:18px;height:18px;border:2px solid var(--green);border-radius:5px;margin-top:1px}
+.check b{font-family:var(--d);display:block;font-size:13px}
+.case{background:var(--grey);border-radius:18px;padding:20px 20px 0;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.case .big{font:800 54px var(--d);color:var(--green);line-height:1;letter-spacing:-.03em}
+.case .big small{font-size:18px;color:var(--navy);letter-spacing:0}
+.case p{font-size:12.3px;margin-top:8px}
+.case .note{font-size:10.5px;color:var(--muted);margin-top:8px}
+.case img{width:170px;align-self:center;margin-top:auto}
+.cta{margin-top:auto;background:var(--navy);color:#fff;padding:22px 56px 18px;position:relative}
+.cta .eyebrow{color:#7fd8a0}
+.cta h2{font-size:26px;line-height:1.1;margin:6px 0 8px;max-width:620px}
+.cta p{color:#d5dde3;font-size:13px;max-width:520px}
+.cta .appr{color:#fff;font-weight:600;margin-top:8px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.how div{background:var(--navy2);border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.45;color:#e7edf1}
+.how b{display:block;font:800 18px var(--d);color:#7fd8a0}
+.contact{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid #34444f}
+.contact .d{font-size:19px;font-weight:800;color:#fff}
+.contact .d a{color:inherit;text-decoration:none}
+.contact span{font-size:12.5px;color:#c9d3da}
+.contact img{height:40px}
+.legal{background:#0d1419;color:#8a9aa6;font-size:10px;padding:9px 56px;display:flex;justify-content:space-between}
+
+
+/* print: Letter, no margins, one .page per sheet, backgrounds kept */
+@page{size:Letter;margin:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="cover">
+    <div class="top"><img src="logo-light.webp" alt="Insero"><span class="pill">POTS REPLACEMENT FIELD GUIDE</span></div>
+    <h1>Your copper lines are going away. <em>Here's how to find them, and what replaces them.</em></h1>
+    <p class="lede">A practical walk-through for business owners and facility managers: find every copper line in your building, match each one to a replacement, and plan the switch on your schedule.</p>
+    <img class="inzo" src="inzo-phone.webp" alt="INZO the robot holding an old desk phone with a cut cord, looking puzzled">
+  </div>
+  <div class="toc">
+    <div><b>1</b><span>Find the copper</span><small>The lines nobody remembers</small></div>
+    <div><b>2</b><span>Match each line</span><small>Four replacement types</small></div>
+    <div><b>3</b><span>Plan the switch</span><small>A checklist before you cancel</small></div>
+    <div><b>4</b><span>Hand it to us</span><small>We do the legwork</small></div>
+  </div>
+  <div class="facts">
+    <div>
+      <div class="eyebrow">What's actually happening</div>
+      <h2>Copper is being retired, area by area.</h2>
+      <ul>
+        <li>Carriers are retiring the copper lines that POTS service runs on. A 2019 FCC order let large carriers step back from copper, and many are doing it.</li>
+        <li>There's no single national deadline. Timing varies by carrier and by area, so a line that works today can get a retirement notice next quarter.</li>
+        <li>Many businesses are seeing copper line prices rise while they wait.</li>
+        <li>Life-safety lines (fire alarms, elevator phones) need the most planning. Start with those.</li>
+      </ul>
+    </div>
+    <div class="glossary">
+      <h3>Plain-English terms</h3>
+      <dl>
+        <dt>POTS</dt><dd>Plain old telephone service: an analog phone line on copper wire.</dd>
+        <dt>FCC</dt><dd>Federal Communications Commission.</dd>
+        <dt>ATA</dt><dd>Analog telephone adapter: lets old equipment use an internet phone line.</dd>
+        <dt>AHJ</dt><dd>Authority having jurisdiction: your local fire or code official.</dd>
+        <dt>Porting</dt><dd>Moving your existing phone number to a new service.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="foot"><span>Insero, LLC · Independent technology advisor, paid by providers</span><span>insero.cloud · 1 of 4</span></div>
+</section>
+
+<section class="page">
+  <div class="head2">
+    <div class="eyebrow step"><i>1</i> Find the copper</div>
+    <h2>Most buildings have more copper lines than anyone remembers.</h2>
+    <p style="max-width:600px;color:var(--navy2)">Walk the building with this list. These are the lines that usually get forgotten until they stop working.</p>
+  </div>
+  <div class="grid8">
+    <div class="eq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg><b>Fire alarm panel</b><small>Often in an electrical room or near the main entrance</small></div>
+    <div class="eq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v18M9 9l-1.5 2h3zM15 15l1.5-2h-3z"/></svg><b>Elevator phone</b><small>The emergency phone inside each car</small></div>
+    <div class="eq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><b>Burglar / security alarm</b><small>Keypad by the door; panel in a closet</small></div>
+    <div class="eq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="9" width="16" height="10" rx="2"/><path d="M7 9V4h10v5M8 14h4"/></svg><b>Fax machine</b><small>Front office, pharmacy, billing</small></div>
+    <div class="eq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg><b>Paging &amp; intercom</b><small>Overhead speakers, door buzzers</small></div>
+    <div class="eq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><b>Card terminal</b><small>Older dial-up payment terminals</small></div>
+    <div class="eq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><b>Back-of-house phone</b><small>Kitchen, warehouse, loading dock</small></div>
+    <div class="eq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><b>Gate, boiler &amp; dial-out</b><small>Gate entry, boiler and other dial-out devices</small></div>
+  </div>
+  <div class="tip"><b>Tip:</b> Your phone bill lists every line you pay for, including the ones nobody can find. Start there, then walk the building.</div>
+  <table class="inv" aria-label="Copper line inventory">
+    <thead><tr><th style="width:24%">Location</th><th style="width:24%">What it powers</th><th style="width:18%">Phone number</th><th style="width:14%">Monthly cost</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr class="ex"><td>Electrical room, 1st floor</td><td>Fire alarm panel</td><td>(555) 010-0000</td><td>$ —</td><td>Monitored by alarm co.</td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="padding:10px 56px 0">Not sure what a line does? Leave it blank. Send us the list and we'll help identify it.</p>
+  <div class="foot"><span>Insero POTS Replacement Field Guide</span><span>insero.cloud · 2 of 4</span></div>
+</section>
+
+<section class="page">
+  <div class="head2">
+    <div class="eyebrow step"><i>2</i> Match each line</div>
+    <h2>Each line gets matched to what it powers.</h2>
+    <p style="max-width:620px;color:var(--navy2)">Most buildings end up with a mix. Here are the four replacement types we use, and the usual starting point for each piece of equipment.</p>
+  </div>
+  <div class="paths">
+    <div class="path feat" style="grid-column:1/3">
+      <div class="tag" style="color:var(--green-dk)">POTS replacement device</div>
+      <h3>A small box that works like a copper line</h3>
+      <p>It sits where the copper line came in, and your equipment plugs into it the same way. Many use a cellular connection with battery backup. Ooma AirDial is one example: Ooma bundles the hardware, data and phone service into one monthly rate, and lists UL 864 certification for fire alarm use.</p>
+      <div class="best"><b>Best for:</b> alarms, elevators, fire panels, gate entry</div>
+      <span class="price">Typically $45–$75 per line, per month, plus the device</span>
+      <img src="inzo-airdial.webp" alt="INZO the robot holding a small white POTS replacement device">
+    </div>
+    <div class="path"><div class="tag" style="color:var(--voice)">Cloud fax or fax line</div><h3>Faxing without copper</h3><p>Send and receive faxes over your internet connection, or keep a fax machine on a digital line.</p><div class="best"><b>Best for:</b> fax machines in offices, pharmacies and billing</div><span class="price">Quoted per line</span></div>
+    <div class="path"><div class="tag" style="color:var(--purple)">Hosted voice</div><h3>Phones that run over your internet</h3><p>Everyday business phones in the cloud. An ATA keeps older analog phones working on it.</p><div class="best"><b>Best for:</b> office and back-of-house phones</div><span class="price">Typically $25–$45 per user, per month</span></div>
+    <div class="path" style="grid-column:1/3"><div class="tag" style="color:var(--teal)">Cellular communicator</div><h3 style="display:inline">A cellular radio for your alarm panel</h3><p style="margin-top:6px">Sends alarm signals to the monitoring company over cellular instead of copper. Usually installed by your alarm company. <b>Best for:</b> burglar and fire alarm panels your alarm company already supports this way. <span style="color:var(--muted)">Quoted per panel.</span></p></div>
+  </div>
+  <div class="match">
+    <div class="mh">Usual starting point <span>Final choice depends on your equipment, your vendors and local code.</span></div>
+    <table>
+      <tr><td>Fire alarm panel</td><td><span class="chip c-dev">Replacement device</span><span class="chip c-cell">Cellular communicator</span></td></tr>
+      <tr><td>Elevator phone</td><td><span class="chip c-dev">Replacement device</span></td></tr>
+      <tr><td>Burglar / security alarm</td><td><span class="chip c-cell">Cellular communicator</span><span class="chip c-dev">Replacement device</span></td></tr>
+      <tr><td>Fax machine</td><td><span class="chip c-fax">Cloud fax or fax line</span></td></tr>
+      <tr><td>Back-of-house phone</td><td><span class="chip c-voice">Hosted voice</span><span class="chip c-dev">Replacement device</span></td></tr>
+      <tr><td>Card terminal, gate, boiler, paging</td><td><span class="chip c-dev">Replacement device</span><span class="chip c-ask">Ask us: depends on the model</span></td></tr>
+    </table>
+  </div>
+  <div class="foot"><span>Prices are typical ranges, not quotes. Your price depends on your address, lines and provider.</span><span>insero.cloud · 3 of 4</span></div>
+</section>
+
+<section class="page">
+  <div class="head2">
+    <div class="eyebrow step"><i>3</i> Plan the switch</div>
+    <h2>Before you cancel a single copper line.</h2>
+  </div>
+  <div class="two">
+    <ol class="check">
+      <li><div><b>Finish the inventory</b>Every line, what it powers, and what you pay for it (page 2).</div></li>
+      <li><div><b>Call your vendors early</b>Ask your alarm or monitoring company, elevator company and fire alarm contractor which replacements they support.</div></li>
+      <li><div><b>Check with your AHJ</b>Life-safety lines follow local code. Your fire or code official has the final say.</div></li>
+      <li><div><b>Check cellular signal</b>Where a device will sit, especially basements and elevator machine rooms.</div></li>
+      <li><div><b>Plan battery backup</b>Match it to what each line powers, like elevators and fire panels.</div></li>
+      <li><div><b>Keep your numbers</b>Port existing numbers so monitoring companies and callers don't need updates.</div></li>
+      <li><div><b>Test, then cancel</b>Test every line on its new service before the copper is disconnected.</div></li>
+    </ol>
+    <div class="case">
+      <div class="eyebrow">A real switch</div>
+      <div class="big">½ <small>the cost</small></div>
+      <p><b>Coming Attractions Theatres</b> moved 17 analog phone lines to Ooma AirDial and cut their costs on those lines in half.</p>
+      <p class="note">Shared with the customer's permission. Results depend on your lines and providers.</p>
+      <img src="inzo-cord.webp" alt="INZO the robot unplugging an old phone cord from a wall jack">
+    </div>
+  </div>
+  <div class="cta">
+    <div class="eyebrow step"><i style="background:#1fa64a">4</i> Hand it to us</div>
+    <h2>Send us your list. We'll do the legwork.</h2>
+    <p>We check the carriers available at your address, negotiate the quotes and help you decide what fits best. It costs you nothing, because the providers pay us.</p>
+    <p class="appr">You never pay more than going direct, and we often find better pricing and promotions.</p>
+    <div class="how">
+      <div><b>1</b>We go through your lines with you, including the ones nobody can find.</div>
+      <div><b>2</b>We get competing quotes, matched to each line.</div>
+      <div><b>3</b>We coordinate the install and number porting with your vendors.</div>
+    </div>
+    <div class="contact">
+      <div><div class="d"><a href="tel:+18442523185">(844) 252-3185</a></div><span>sales@insero.cloud · insero.cloud/contact</span></div>
+      <img src="logo-dark.webp" alt="Insero">
+    </div>
+  </div>
+  <div class="legal"><span>Insero, LLC · Independent technology advisor, paid by providers. We coordinate with your vendors and local code official; we don't give code-compliance advice.</span><span style="white-space:nowrap">4 of 4</span></div>
+</section>
+
+</body>
+</html>

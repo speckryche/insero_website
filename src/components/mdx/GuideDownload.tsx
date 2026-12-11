@@ -7,7 +7,7 @@ import { DownloadModal } from '@/components/lead-magnets/DownloadModal';
 const GUIDES: Record<string, { title: string; description: string }> = {
   'pots-replacement-field-guide': {
     title: 'The POTS Replacement Field Guide',
-    description: 'A two-page guide for businesses still on copper phone lines: what still runs on POTS, the main replacement options, and typical pricing for each.',
+    description: 'A four-page guide for businesses still on copper phone lines: what still runs on POTS, the main replacement options, and typical pricing for each.',
   },
 };
 
@@ -25,7 +25,7 @@ export function GuideDownload({ guide }: { guide: string }) {
           </div>
           <div>
             <h4 className="font-display font-bold text-[#1e293b] text-lg mb-1">Want this as a downloadable field guide?</h4>
-            <p className="text-sm text-[#475569] mb-3">Get the POTS Replacement Field Guide as a two-page PDF, with the main replacement options and typical pricing for each.</p>
+            <p className="text-sm text-[#475569] mb-3">Get the POTS Replacement Field Guide as a four-page PDF, with the main replacement options and typical pricing for each.</p>
             <button
               onClick={() => setOpen(true)}
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#008838] text-white font-semibold text-sm rounded-xl hover:bg-[#005C28] transition-colors"
