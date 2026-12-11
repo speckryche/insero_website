@@ -11,6 +11,11 @@
 // Google Fonts in the source:
 //   npm i --no-save playwright-core
 //   node scripts/render-field-guide.mjs
+//
+// Other collateral built the same way (e.g. the POTS line inventory checklist)
+// passes its own source and output, relative to the repo root:
+//   node scripts/render-field-guide.mjs <source.html> <output.pdf>
+// With no arguments it renders the field guide, as above.
 // It drives your installed Google Chrome; set CHROME_PATH if it lives
 // somewhere other than the macOS default.
 
@@ -20,8 +25,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(ROOT, 'docs', 'collateral', 'pots-field-guide', 'index.html');
-const OUT = path.join(ROOT, 'src', 'assets', 'collateral', 'pots-replacement-field-guide.pdf');
+const [srcArg, outArg] = process.argv.slice(2);
+if (srcArg && !outArg) throw new Error('Pass both <source.html> and <output.pdf>, or neither.');
+const SRC = srcArg
+  ? path.resolve(ROOT, srcArg)
+  : path.join(ROOT, 'docs', 'collateral', 'pots-field-guide', 'index.html');
+const OUT = outArg
+  ? path.resolve(ROOT, outArg)
+  : path.join(ROOT, 'src', 'assets', 'collateral', 'pots-replacement-field-guide.pdf');
 const CHROME =
   process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
