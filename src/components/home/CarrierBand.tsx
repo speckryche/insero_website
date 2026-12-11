@@ -4,6 +4,8 @@ import { logoSize } from './carrier-logo-size';
  * "We shop carriers like" marquee, ported from the v3 spec (section.carriers).
  * One row, rendered twice back to back so translateX(-50%) loops seamlessly.
  * Pauses on hover; no animation under prefers-reduced-motion.
+ * Sits on a grey shelf (gray-200, 3px gray-300 bottom edge) so it reads as
+ * its own band before the next section.
  */
 
 // Per-logo max-height from the spec, so every mark reads at a similar weight.
@@ -27,9 +29,9 @@ export function CarrierBand() {
   return (
     <section
       aria-label="Carriers we shop"
-      className="overflow-hidden border-b border-[#e9edf0] bg-[#f6f8f9] pt-[28px] pb-[30px] font-display"
+      className="overflow-hidden border-b-[3px] border-gray-300 bg-gray-200 pt-[28px] pb-[30px] font-display"
     >
-      <p className="mb-[20px] text-center text-[13px] font-extrabold tracking-[.18em] text-[var(--color-gray-500)]">
+      <p className="mb-[20px] text-center text-[13px] font-extrabold tracking-[.18em] text-[var(--color-gray-600)]">
         WE SHOP CARRIERS LIKE
       </p>
       <div className="group overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_9%,#000_91%,transparent)]">
