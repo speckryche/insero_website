@@ -252,10 +252,9 @@
 }
 
 /* Desktop (1100px+): a compact glass panel in the open sky, top left, so the
-   city below it stays in view. Glass at white 65% with an 8px blur: the
-   medium-glass target was 55%/6px, raised to the agreed ceiling because the
-   H1's green line sits over deep-blue sky (body text passes at any of these).
-   The text needs no glow on it.
+   city below it stays in view. Medium glass (white 55%, 6px blur) lets the
+   footage show through; the text needs no glow on it. The H1's green line
+   takes the darker green here, since it sits over deep-blue sky.
 
    Width: about 41vw, 600px at most, and never past INZO. With the clip
    covering a landscape hero, INZO's left edge lands at about 50vw - 11.6vh
@@ -289,15 +288,20 @@
     padding: var(--pad);
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 28px;
-    background: rgba(255, 255, 255, 0.65);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    background: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
   }
   .hm .hm-hero h1 {
     max-width: none;
     font-size: calc((var(--pw) - 2 * var(--pad)) / 10.9);
     line-height: 1.06;
     text-shadow: none;
+  }
+  /* Darkest green token: --color-green-text fell under 3:1 through the glass
+     over deep-blue sky; this one clears it. */
+  .hm .hm-hero h1 em {
+    color: var(--color-primary-dark);
   }
   .hm .hm-hero .hm-lead {
     max-width: 34vw;
