@@ -3,15 +3,19 @@ import Link from 'next/link';
 import { CardVideo } from './CardVideo';
 
 /*
- * The four pillar cards (spec section.stack). Each card is sticky a little
- * lower than the one before and sits above it, so scrolling slides every card
- * over the previous one. Colours, offsets and copy are the spec's, verbatim.
- * Deviation from the spec: at 860px and below the cards are not sticky. A
- * stacked phone card is taller than the screen, so the next card would cover
- * its buttons before they ever scrolled into view.
+ * The four pillar cards, layout "A + C" (WEB 38). Every card sticks at the
+ * same top offset and sits above the one before, so each new card fully
+ * covers the last. The scene video fills the card; a tab strip runs across
+ * the top and a frosted panel on the left holds the copy (the scenes keep
+ * their subject on the right). Copy is the spec's, verbatim.
+ * Below 900px the cards are not sticky (a phone card is taller than the
+ * screen, so the next card would cover its buttons) and stack as tabs, a
+ * 16:9 scene, then the copy on the card colour.
  */
 
 type Pillar = {
+  id: string;
+  tab: string;
   title: string;
   lead: string;
   leadEm: string;
@@ -22,16 +26,17 @@ type Pillar = {
   href: string;
   video: string;
   videoLabel: string;
-  // `more` overrides the colour of the small "and more" label. Only the green
-  // card needs it: small green text takes green-text, per the homepage rule.
-  // `acSm` is the accent for the small headline below 1200px, where it drops
-  // under 24px; the green card switches to green-text there.
-  colors: { bg: string; ac: string; c1: string; more?: string; acSm?: string };
-  top: number;
+  /** object-position for the scene; nudged per card if the panel would cover the subject. */
+  pos?: string;
+  // `tx` is the accent for text on the frosted panel and the tab strip, where
+  // it must pass WCAG AA (4.5:1 small, 3:1 large) over any scene. Defaults to ac.
+  colors: { bg: string; ac: string; c1: string; tx?: string };
 };
 
 const PILLARS: Pillar[] = [
   {
+    id: 'svc-internet',
+    tab: 'Internet',
     title: 'Internet.',
     lead: 'Every internet option.',
     leadEm: 'Side by side.',
@@ -44,12 +49,13 @@ const PILLARS: Pillar[] = [
     talk: "Let's talk internet",
     explore: 'Explore internet',
     href: '/services/internet',
-    video: 'inet',
+    video: 'internet',
     videoLabel: 'A small office on a floating grass island, wired to the internet by a glowing green cable.',
-    colors: { bg: '#ecf8ef', ac: 'var(--color-green-bright)', c1: '#0f3b22', more: 'var(--color-green-text)', acSm: 'var(--color-green-text)' },
-    top: 88,
+    colors: { bg: '#ecf8ef', ac: 'var(--color-green-bright)', c1: '#0f3b22', tx: 'var(--color-green-text)' },
   },
   {
+    id: 'svc-voice',
+    tab: 'Voice',
     title: 'Voice.',
     lead: 'Business voice,',
     leadEm: 'minus the guesswork.',
@@ -64,10 +70,11 @@ const PILLARS: Pillar[] = [
     href: '/services/voice',
     video: 'voice',
     videoLabel: 'An orange desk telephone on a floating grass island in warm clouds, connected by a glowing green cable.',
-    colors: { bg: '#fff3ea', ac: '#d4601a', c1: '#4a1e07' },
-    top: 102,
+    colors: { bg: '#fff3ea', ac: '#d4601a', c1: '#4a1e07', tx: '#b8500f' },
   },
   {
+    id: 'svc-sd-wan',
+    tab: 'SD-WAN',
     title: 'SD-WAN.',
     lead: 'Stay online',
     leadEm: 'when a line goes down.',
@@ -83,9 +90,10 @@ const PILLARS: Pillar[] = [
     video: 'sdwan',
     videoLabel: 'An office on a floating island with two cables; one sparks out and the backup keeps it connected.',
     colors: { bg: '#edf3ff', ac: '#2f5fe0', c1: '#0e1d4d' },
-    top: 116,
   },
   {
+    id: 'svc-security',
+    tab: 'Security',
     title: 'Security.',
     lead: 'Protection that fits',
     leadEm: 'how you work.',
@@ -98,89 +106,122 @@ const PILLARS: Pillar[] = [
     talk: "Let's talk security",
     explore: 'Explore security',
     href: '/services/security',
-    video: 'sec',
+    video: 'security',
     videoLabel: 'An office on a floating island at dusk, guarded by a glowing purple shield gate.',
     colors: { bg: '#f5efff', ac: '#7a3fe0', c1: '#2b1052' },
-    top: 130,
   },
 ];
+
+const TOP = 88;
 
 export function PillarStack() {
   return (
     <div className="pt-[7vh] pb-[4vh] font-display">
       <section aria-label="Our four services" className="mx-auto w-[min(1240px,92vw)] pb-[10vh]">
         {PILLARS.map((p, i) => (
-          <article
-            key={p.title}
-            style={
-              {
-                top: p.top,
-                zIndex: i + 1,
-                '--bg': p.colors.bg,
-                '--ac': p.colors.ac,
-                '--c1': p.colors.c1,
-                '--more': p.colors.more ?? p.colors.c1,
-                '--ac-sm': p.colors.acSm ?? p.colors.ac,
-              } as CSSProperties
-            }
-            className="sticky mb-[8vh] max-[860px]:static grid min-h-[min(78vh,640px)] grid-cols-2 gap-[clamp(20px,2.4vw,36px)] rounded-[32px] bg-(--bg) p-[clamp(22px,2vw,30px)] shadow-[0_-6px_30px_rgba(20,32,44,.05)] max-[860px]:min-h-0 max-[860px]:grid-cols-1"
-          >
-            <div className="flex flex-col px-[clamp(8px,1.4vw,24px)] py-[clamp(14px,1.8vw,30px)]">
-              <h2 className="text-[clamp(52px,5.4vw,90px)] font-extrabold! leading-[.95]! tracking-[-.035em] text-(--ac)!">
-                {p.title}
-              </h2>
-              <h3 className="mt-[14px] text-[clamp(22px,2vw,32px)] font-bold! leading-[1.06]! tracking-[-.025em] text-(--c1)!">
-                {p.lead}
-                <br />
-                <em className="text-(--ac) not-italic max-[1199px]:text-(--ac-sm)">{p.leadEm}</em>
-              </h3>
-              <p className="mt-[20px] max-w-[30em] text-[clamp(15px,1.1vw,18px)] leading-[1.55] text-[#2c3a47]">
-                {p.body}
-              </p>
-              <div className="mt-auto pt-[26px]">
-                <div className="flex flex-wrap items-center gap-[10px]">
-                  {p.logos.map((l) => (
-                    <span
-                      key={l.name}
-                      className="grid h-[52px] w-[118px] place-items-center rounded-[12px] bg-white shadow-[0_4px_12px_rgba(20,32,44,.05)]"
-                    >
-                      {/* Plain <img>: several of these are SVG, which next/image won't optimise. */}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={l.src}
-                        alt={`${l.name} logo`}
-                        style={{ maxHeight: l.h ?? 26 }}
-                        className="max-w-[96px]"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </span>
-                  ))}
-                  <span className="ml-[4px] text-[15px] font-bold text-(--more) opacity-75">and more</span>
-                </div>
-                <div className="mt-[28px] flex flex-wrap gap-[10px]">
-                  <a
-                    href="#get-started"
-                    className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-(--ac) px-[20px] text-[19px] font-bold text-white no-underline"
-                  >
-                    {p.talk} <span aria-hidden="true">→</span>
-                  </a>
-                  <Link
-                    href={p.href}
-                    className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-white px-[20px] text-[16px] font-bold text-[#14202c] no-underline"
-                  >
-                    {p.explore}
-                  </Link>
-                </div>
-              </div>
-            </div>
-            <div className="relative overflow-hidden rounded-[22px] bg-[#cfe3f7] max-[860px]:order-first max-[860px]:h-[300px]">
-              <CardVideo name={p.video} label={p.videoLabel} />
-            </div>
-          </article>
+          <PillarCard key={p.id} p={p} z={i + 1} />
         ))}
       </section>
     </div>
+  );
+}
+
+function PillarCard({ p, z }: { p: Pillar; z: number }) {
+  return (
+    <>
+      {/* In-flow jump target: a sticky card's own position moves, so the tabs aim here. */}
+      <span id={p.id} aria-hidden="true" className="block h-0" style={{ scrollMarginTop: TOP }} />
+      <article
+        aria-labelledby={`${p.id}-h`}
+        style={
+          {
+            top: TOP,
+            zIndex: z,
+            '--bg': p.colors.bg,
+            '--ac': p.colors.ac,
+            '--c1': p.colors.c1,
+            '--tx': p.colors.tx ?? p.colors.ac,
+          } as CSSProperties
+        }
+        className="sticky mb-[8vh] h-[600px] overflow-hidden rounded-[28px] bg-(--bg) shadow-[0_-6px_30px_rgba(20,32,44,.08)] max-[899px]:static max-[899px]:h-auto max-[899px]:mb-[6vh]"
+      >
+        <nav
+          aria-label="Jump to a service"
+          className="absolute inset-x-0 top-0 z-[3] flex h-[44px] bg-white/92 backdrop-blur-[8px] max-[899px]:static max-[899px]:overflow-x-auto"
+        >
+          {PILLARS.map((t) => {
+            const on = t.id === p.id;
+            return (
+              <a
+                key={t.id}
+                href={`#${t.id}`}
+                aria-current={on ? 'true' : undefined}
+                className={`flex flex-1 shrink-0 items-center justify-center border-b-[3px] px-[14px] text-[13px] font-bold whitespace-nowrap no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#14202c] ${
+                  on ? 'border-(--ac) bg-white text-(--tx)' : 'border-transparent text-[#4a5866] hover:text-[#14202c]'
+                }`}
+              >
+                {t.tab}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div className="absolute inset-0 bg-[#cfe3f7] max-[899px]:relative max-[899px]:inset-auto max-[899px]:aspect-video">
+          <CardVideo name={p.video} label={p.videoLabel} pos={p.pos} />
+        </div>
+
+        <div className="absolute top-[72px] bottom-[28px] left-[28px] z-[2] flex w-[420px] flex-col rounded-[22px] bg-white/84 px-[28px] py-[30px] backdrop-blur-[10px] max-[899px]:static max-[899px]:w-auto max-[899px]:rounded-none max-[899px]:bg-transparent max-[899px]:px-[clamp(20px,5vw,32px)] max-[899px]:pt-[24px] max-[899px]:pb-[28px] max-[899px]:backdrop-blur-none">
+          <h2
+            id={`${p.id}-h`}
+            className="text-[52px] font-extrabold! leading-[1]! tracking-[-.03em] text-(--tx)! max-[899px]:text-[clamp(40px,11vw,52px)]"
+          >
+            {p.title}
+          </h2>
+          <h3 className="mt-[12px] text-[21px] font-bold! leading-[1.2]! tracking-[-.02em] text-(--c1)!">
+            {p.lead}
+            <br />
+            <em className="text-(--tx) not-italic">{p.leadEm}</em>
+          </h3>
+          <p className="mt-[12px] text-[15px] leading-[1.55] text-[#2c3a47]">{p.body}</p>
+          <div className="mt-auto pt-[18px]">
+            <div className="flex flex-wrap items-center gap-[6px]">
+              {p.logos.map((l) => (
+                <span
+                  key={l.name}
+                  className="grid h-[44px] w-[92px] place-items-center rounded-[10px] bg-white shadow-[0_2px_8px_rgba(20,32,44,.08)]"
+                >
+                  {/* Plain <img>: several of these are SVG, which next/image won't optimise. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={l.src}
+                    alt={`${l.name} logo`}
+                    style={{ maxHeight: Math.round((l.h ?? 26) * 0.85) }}
+                    className="max-w-[74px]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              ))}
+              <span className="ml-[2px] text-[14px] font-bold text-(--c1)">and more</span>
+            </div>
+            <div className="mt-[18px] flex flex-wrap gap-[10px]">
+              <a
+                href="#get-started"
+                className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-(--ac) px-[18px] text-[19px] font-bold text-white no-underline"
+              >
+                {p.talk} <span aria-hidden="true">→</span>
+              </a>
+              <Link
+                href={p.href}
+                className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-white px-[18px] text-[16px] font-bold text-[#14202c] no-underline shadow-[0_2px_8px_rgba(20,32,44,.08)]"
+              >
+                {p.explore}
+              </Link>
+            </div>
+          </div>
+        </div>
+      </article>
+    </>
   );
 }
 

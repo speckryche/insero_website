@@ -8,14 +8,25 @@ import { useEffect, useRef } from 'react';
  * of this one, and resumes when it is uncovered. Never plays under
  * prefers-reduced-motion (the poster stays up instead).
  */
-export function CardVideo({ name, label }: { name: string; label: string }) {
+export function CardVideo({
+  name,
+  label,
+  pos = 'right center',
+}: {
+  name: string;
+  label: string;
+  /** object-position; the scenes put their subject on the right. */
+  pos?: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const v = ref.current;
     const card = v?.closest('article');
     if (!v || !card) return;
-    const next = card.nextElementSibling;
+    // The next card, skipping the in-flow jump anchors between cards.
+    let next = card.nextElementSibling;
+    while (next && next.tagName !== 'ARTICLE') next = next.nextElementSibling;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let onScreen = false;
     let raf = 0;
@@ -63,13 +74,14 @@ export function CardVideo({ name, label }: { name: string; label: string }) {
       loop
       playsInline
       preload="metadata"
-      poster={`/home/cards/${name}-poster.jpg`}
+      poster={`/home/cards-v2/${name}-poster.jpg`}
       role="img"
       aria-label={label}
+      style={{ objectPosition: pos }}
       className="absolute inset-0 h-full w-full object-cover"
     >
-      <source src={`/home/cards/${name}.webm`} type="video/webm" />
-      <source src={`/home/cards/${name}.mp4`} type="video/mp4" />
+      <source src={`/home/cards-v2/${name}.webm`} type="video/webm" />
+      <source src={`/home/cards-v2/${name}.mp4`} type="video/mp4" />
     </video>
   );
 }
