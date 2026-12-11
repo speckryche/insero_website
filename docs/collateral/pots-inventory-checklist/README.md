@@ -4,9 +4,13 @@ One US Letter page: a walk-the-building checklist (tick the equipment you find,
 then one row per copper line) with Insero's contact details. Real text, fonts
 embedded.
 
-**Direct-send only.** It is offered in a LinkedIn follow-up message and attached
-by hand. It is not served by the website: keep it out of `public/`, `/guides`,
-the sitemap and the lead-magnet route.
+**Two ways out.** Speck attaches the PDF by hand in LinkedIn follow-ups, and
+it is also a gated download on `/guides` (since WEB 35): the same email form as
+the field guide, slug `pots-line-inventory-checklist`, so every download is a
+row in `lead_magnet_downloads`. The served copy is
+`src/assets/collateral/pots-line-inventory-checklist.pdf`, read by
+`src/app/api/lead-magnets/[slug]/route.ts`. Never put it in `public/`: anything
+there is fetchable by URL and skips the form.
 
 - Source: `index.html` (one `<section class="page">`). Copy and layout are
   final; edit wording only with approval.
@@ -26,7 +30,17 @@ node scripts/render-field-guide.mjs \
   docs/collateral/pots-inventory-checklist/insero-pots-line-inventory-checklist.pdf
 ```
 
-The script stops if a font weight fails to load.
+The script stops if a font weight fails to load. Then update the served copy
+and the /guides thumbnail (page 1, 240 px wide):
+
+```sh
+cp docs/collateral/pots-inventory-checklist/insero-pots-line-inventory-checklist.pdf \
+   src/assets/collateral/pots-line-inventory-checklist.pdf
+```
+
+The thumbnail is `public/images/guides/pots-line-inventory-checklist.webp`
+(render page 1 with `pdftoppm -r 60 -png`, then resize to 240 px wide WebP).
+Also replace the copy in `~/Downloads` that gets attached in LinkedIn.
 
 ## Check
 

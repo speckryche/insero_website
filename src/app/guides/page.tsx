@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { DownloadSimple } from '@phosphor-icons/react';
 import { DownloadModal } from '@/components/lead-magnets/DownloadModal';
 import { GUIDE_DOWNLOADS } from '@/data/guides';
@@ -32,9 +33,13 @@ export default function GuidesPage() {
                 className="block w-full text-left bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg transition-shadow p-8 group"
               >
                 <div className="flex items-start gap-5">
-                  <div className="w-14 h-14 rounded-xl bg-[#E6F5EC] flex items-center justify-center flex-shrink-0">
-                    <DownloadSimple weight="fill" className="w-7 h-7 text-[#008838]" />
-                  </div>
+                  <Image
+                    src={guide.cover.src}
+                    alt={guide.cover.alt}
+                    width={240}
+                    height={311}
+                    className="w-20 h-auto flex-shrink-0 rounded-md border border-gray-200 shadow-sm"
+                  />
                   <div>
                     <span className="text-xs font-semibold text-[#005C28] uppercase tracking-wider">{guide.category}</span>
                     <h2 className="font-display font-bold text-xl text-[#1e293b] mt-1 mb-2 group-hover:text-[#008838] transition-colors">
@@ -60,6 +65,7 @@ export default function GuidesPage() {
           guideSlug={currentGuide.slug}
           guideTitle={currentGuide.title}
           guideDescription={currentGuide.description}
+          submitLabel={currentGuide.submitLabel}
         />
       )}
     </>

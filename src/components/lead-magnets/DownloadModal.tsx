@@ -14,9 +14,18 @@ interface DownloadModalProps {
   guideSlug: string;
   guideTitle: string;
   guideDescription: string;
+  /** Submit button label; defaults to the field guide's. */
+  submitLabel?: string;
 }
 
-export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDescription }: DownloadModalProps) {
+export function DownloadModal({
+  isOpen,
+  onClose,
+  guideSlug,
+  guideTitle,
+  guideDescription,
+  submitLabel = 'Get the Field Guide',
+}: DownloadModalProps) {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [company, setCompany] = useState('');
@@ -323,7 +332,7 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
                     >
                       {submitting ? 'Sending...' : (
                         <>
-                          <span>Get the Field Guide</span>
+                          <span>{submitLabel}</span>
                           <ArrowRight weight="bold" className="w-4 h-4" />
                         </>
                       )}

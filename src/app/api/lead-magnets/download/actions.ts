@@ -8,14 +8,18 @@ import { SAVE_FAILED_MESSAGE } from '@/lib/lead-magnets/messages';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-const FIELD_GUIDE_META = {
+/** Per-guide email copy: the title in "Thanks for downloading …", the subject and the button. */
+type GuideMeta = { title: string; subject: string; button: string };
+
+const FIELD_GUIDE_META: GuideMeta = {
   title: 'The POTS Replacement Field Guide',
   subject: 'Your POTS Replacement Field Guide',
+  button: 'Download Your Field Guide',
 };
 
-const GUIDE_META: Record<string, { title: string; subject: string }> = {
+const GUIDE_META: Record<string, GuideMeta> = {
   'pots-replacement-field-guide': FIELD_GUIDE_META,
-  // NOT DEAD CODE. The front end only ever submits the field-guide slug, but a
+  // NOT DEAD CODE. The front end never submits this retired slug, but a
   // browser running a cached client bundle from before the rename still posts
   // 'pots-replacement-playbook' here — and an unknown slug is rejected with
   // 'Unknown guide.' before a token is ever minted, so the visitor gets nothing.
@@ -23,6 +27,11 @@ const GUIDE_META: Record<string, { title: string; subject: string }> = {
   // The matching alias in src/app/api/lead-magnets/[slug]/route.ts is what then
   // serves the file; both are needed, since the slug is part of the signed token.
   'pots-replacement-playbook': FIELD_GUIDE_META,
+  'pots-line-inventory-checklist': {
+    title: 'the POTS Line Inventory Checklist',
+    subject: 'Your POTS Line Inventory Checklist',
+    button: 'Download Your Checklist',
+  },
 };
 
 export type LeadMagnetFormData = {
@@ -123,7 +132,7 @@ export async function submitLeadMagnetDownload(data: LeadMagnetFormData): Promis
             <p>Hi ${firstName},</p>
             <p>Thanks for downloading <strong>${guide.title}</strong>. Here's your link:</p>
             <p style="margin: 24px 0;">
-              <a href="${downloadUrl}" style="display: inline-block; padding: 12px 24px; background-color: #008838; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Download Your Field Guide</a>
+              <a href="${downloadUrl}" style="display: inline-block; padding: 12px 24px; background-color: #008838; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">${guide.button}</a>
             </p>
             <p>This link expires in 7 days. If you need it again, just reply to this email.</p>
             <hr style="border: none; border-top: 1px solid #e2e8ec; margin: 24px 0;" />
