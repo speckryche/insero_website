@@ -78,7 +78,6 @@ const serviceSchema = {
 };
 
 // Carriers named for internet in the knowledge base (services/internet.md).
-// Verizon and Starlink are on that list too but have no logo files yet.
 const LOGOS: CarrierLogo[] = [
   { name: 'AT&T', src: '/home/carriers/att.svg', w: 1000, h: 411, maxH: 28 },
   { name: 'Comcast Business', src: '/home/carriers/comcast.svg', w: 1001, h: 347, maxH: 28 },
@@ -88,6 +87,8 @@ const LOGOS: CarrierLogo[] = [
   { name: 'Zayo', src: '/home/carriers/zayo.png', w: 288, h: 92, maxH: 26 },
   { name: 'Hunter Communications', src: '/home/carriers/hunter.png', w: 300, h: 59, maxH: 22 },
   { name: 'Fatbeam Fiber', src: '/home/carriers/fatbeam.png', w: 236, h: 229, maxH: 44 },
+  { name: 'Verizon', src: '/home/carriers/verizon.png', w: 800, h: 180, maxH: 22 },
+  { name: 'Starlink', src: '/home/carriers/starlink.svg', w: 993, h: 488, maxH: 50 },
 ];
 
 const FAQS: Faq[] = [
