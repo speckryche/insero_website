@@ -170,7 +170,7 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
           <CardVideo name={p.video} label={p.videoLabel} pos={p.pos} />
         </div>
 
-        <div className="absolute top-[72px] bottom-[28px] left-[28px] z-[2] flex w-[420px] flex-col rounded-[22px] bg-white/84 px-[28px] py-[30px] backdrop-blur-[10px] max-[899px]:static max-[899px]:w-auto max-[899px]:rounded-none max-[899px]:bg-transparent max-[899px]:px-[clamp(20px,5vw,32px)] max-[899px]:pt-[24px] max-[899px]:pb-[28px] max-[899px]:backdrop-blur-none">
+        <div className="absolute top-[72px] bottom-[28px] left-[28px] z-[2] flex w-[440px] flex-col rounded-[22px] bg-white/84 px-[24px] py-[30px] backdrop-blur-[10px] max-[899px]:static max-[899px]:w-auto max-[899px]:rounded-none max-[899px]:bg-transparent max-[899px]:px-[clamp(20px,5vw,32px)] max-[899px]:pt-[24px] max-[899px]:pb-[28px] max-[899px]:backdrop-blur-none">
           <h2
             id={`${p.id}-h`}
             className="text-[52px] font-extrabold! leading-[1]! tracking-[-.03em] text-(--tx)! max-[899px]:text-[clamp(40px,11vw,52px)]"
@@ -204,18 +204,18 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
               ))}
               <span className="ml-[2px] text-[14px] font-bold text-(--c1)">and more</span>
             </div>
-            <div className="mt-[18px] flex flex-wrap gap-[10px]">
+            <div className="mt-[18px] flex flex-wrap items-center gap-x-[12px] gap-y-[10px]">
               <a
                 href="#get-started"
-                className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-(--ac) px-[18px] text-[19px] font-bold text-white no-underline"
+                className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-(--ac) px-[14px] text-[19px] font-bold text-white no-underline"
               >
                 {p.talk} <span aria-hidden="true">→</span>
               </a>
               <Link
                 href={p.href}
-                className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-white px-[18px] text-[16px] font-bold text-[#14202c] no-underline shadow-[0_2px_8px_rgba(20,32,44,.08)]"
+                className="inline-flex items-center gap-[6px] rounded-[4px] text-[15px] font-bold whitespace-nowrap text-(--c1) no-underline underline-offset-[4px] hover:underline focus-visible:underline"
               >
-                {p.explore}
+                {p.explore} <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
