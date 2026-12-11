@@ -18,9 +18,7 @@ import { PairBand } from '@/components/service-page/PairBand';
 import { CarrierGrid, type CarrierLogo } from '@/components/service-page/CarrierGrid';
 import { FaqGrid, type Faq } from '@/components/service-page/FaqGrid';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
-import type { Guide } from '@/components/home/LearnBooklets';
-import { coverFor, topicFor } from '@/data/learn';
-import { getArticleBySlug } from '@/lib/articles';
+import { guideCover } from '@/lib/guide-cover';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { DemoSection } from '@/components/service-page/DemoSection';
 import { TrafficDemo } from '@/components/services/sd-wan/TrafficDemo';
@@ -185,22 +183,7 @@ const FAQS: Faq[] = [
   },
 ];
 
-/** "Go deeper" book: the SD-WAN guide, with the cover colour, art and alt
- *  text /resources uses (src/data/learn.ts) and the title from its MDX. */
-const SDWAN_SLUG = 'do-you-need-sdwan';
-const sdwanArticle = getArticleBySlug(SDWAN_SLUG);
-if (!sdwanArticle) throw new Error(`Missing article: ${SDWAN_SLUG}`);
-const sdwanCover = coverFor(SDWAN_SLUG, sdwanArticle.frontmatter.category);
-const sdwanGuide: Guide = {
-  href: `/resources/${SDWAN_SLUG}`,
-  bg: sdwanCover.bg,
-  r: '-2deg',
-  kicker: topicFor(sdwanArticle.frontmatter.category).label,
-  title: sdwanArticle.frontmatter.title,
-  img: sdwanCover.img,
-  alt: sdwanCover.alt,
-  blurb: sdwanArticle.frontmatter.excerpt,
-};
+const sdwanGuide = guideCover('do-you-need-sdwan');
 
 const NetworkIcon = (
   <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
