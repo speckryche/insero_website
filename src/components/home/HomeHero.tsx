@@ -38,9 +38,9 @@ export function HomeHero() {
           <em>We chase the carriers.</em>
         </h1>
         <p className="hm-lead">
-          Independent technology advisors for businesses nationwide. We compare internet, voice and backup
-          options from the carriers at your address, negotiate the pricing and coordinate the switch. The
-          carriers pay us, never you.
+          Independent technology sourcing for businesses nationwide. We help you find the right internet,
+          voice, backup and other technology for your exact needs. The best part? The carriers pay us, never
+          you.
         </p>
         {/* Trust row and button. On the desktop panel they sit side by side,
             button first (CSS order); stacked elsewhere, trust row first. */}
