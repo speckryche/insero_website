@@ -243,47 +243,102 @@
   gap: 5vw;
   align-items: center;
 }
-.ab-ng {
+/* Carrier logo box (WEB 47): three labelled groups of greyscale logo tiles. */
+.ab-lg {
   display: grid;
-  gap: 16px;
+  gap: 22px;
+  padding: 1.75rem;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 1rem;
+  background: var(--color-gray-100);
 }
-.ab-nb {
-  padding: 24px 26px;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 14px 34px rgba(20, 32, 44, 0.07);
-}
-.ab-nb small {
+.ab-lg-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--gt);
 }
-.ab-nb b {
-  display: block;
-  margin-top: 6px;
-  font-size: 22px;
-  font-weight: 800;
+.ab-lg-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-gray-200);
 }
-.ab-nb p {
-  margin-top: 4px;
-  color: var(--mut);
-}
-.ab-chs {
-  display: flex;
-  flex-wrap: wrap;
+.ab-lg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  margin: 14px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.ab-chs li {
-  padding: 8px 12px;
-  border: 1px solid #e3e8ec;
-  border-radius: 10px;
-  background: #f6f8f9;
+.ab-lg-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 56px;
+  padding: 0 10px;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 0.5rem;
+  background: #fff;
+  transition: border-color 250ms ease;
+}
+.ab-lg-tile img {
+  width: auto;
+  height: auto;
+  max-width: 86%;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition: filter 250ms ease, opacity 250ms ease;
+}
+.ab-lg-tile:hover {
+  border-color: var(--color-gray-300);
+}
+.ab-lg-tile:hover img {
+  filter: none;
+  opacity: 1;
+}
+.ab-lg-cap {
+  font-size: 9px;
   font-weight: 700;
-  font-size: 15px;
+  line-height: 1;
+  color: var(--mut);
+  white-space: nowrap;
+}
+.ab-lg-more {
+  padding: 0 8px;
+  border-color: var(--color-primary-100);
+  background: var(--color-primary-50);
+  color: var(--color-primary-dark);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.ab-lg-more:hover {
+  border-color: var(--color-primary-100);
+}
+@media (max-width: 760px) {
+  .ab-lg-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .ab-lg {
+    padding: 1.25rem;
+  }
+  .ab-lg-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* ───────────── What we won't do ───────────── */

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { X } from '@phosphor-icons/react/dist/ssr';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
-import { carrierCountLabel, directCarrierAgreements, technologyServicesDistributors } from '@/data/carrier-access';
+import { carrierCountLabel, carrierLogoGroups } from '@/data/carrier-access';
 import { testimonials } from '@/data/testimonials';
 import '@/components/service-page/service-page.css';
 import '@/components/about/about.css';
@@ -205,32 +205,38 @@ export default function AboutPage() {
               partners that reach {carrierCountLabel} carriers. When a deal needs a specialist, we bring one in.
             </p>
           </div>
-          <div className="ab-ng">
-            <div className="ab-nb">
-              <small>DIRECT RELATIONSHIPS</small>
-              <b>Regional providers</b>
-              <p>We hold direct agent agreements with these providers.</p>
-              <ul className="ab-chs">
-                {directCarrierAgreements.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="ab-nb">
-              <small>NATIONAL REACH</small>
-              <b>National partners</b>
-              <p>Through them, we can quote {carrierCountLabel} carriers and providers across the US.</p>
-              <ul className="ab-chs">
-                {technologyServicesDistributors.map((n) => (
-                  <li key={n}>{n}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="ab-nb">
-              <small>WHEN IT GETS TECHNICAL</small>
-              <b>Carrier specialists</b>
-              <p>Enterprise network, contact center, security: we pull in the carrier&apos;s own experts.</p>
-            </div>
+          <div className="ab-lg">
+            {carrierLogoGroups.map((g, gi) => {
+              const labelId = `ab-lg-${gi}`;
+              const isLast = gi === carrierLogoGroups.length - 1;
+              return (
+                <div key={g.label} className="ab-lg-group">
+                  <p id={labelId} className="ab-lg-label">
+                    {g.label}
+                  </p>
+                  <ul className="ab-lg-grid" aria-labelledby={labelId}>
+                    {g.logos.map((l) => (
+                      <li key={l.name} className={`ab-lg-tile${l.caption ? ' has-cap' : ''}`}>
+                        <Image
+                          src={l.src}
+                          alt={l.name}
+                          width={l.width}
+                          height={l.height}
+                          sizes="160px"
+                          style={{ maxHeight: l.maxH }}
+                        />
+                        {l.caption && (
+                          <span className="ab-lg-cap" aria-hidden="true">
+                            {l.caption}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                    {isLast && <li className="ab-lg-tile ab-lg-more">And many more</li>}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
