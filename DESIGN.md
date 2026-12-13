@@ -178,7 +178,7 @@ Six services, in the palette the scene art is painted in. Tokens in `globals.css
 **Display Font:** Plus Jakarta Sans (self-hosted variable woff2, weights 500–800, `--font-jakarta`, fallback `system-ui, sans-serif`). Geometric and confident; used for headings, nav, buttons, labels.
 **Body Font:** Open Sans (self-hosted variable woff2, weights 400–700, `--font-open-sans`, fallback `system-ui, sans-serif`). Humanist and readable; used for paragraphs and long-form content.
 
-A JetBrains Mono woff2 ships in `src/app/fonts/` but isn't loaded in `fonts.ts`.
+**Mono Font:** JetBrains Mono (self-hosted latin woff2, weights 500–700), loaded only by the homepage receipt (`ReceiptSection.tsx`, via `next/font/local`), not in `fonts.ts`. It is not preloaded (`preload: false`): the receipt sits far below the fold, so the font downloads when that CSS is used.
 
 ### Hierarchy
 - **Display** (800, `clamp(38px, 5.2vw, 96px)`, line-height 1.02, -0.02em, max 8.6em): the homepage hero H1 only, held to four lines.
@@ -189,7 +189,7 @@ A JetBrains Mono woff2 ships in `src/app/fonts/` but isn't loaded in `fonts.ts`.
 - **Type scale tokens:** `--text-xs` 0.75rem, `-sm` 0.875rem, `-base` 1rem, `-lg` 1.125rem, `-xl` 1.25rem, `-2xl` 1.5rem, `-3xl` 1.875rem, `-4xl` 2.25rem, `-5xl` 3rem, `-6xl` 3.75rem, `-7xl` 4.5rem, `-8xl` 6rem.
 
 ### Named Rules
-**The Green Phrase Rule.** In H1/H2, the key phrase is wrapped in `<em>` and turns green with `font-style: normal`: "Your tech, in *four simple pieces.*" Use `green-text` (#008838) wherever bright green would fall under 3:1.
+**The Green Phrase Rule.** In H1/H2, the key phrase is wrapped in `<em>` and turns green with `font-style: normal`: "Your tech, in *four simple pieces.*" Use `green-text` (#008838) wherever bright green would fall under 3:1, which includes every mint, grey, cream or blue tint. Small green text on a tint (eyebrows, labels, inline links, breadcrumbs) takes `primary-dark` (#005C28), because #008838 only reaches about 4.1–4.4:1 there. The shared overrides are in the "Green Phrase Rule on tints" block of `globals.css`.
 
 ## Layout
 

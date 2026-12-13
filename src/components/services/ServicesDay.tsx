@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePinProgress } from '@/components/home/usePinProgress';
+import { MotionToggle } from '@/components/ui/MotionToggle';
 import { SERVICES, prefetchFor } from './services-data';
 
 /*
@@ -27,6 +28,18 @@ export function ServicesDay() {
   const ref = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(0);
+  // F-26: the visitor's pause wins over autoplay.
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  const togglePause = () => {
+    const v = videoRef.current;
+    const next = !pausedRef.current;
+    pausedRef.current = next;
+    setPaused(next);
+    if (!v) return;
+    if (next) v.pause();
+    else v.play().catch(() => {});
+  };
 
   usePinProgress(ref, (p) => {
     setActive(Math.min(SCENES - 1, Math.floor(Math.min(0.9999, p) * SCENES)));
@@ -38,7 +51,7 @@ export function ServicesDay() {
     if (!v) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const apply = () => {
-      if (mq.matches) v.pause();
+      if (mq.matches || pausedRef.current) v.pause();
       else v.play().catch(() => {});
     };
     apply();
@@ -69,6 +82,9 @@ export function ServicesDay() {
             sizes="100vw"
             className="sv-hero-bg"
           />
+          {/* No poster attribute (F-30): the optimised <Image> above sits
+              behind the video and shows until the first frame, so the
+              poster is downloaded once, not twice. */}
           <video
             ref={videoRef}
             className="sv-hero-bg sv-hero-video"
@@ -77,12 +93,16 @@ export function ServicesDay() {
             loop
             playsInline
             preload="metadata"
-            poster="/services/hero-poster.webp"
             aria-hidden="true"
           >
             <source src="/services/hero-loop.webm" type="video/webm" />
             <source src="/services/hero-loop.mp4" type="video/mp4" />
           </video>
+          <MotionToggle
+            paused={paused}
+            onToggle={togglePause}
+            className="sv-hero-pause absolute right-3 bottom-3 z-[3]"
+          />
           <div className="sv-hero-copy">
             <small>OUR SERVICES</small>
             <h1 id="sv-h1">

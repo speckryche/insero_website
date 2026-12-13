@@ -40,7 +40,7 @@ const COVERS: Record<string, Cover> = {
     alt: 'INZO the robot plugging two glowing cables into a small network box',
   },
   'multi-location-quotes-without-the-legwork': {
-    bg: '#a8741a',
+    bg: '#8f6214', // F-16: was #a8741a; white text now 5.4:1
     img: '/learn/covers/multi-location-quotes-without-the-legwork.webp',
     alt: 'INZO the robot pointing at a model of several connected buildings',
   },

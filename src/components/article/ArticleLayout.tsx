@@ -120,7 +120,12 @@ export async function ArticleLayout({ article }: { article: Article }) {
             <div className="ar-prose">{body}</div>
 
             {service ? (
-              <Link className="ar-svc" href={service.href} style={{ '--c': service.color } as CSSProperties}>
+              <Link
+                className="ar-svc"
+                href={service.href}
+                // Green on the card's mint tint: small text takes primary-dark (F-17).
+                style={{ '--c': service.color, '--ct': serviceKey === 'inet' ? 'var(--color-primary-dark)' : undefined } as CSSProperties}
+              >
                 <span className="ar-svc-k">{service.name.replace(/^Business /, '').toUpperCase()}</span>
                 <b>{service.tagline}</b>
                 <span className="ar-svc-d">{service.desc}</span>
@@ -129,7 +134,7 @@ export async function ArticleLayout({ article }: { article: Article }) {
                 </span>
               </Link>
             ) : (
-              <Link className="ar-svc" href="/services" style={{ '--c': '#1fa64a' } as CSSProperties}>
+              <Link className="ar-svc" href="/services" style={{ '--c': '#1fa64a', '--ct': 'var(--color-primary-dark)' } as CSSProperties}>
                 <span className="ar-svc-k">OUR SERVICES</span>
                 <b>Internet, Voice and the rest of your tech.</b>
                 <span className="ar-svc-go">

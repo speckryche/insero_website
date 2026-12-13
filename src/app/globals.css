@@ -654,3 +654,61 @@ main:focus {
 .form-field[aria-invalid='true'] {
   border-color: #c0362c;
 }
+
+/* Header entry slide (Header.tsx), the CSS replacement for its old
+   framer-motion entrance: 100px down from above with a slight overshoot.
+   No fill-mode, so no transform is left on the fixed header afterwards. */
+@keyframes hdr-in {
+  from {
+    transform: translateY(-100px);
+  }
+  to {
+    transform: none;
+  }
+}
+.hdr-in {
+  animation: hdr-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hdr-in {
+    animation: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GREEN PHRASE RULE ON TINTS (F-17)
+   On white or dark, bright green #1FA64A key phrases and #008838 small text
+   pass. On the mint, grey, cream and blue tints they don't, so there:
+   - headline key phrases (<em>) take green-text #008838 (4.1-4.9:1, large text);
+   - small green text (eyebrows, labels, inline links) takes primary-dark
+     #005C28 (7.0-8.0:1).
+   Only the green-accented pages (internet, about, how-it-works, resources,
+   /services, carriers): the other service pages have their own accents,
+   which already pass. Text colour only; decorative fills keep --a / --g.
+   :root raises specificity above each page's own rule.
+   ═══════════════════════════════════════════════════════════ */
+:root :is(.sv-hero-copy, .sv-fhd, .in-close, .ab-story, .ab-net, .hw-paid, .lr-hero, .lr-dls) :is(h1, h2, h3) em,
+:root .sp-page:not(.sp-pots, .sp-security, .sp-sdwan, .sp-colo, .sp-voice) :is(.sp-ways, .sp-fg) :is(h2 em, .sp-wtx h3),
+:root .lr-badge b,
+:root .lr-page .text-green-bright {
+  color: var(--color-green-text);
+}
+:root .sp-page:not(.sp-pots, .sp-security, .sp-sdwan, .sp-colo, .sp-voice)
+  :is(.in-close, .ab-story, .ab-net, .hw-story, .hw-paid, .lr-feat, .lr-lib, .lr-dls, .sp-ways, .sp-fg) .sp-eb,
+:root .sv-hero-copy small,
+:root .sv-also a,
+:root .ab-lg-label,
+:root .ar-more-all,
+:root .cp-trust-src {
+  color: var(--color-primary-dark);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PLACEHOLDERS AND FINE PRINT (F-16)
+   Placeholder text was the browser default (#8a9096, 3.2:1). gray-500 is
+   4.98:1 on the white fields. opacity: 1 because Firefox dims placeholders.
+   ═══════════════════════════════════════════════════════════ */
+::placeholder {
+  color: var(--color-gray-500);
+  opacity: 1;
+}

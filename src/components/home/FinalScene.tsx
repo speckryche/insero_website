@@ -40,6 +40,25 @@ export function FinalScene() {
   // Replay shows once the main clip has finished (or, under reduced motion,
   // from the start, since nothing plays until it is asked to).
   const [canReplay, setCanReplay] = useState(false);
+  // F-30: the 236 KB poster is set only once the scene is within a viewport
+  // of the screen (reduced motion included, where the poster is all there is).
+  const [showPoster, setShowPoster] = useState(false);
+  useEffect(() => {
+    // IntersectionObserver is in every browser this site supports.
+    const scene = sceneRef.current;
+    if (!scene) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShowPoster(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '100% 0px' },
+    );
+    io.observe(scene);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const scene = sceneRef.current;
@@ -198,7 +217,7 @@ export function FinalScene() {
         muted
         playsInline
         preload="none"
-        poster="/home/final/poster.jpg"
+        poster={showPoster ? '/home/final/poster.jpg' : undefined}
         aria-hidden="true"
         className="block aspect-[1920/1080] w-full bg-[#7cb6ee] object-fill"
       >

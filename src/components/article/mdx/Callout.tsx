@@ -12,7 +12,10 @@ const KINDS = {
 export function Callout({ type = 'note', children }: { type?: keyof typeof KINDS; children: ReactNode }) {
   const k = KINDS[type] ?? KINDS.note;
   return (
-    <aside className={`ar-callout is-${type}`} aria-label={k.label}>
+    // role="note", not <aside aria-label>: several callouts on one page were
+    // landmarks with the same name (axe landmark-unique, F-43). The visible
+    // label below already names it.
+    <div role="note" className={`ar-callout is-${type}`}>
       <span className="ar-callout-ic" aria-hidden="true">
         <k.Icon size={22} weight="fill" />
       </span>
@@ -20,6 +23,6 @@ export function Callout({ type = 'note', children }: { type?: keyof typeof KINDS
         <b className="ar-callout-k">{k.label}</b>
         {children}
       </div>
-    </aside>
+    </div>
   );
 }

@@ -212,7 +212,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
-  color: var(--body);
+  color: #4a5662; /* F-16: 5.6:1 on the #dde4e8 timeline band (was 4.44:1) */
 }
 .mi-tl-txt .mi-quip {
   margin-top: 22px;

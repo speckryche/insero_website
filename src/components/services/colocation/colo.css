@@ -142,7 +142,7 @@
 }
 .co-fine {
   margin-top: 10px;
-  color: #6b7884;
+  color: var(--color-gray-600); /* F-16: was #6b7884, 4.07:1 on the teal tint */
   font-size: 13px;
 }
 

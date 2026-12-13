@@ -1,5 +1,6 @@
 import { Medal, Handshake, Broadcast } from '@phosphor-icons/react/dist/ssr';
 import Link from 'next/link';
+import { HomeHeroVideo } from './HomeHeroVideo';
 
 /**
  * Homepage hero. Full-viewport looping video; INZO is inside the footage, so
@@ -18,19 +19,8 @@ const TRUST = [
 export function HomeHero() {
   return (
     <section className="hm-hero" data-line="start" aria-labelledby="hm-hero-title">
-      <video
-        className="hm-hero-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/hero/hero-poster.webp"
-        aria-hidden="true"
-      >
-        <source src="/hero/hero-loop.webm" type="video/webm" />
-        <source src="/hero/hero-loop.mp4" type="video/mp4" />
-      </video>
+      {/* The looping video and its pause control (client island). */}
+      <HomeHeroVideo />
       <div className="hm-hero-wash" aria-hidden="true" />
       <div className="hm-hero-copy">
         <h1 id="hm-hero-title">

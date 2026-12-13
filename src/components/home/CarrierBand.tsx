@@ -1,9 +1,15 @@
+'use client';
+
+import { useState } from 'react';
+import { MotionToggle } from '@/components/ui/MotionToggle';
 import { logoSize } from './carrier-logo-size';
 
 /*
  * "We shop carriers like" marquee, ported from the v3 spec (section.carriers).
  * One row, rendered twice back to back so translateX(-50%) loops seamlessly.
- * Pauses on hover; no animation under prefers-reduced-motion.
+ * Pauses on hover and while anything in the band has keyboard focus, and
+ * the pause/play button stops it for good (F-26, WCAG 2.2.2). No animation,
+ * and no button, under prefers-reduced-motion.
  * Sits on a grey shelf (gray-200, 3px gray-300 bottom edge) so it reads as
  * its own band before the next section.
  */
@@ -26,16 +32,25 @@ const CARRIERS = [
 ];
 
 export function CarrierBand() {
+  const [paused, setPaused] = useState(false);
   return (
     <section
       aria-label="Carriers we shop"
-      className="overflow-hidden border-b-[3px] border-gray-300 bg-gray-200 pt-[28px] pb-[30px] font-display"
+      className="group/band relative overflow-hidden border-b-[3px] border-gray-300 bg-gray-200 pt-[28px] pb-[30px] font-display"
     >
       <p className="mb-[20px] text-center text-[13px] font-extrabold tracking-[.18em] text-[var(--color-gray-600)]">
         WE SHOP CARRIERS LIKE
       </p>
+      <MotionToggle
+        paused={paused}
+        onToggle={() => setPaused((p) => !p)}
+        tone="light"
+        className="absolute top-[14px] right-[max(12px,4.5%)]"
+      />
       <div className="group overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_9%,#000_91%,transparent)]">
-        <ul className="flex w-max animate-[hm-mq_40s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+        <ul className={`flex w-max animate-[hm-mq_40s_linear_infinite] group-hover:[animation-play-state:paused] group-focus-within/band:[animation-play-state:paused] motion-reduce:animate-none ${
+            paused ? '[animation-play-state:paused]' : ''
+          }`}>
           {[0, 1].map((copy) =>
             CARRIERS.map((c) => (
               <li

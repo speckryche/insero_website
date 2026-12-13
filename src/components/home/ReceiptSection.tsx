@@ -15,6 +15,8 @@ const mono = localFont({
   style: 'normal',
   display: 'swap',
   adjustFontFallback: false,
+  // F-30: the receipt is far below the fold, so no <link rel=preload>.
+  preload: false,
   fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
 });
 

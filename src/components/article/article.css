@@ -482,7 +482,7 @@
 }
 .ar-svc-k {
   display: block;
-  color: color-mix(in srgb, var(--c) 80%, #000);
+  color: var(--ct, color-mix(in srgb, var(--c) 80%, #000));
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -506,7 +506,7 @@
   align-items: center;
   gap: 6px;
   margin-top: 12px;
-  color: color-mix(in srgb, var(--c) 80%, #000);
+  color: var(--ct, color-mix(in srgb, var(--c) 80%, #000));
   font-weight: 800;
 }
 

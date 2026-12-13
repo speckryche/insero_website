@@ -61,7 +61,7 @@ const TIMELINE = [
     alt: 'SMZN in a fishing hat and sunglasses, fishing from a lawn chair on a lake dock at sunset',
   },
   {
-    yr: '2025',
+    yr: '2026',
     t: 'INZO is reborn',
     d: 'Rebuilt, rewired and renamed. Same wrench hands, same treads, new name.',
     img: '/meet-inzo/timeline-2025.webp',
@@ -177,12 +177,12 @@ export default function MeetInzoPage() {
             beforeSrc="/meet-inzo/smzn-2003.webp"
             afterSrc="/meet-inzo/inzo-2025.webp"
             beforeAlt="SMZN in 2003: a silver robot with a round head, wrench hands, tank treads and SMZN on his chest"
-            afterAlt="INZO in 2025: the same robot rebuilt in green, with a glass dome head, the same wrench hands and treads"
+            afterAlt="INZO in 2026: the same robot rebuilt in green, with a glass dome head, the same wrench hands and treads"
             beforeLabel="SMZN · 2003"
-            afterLabel="INZO · 2025"
-            ariaLabel="SMZN in 2003 and INZO in 2025 comparison"
+            afterLabel="INZO · 2026"
+            ariaLabel="SMZN in 2003 and INZO in 2026 comparison"
             beforeName="SMZN, 2003"
-            afterName="INZO, 2025"
+            afterName="INZO, 2026"
             sizes="(min-width: 960px) 880px, 92vw"
             priority={false}
           />
