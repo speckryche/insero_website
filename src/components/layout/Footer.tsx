@@ -48,9 +48,9 @@ const columns = [
   {
     title: 'Learn',
     links: [
-      { name: 'All guides', href: '/resources' },
-      { name: 'Tools', href: '/tools' },
-      { name: 'POTS Field Guide', href: '/guides' },
+      { name: 'All guides', href: '/resources#library' },
+      { name: 'Tools', href: '/resources#tools' },
+      { name: 'POTS Field Guide', href: '/resources#downloads' },
       { name: 'POTS Replacement Options', href: '/resources/pots-line-replacement-options' },
       { name: 'Fiber vs Cable for Business', href: '/resources/fiber-vs-cable-business-internet' },
       { name: 'How a Telecom Broker Works', href: '/resources/how-a-telecom-broker-works' },

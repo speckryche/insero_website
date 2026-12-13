@@ -81,7 +81,7 @@ export function ResourcesHighlight() {
             Browse all resources
           </Link>
           <Link
-            href="/tools"
+            href="/resources#tools"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-gray-300 text-[#1e293b] font-semibold hover:border-[#008838] hover:text-[#008838] transition-colors"
           >
             <Wrench weight="fill" className="w-5 h-5" />

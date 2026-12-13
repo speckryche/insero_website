@@ -58,6 +58,19 @@ const nextConfig: NextConfig = {
         destination: 'https://insero.cloud/:path*',
         permanent: true,
       },
+      // /tools and /guides were folded into the Learn hub (WEB 53). Exact
+      // paths only: the tool pages under /tools/* stay where they are.
+      // 301 (not Next's default 308 for permanent) as the brief specifies.
+      {
+        source: '/tools',
+        destination: '/resources#tools',
+        statusCode: 301,
+      },
+      {
+        source: '/guides',
+        destination: '/resources#downloads',
+        statusCode: 301,
+      },
       // The /audit page was folded into the Contact page's Bill review tab.
       {
         source: '/audit',

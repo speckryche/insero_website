@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllArticles } from '@/lib/articles';
-import { GuideBooklet, type Guide } from '@/components/home/LearnBooklets';
+import { GuideBooklet } from '@/components/home/LearnBooklets';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { LibraryFilter } from '@/components/learn/LibraryFilter';
+import { DownloadsGrid } from '@/components/learn/DownloadsGrid';
 import { TOOLS } from '@/data/tools';
 import { GUIDE_DOWNLOADS } from '@/data/guides';
 import { TOPICS, toLearnCard, topicFor } from '@/data/learn';
@@ -13,7 +14,9 @@ import '@/components/learn/learn.css';
 // Learn hub, built from docs/prototype/learn.html. Cards come from the live
 // sources: articles from content/articles/*.mdx (src/lib/articles.ts), tools
 // from src/data/tools.ts, downloads from src/data/guides.ts. Article pages
-// (/resources/[slug]) are unchanged.
+// (/resources/[slug]) are unchanged. This page is the one Learn hub: /tools
+// and /guides 301 here (#tools, #downloads; see next.config.ts). The hero
+// stats count those same arrays, so they can't drift from what's shown.
 
 const description =
   'Short, plain-English guides and tools for business internet, Voice, POTS replacement, SD-WAN and more, so you can decide with confidence.';
@@ -51,20 +54,6 @@ export default function LearnPage() {
         return { slug: s, label: topicFor(c.category).label };
       }),
   ].map(({ slug, label }) => ({ slug, label }));
-
-  const fieldGuide = GUIDE_DOWNLOADS[0];
-  const fieldGuideCover: Guide | null = fieldGuide
-    ? {
-        href: '/guides',
-        bg: '#bd581e',
-        r: '-3deg',
-        kicker: 'FIELD GUIDE',
-        title: fieldGuide.title,
-        img: '/home/learn/pots.jpg',
-        alt: 'INZO the robot holding an old rotary telephone in one hand and a small modern router in the other',
-        blurb: fieldGuide.description,
-      }
-    : null;
 
   const stats = [
     { n: cards.length, s: cards.length === 1 ? 'guide' : 'guides' },
@@ -200,27 +189,15 @@ export default function LearnPage() {
         </div>
       </section>
 
-      {fieldGuide && fieldGuideCover && (
-        <section className="lr-gdl" aria-labelledby="lr-gdl-h">
-          <div className="sp-w">
-            <div className="lr-gdl-cover">
-              <GuideBooklet g={fieldGuideCover} blurb={false} />
-            </div>
-            <div>
-              <span className="sp-eb">DOWNLOAD</span>
-              <h2 id="lr-gdl-h" className="sp-h2 sp-mt">
-                The POTS Replacement
-                <br />
-                <em>Field Guide.</em>
-              </h2>
-              <p className="lr-s">{fieldGuide.description}</p>
-              <Link className="lr-btn" href="/guides">
-                Get the guide <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+      <section className="lr-dls" id="downloads" aria-labelledby="lr-dls-h">
+        <div className="sp-w">
+          <span className="sp-eb">DOWNLOADS</span>
+          <h2 id="lr-dls-h" className="sp-h2 sp-mt">
+            Take it <em>with you.</em>
+          </h2>
+          <DownloadsGrid />
+        </div>
+      </section>
 
       <CtaFormSection
         formName="learn-cta"

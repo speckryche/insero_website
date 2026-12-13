@@ -1,13 +1,13 @@
-// Downloadable guides (lead magnets) on /guides. Single source for the
-// /guides page and the Learn hub (/resources). The slug must match an entry
-// in src/app/api/lead-magnets/[slug]/route.ts.
+// Downloadable guides (lead magnets) on the Learn hub (/resources#downloads;
+// /guides redirects there). The slug must match an entry in
+// src/app/api/lead-magnets/[slug]/route.ts.
 
 export type GuideDownload = {
   slug: string;
   title: string;
   description: string;
   category: string;
-  /** Page-1 thumbnail shown on the /guides card (public/images/guides/). */
+  /** Page-1 thumbnail shown on the /resources#downloads card (public/images/guides/). */
   cover: { src: string; alt: string };
   /** Submit button label in the download form. */
   submitLabel: string;

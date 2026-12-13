@@ -282,24 +282,82 @@
   font-size: 13px;
 }
 
-/* ───────────── Field guide ───────────── */
+/* ───────────── Downloads ───────────── */
 
-.lr-gdl {
+/* Downloads (#downloads): both gated PDFs, each opening the email gate. */
+.lr-dls {
   padding: 11vh 5vw;
   background: linear-gradient(180deg, #ecf8ef, #d8f1e0);
+  scroll-margin-top: var(--header-h);
 }
-.lr-gdl .sp-w {
+.lr-tools {
+  scroll-margin-top: var(--header-h);
+}
+.lr-dg {
   display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 5vw;
-  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 5vh 0 0;
+  padding: 0;
+  list-style: none;
 }
-.lr-s {
-  max-width: 34em;
-  margin-top: 12px;
+.lr-dc {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 28px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(20, 32, 44, 0.08);
+}
+.lr-dc-cover {
+  width: 100%;
+  height: auto;
+  border: 1px solid #e3e8ec;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(20, 32, 44, 0.12);
+}
+.lr-dc small {
+  color: var(--gt);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sp-page .lr-dc h3 {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.lr-dc p {
+  margin-top: 8px;
   color: #33475b;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.55;
+}
+/* One Orange Rule: it opens a lead form. */
+.lr-dc-btn {
+  margin-top: 18px;
+  border: 0;
+  background: var(--color-accent-cta);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lr-dc-btn:hover {
+  background: var(--color-accent-cta-hover);
+}
+.lr-dc-btn:focus-visible {
+  outline: 3px solid var(--gt);
+  outline-offset: 3px;
+}
+.lr-dc-note {
+  display: block;
+  margin-top: 10px;
+  color: #4a5866;
+  font-size: 14px;
 }
 
 @media (max-width: 1000px) {
@@ -310,7 +368,7 @@
 @media (max-width: 900px) {
   .lr-hero .sp-w,
   .lr-fc,
-  .lr-gdl .sp-w,
+  .lr-dg,
   .lr-tg2,
   .lr-tc {
     grid-template-columns: 1fr;
@@ -322,12 +380,16 @@
   .lr-fc {
     padding: 30px;
   }
-  .lr-fc-cover,
-  .lr-gdl-cover {
+  .lr-fc-cover {
     max-width: 300px;
   }
 }
 @media (max-width: 600px) {
+  .lr-dc {
+    grid-template-columns: 84px 1fr;
+    gap: 16px;
+    padding: 20px;
+  }
   .lr-lg {
     grid-template-columns: 1fr;
     max-width: 340px;

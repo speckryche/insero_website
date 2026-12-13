@@ -436,7 +436,26 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
             <TwoTone title={c.vs.title} />
           </h2>
           <p className="cp-vs-sub">{c.vs.sub}</p>
-          <div className="cp-vs-scroll">
+          {/* Phones (under 700px): one stacked card per row, the carrier's own
+              column first. The table takes over from 700px. Only one of the
+              two is displayed, so assistive tech meets the content once. */}
+          <ul className="cp-vs-cards">
+            {c.vs.rows.map((r) => (
+              <li key={r.label}>
+                <h3>{r.label}</h3>
+                <dl>
+                  {[r.a, r.b, r.c].slice(0, c.vs.columns.length).map((v, i) => (
+                    <div key={c.vs.columns[i]}>
+                      <dt>{c.vs.columns[i]}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ul>
+          {/* Keyboard-reachable scroller: tabIndex lets keyboard users scroll it. */}
+          <div className="cp-vs-scroll" tabIndex={0} role="region" aria-label={`${c.name} comparison`}>
             <table className={`cp-vs-table${c.vs.columns.length === 3 ? ' is-3' : ''}`}>
               <thead>
                 <tr>

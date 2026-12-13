@@ -5,7 +5,7 @@ then one row per copper line) with Insero's contact details. Real text, fonts
 embedded.
 
 **Two ways out.** Speck attaches the PDF by hand in LinkedIn follow-ups, and
-it is also a gated download on `/guides` (since WEB 35): the same email form as
+it is also a gated download on `/resources#downloads` (formerly `/guides`) (since WEB 35): the same email form as
 the field guide, slug `pots-line-inventory-checklist`, so every download is a
 row in `lead_magnet_downloads`. The served copy is
 `src/assets/collateral/pots-line-inventory-checklist.pdf`, read by

@@ -1,5 +1,5 @@
-// The interactive tools under /tools. Single source for the /tools page and
-// the Learn hub (/resources), so a new tool shows up in both.
+// The interactive tools under /tools/*. Single source for the Learn hub's
+// Tools section (/resources#tools; /tools itself redirects there).
 
 export type Tool = {
   title: string;
