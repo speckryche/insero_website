@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T17:39:29.268001+00:00",
+  "title": "Design System: Insero",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Forest Green",
+        "canonical": "#008838",
+        "tonalRamp": [
+          "#001A0A",
+          "#005C28",
+          "#008838",
+          "#1FA855",
+          "#C6E8D3",
+          "#E6F5EC"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Charcoal",
+        "canonical": "#1a2530",
+        "tonalRamp": [
+          "#0D1419",
+          "#1a2530",
+          "#2D3B47"
+        ]
+      },
+      "accent-cta": {
+        "role": "tertiary",
+        "displayName": "Burnt Orange",
+        "canonical": "#C95000"
+      },
+      "accent": {
+        "role": "decorative",
+        "displayName": "Tangerine",
+        "canonical": "#F97316"
+      },
+      "green-bright": {
+        "role": "primary",
+        "displayName": "Bright Green",
+        "canonical": "#1fa64a"
+      },
+      "gray-700": {
+        "role": "neutral",
+        "displayName": "Body Gray",
+        "canonical": "#2d3b47",
+        "tonalRamp": [
+          "#0d1419",
+          "#1a252e",
+          "#2d3b47",
+          "#455563",
+          "#5f7282",
+          "#8a9aa6",
+          "#b8c4cc",
+          "#dde4e8",
+          "#eef2f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage hero H1 only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Article and card headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and long-form."
+      },
+      "label": {
+        "displayName": "Eyebrow",
+        "purpose": "Uppercase section labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px rgba(15, 45, 61, 0.04)",
+        "purpose": "Hairline lift."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 4px 12px rgba(15, 45, 61, 0.08)",
+        "purpose": "Buttons and cards at rest."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 8px 24px rgba(15, 45, 61, 0.12)",
+        "purpose": "Button hover."
+      },
+      {
+        "name": "shadow-xl",
+        "value": "0 16px 48px rgba(15, 45, 61, 0.16)",
+        "purpose": "Card hover lift."
+      },
+      {
+        "name": "shadow-glow",
+        "value": "0 0 40px rgba(0, 136, 56, 0.3)",
+        "purpose": "Green glow."
+      },
+      {
+        "name": "shadow-glow-accent",
+        "value": "0 0 40px rgba(249, 115, 22, 0.3)",
+        "purpose": "Orange glow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-fast",
+        "value": "150ms ease",
+        "purpose": "Small state changes."
+      },
+      {
+        "name": "transition-base",
+        "value": "250ms ease",
+        "purpose": "Default."
+      },
+      {
+        "name": "transition-slow",
+        "value": "400ms ease",
+        "purpose": "Larger moves."
+      },
+      {
+        "name": "transition-spring",
+        "value": "500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Springy entrances."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "header",
+        "value": "761px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "wide",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "CTA Button",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "Main call to action (header, homepage).",
+      "html": "<a class=\"ds-btn-cta\" href=\"#\">Get options</a>",
+      "css": ".ds-btn-cta{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display,system-ui,sans-serif);font-weight:700;font-size:16px;line-height:1.2;background:#C95000;color:#fff;border:0;border-radius:10px;padding:14px 22px;text-decoration:none;transition:background-color .2s}.ds-btn-cta:hover{background:#9A3412}.ds-btn-cta:focus-visible{outline:3px solid #1FA855;outline-offset:2px}.ds-btn-cta:active{background:#9A3412}"
+    },
+    {
+      "name": "Hero Button",
+      "kind": "button",
+      "refersTo": "button-hero",
+      "description": "Green button used only in the homepage hero.",
+      "html": "<a class=\"ds-btn-hero\" href=\"#\">See your options</a>",
+      "css": ".ds-btn-hero{display:inline-flex;align-items:center;font-family:var(--font-display,system-ui,sans-serif);font-weight:700;font-size:19px;background:#1fa64a;color:#fff;border-radius:10px;padding:14px 22px;text-decoration:none;transition:background-color .2s}.ds-btn-hero:hover,.ds-btn-hero:active{background:#008838}.ds-btn-hero:focus-visible{outline:3px solid #1FA855;outline-offset:2px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Shared ui/Button primary variant.",
+      "html": "<button class=\"ds-btn-primary\">Explore services</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;font-weight:500;font-size:1rem;border-radius:.5rem;padding:12px 24px;background:#008838;color:#fff;border:0;box-shadow:0 4px 12px rgba(15,45,61,.08);transition:background-color .2s,box-shadow .2s}.ds-btn-primary:hover{background:#005C28;box-shadow:0 8px 24px rgba(15,45,61,.12)}.ds-btn-primary:focus-visible{outline:2px solid #008838;outline-offset:2px}.ds-btn-primary:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Icon Tile Point",
+      "kind": "custom",
+      "refersTo": "icon-tile",
+      "description": "Why Insero point: mint icon tile with bold lead-in.",
+      "html": "<div class=\"ds-point\"><span class=\"ds-tile\"><svg viewBox=\"0 0 256 256\" width=\"24\" height=\"24\"><path fill=\"currentColor\" d=\"M215.79 118.17a8 8 0 0 0-5-5.66L153.18 90.9l14.66-73.33a8 8 0 0 0-13.69-7l-112 120a8 8 0 0 0 3 13l57.63 21.61-14.62 73.25a8 8 0 0 0 13.69 7l112-120a8 8 0 0 0 1.94-7.26Z\"/></svg></span><p><strong>Fast turnaround:</strong> our software helps us line up your options quickly.</p></div>",
+      "css": ".ds-point{display:flex;align-items:flex-start;gap:16px;font-family:var(--font-display,system-ui,sans-serif)}.ds-tile{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:#e8f6ec;color:#008838}.ds-point p{margin:0;font-size:17px;line-height:1.55;color:#2c3a47}.ds-point strong{font-weight:800;color:#14202c}"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "description": "Header navigation link.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Services</a>",
+      "css": ".ds-nav{position:relative;font-family:var(--font-display,system-ui,sans-serif);font-weight:600;font-size:19px;color:#1A2530;text-decoration:none;transition:color .3s}.ds-nav::after{content:'';position:absolute;left:0;bottom:-4px;height:2px;width:0;background:currentColor;transition:width .3s}.ds-nav:hover{color:#008838}.ds-nav:hover::after{width:100%}.ds-nav:focus-visible{outline:2px solid #008838;outline-offset:2px}.ds-nav:active{color:#005C28}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "description": "White card with hover lift.",
+      "html": "<div class=\"ds-card\"><h3>Business Internet</h3><p>What's available at your address?</p></div>",
+      "css": ".ds-card{background:#fff;border:1px solid #dde4e8;border-radius:1rem;padding:24px;box-shadow:0 4px 12px rgba(15,45,61,.08);transition:transform 250ms ease,box-shadow 250ms ease}.ds-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(15,45,61,.16)}.ds-card h3{margin:0 0 8px;font-family:var(--font-display,system-ui,sans-serif);font-weight:700;color:#1a2530}.ds-card p{margin:0;color:#2d3b47;line-height:1.7}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tech Clarity",
+    "overview": "The name comes from the header of `globals.css`: *\"Theme: Tech Clarity - Modern, Innovative, Dynamic. A design system that embodies simplification of complexity. Bold typography, clean grids, dynamic animations.\"* The site takes a confusing purchase (carriers, contracts, copper lines) and lays it out as a few clear pieces on bright white, in forest green with a burnt-orange call to action.\n\nThe homepage is the signature surface (Homepage v3, ported from an approved prototype). It opens on a full-bleed hero video with INZO the robot, has pinned scroll scenes (a green line that runs through the page, pillar stack, proposal reveal, a $0.00 receipt), and uses heavy Plus Jakarta Sans headlines where the key phrase in each one turns green (`<em>`, never italic). Inner pages (services, carrier pages, about, learn) use the same tokens with calmer, card-based layouts.\n\nAccessibility is built into the palette. Every reading color has a measured AA-passing partner, and decorative colors are marked \"DECORATIVE USE ONLY\" in the source.",
+    "keyCharacteristics": [
+      "Bright white and off-white surfaces, dark charcoal-navy ink, forest green as the brand color.",
+      "Burnt orange (`accent-cta`) for the main call to action; the brand tangerine (`accent`) is decoration only.",
+      "Extra-bold geometric display type (Plus Jakarta Sans 700–800) over humanist body text (Open Sans).",
+      "Soft, generous corner rounding (10–28px on cards and buttons).",
+      "Motion on scroll (reveals, pinned scenes, a green line) that switches off under `prefers-reduced-motion`.",
+      "INZO, the green robot mascot, appears in hero footage and illustrations."
+    ],
+    "rules": [
+      {
+        "name": "The Readable Partner Rule",
+        "body": "Every decorative color has a darker partner for text: accent → `accent-cta`, green-bright → `green-text`, each service color → its `-text` variant. If a visitor reads it or clicks it, it takes the partner.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Orange Rule",
+        "body": "Burnt orange is for the main action in a view; brand tangerine never carries text or a control.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Phrase Rule",
+        "body": "In H1/H2, the key phrase is wrapped in `<em>` and turns green with `font-style: normal`: \"Your tech, in *four simple pieces.*\" Use `green-text` (#008838) wherever bright green would fall under 3:1.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** take every color from the `globals.css` tokens; it's the source of truth.",
+      "**Do** use `accent-cta` (#C95000) for CTA fills and `accent-cta-hover` (#9A3412) for their hover.",
+      "**Do** use `green-text` (#008838) for green text under 24px, and `green-bright` (#1fa64a) only for 24px+ display text, fills, icons and outlines.",
+      "**Do** use the service `-text` variants for any service-colored text.",
+      "**Do** set headings in Plus Jakarta Sans 700–800 in charcoal/ink, with the key phrase in a non-italic green `<em>`.",
+      "**Do** keep a visible focus outline (2px `primary`, or 3px `primary-light` on the homepage) with a 2px offset.",
+      "**Do** honor `prefers-reduced-motion` in every new animation."
+    ],
+    "donts": [
+      "**Don't** use `accent` (#F97316) or `accent-light` (#FFB02C) for text, buttons or anything clickable.",
+      "**Don't** use the base service colors (#3b82f6, #0B9182, #8b5cf6, #ef4444) as text.",
+      "**Don't** recolor, outline, shadow or flatten the Insero glass logo icon.",
+      "**Don't** bring back `--color-accent-dark` (#C4590C); it was removed because it failed AA.",
+      "**Don't** follow `docs/insero-style-guide_2026.html` where it differs from `globals.css` (it lists Internet as #0891B2, Accent Light #FB923C and Accent Dark #C2410C; the code has moved on)."
+    ]
+  }
+}
