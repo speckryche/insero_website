@@ -61,6 +61,7 @@ Success for the visitor: the right service at a price no higher than going direc
   - Never suggest the client pays Insero; the carriers pay.
   - Never name any technology services distributor (TSD) or master agent in copy.
   - Never make Insero read as a one-man show: use "we" and "our team", and say the founder leads a team.
+  - Never say Insero sells or that clients 'buy' from us; we 'source'. Exception: 'Buyer's Guide' titles (SEO).
 - **Logos:** `public/insero-logo-dark-with-tagline-retina.*`, `public/insero-logo-light-with-tagline-retina.webp`.
 
 ## Evidence on Hand

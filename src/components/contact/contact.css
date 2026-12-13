@@ -286,6 +286,30 @@ textarea.ct-inp {
   opacity: 0.7;
   cursor: wait;
 }
+/* Secondary action (outline): green, never orange. */
+.ct-alt {
+  display: block;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--color-primary);
+  font-weight: 800;
+  font-size: 16px;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ct-alt:hover {
+  /* Underline, not a mint fill: primary on mint drops to 4.07:1. */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ct-alt:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
 .ct-small {
   margin-top: 10px;
   color: var(--mut);

@@ -18,7 +18,7 @@ import {
   HardDrives,
   type Icon,
 } from '@phosphor-icons/react';
-import { NAV_SERVICES, SERVICE_BY_KEY, type ServiceKey } from '@/components/services/services-data';
+import { NAV_SERVICES, SERVICES, SERVICE_BY_KEY, type ServiceKey } from '@/components/services/services-data';
 import { company } from '@/config/company';
 import { trackContactClick } from '@/lib/analytics';
 
@@ -84,7 +84,14 @@ const onCallClick = () => trackContactClick({ method: 'phone' });
 const CTA = { label: "Let's Connect", href: '/contact' };
 
 /**
- * On /contact the CTA's target is the page you're on, so instead of a no-op
+ * Pages with their own lead form (#get-started): the six service pages and the
+ * three carrier pages. There the header CTA scrolls to that form instead of
+ * leaving for /contact, so anything picked in the hero isn't lost.
+ */
+const FORM_PAGES = new Set<string>([...SERVICES.map((s) => s.href), '/ringcentral', '/zoom', '/nextiva']);
+
+/**
+ * On /contact and the FORM_PAGES the CTA's target is on the page, so instead of a no-op
  * link it scrolls to the form (#get-started) and focuses its first visible
  * field. Runs a beat later so a just-closed mobile menu has released its
  * scroll lock first. Under prefers-reduced-motion it jumps instead.
@@ -107,9 +114,15 @@ export function Header() {
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const pathname = usePathname();
 
+  const path = pathname.replace(/\/$/, '') || '/';
+  const onFormPage = FORM_PAGES.has(path);
+  // On a form page the href is the in-page anchor, so the link still works
+  // before hydration; the click handler adds the focus hand-off.
+  const ctaHref = onFormPage ? '#get-started' : CTA.href;
+
   const onCtaClick = (e: MouseEvent<HTMLAnchorElement>) => {
     setIsMobileMenuOpen(false);
-    if (pathname === CTA.href) {
+    if (onFormPage || path === CTA.href) {
       e.preventDefault();
       jumpToForm();
     }
@@ -306,7 +319,7 @@ export function Header() {
 
             {/* CTA Button */}
             <Link
-              href={CTA.href}
+              href={ctaHref}
               onClick={onCtaClick}
               className="inline-flex items-center px-[22px] py-[13px] rounded-[10px] font-display font-bold text-[17px] text-white bg-[var(--color-accent-cta)] hover:bg-[var(--color-accent-cta-hover)] shadow-[0_10px_15px_-3px_rgba(201,80,0,0.25)] transition-colors whitespace-nowrap"
             >
@@ -326,7 +339,7 @@ export function Header() {
             <Phone weight="bold" aria-hidden="true" className="w-6 h-6" />
           </a>
           <Link
-            href={CTA.href}
+            href={ctaHref}
             onClick={onCtaClick}
             className="hidden min-[390px]:inline-flex items-center px-[14px] py-[10px] rounded-[10px] font-display font-bold text-[14px] text-white bg-[var(--color-accent-cta)] hover:bg-[var(--color-accent-cta-hover)] whitespace-nowrap"
           >
@@ -450,7 +463,7 @@ export function Header() {
                   transition={{ delay: 0.3 }}
                 >
                   <Link
-                    href={CTA.href}
+                    href={ctaHref}
                     onClick={onCtaClick}
                     className="flex items-center justify-center gap-2 w-full px-6 py-4 bg-[var(--color-accent-cta)] hover:bg-[var(--color-accent-cta-hover)] text-white font-display font-bold rounded-xl shadow-lg shadow-[var(--color-accent-cta)]/25"
                   >

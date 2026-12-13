@@ -633,13 +633,14 @@ main:focus {
 /* ═══════════════════════════════════════════════════════════
    FORM FIELDS
    One style for every input, select and textarea in a lead form
-   (CtaFormSection, /contact, DownloadModal). The border is gray-400; focus
+   (CtaFormSection, /contact, DownloadModal). The border is gray-500 (4.98:1
+   on the white field and page, over the 3:1 WCAG 1.4.11 asks for); focus
    is a 2px primary outline 2px off the field, plus a primary border. An
    invalid field (aria-invalid) keeps its red border while focused.
    Unlayered, so it outranks Tailwind utilities on the same element.
    ═══════════════════════════════════════════════════════════ */
 .form-field {
-  border: 1px solid var(--color-gray-400);
+  border: 1px solid var(--color-gray-500);
   background-color: var(--color-white);
 }
 .form-field:focus {

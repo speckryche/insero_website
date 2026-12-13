@@ -116,7 +116,7 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
         <p className="ct-done-h">Thanks, we&apos;ve got it.</p>
         <p>
           {kind === 'bill'
-            ? "We'll reply with a simple way to send your bill."
+            ? `If you haven't sent your bill yet, email it to ${companyInfo.email} now, or we'll follow up to get it.`
             : 'A real person will get back to you within one business day.'}
         </p>
         <button
@@ -264,17 +264,19 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
       <button type="submit" className="ct-go" disabled={isSubmitting}>
         {isSubmitting ? 'Sending…' : kind === 'bill' ? 'Request my bill review →' : "Let's Connect →"}
       </button>
-      {kind === 'talk' ? (
-        <p className="ct-small">
-          By submitting, you agree we can contact you about your request. We only share your details with carriers as
-          needed to get your quotes. <Link href="/privacy">Privacy Policy</Link>
-        </p>
-      ) : (
-        <p className="ct-small">
-          We&apos;ll reply with a simple way to send your bill. Or email it now to{' '}
-          <a href={`${companyInfo.emailLink}?subject=Bill%20review`}>{companyInfo.email}</a>.
-        </p>
+      {kind === 'bill' && (
+        <>
+          {/* Secondary action: the bill itself can go by email right now. */}
+          <a className="ct-alt" href={`${companyInfo.emailLink}?subject=Bill%20review`}>
+            Or email your bill to {companyInfo.email}
+          </a>
+          <p className="ct-small">Email it now, or send the form and we&apos;ll follow up to get it.</p>
+        </>
       )}
+      <p className="ct-small">
+        By submitting, you agree we can contact you about your request. We only share your details with carriers as
+        needed to get your quotes. <Link href="/privacy">Privacy Policy</Link>
+      </p>
     </form>
   );
 }

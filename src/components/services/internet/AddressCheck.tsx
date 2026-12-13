@@ -33,7 +33,7 @@ export function AddressCheck() {
           autoComplete="street-address"
         />
         <button type="submit">
-          Let&apos;s Connect <span aria-hidden="true">→</span>
+          Check my address <span aria-hidden="true">→</span>
         </button>
       </form>
       <small className="in-addr-note">

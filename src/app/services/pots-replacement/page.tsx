@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
+import { testimonials } from '@/data/testimonials';
 import {
   ArrowsLeftRight,
   Check,
@@ -32,7 +34,11 @@ import '@/components/services/pots-replacement/pots.css';
 // content/pain-point-library.md #1): no copper-retirement dates or FCC
 // details (they're marked [verify] there), no code-compliance advice (we
 // coordinate with the AHJ and vendors), and the provider's techs install, not
-// us. The case card uses only the approved facts in client story S-001.
+// us. The case card quotes Coming Attractions' approved testimonial verbatim
+// (src/data/testimonials.ts), with no line counts or savings figures.
+
+/** Coming Attractions' approved testimonial: the case study quotes it as is. */
+const CASE_QUOTE = testimonials.find((t) => t.id === 'james-sandberg' && t.approved)!;
 
 const description =
   'Move alarm panels, fax, elevator lines and fire panels off copper POTS lines. We compare POTS replacement options and plan the switch with your vendors.';
@@ -292,22 +298,23 @@ export default function PotsReplacementPage() {
       />
 
       <section className="pr-case" aria-labelledby="pr-case-h">
-        <div className="pr-card">
+        <figure className="pr-card">
           <div className="pr-big" aria-hidden="true">
-            <div>
-              <b>17</b>
-              <span>ANALOG LINES</span>
-            </div>
+            {CASE_QUOTE.headshot && <Image src={CASE_QUOTE.headshot} alt="" width={160} height={160} />}
           </div>
           <div>
             <span className="sp-eb">A REAL SWITCH</span>
-            <h2 id="pr-case-h">Coming Attractions Theatres</h2>
-            <p>
-              The movie theater chain moved 17 analog phone lines to Ooma AirDial and cut their costs on those lines in half.
-            </p>
-            <small>Shared with the customer&apos;s permission. Results depend on your lines and providers.</small>
+            <h2 id="pr-case-h">{CASE_QUOTE.company}</h2>
+            {/* The approved testimonial, verbatim from src/data/testimonials.ts. */}
+            <blockquote>
+              <p>&ldquo;{CASE_QUOTE.quote}&rdquo;</p>
+            </blockquote>
+            <figcaption>
+              <b>{CASE_QUOTE.name}</b>, {CASE_QUOTE.title}, {CASE_QUOTE.company}
+            </figcaption>
+            <small>Shared with the customer&apos;s permission.</small>
           </div>
-        </div>
+        </figure>
       </section>
 
       <FaqGrid

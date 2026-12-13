@@ -68,13 +68,19 @@ const STATS = [
 ];
 
 const TIMELINE = [
-  { yr: '1996', t: 'Insero is founded', d: 'The start of Insero.' },
+  // Same facts as the /meet-inzo timeline; keep the two in step.
+  { yr: '1996', t: 'It starts with GCW', d: "Speck starts GCW, the company that's now Insero." },
   {
     yr: '2003',
-    t: 'Our founder builds infoStructure',
-    d: 'A competitive local exchange carrier (CLEC): a phone and internet company in the Pacific Northwest.',
+    t: 'GCW acquires infoStructure',
+    d: 'GCW acquires infoStructure, a local ISP, and turns it into a phone company (CLEC).',
   },
-  { yr: '2023', t: 'Sold to Hunter Communications', d: 'After 20 years of running a carrier, inside and out.' },
+  { yr: '2013', t: 'infoStructure grows', d: 'infoStructure acquires Rio Communications.' },
+  {
+    yr: '2023',
+    t: 'Sold to Hunter Communications',
+    d: 'After 20 years of running a carrier, infoStructure is sold to Hunter. GCW becomes Insero.',
+  },
   { yr: 'Today', t: 'Insero, all in', d: 'Everything we learned on the carrier side, now working for the customer.', now: true },
 ];
 
@@ -173,7 +179,7 @@ export default function AboutPage() {
             WHY INSERO EXISTS
           </h2>
           <p className="ab-big">
-            <span>Most businesses buy technology blind: one carrier, one sales rep, no leverage.</span> Insero is the
+            <span>Most businesses shop for technology blind: one carrier, one sales rep, no leverage.</span> Insero is the
             other side of the table. Independent, no quota with any single carrier, and paid by the providers. You pay
             your provider for service; you don&apos;t pay us on top of it.
           </p>

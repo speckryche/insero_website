@@ -80,6 +80,7 @@ const claims = zoomPlatformClaims;
 
 export const zoomConfig: CarrierPageConfig = {
   name: 'Zoom Phone',
+  ctaName: 'Zoom',
   slug: 'zoom',
   service: { name: 'Voice', href: '/services/voice' },
   logo: { src: '/home/carriers/zoom.png', w: 384, h: 87, alt: 'Zoom' },

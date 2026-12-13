@@ -150,6 +150,8 @@ export type PanelNote = { title: string; body: string };
 
 export type CarrierPageConfig = {
   name: string;
+  /** Short brand name for the hero CTA ("Get my Zoom options"); defaults to `name`. */
+  ctaName?: string;
   slug: string;
   /** Service page the carrier sits under, for the breadcrumb. */
   service: { name: string; href: string };

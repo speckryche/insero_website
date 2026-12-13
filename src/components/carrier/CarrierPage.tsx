@@ -141,7 +141,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           <p className="sp-d">{c.hero.sub}</p>
           <div className="cp-ctas">
             <a href="#get-started" className="cp-btn">
-              Let&apos;s Connect <span aria-hidden="true">→</span>
+              Get my {c.ctaName ?? c.name} options <span aria-hidden="true">→</span>
             </a>
             <a href="#pricing" className="cp-textlink">
               See the pricing <span aria-hidden="true">↓</span>
