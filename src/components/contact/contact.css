@@ -92,10 +92,12 @@
   outline-offset: 2px;
 }
 .ct-tabs button.is-on {
-  border-color: var(--g);
-  background: var(--g);
+  /* Primary, not green-bright: white on #1fa64a is 3.18:1, under AA for
+     18px text. White on primary is 4.59:1. */
+  border-color: var(--color-primary);
+  background: var(--color-primary);
   color: #fff;
-  box-shadow: 0 12px 24px rgba(31, 166, 74, 0.25);
+  box-shadow: 0 12px 24px rgba(0, 136, 56, 0.25);
 }
 .ct-ti {
   flex: 0 0 46px;
@@ -121,7 +123,8 @@
   font-weight: 600;
 }
 .ct-tabs button.is-on .ct-tt small {
-  color: #e4ffe9;
+  /* #e4ffe9 would be 4.32:1 on primary; white is 4.59:1. */
+  color: #fff;
 }
 
 .ct-grp {
@@ -156,27 +159,15 @@
   color: #6b7884;
   font-weight: 600;
 }
+/* Border, focus ring and error state come from .form-field (globals.css). */
 .ct-inp {
   display: block;
   width: 100%;
   padding: 14px 15px;
-  border: 1.5px solid #9eabb6;
   border-radius: 12px;
-  background: #fff;
   color: var(--ink);
   font: inherit;
   font-size: 17px;
-}
-.ct-inp:hover {
-  border-color: #7d8b97;
-}
-.ct-inp:focus {
-  outline: none;
-  border-color: var(--g);
-  box-shadow: 0 0 0 4px rgba(31, 166, 74, 0.15);
-}
-.ct-inp[aria-invalid='true'] {
-  border-color: #c0362c;
 }
 textarea.ct-inp {
   resize: vertical;
@@ -281,7 +272,7 @@ textarea.ct-inp {
   padding: 17px;
   border: 0;
   border-radius: 14px;
-  background: var(--g);
+  background: var(--color-accent-cta);
   color: #fff;
   font: inherit;
   font-weight: 800;
@@ -289,7 +280,7 @@ textarea.ct-inp {
   cursor: pointer;
 }
 .ct-go:hover {
-  background: #178a3c;
+  background: var(--color-accent-cta-hover);
 }
 .ct-go:disabled {
   opacity: 0.7;
@@ -413,7 +404,7 @@ textarea.ct-inp {
   place-items: center;
   height: 36px;
   border-radius: 50%;
-  background: var(--g);
+  background: var(--color-primary);
   color: #fff;
   font-weight: 800;
 }

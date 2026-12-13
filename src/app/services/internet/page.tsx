@@ -137,7 +137,7 @@ export default function InternetPage() {
 
       <ServiceHero
         name="Business Internet"
-        color="#1fa64a"
+        color="var(--color-internet)"
         icon={WifiIcon}
         img="/services/inet.webp"
         alt="A small business storefront with fiber under the sidewalk, cable on a pole, a 5G antenna and a satellite dish"

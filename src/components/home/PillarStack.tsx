@@ -60,7 +60,7 @@ const PILLARS: Pillar[] = [
     href: '/services/internet',
     video: 'internet',
     videoLabel: 'A small office on a floating grass island, wired to the internet by a glowing green cable.',
-    colors: { bg: '#ecf8ef', ac: 'var(--color-green-bright)', c1: '#0f3b22', tx: 'var(--color-green-text)' },
+    colors: { bg: '#ecf8ef', ac: 'var(--color-internet)', c1: '#0f3b22', tx: 'var(--color-internet-text)' },
   },
   {
     id: 'svc-voice',
@@ -79,7 +79,7 @@ const PILLARS: Pillar[] = [
     href: '/services/voice',
     video: 'voice',
     videoLabel: 'An orange desk telephone on a floating grass island in warm clouds, connected by a glowing green cable.',
-    colors: { bg: '#fff3ea', ac: '#d4601a', c1: '#4a1e07', tx: '#b8500f' },
+    colors: { bg: '#fff3ea', ac: 'var(--color-voice)', c1: '#4a1e07', tx: 'var(--color-voice-text)' },
   },
   {
     id: 'svc-sd-wan',
@@ -98,7 +98,7 @@ const PILLARS: Pillar[] = [
     href: '/services/sd-wan',
     video: 'sdwan',
     videoLabel: 'An office on a floating island with two cables; one sparks out and the backup keeps it connected.',
-    colors: { bg: '#edf3ff', ac: '#2f5fe0', c1: '#0e1d4d' },
+    colors: { bg: '#edf3ff', ac: 'var(--color-sdwan)', c1: '#0e1d4d' },
   },
   {
     id: 'svc-security',
@@ -117,7 +117,7 @@ const PILLARS: Pillar[] = [
     href: '/services/security',
     video: 'security',
     videoLabel: 'An office on a floating island at dusk, guarded by a glowing purple shield gate.',
-    colors: { bg: '#f5efff', ac: '#7a3fe0', c1: '#2b1052' },
+    colors: { bg: '#f5efff', ac: 'var(--color-security)', c1: '#2b1052' },
   },
 ];
 
@@ -224,7 +224,7 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
             <div className="mt-[18px] flex flex-wrap items-center gap-x-[12px] gap-y-[10px]">
               <a
                 href="#get-started"
-                className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-(--ac) px-[14px] text-[19px] font-bold text-white no-underline"
+                className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-accent-cta px-[14px] text-[19px] font-bold text-white no-underline transition-colors hover:bg-accent-cta-hover"
               >
                 {p.talk} <span aria-hidden="true">→</span>
               </a>

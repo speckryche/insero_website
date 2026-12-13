@@ -33,7 +33,7 @@
   padding: 15px 22px;
   border: 0;
   border-radius: 12px;
-  background: var(--g);
+  background: var(--color-accent-cta);
   color: #fff;
   font: inherit;
   font-weight: 800;
@@ -42,7 +42,7 @@
   cursor: pointer;
 }
 .in-addr button:hover {
-  filter: brightness(1.06);
+  background: var(--color-accent-cta-hover);
 }
 .in-addr-note {
   display: block;

@@ -4,8 +4,8 @@
    styles the rack builder and the "what to look for" grid. */
 
 .sp-colo {
-  --a: #0e8f86;
-  --at: #0b6b65;
+  --a: var(--color-colocation);
+  --at: var(--color-colocation-text);
   --tint: #e8f6f5;
   --ring: #c4e8e4;
   --soft: #f3faf9;

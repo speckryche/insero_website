@@ -178,7 +178,7 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
               First name <i aria-hidden="true">*</i>
             </label>
             <input
-              className="ct-inp"
+              className="form-field ct-inp"
               autoComplete="given-name"
               required
               {...aria('firstName')}
@@ -191,7 +191,7 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
               Last name <i aria-hidden="true">*</i>
             </label>
             <input
-              className="ct-inp"
+              className="form-field ct-inp"
               autoComplete="family-name"
               required
               {...aria('lastName')}
@@ -203,14 +203,14 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
         <label className="ct-lb" htmlFor={f('company')}>
           Company <small>(optional)</small>
         </label>
-        <input className="ct-inp" autoComplete="organization" {...aria('company')} {...register('company')} />
+        <input className="form-field ct-inp" autoComplete="organization" {...aria('company')} {...register('company')} />
         <div className="ct-g2">
           <div>
             <label className="ct-lb" htmlFor={f('email')}>
               Email <i aria-hidden="true">*</i>
             </label>
             <input
-              className="ct-inp"
+              className="form-field ct-inp"
               type="email"
               autoComplete="email"
               required
@@ -226,7 +226,7 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
             <label className="ct-lb" htmlFor={f('phone')}>
               Phone <small>(optional)</small>
             </label>
-            <input className="ct-inp" type="tel" autoComplete="tel" id={f('phone')} {...register('phone')} />
+            <input className="form-field ct-inp" type="tel" autoComplete="tel" id={f('phone')} {...register('phone')} />
           </div>
         </div>
       </fieldset>
@@ -246,7 +246,7 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
             Anything we should know? <small>(optional)</small>
           </label>
           <textarea
-            className="ct-inp"
+            className="form-field ct-inp"
             id={f('message')}
             rows={4}
             placeholder="A contract ending soon, a new office, how many people..."

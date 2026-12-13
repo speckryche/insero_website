@@ -203,7 +203,7 @@ export default function SdWanPage() {
       <ServiceHero
         name="SD-WAN & Redundancy"
         crumb="SD-WAN"
-        color="#2f5fe0"
+        color="var(--color-sdwan)"
         icon={NetworkIcon}
         img="/services/sdwan.webp"
         alt="A small business storefront in the morning, with a fiber line and a wireless link both feeding a network box"

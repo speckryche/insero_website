@@ -3,8 +3,8 @@
    purple accent (the hub's Security colour) and the demo's few extras. */
 
 .sp-security {
-  --a: #7a3fe0;
-  --at: #5b2bb0;
+  --a: var(--color-security);
+  --at: var(--color-security-text);
   --tint: #f5efff;
   --ring: #e2d4fb;
   --soft: #f8f5fe;

@@ -91,7 +91,7 @@ export function ProblemChecklist() {
               <p className="sv-bl">OR BROWSE ALL SIX</p>
               <div className="sv-minis">
                 {SERVICES.map((s, i) => (
-                  <Link key={s.key} href={s.href} prefetch={prefetchFor(s.href)} className="sv-mc" style={{ '--c': s.color } as CSSProperties}>
+                  <Link key={s.key} href={s.href} prefetch={prefetchFor(s.href)} className="sv-mc" style={{ '--c': s.text } as CSSProperties}>
                     <Image src={s.img} alt="" width={400} height={300} sizes="(min-width: 900px) 200px, 45vw" />
                     <b>{s.name}</b>
                     <span>
@@ -114,7 +114,7 @@ export function ProblemChecklist() {
               </div>
               <div className="sv-svs">
                 {matches.map((s) => (
-                  <Link key={s.key} href={s.href} prefetch={prefetchFor(s.href)} className="sv-sv" style={{ '--c': s.color } as CSSProperties}>
+                  <Link key={s.key} href={s.href} prefetch={prefetchFor(s.href)} className="sv-sv" style={{ '--c': s.text } as CSSProperties}>
                     <Image src={s.img} alt="" width={192} height={140} sizes="96px" />
                     <div>
                       <b>{s.name}</b>

@@ -54,17 +54,18 @@
   padding: 16px 28px;
   border: 0;
   border-radius: 999px;
-  background: var(--g);
+  /* One Orange Rule: every primary conversion button is accent-cta. */
+  background: var(--color-accent-cta);
   color: #fff;
   font: inherit;
   font-weight: 800;
   font-size: 18px;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 12px 26px rgba(31, 166, 74, 0.25);
+  box-shadow: 0 12px 26px rgba(201, 80, 0, 0.22);
 }
 .cp-btn:hover {
-  filter: brightness(1.06);
+  background: var(--color-accent-cta-hover);
 }
 .cp-btn:focus-visible,
 .cp-textlink:focus-visible,
@@ -238,11 +239,14 @@
   flex: 0 0 auto;
   padding: 9px 18px;
   border-radius: 999px;
-  background: var(--g);
+  background: var(--color-accent-cta);
   color: #fff;
   font-weight: 800;
   font-size: 15px;
   text-decoration: none;
+}
+.cp-sub-cta:hover {
+  background: var(--color-accent-cta-hover);
 }
 @media (max-width: 560px) {
   .cp-sub-in {
@@ -374,7 +378,8 @@
   color: var(--ink);
 }
 .cp-tabs button.is-on {
-  background: var(--g);
+  /* Primary, not green-bright: white 16px text needs 4.5:1 (4.59 here). */
+  background: var(--color-primary);
   color: #fff;
 }
 .cp-panel {
@@ -443,7 +448,7 @@
   left: 24px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--g);
+  background: var(--color-primary);
   color: #fff;
   font-size: 12px;
   font-weight: 800;

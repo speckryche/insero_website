@@ -63,7 +63,8 @@ function validate(f: Fields): Partial<Record<keyof Fields, string>> {
 
 const label = 'block text-[14px] font-extrabold text-[#14202c]';
 const input =
-  'mt-[7px] block w-full rounded-[14px] border-[1.5px] border-[#cfd6dc] px-[16px] py-[14px] font-[inherit] text-[18px] font-medium text-[#14202c] outline-none focus:border-green-bright aria-invalid:border-[#c0362c]';
+  // .form-field (globals.css) draws the border, focus ring and error state.
+  'form-field mt-[7px] block w-full rounded-[14px] px-[16px] py-[14px] font-[inherit] text-[18px] font-medium text-[#14202c]';
 const errText = 'mt-[6px] block text-[13px] font-semibold text-[#b42318]';
 
 type CtaFormProps = {
@@ -291,7 +292,7 @@ export function CtaFormSection({
                 <textarea
                   rows={3}
                   placeholder="New internet, voice for a new office, a contract ending soon... anything."
-                  className="mt-[7px] block min-h-[92px] w-full resize-y rounded-[14px] border-[1.5px] border-[#dfe5ea] bg-[#fbfcfd] px-[16px] py-[13px] font-[inherit] text-[17px] text-[#14202c] outline-none focus:border-green-bright focus:bg-white"
+                  className="form-field mt-[7px] block min-h-[92px] w-full resize-y rounded-[14px] px-[16px] py-[13px] font-[inherit] text-[17px] text-[#14202c]"
                   {...field('message')}
                 />
 
@@ -304,7 +305,7 @@ export function CtaFormSection({
                 <button
                   type="submit"
                   disabled={sending}
-                  className="mt-[20px] block w-full cursor-pointer rounded-full border-0 bg-green-bright p-[17px] font-[inherit] text-[20px] font-extrabold text-white disabled:cursor-wait disabled:opacity-70"
+                  className="mt-[20px] block w-full cursor-pointer rounded-full border-0 bg-accent-cta p-[17px] font-[inherit] text-[20px] font-extrabold text-white hover:bg-accent-cta-hover disabled:cursor-wait disabled:opacity-70"
                 >
                   {sending ? 'Sending…' : "Let's Connect →"}
                 </button>

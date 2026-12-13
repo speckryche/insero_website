@@ -551,7 +551,8 @@
   padding: 11px 18px;
   border: 0;
   border-radius: 12px;
-  background: var(--g);
+  /* Primary, not green-bright: white 16px text needs 4.5:1 (4.59 here). */
+  background: var(--color-primary);
   color: #fff;
   font: inherit;
   font-weight: 800;
@@ -559,7 +560,7 @@
   cursor: pointer;
 }
 .ar-dl-btn:hover {
-  background: #178a3c;
+  background: var(--color-primary-dark);
 }
 .ar-dl-btn:focus-visible {
   outline: 3px solid var(--gt);

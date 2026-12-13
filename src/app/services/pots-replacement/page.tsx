@@ -196,7 +196,7 @@ export default function PotsReplacementPage() {
 
       <ServiceHero
         name="POTS Replacement"
-        color="#b8692e"
+        color="var(--color-pots)"
         icon={PotsIcon}
         img="/services/pots.webp"
         alt="A small business storefront in golden light, with old copper phone wires fraying off the pole"

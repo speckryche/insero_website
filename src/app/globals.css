@@ -72,33 +72,34 @@
   --color-gray-800: #1a252e;
   --color-gray-900: #0d1419;
 
-  /* Service Colors */
-  /* DECORATIVE USE ONLY — icon fills, badge backgrounds, borders, glows.
-     None of these four clears AA as small text: against --color-gray-50, the
-     harder of the two backgrounds they sit on, they measure 2.98 / 3.15 / 3.43
-     / 3.04. Anything a user reads takes the -text variant below. */
-  --color-voice: #3b82f6;
-  --color-internet: #0B9182;
-  --color-sdwan: #8b5cf6;
-  --color-security: #ef4444;
+  /* Service Colors
+     The six services, in the palette the scene art is painted in. Each has a
+     base colour (icon fills, art accents, borders, glows, tints) and a -text
+     partner that clears 4.5:1 on white, for anything a user reads: service
+     names, links, outline-button text and borders.
+     Service colours never fill buttons. A service button is an outline: white
+     or transparent fill, 1.5px border and text in the -text colour. Solid
+     orange belongs to the primary CTA alone (see --color-accent-cta).
 
-  /* The same four, dark enough to read. Derived the way --color-accent-cta was:
-     lock the hue in OKLCH, hold chroma at the in-gamut maximum, and lower
-     lightness until the colour clears 4.5:1 against --color-gray-50 (#e2e8ec).
-     Targeting the darker background means white is cleared automatically —
-     each lands at 5.57-5.63 there. Hue is preserved to within a degree, so the
-     four stay as distinguishable from each other as the originals were: the
-     closest pair, voice and sdwan, remain 32.9 deg apart in OKLCH.
-
-                       on #e2e8ec   on #fff
-       voice-text         4.55         5.63
-       internet-text      4.53         5.60
-       sdwan-text         4.51         5.58
-       security-text      4.50         5.57 */
-  --color-voice-text: #1A62D3;
-  --color-internet-text: #007569;
-  --color-sdwan-text: #7946E0;
-  --color-security-text: #CD1A27;
+                       base on #fff   -text on #fff
+       internet           3.18           4.59
+       voice              3.83           5.06
+       pots               4.12           6.52
+       sdwan              5.48           9.30
+       colocation         3.97           6.35
+       security           5.81           8.69 */
+  --color-internet: #1fa64a;
+  --color-internet-text: #008838;
+  --color-voice: #d4601a;
+  --color-voice-text: #b4520a;
+  --color-pots: #b8692e;
+  --color-pots-text: #8f4c1c;
+  --color-sdwan: #2f5fe0;
+  --color-sdwan-text: #1d3f9e;
+  --color-colocation: #0e8f86;
+  --color-colocation-text: #0b6b65;
+  --color-security: #7a3fe0;
+  --color-security-text: #5b2bb0;
 
   /* ═══════════════════════════════════════════════════════════
      TYPOGRAPHY
@@ -628,3 +629,27 @@ main:focus {
   outline: none;
 }
 
+
+/* ═══════════════════════════════════════════════════════════
+   FORM FIELDS
+   One style for every input, select and textarea in a lead form
+   (CtaFormSection, /contact, DownloadModal). The border is gray-400; focus
+   is a 2px primary outline 2px off the field, plus a primary border. An
+   invalid field (aria-invalid) keeps its red border while focused.
+   Unlayered, so it outranks Tailwind utilities on the same element.
+   ═══════════════════════════════════════════════════════════ */
+.form-field {
+  border: 1px solid var(--color-gray-400);
+  background-color: var(--color-white);
+}
+.form-field:focus {
+  outline: none;
+}
+.form-field:focus-visible {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.form-field[aria-invalid='true'] {
+  border-color: #c0362c;
+}

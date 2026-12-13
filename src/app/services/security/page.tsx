@@ -206,7 +206,7 @@ export default function SecurityPage() {
 
       <ServiceHero
         name="Business Security"
-        color="#7a3fe0"
+        color="var(--color-security)"
         icon={ShieldIcon}
         img="/services/sec.webp"
         alt="A small business storefront at dusk inside a glowing protective shield"

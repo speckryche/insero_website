@@ -9,10 +9,10 @@ import Link from 'next/link';
  */
 
 const SQUARES = [
-  { name: 'Internet', href: '/services/internet', img: 'inet', c: 'var(--color-green-bright)', alt: 'A small office on a floating grass island, wired up by a glowing green cable' },
-  { name: 'Voice', href: '/services/voice', img: 'voice', c: '#d4601a', alt: 'An orange desk telephone on a floating grass island in warm clouds' },
-  { name: 'SD-WAN', href: '/services/sd-wan', img: 'sdwan', c: '#2f5fe0', alt: 'An office on a floating island with a main and a backup cable' },
-  { name: 'Security', href: '/services/security', img: 'sec', c: '#7a3fe0', alt: 'An office on a floating island at dusk behind a glowing purple shield gate' },
+  { name: 'Internet', href: '/services/internet', img: 'inet', c: 'var(--color-internet)', alt: 'A small office on a floating grass island, wired up by a glowing green cable' },
+  { name: 'Voice', href: '/services/voice', img: 'voice', c: 'var(--color-voice)', alt: 'An orange desk telephone on a floating grass island in warm clouds' },
+  { name: 'SD-WAN', href: '/services/sd-wan', img: 'sdwan', c: 'var(--color-sdwan)', alt: 'An office on a floating island with a main and a backup cable' },
+  { name: 'Security', href: '/services/security', img: 'sec', c: 'var(--color-security)', alt: 'An office on a floating island at dusk behind a glowing purple shield gate' },
 ];
 
 const ALSO = ['Contact Center', 'POTS Replacement', 'Colocation', 'SIP Trunking'];

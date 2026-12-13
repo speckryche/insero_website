@@ -150,19 +150,24 @@
   font-size: 17px;
   line-height: 1.5;
 }
+/* Service buttons are outlines, never service-colour fills: solid orange
+   means the primary CTA only. White fill because the scene behind is dark;
+   border and text take the service's -text token (--ct, set inline). */
 .sv-go {
   display: inline-block;
   margin-top: 22px;
   padding: 14px 22px;
+  border: 1.5px solid var(--ct);
   border-radius: 14px;
-  color: #fff;
+  background: #fff;
+  color: var(--ct);
   font-weight: 800;
   font-size: 18px;
   text-decoration: none;
-  transition: filter 0.2s;
+  transition: background-color 0.2s;
 }
 .sv-go:hover {
-  filter: brightness(1.08);
+  background: color-mix(in srgb, var(--ct) 8%, #fff);
 }
 .sv-go:focus-visible,
 .sv-prog button:focus-visible,
@@ -535,8 +540,9 @@
   color: #0f6b33;
 }
 .sv-ck.is-on i {
-  background: var(--g);
-  border-color: var(--g);
+  /* Primary, not green-bright: the white tick is 14px text. */
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 .sv-ck.is-on i::after {
   content: '✓';
@@ -692,12 +698,15 @@
   margin-top: 20px;
   padding: 15px;
   border-radius: 14px;
-  background: var(--g);
+  background: var(--color-accent-cta);
   color: #fff;
   text-align: center;
   font-weight: 800;
   font-size: 19px;
   text-decoration: none;
+}
+.sv-go2:hover {
+  background: var(--color-accent-cta-hover);
 }
 .sv-also {
   margin-top: 4vh;
@@ -835,7 +844,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--g);
+  background: var(--color-primary);
   font-weight: 800;
 }
 .sv-st3 strong {

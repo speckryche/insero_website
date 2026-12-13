@@ -14,14 +14,15 @@
   margin-top: 22px;
   padding: 14px 22px;
   border-radius: 14px;
-  background: var(--g);
+  /* Primary, not green-bright: white 18px text needs 4.5:1 (4.59 here). */
+  background: var(--color-primary);
   color: #fff;
   font-weight: 800;
   font-size: 18px;
   text-decoration: none;
 }
 .lr-btn:hover {
-  background: #178a3c;
+  background: var(--color-primary-dark);
 }
 
 /* ───────────── Hero ───────────── */

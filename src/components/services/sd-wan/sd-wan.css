@@ -2,8 +2,8 @@
    the demo frame, lives in service-page.css; this page sets its blue accent. */
 
 .sp-sdwan {
-  --a: #2f5fe0;
-  --at: #1d3f9e;
+  --a: var(--color-sdwan);
+  --at: var(--color-sdwan-text);
   --tint: #edf3ff;
   --ring: #c9d8fb;
   --soft: #f4f7fd;

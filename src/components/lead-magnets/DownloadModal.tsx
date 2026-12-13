@@ -240,7 +240,7 @@ export function DownloadModal({
                   {downloadUrl ? (
                     <a
                       href={downloadUrl}
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#008838] text-white font-semibold rounded-xl hover:bg-[#005C28] transition-colors"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-accent-cta text-white font-semibold rounded-xl hover:bg-accent-cta-hover transition-colors"
                     >
                       <DownloadSimple weight="bold" className="w-5 h-5" />
                       <span>Download now</span>
@@ -270,7 +270,7 @@ export function DownloadModal({
                         <label htmlFor={`${uid}-first`} className="block text-xs font-semibold text-[#1e293b] mb-1">First Name *</label>
                         <input
                           id={`${uid}-first`} type="text" autoComplete="given-name" required value={firstName} onChange={e => setFirstName(e.target.value)}
-                          className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
+                          className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
                           placeholder="John"
                         />
                       </div>
@@ -278,7 +278,7 @@ export function DownloadModal({
                         <label htmlFor={`${uid}-last`} className="block text-xs font-semibold text-[#1e293b] mb-1">Last Name *</label>
                         <input
                           id={`${uid}-last`} type="text" autoComplete="family-name" required value={lastName} onChange={e => setLastName(e.target.value)}
-                          className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
+                          className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
                           placeholder="Doe"
                         />
                       </div>
@@ -287,7 +287,7 @@ export function DownloadModal({
                       <label htmlFor={`${uid}-company`} className="block text-xs font-semibold text-[#1e293b] mb-1">Company *</label>
                       <input
                         id={`${uid}-company`} type="text" autoComplete="organization" required value={company} onChange={e => setCompany(e.target.value)}
-                        className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
+                        className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
                         placeholder="Your Company"
                       />
                     </div>
@@ -295,7 +295,7 @@ export function DownloadModal({
                       <label htmlFor={`${uid}-email`} className="block text-xs font-semibold text-[#1e293b] mb-1">Email *</label>
                       <input
                         id={`${uid}-email`} type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)}
-                        className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
+                        className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
                         placeholder="john@company.com"
                       />
                     </div>
@@ -303,7 +303,7 @@ export function DownloadModal({
                       <label htmlFor={`${uid}-phone`} className="block text-xs font-semibold text-[#1e293b] mb-1">Phone <span className="text-[var(--color-gray-500)] font-normal">(optional)</span></label>
                       <input
                         id={`${uid}-phone`} type="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)}
-                        className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
+                        className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
                         placeholder="(123) 456-7890"
                       />
                     </div>
@@ -328,7 +328,7 @@ export function DownloadModal({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#008838] text-white font-semibold rounded-xl hover:bg-[#005C28] transition-colors disabled:opacity-50"
+                      className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-accent-cta text-white font-semibold rounded-xl hover:bg-accent-cta-hover transition-colors disabled:opacity-50"
                     >
                       {submitting ? 'Sending...' : (
                         <>

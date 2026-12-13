@@ -12,8 +12,8 @@
   --gt: #008838;
   /* Page accent. Internet uses the brand green; other pages override these
      on their own modifier class (see .sp-voice). */
-  --a: var(--g);
-  --at: var(--gt);
+  --a: var(--color-internet);
+  --at: var(--color-internet-text);
   --tint: #ecf8ef;
   --ring: #cfe9d8;
   --soft: #f6f8f9;
@@ -322,7 +322,7 @@
   color: var(--at);
 }
 .sp-row4 li.is-last .sp-hn {
-  background: var(--g);
+  background: var(--color-primary);
   color: #fff;
   box-shadow: 0 0 0 2px var(--g);
 }
@@ -486,7 +486,8 @@
   padding: 15px;
   border: 0;
   border-radius: 12px;
-  background: var(--g);
+  /* One Orange Rule: the primary conversion button is accent-cta. */
+  background: var(--color-accent-cta);
   color: #fff;
   font: inherit;
   font-weight: 800;
@@ -494,7 +495,7 @@
   cursor: pointer;
 }
 .sp-go:hover {
-  filter: brightness(1.06);
+  background: var(--color-accent-cta-hover);
 }
 .sp-ask-note {
   display: block;

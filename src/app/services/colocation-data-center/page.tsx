@@ -213,7 +213,7 @@ export default function ColocationPage() {
 
       <ServiceHero
         name="Colocation & Data Center"
-        color="#0e8f86"
+        color="var(--color-colocation)"
         icon={RackIcon}
         img="/services/colo.webp"
         alt="A small data center building with cooling fans on the roof and fiber lines running in"

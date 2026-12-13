@@ -238,7 +238,7 @@ export default function VoicePage() {
 
       <ServiceHero
         name="Business Voice"
-        color="#d4601a"
+        color="var(--color-voice)"
         icon={PhoneIcon}
         img="/services/voice.webp"
         alt="A small business storefront at golden hour, with calls ringing in"

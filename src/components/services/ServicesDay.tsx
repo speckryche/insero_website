@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePinProgress } from '@/components/home/usePinProgress';
@@ -125,7 +125,7 @@ export function ServicesDay() {
                 <h2 id={`sv-scene-${s.key}`}>{s.name}</h2>
                 <p className="sv-tg">{s.tagline}</p>
                 <p className="sv-ds">{s.desc}</p>
-                <Link href={s.href} prefetch={prefetchFor(s.href)} className="sv-go" style={{ background: s.color }}>
+                <Link href={s.href} prefetch={prefetchFor(s.href)} className="sv-go" style={{ '--ct': s.text } as CSSProperties}>
                   {s.cta} <span aria-hidden="true">→</span>
                 </Link>
               </div>

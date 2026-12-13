@@ -3,8 +3,8 @@
    (the hub's POTS colour) and styles the hotspot finder and case card. */
 
 .sp-pots {
-  --a: #b8692e;
-  --at: #8f4c1c;
+  --a: var(--color-pots);
+  --at: var(--color-pots-text);
   --tint: #fbf1e8;
   --ring: #f0d6c0;
   --soft: #fcf7f2;

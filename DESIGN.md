@@ -30,14 +30,18 @@ colors:
   gray-700: "#2d3b47"
   gray-800: "#1a252e"
   gray-900: "#0d1419"
-  voice: "#3b82f6"
-  internet: "#0B9182"
-  sdwan: "#8b5cf6"
-  security: "#ef4444"
-  voice-text: "#1A62D3"
-  internet-text: "#007569"
-  sdwan-text: "#7946E0"
-  security-text: "#CD1A27"
+  internet: "#1fa64a"
+  internet-text: "#008838"
+  voice: "#d4601a"
+  voice-text: "#b4520a"
+  pots: "#b8692e"
+  pots-text: "#8f4c1c"
+  sdwan: "#2f5fe0"
+  sdwan-text: "#1d3f9e"
+  colocation: "#0e8f86"
+  colocation-text: "#0b6b65"
+  security: "#7a3fe0"
+  security-text: "#5b2bb0"
 typography:
   display:
     fontFamily: "var(--font-jakarta), system-ui, sans-serif"
@@ -89,13 +93,6 @@ components:
     padding: "14px 22px"
   button-cta-hover:
     backgroundColor: "{colors.accent-cta-hover}"
-  button-hero:
-    backgroundColor: "{colors.green-bright}"
-    textColor: "{colors.white}"
-    rounded: "10px"
-    padding: "14px 22px"
-  button-hero-hover:
-    backgroundColor: "{colors.green-text}"
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.white}"
@@ -140,13 +137,13 @@ Accessibility is built into the palette. Every reading color has a measured AA-p
 
 ## Colors
 
-The palette: forest green leads, charcoal carries the text, burnt orange marks the one action that matters, and four service colors help with wayfinding.
+The palette: forest green leads, charcoal carries the text, burnt orange marks the one action that matters, and six service colors help with wayfinding.
 
 ### Primary
 - **Forest Green** (#008838, `--color-primary`): the brand color. Links, focus rings, `::selection`, primary buttons, accented words in headlines. It shares its value with `--color-green-text` (#008838), the green for any text under 24px.
 - **Deep Forest** (#005C28, `--color-primary-dark`): hover state for primary buttons and links.
 - **Leaf** (#1FA855, `--color-primary-light`): gradient end for `.text-gradient`, homepage focus outline.
-- **Bright Green** (#1fa64a, `--color-green-bright`): display text 24px and up, button fills (the hero button), icons, outlines. Never for small text (3.1:1 on white).
+- **Bright Green** (#1fa64a, `--color-green-bright`): display text 24px and up, fills, icons, outlines. Never for small text (3.1:1 on white). White text on a green-bright fill only at 19px+ bold (large text, 3.18:1); any smaller label (tabs, badges, pills, buttons) sits on `primary` #008838 instead (white 4.59:1).
 - **Mint Wash** (#E6F5EC, `--color-primary-50`) and **Mint** (#C6E8D3, `--color-primary-100`): tinted fills and inline code backgrounds.
 - **Forest Night** (#001A0A, `--color-primary-900`): end stop of `.hero-gradient`.
 
@@ -156,12 +153,15 @@ The palette: forest green leads, charcoal carries the text, burnt orange marks t
 - **Ink** (#14202c, local: `service-page.css --ink`, hero h1, Why Insero, skip link): the darkest text color used on homepage and service-page surfaces.
 
 ### Tertiary (accent)
-- **Burnt Orange** (#C95000, `--color-accent-cta`): every CTA button fill ("Get options" in the header, homepage `.hm-btn`). White on it is 4.53:1.
+- **Burnt Orange** (#C95000, `--color-accent-cta`): every primary conversion button fill (header "Let's Connect", the homepage hero and pillar buttons, every lead-form submit, carrier and service-page CTAs). White on it is 4.53:1.
 - **Rust** (#9A3412, `--color-accent-cta-hover`): CTA hover.
 - **Tangerine** (#F97316, `--color-accent`) and **Amber** (#FFB02C, `--color-accent-light`): decorative only (2.80:1 on white). Used for the 5% glow behind testimonials, the header dropdown's gradient rule, `.text-gradient-warm`.
 
 ### Service colors
-- **Voice** (#3b82f6 / text #1A62D3), **Internet** (#0B9182 / text #007569), **SD-WAN** (#8b5cf6 / text #7946E0), **Security** (#ef4444 / text #CD1A27). The base values are for icon fills, badges, borders and glows; the `-text` values are for anything a visitor reads (≥4.5:1 on `gray-50` and white).
+Six services, in the palette the scene art is painted in. Tokens in `globals.css`: `--color-<service>` and `--color-<service>-text`.
+- **Internet** (#1fa64a / text #008838), **Voice** (#d4601a / text #b4520a), **POTS** (#b8692e / text #8f4c1c), **SD-WAN** (#2f5fe0 / text #1d3f9e), **Colocation** (#0e8f86 / text #0b6b65), **Security** (#7a3fe0 / text #5b2bb0).
+- The base values are for art accents, icon fills, borders, glows and tints; the `-text` values (≥4.5:1 on white) are for anything a visitor reads, including service names.
+- **Service colours never fill buttons; outline only.** A service button is white/transparent with a 1.5px border and text in the service's `-text` colour, so solid orange only ever means the primary CTA.
 
 ### Neutral
 - **White** (#ffffff, `--color-white`): page background (`body`).
@@ -171,7 +171,7 @@ The palette: forest green leads, charcoal carries the text, burnt orange marks t
 ### Named Rules
 **The Readable Partner Rule.** Every decorative color has a darker partner for text: accent → `accent-cta`, green-bright → `green-text`, each service color → its `-text` variant. If a visitor reads it or clicks it, it takes the partner.
 
-**The One Orange Rule.** Burnt orange is for the main action in a view; brand tangerine never carries text or a control.
+**The One Orange Rule.** Every primary conversion button (anything that submits a lead form or takes the visitor to one) is `accent-cta` with `accent-cta-hover`, with no exceptions: not green, not a service colour. Green is for secondary actions only (text links, outline buttons). Brand tangerine never carries text or a control.
 
 ## Typography
 
@@ -227,8 +227,10 @@ Mostly flat white surfaces, lifted with soft, cool-tinted shadows; green and ora
 ### Buttons
 Solid, rounded, bold display type.
 - **CTA (burnt orange):** `accent-cta` fill, white Jakarta 700, 10px radius, 14px 22px (homepage `.hm-btn`, 16px) or 13px 22px at 17px (header). Hover `accent-cta-hover`. Focus: 3px `primary-light` outline, 2px offset.
-- **Hero (bright green):** `green-bright` fill, 19px bold, hover `green-text`. Only in the homepage hero.
 - **`ui/Button` (shared component):** variants `primary` (forest green → primary-dark), `accent` (accent-cta → accent-cta-hover), `ghost` (transparent, 2px white/30 border, for dark backgrounds), `secondary`. `rounded-lg`, `font-medium`, sizes sm `px-4 py-2` / md `px-6 py-3` / lg `px-8 py-4`, framer-motion scale 1.02 on hover and 0.98 on tap, disabled 50% opacity. The `secondary` variant references `--color-dark` / `--color-dark-muted`, which aren't defined in globals.css.
+
+### Form fields
+One shared style (`.form-field` in `globals.css`) for every input, select and textarea in a lead form (CtaFormSection, /contact, DownloadModal): 1px `gray-400` (#8a9aa6) border on a white fill. No `outline: none`: on `:focus-visible` the border turns `primary` and a 2px solid `primary` outline sits 2px off the field. An invalid field (`aria-invalid="true"`) keeps its red border (#c0362c).
 
 ### Navigation
 Fixed white bar with a soft shadow. Links are Jakarta 600 at 19px in charcoal (#1A2530) that turn forest green on hover with an underline that grows in. The Services dropdown is a 400px white `rounded-2xl` panel with a green→tangerine→green gradient rule on top; items are `rounded-xl` rows with a 40px icon tile and a `gray-50` hover. On mobile: a 44px menu button, a compact orange CTA (from 390px), and a backdrop-blur overlay.
@@ -254,6 +256,7 @@ White, `rounded-xl` to 28px, soft shadow or `gray-200` border; service cards col
 - **Do** take every color from the `globals.css` tokens; it's the source of truth.
 - **Do** use `accent-cta` (#C95000) for CTA fills and `accent-cta-hover` (#9A3412) for their hover.
 - **Do** use `green-text` (#008838) for green text under 24px, and `green-bright` (#1fa64a) only for 24px+ display text, fills, icons and outlines.
+- **Do** put white text on `green-bright` only at 19px+ bold; otherwise fill with `primary` (#008838).
 - **Do** use the service `-text` variants for any service-colored text.
 - **Do** set headings in Plus Jakarta Sans 700–800 in charcoal/ink, with the key phrase in a non-italic green `<em>`.
 - **Do** keep a visible focus outline (2px `primary`, or 3px `primary-light` on the homepage) with a 2px offset.
@@ -261,7 +264,7 @@ White, `rounded-xl` to 28px, soft shadow or `gray-200` border; service cards col
 
 ### Don't:
 - **Don't** use `accent` (#F97316) or `accent-light` (#FFB02C) for text, buttons or anything clickable.
-- **Don't** use the base service colors (#3b82f6, #0B9182, #8b5cf6, #ef4444) as text.
+- **Don't** use the base service colors as text, or any service colour as a button fill.
 - **Don't** recolor, outline, shadow or flatten the Insero glass logo icon.
 - **Don't** bring back `--color-accent-dark` (#C4590C); it was removed because it failed AA.
 - **Don't** follow `docs/insero-style-guide_2026.html` where it differs from `globals.css` (it lists Internet as #0891B2, Accent Light #FB923C and Accent Dark #C2410C; the code has moved on).

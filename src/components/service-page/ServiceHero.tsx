@@ -34,7 +34,8 @@ export function ServiceHero({ name, crumb, color, icon, img, alt, title, desc, c
           <span className="sp-si" style={{ background: color }} aria-hidden="true">
             {icon}
           </span>
-          <b style={{ color }}>{name}</b>
+          {/* The name is text: the page's readable -text accent, not the base. */}
+          <b style={{ color: 'var(--at)' }}>{name}</b>
         </div>
         <h1 id="sp-h1">{title}</h1>
         <p className="sp-d">{desc}</p>

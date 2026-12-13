@@ -2,8 +2,8 @@
    service-page.css; this page only sets its warm orange accent. */
 
 .sp-voice {
-  --a: #d4601a;
-  --at: #b4520a;
+  --a: var(--color-voice);
+  --at: var(--color-voice-text);
   --tint: #fff3ea;
   --ring: #f3d2bd;
   --soft: #fbf6f1;

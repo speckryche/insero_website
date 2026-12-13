@@ -18,8 +18,11 @@ export type HubService = {
   desc: string;
   href: string;
   cta: string;
-  /** Button / accent colour. */
+  /** Service base colour (globals.css token): art accents, borders, tints.
+   *  Never a button fill. */
   color: string;
+  /** Readable partner (4.5:1+ on white): service names, outline buttons. */
+  text: string;
   /** Lighter tint for the "01 / 06" counter on the dark scene. */
   tint: string;
   img: string;
@@ -35,7 +38,8 @@ export const SERVICES: HubService[] = [
     desc: 'Wired, wireless or satellite. We check the carriers available at your address.',
     href: '/services/internet',
     cta: 'Explore Internet',
-    color: '#1fa64a',
+    color: 'var(--color-internet)',
+    text: 'var(--color-internet-text)',
     tint: '#5cf774',
     img: '/services/inet.webp',
     alt: 'A small shop on a sunny street, fed by a glowing green fiber line, a cell tower and a satellite dish',
@@ -48,7 +52,8 @@ export const SERVICES: HubService[] = [
     desc: 'On desks, in an app, on mobile, or a full contact center.',
     href: '/services/voice',
     cta: 'Explore Voice',
-    color: '#d4601a',
+    color: 'var(--color-voice)',
+    text: 'var(--color-voice-text)',
     tint: '#ffb27a',
     img: '/services/voice.webp',
     alt: 'The same shop at sunset, with sound waves ringing out from inside',
@@ -61,7 +66,8 @@ export const SERVICES: HubService[] = [
     desc: 'Alarms, fax, elevators and fire panels, moved before the line goes quiet.',
     href: '/services/pots-replacement',
     cta: 'Explore POTS replacement',
-    color: '#b8692e',
+    color: 'var(--color-pots)',
+    text: 'var(--color-pots-text)',
     tint: '#f0b98a',
     img: '/services/pots.webp',
     alt: 'The shop in golden late-day light, with old copper lines fraying off the telephone pole',
@@ -74,7 +80,8 @@ export const SERVICES: HubService[] = [
     desc: 'Two connections and a smart box that switches when one drops.',
     href: '/services/sd-wan',
     cta: 'Explore SD-WAN',
-    color: '#2f5fe0',
+    color: 'var(--color-sdwan)',
+    text: 'var(--color-sdwan-text)',
     tint: '#7fa2ff',
     img: '/services/sdwan.webp',
     alt: 'The shop in early morning light with two connections: a green underground line and a wireless link',
@@ -87,7 +94,8 @@ export const SERVICES: HubService[] = [
     desc: 'Power, cooling, security and carriers, without building it yourself.',
     href: '/services/colocation-data-center',
     cta: 'Explore data centers',
-    color: '#0e8f86',
+    color: 'var(--color-colocation)',
+    text: 'var(--color-colocation-text)',
     tint: '#7fe0d6',
     img: '/services/colo.webp',
     alt: 'A small data center building with cooling fans on the roof and a green line running into it',
@@ -100,7 +108,8 @@ export const SERVICES: HubService[] = [
     desc: 'Firewall, email, endpoint and login protection, in the right layers.',
     href: '/services/security',
     cta: 'Explore Security',
-    color: '#7a3fe0',
+    color: 'var(--color-security)',
+    text: 'var(--color-security-text)',
     tint: '#c9a8ff',
     img: '/services/sec.webp',
     alt: 'The shop at dusk inside a glowing purple protective dome',
