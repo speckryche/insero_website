@@ -1,17 +1,25 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { CardVideo } from './CardVideo';
+import { PillarTabs, type PillarTab } from './PillarTabs';
 import { logoSize } from './carrier-logo-size';
 
 /*
  * The four pillar cards, layout "A + C" (WEB 38). Every card sticks at the
  * same top offset and sits above the one before, so each new card fully
- * covers the last. The scene video fills the card; a tab strip runs across
- * the top and a frosted panel on the left holds the copy (the scenes keep
- * their subject on the right). Copy is the spec's, verbatim.
- * Below 900px the cards are not sticky (a phone card is taller than the
- * screen, so the next card would cover its buttons) and stack as tabs, a
- * 16:9 scene, then the copy on the card colour.
+ * covers the last. The scene video fills the card and a frosted panel on the
+ * left holds the copy (the scenes keep their subject on the right). Copy is
+ * the spec's, verbatim.
+ *
+ * One shared tab strip (WEB 42, PillarTabs) is pinned under the header while
+ * the stack is on screen. Cards stick TUCK px higher than the strip's bottom
+ * edge, so their rounded top corners sit hidden under the (opaque) strip and
+ * the strip's own rounded top corners read as the card's: card 1 looks as it
+ * did, and cards 2-4 slide up, rounded, and tuck under the strip.
+ *
+ * Below 900px there is no strip and the cards are not sticky (a phone card is
+ * taller than the screen, so the next card would cover its buttons): they
+ * stack as a 16:9 scene, then the copy on the card colour.
  */
 
 type Pillar = {
@@ -113,15 +121,41 @@ const PILLARS: Pillar[] = [
   },
 ];
 
-const TOP = 88;
+const TOP = 88; // header height: where the strip sticks
+const STRIP = 44; // strip height
+const TUCK = 28; // how far each card's top runs under the strip (= corner radius)
+const CARD_TOP = TOP + STRIP - TUCK; // where the cards stick
+const CARD_H = 600 - STRIP + TUCK; // strip + visible card = 600, as before
+
+const TABS: PillarTab[] = PILLARS.map((p) => ({
+  id: p.id,
+  tab: p.tab,
+  bg: p.colors.bg,
+  ac: p.colors.ac,
+  tx: p.colors.tx ?? p.colors.ac,
+}));
 
 export function PillarStack() {
   return (
     <div className="pt-[7vh] pb-[4vh] font-display">
       <section aria-label="Our four services" className="mx-auto w-[min(1240px,92vw)] pb-[10vh]">
-        {PILLARS.map((p, i) => (
-          <PillarCard key={p.id} p={p} z={i + 1} />
-        ))}
+        {/* pt = STRIP - TUCK: card 1's top runs TUCK px under the strip. */}
+        <div className="relative flow-root pt-[16px] max-[899px]:pt-0">
+          {/* The strip's track ends one visible card-height (plus the cards'
+              8vh bottom margin) above the stack's end, so the strip starts to
+              scroll away the moment card 4 does. flow-root keeps card 4's margin
+              inside the wrapper (no collapse). Every card keeps that margin,
+              the last included, or cards 1-3 would leave before 4 sticks. */}
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 z-[10] max-[899px]:hidden"
+            style={{ bottom: `calc(${CARD_H - TUCK}px + 8vh)` }}
+          >
+            <PillarTabs tabs={TABS} cardTop={CARD_TOP} />
+          </div>
+          {PILLARS.map((p, i) => (
+            <PillarCard key={p.id} p={p} z={i + 1} />
+          ))}
+        </div>
       </section>
     </div>
   );
@@ -131,12 +165,14 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
   return (
     <>
       {/* In-flow jump target: a sticky card's own position moves, so the tabs aim here. */}
-      <span id={p.id} aria-hidden="true" className="block h-0" style={{ scrollMarginTop: TOP }} />
+      <span id={p.id} aria-hidden="true" className="block h-0" style={{ scrollMarginTop: CARD_TOP }} />
       <article
         aria-labelledby={`${p.id}-h`}
+        tabIndex={-1}
         style={
           {
-            top: TOP,
+            top: CARD_TOP,
+            height: CARD_H,
             zIndex: z,
             '--bg': p.colors.bg,
             '--ac': p.colors.ac,
@@ -144,34 +180,13 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
             '--tx': p.colors.tx ?? p.colors.ac,
           } as CSSProperties
         }
-        className="sticky mb-[8vh] h-[600px] overflow-hidden rounded-[28px] bg-(--bg) shadow-[0_-6px_30px_rgba(20,32,44,.08)] max-[899px]:static max-[899px]:h-auto max-[899px]:mb-[6vh]"
+        className="sticky mb-[8vh] overflow-hidden rounded-[28px] bg-(--bg) shadow-[0_-6px_30px_rgba(20,32,44,.08)] outline-none max-[899px]:static max-[899px]:h-auto! max-[899px]:mb-[6vh]"
       >
-        <nav
-          aria-label="Jump to a service"
-          className="absolute inset-x-0 top-0 z-[3] flex h-[44px] bg-white/92 backdrop-blur-[8px] max-[899px]:static max-[899px]:overflow-x-auto"
-        >
-          {PILLARS.map((t) => {
-            const on = t.id === p.id;
-            return (
-              <a
-                key={t.id}
-                href={`#${t.id}`}
-                aria-current={on ? 'true' : undefined}
-                className={`flex flex-1 shrink-0 items-center justify-center border-b-[3px] px-[14px] text-[13px] font-bold whitespace-nowrap no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#14202c] ${
-                  on ? 'border-(--ac) bg-white text-(--tx)' : 'border-transparent text-[#4a5866] hover:text-[#14202c]'
-                }`}
-              >
-                {t.tab}
-              </a>
-            );
-          })}
-        </nav>
-
         <div className="absolute inset-0 bg-[#cfe3f7] max-[899px]:relative max-[899px]:inset-auto max-[899px]:aspect-video">
           <CardVideo name={p.video} label={p.videoLabel} pos={p.pos} />
         </div>
 
-        <div className="absolute top-[72px] bottom-[28px] left-[28px] z-[2] flex w-[440px] flex-col rounded-[22px] bg-white/84 px-[24px] py-[30px] backdrop-blur-[10px] max-[899px]:static max-[899px]:w-auto max-[899px]:rounded-none max-[899px]:bg-transparent max-[899px]:px-[clamp(20px,5vw,32px)] max-[899px]:pt-[24px] max-[899px]:pb-[28px] max-[899px]:backdrop-blur-none">
+        <div className="absolute top-[56px] bottom-[28px] left-[28px] z-[2] flex w-[440px] flex-col rounded-[22px] bg-white/84 px-[24px] py-[30px] backdrop-blur-[10px] max-[899px]:static max-[899px]:w-auto max-[899px]:rounded-none max-[899px]:bg-transparent max-[899px]:px-[clamp(20px,5vw,32px)] max-[899px]:pt-[24px] max-[899px]:pb-[28px] max-[899px]:backdrop-blur-none">
           <h2
             id={`${p.id}-h`}
             className="text-[52px] font-extrabold! leading-[1]! tracking-[-.03em] text-(--tx)! max-[899px]:text-[clamp(40px,11vw,52px)]"
