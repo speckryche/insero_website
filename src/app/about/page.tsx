@@ -73,7 +73,7 @@ const TIMELINE = [
   {
     yr: '2003',
     t: 'GCW acquires infoStructure',
-    d: 'GCW acquires infoStructure, a local ISP, and turns it into a phone company (CLEC).',
+    d: 'GCW acquires infoStructure, a local internet service provider (ISP), and turns it into a phone company (CLEC).',
   },
   { yr: '2013', t: 'infoStructure grows', d: 'infoStructure acquires Rio Communications.' },
   {

@@ -34,8 +34,10 @@ import '@/components/services/pots-replacement/pots.css';
 // content/pain-point-library.md #1): no copper-retirement dates or FCC
 // details (they're marked [verify] there), no code-compliance advice (we
 // coordinate with the AHJ and vendors), and the provider's techs install, not
-// us. The case card quotes Coming Attractions' approved testimonial verbatim
-// (src/data/testimonials.ts), with no line counts or savings figures.
+// us. The case card pairs the result approved in client story S-001 (17 lines,
+// phone costs cut in half: approved by James Sandberg, Oct 2026; use it as the
+// knowledge base words it) with his approved testimonial, verbatim from
+// src/data/testimonials.ts.
 
 /** Coming Attractions' approved testimonial: the case study quotes it as is. */
 const CASE_QUOTE = testimonials.find((t) => t.id === 'james-sandberg' && t.approved)!;
@@ -305,6 +307,9 @@ export default function PotsReplacementPage() {
           <div>
             <span className="sp-eb">A REAL SWITCH</span>
             <h2 id="pr-case-h">{CASE_QUOTE.company}</h2>
+            <p>
+              The movie theater chain moved 17 analog phone lines to Ooma AirDial and cut their phone costs in half.
+            </p>
             {/* The approved testimonial, verbatim from src/data/testimonials.ts. */}
             <blockquote>
               <p>&ldquo;{CASE_QUOTE.quote}&rdquo;</p>
@@ -312,7 +317,7 @@ export default function PotsReplacementPage() {
             <figcaption>
               <b>{CASE_QUOTE.name}</b>, {CASE_QUOTE.title}, {CASE_QUOTE.company}
             </figcaption>
-            <small>Shared with the customer&apos;s permission.</small>
+            <small>Shared with the customer&apos;s permission. Results depend on your lines and providers.</small>
           </div>
         </figure>
       </section>
