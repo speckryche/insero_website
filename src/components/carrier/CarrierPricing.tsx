@@ -123,9 +123,16 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
             <p className="cp-plan-price">
               {tab.startingAt && <small>from</small>}
               <b>{usd(annual ? t.annual : t.monthly)}</b>
-              {annual && <s>{usd(t.monthly)}</s>}
+              <span className="cp-plan-per">/user/mo, {annual ? 'billed annually' : 'month to month'}</span>
             </p>
-            <p className="cp-plan-unit">per user / month, {annual ? 'billed annually' : 'billed monthly'}</p>
+            {/* The other billing option as a plain second line, not struck
+                through: a strike read like a sale the carrier isn't running (F-25). */}
+            {t.annual !== t.monthly && (
+              <p className="cp-plan-alt">
+                {tab.startingAt && 'from '}
+                {annual ? `${usd(t.monthly)}/user/mo month to month` : `${usd(t.annual)}/user/mo, billed annually`}
+              </p>
+            )}
             {t.features && (
               <div className="cp-plan-feat">
                 {t.features.inherits && <p className="cp-plan-inh">Everything in {t.features.inherits}, plus:</p>}

@@ -659,20 +659,6 @@ export default function StyleGuidePage() {
             {/* Utility Classes */}
             <Section id="utilities" title="Utility Classes" description="Custom CSS classes defined in globals.css">
               <div className="space-y-6">
-                {/* Text Gradient */}
-                <div className="bg-white rounded-xl p-6 border border-gray-200">
-                  <h3 className="text-lg font-semibold text-gray-800 mb-3">Text Gradients</h3>
-                  <div className="space-y-4">
-                    <div>
-                      <p className="text-3xl font-bold text-gradient">Primary Gradient Text</p>
-                      <code className="text-xs bg-gray-100 px-2 py-1 rounded text-gray-600">.text-gradient</code>
-                    </div>
-                    <div>
-                      <p className="text-3xl font-bold text-gradient-warm">Accent Gradient Text</p>
-                      <code className="text-xs bg-gray-100 px-2 py-1 rounded text-gray-600">.text-gradient-warm</code>
-                    </div>
-                  </div>
-                </div>
 
                 {/* Background Classes */}
                 <div className="bg-white rounded-xl p-6 border border-gray-200">

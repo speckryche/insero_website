@@ -35,7 +35,9 @@ export const metadata: Metadata = {
 };
 
 const FEATURED_SLUG = 'how-a-telecom-broker-works';
-const FAN_SLUGS = ['fiber-vs-cable-business-internet', 'pots-line-replacement-options', 'how-a-telecom-broker-works'];
+// The decorative hero fan leaves out the featured article, which has its own
+// block below (F-20: it was on the page three times).
+const FAN_SLUGS = ['fiber-vs-cable-business-internet', 'pots-line-replacement-options', 'ucaas-explained'];
 
 export default function LearnPage() {
   const cards = getAllArticles().map(toLearnCard);
@@ -136,7 +138,7 @@ export default function LearnPage() {
               </h2>
             </div>
           </div>
-          <LibraryFilter cards={cards} topics={topics} />
+          <LibraryFilter cards={cards} topics={topics} featured={featured?.slug} />
         </div>
       </section>
 

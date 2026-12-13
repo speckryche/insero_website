@@ -44,6 +44,17 @@
 .in-addr button:hover {
   background: var(--color-accent-cta-hover);
 }
+/* Empty-address hint (AddressCheck, F-19). The live region stays in the DOM
+   and takes no space until it has text. #c0362c is the form error red. */
+.in-addr-hint {
+  margin: 0;
+  color: #c0362c;
+  font-weight: 700;
+  font-size: 15px;
+}
+.in-addr-hint:not(:empty) {
+  margin-top: 10px;
+}
 .in-addr-note {
   display: block;
   margin-top: 12px;

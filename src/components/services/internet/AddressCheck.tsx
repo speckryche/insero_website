@@ -1,21 +1,31 @@
 'use client';
 
-import { useId, useState, type FormEvent } from 'react';
+import { useId, useRef, useState, type FormEvent } from 'react';
 import { MapPin } from '@phosphor-icons/react';
 import { goToForm } from '@/components/service-page/goToForm';
 
 /*
  * Hero address box: pre-fills the shared form with "Internet options for:
- * <address>" and jumps to it (see goToForm).
+ * <address>" and jumps to it (see goToForm). An empty address goes nowhere
+ * (F-19): an inline hint asks for it and focus stays in the box, so no lead
+ * is started without an address.
  */
 
 export function AddressCheck() {
   const id = useId();
   const [addr, setAddr] = useState('');
+  const [missing, setMissing] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    goToForm(`Internet options for: ${addr.trim() || '[address]'}`);
+    const a = addr.trim();
+    if (!a) {
+      setMissing(true);
+      inputRef.current?.focus();
+      return;
+    }
+    goToForm(`Internet options for: ${a}`);
   };
 
   return (
@@ -26,9 +36,15 @@ export function AddressCheck() {
           Business address
         </label>
         <input
+          ref={inputRef}
           id={`${id}-addr`}
           value={addr}
-          onChange={(e) => setAddr(e.target.value)}
+          onChange={(e) => {
+            setAddr(e.target.value);
+            if (missing && e.target.value.trim()) setMissing(false);
+          }}
+          aria-invalid={missing || undefined}
+          aria-describedby={`${id}-hint`}
           placeholder="Enter your business address"
           autoComplete="street-address"
         />
@@ -36,6 +52,10 @@ export function AddressCheck() {
           Check my address <span aria-hidden="true">→</span>
         </button>
       </form>
+      {/* Always in the DOM so the live region is announced when it fills. */}
+      <p id={`${id}-hint`} className="in-addr-hint" aria-live="polite">
+        {missing ? 'Enter your address first' : ''}
+      </p>
       <small className="in-addr-note">
         We&apos;ll compare the carriers available at your address and send you what we find. Free to you, because the
         carriers pay us.

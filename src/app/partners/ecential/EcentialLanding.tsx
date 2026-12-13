@@ -299,7 +299,7 @@ export function EcentialLanding() {
           >
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight mb-8">
               Stop Losing Enrollment Calls.{' '}
-              <span className="ec-text-gradient">Start Growing Your Center.</span>
+              <span className="ec-text-accent">Start Growing Your Center.</span>
             </h1>
             <p className="text-xl md:text-2xl text-[var(--ec-gray-400)] max-w-2xl mx-auto mb-10 leading-relaxed">
               Modern business Voice for childcare centers &mdash; so every parent inquiry gets answered, even when your hands are full.
@@ -358,7 +358,7 @@ export function EcentialLanding() {
             <p className="text-base font-semibold text-[var(--ec-blue)] uppercase tracking-wider mb-3">Sound familiar?</p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
               These Phone Problems Are{' '}
-              <span className="ec-text-gradient">Costing You Families</span>
+              <span className="ec-text-accent">Costing You Families</span>
             </h2>
           </motion.div>
 
@@ -399,7 +399,7 @@ export function EcentialLanding() {
             <p className="text-base font-semibold text-[var(--ec-blue)] uppercase tracking-wider mb-3">What you get</p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4">
               A Phone System That Works{' '}
-              <span className="ec-text-gradient">as Hard as You Do</span>
+              <span className="ec-text-accent">as Hard as You Do</span>
             </h2>
             <p className="text-lg md:text-xl text-[var(--ec-gray-400)] max-w-2xl mx-auto">
               Modern cloud-based voice solutions designed for childcare centers
@@ -438,7 +438,7 @@ export function EcentialLanding() {
           >
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
               Get Set Up in{' '}
-              <span className="ec-text-gradient">3 Simple Steps</span>
+              <span className="ec-text-accent">3 Simple Steps</span>
             </h2>
           </motion.div>
 
@@ -489,7 +489,7 @@ export function EcentialLanding() {
             >
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
                 Yes, It&apos;s Really No Cost to You.{' '}
-                <span className="ec-text-gradient">Here&apos;s Why.</span>
+                <span className="ec-text-accent">Here&apos;s Why.</span>
               </h2>
               <p className="text-lg md:text-xl text-[var(--ec-gray-400)] leading-relaxed">
                 Insero is a telecom broker &mdash; think of us like an insurance broker for your Voice and internet. We compare dozens of providers on your behalf and recommend the best fit. The provider we match you with compensates us directly. You never pay anything.
@@ -560,7 +560,7 @@ export function EcentialLanding() {
           >
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4">
               Get Your No-Cost{' '}
-              <span className="ec-text-gradient">Phone System Assessment</span>
+              <span className="ec-text-accent">Phone System Assessment</span>
             </h2>
             <p className="text-lg md:text-xl text-[var(--ec-gray-400)] max-w-xl mx-auto">
               Tell us about your center and we&apos;ll have a recommendation within 24 hours.
@@ -824,7 +824,7 @@ export function EcentialLanding() {
           >
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
               Every Missed Call Is a Family{' '}
-              <span className="ec-text-gradient">You Didn&apos;t Enroll</span>
+              <span className="ec-text-accent">You Didn&apos;t Enroll</span>
             </h2>
             <p className="text-lg md:text-xl text-[var(--ec-gray-400)] mb-10 max-w-xl mx-auto">
               Get your no-cost Voice assessment today. It takes 2 minutes and could transform how families experience your center.

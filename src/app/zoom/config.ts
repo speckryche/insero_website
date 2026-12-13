@@ -39,6 +39,7 @@ import {
   ringEx,
   addOnPrice as rcAddOnPrice,
 } from '@/data/ringcentral-pricing';
+import { testimonials } from '@/data/testimonials';
 import { zoomFaq } from './faq';
 
 /*
@@ -77,6 +78,8 @@ const toTiers = (tiers: readonly { name: string; annual: number; monthly: number
 const trial = zoomPhone.receptionistTrial;
 const zoomMate = addOnGroups.flatMap((g) => g.items).find((i) => i.name.startsWith('ZoomMate'));
 const claims = zoomPlatformClaims;
+
+const quote = testimonials.find((t) => t.id === 'tom-pepple' && t.approved);
 
 export const zoomConfig: CarrierPageConfig = {
   name: 'Zoom Phone',
@@ -341,6 +344,18 @@ export const zoomConfig: CarrierPageConfig = {
     ],
   },
 
+  proof: "Built by people who've run a phone company. You get a team that answers the phone.",
+
+  // Same approved quote and gate as /nextiva (F-22): only shown while
+  // approved is true in src/data/testimonials.ts.
+  testimonial: quote && {
+    quote: quote.quote,
+    name: quote.name,
+    title: quote.title,
+    company: quote.company,
+    headshot: quote.headshot,
+  },
+
   vs: {
     menu: 'vs RingCentral',
     title: ['Zoom Phone vs RingCentral.', 'An honest side-by-side.'],
@@ -387,7 +402,8 @@ export const zoomConfig: CarrierPageConfig = {
     cover: '/resources/how-a-telecom-broker-works',
     links: [
       { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration' },
-      { href: '/resources/how-a-telecom-broker-works', title: 'How a Telecom Broker Actually Works (And Why It Costs You Nothing)' },
+      // Not the broker article again: it is already the cover (F-20).
+      { href: '/resources/multi-location-quotes-without-the-legwork', title: 'Multi-Location Quotes Without the Legwork' },
     ],
   },
   formName: 'zoom-cta',

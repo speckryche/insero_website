@@ -65,7 +65,7 @@ export function CompareTable() {
           <h2 id="in-close-h" className="sp-h2 sp-mt">
             Not all connections <em>are equal.</em>
           </h2>
-          <p className="sp-sub">Here&apos;s how the four main types of business internet compare, in plain terms.</p>
+          <p className="sp-sub">Here&apos;s how they compare up close, with wired split into fiber and cable.</p>
         </div>
         <div className="in-spec">
           <table>

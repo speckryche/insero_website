@@ -6,7 +6,7 @@ import {
   FileText,
   GlobeHemisphereWest,
   ListChecks,
-  Plug,
+  LockKey,
   ShieldCheck,
   Wall,
 } from '@phosphor-icons/react/dist/ssr';
@@ -17,7 +17,6 @@ import { TypeTabs, type TabType } from '@/components/service-page/TypeTabs';
 import { StepsRow, type Step } from '@/components/service-page/StepsRow';
 import { PairBand } from '@/components/service-page/PairBand';
 import { FaqGrid, type Faq } from '@/components/service-page/FaqGrid';
-import { GuidesRow } from '@/components/service-page/GuidesRow';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { LayerDemo } from '@/components/services/security/LayerDemo';
 import '@/components/service-page/service-page.css';
@@ -218,11 +217,11 @@ export default function SecurityPage() {
           </>
         }
         desc="Every line into your business is also a way in for threats. We compare security providers and find the layers that fit how you work."
+        proof="Built by people who&apos;ve run a phone company. You get a team that answers the phone."
       >
         <ChoiceAsk
           legend="What's on your mind?"
           options={['Ransomware', 'Phishing emails', 'Remote workers', 'Cyber insurance', 'Compliance rules', 'Not sure']}
-          initial="Not sure"
           message="Security, main concern: {v}"
           note="We'll compare security providers for your setup and send you what fits. Free to you, because the carriers pay us."
         />
@@ -289,9 +288,10 @@ export default function SecurityPage() {
           { href: '/services/sd-wan', label: 'See SD-WAN' },
           { href: '/services/internet', label: 'See Internet' },
         ]}
-        a={{ icon: <Plug />, t: 'Two ways in', d: 'Main line + backup on a different path' }}
-        b={{ icon: <ShieldCheck />, t: 'Security at the door', d: 'Firewall and threat protection' }}
-        result={{ icon: <Check weight="bold" />, t: 'Backup and security, together.', d: 'One plan for every location' }}
+        // Security's own equation (F-20: it was the same as SD-WAN's).
+        a={{ icon: <LockKey />, t: 'Locks on every door', d: 'Firewall, email filters and endpoint tools' }}
+        b={{ icon: <ShieldCheck />, t: 'Checks on every login', d: 'Zero trust for staff on any network' }}
+        result={{ icon: <Check weight="bold" />, t: 'Every way in, covered.', d: 'One plan for office and remote' }}
       />
       <FaqGrid
         title={
@@ -301,12 +301,7 @@ export default function SecurityPage() {
         }
         faqs={FAQS}
       />
-      <GuidesRow
-        links={[
-          { href: '/resources/do-you-need-sdwan', title: 'Do You Actually Need SD-WAN? A Decision Framework' },
-          { href: '/resources/business-internet-buyers-guide', title: "The Business Internet Buyer's Guide: What Actually Matters" },
-        ]}
-      />
+      {/* No "Go deeper" row: no guide covers this service yet (F-20). */}
       <CtaFormSection formName="security-cta" source="security-page" />
     </div>
   );

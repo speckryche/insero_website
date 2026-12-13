@@ -196,6 +196,10 @@ export type CarrierPageConfig = {
     /** Optional second link, for a three-way comparison. */
     extraLink?: { href: string; label: string };
   };
+  /** Insero's own proof line under the carrier's published figures (F-22).
+   *  Approved positioning copy only (PRODUCT.md "Built by people who've run a
+   *  phone company", "You get a team that answers the phone"). */
+  proof?: string;
   /** Optional customer quote, shown after the "go direct?" cards. Taken verbatim from src/data/testimonials.ts. */
   testimonial?: { quote: string; name: string; title: string; company: string; headshot?: string };
   faqs: Faq[];

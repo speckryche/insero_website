@@ -320,6 +320,17 @@
   color: var(--gt);
   font-weight: 800;
 }
+/* Insero's own proof under the carrier's figures (F-22): the vendor's
+   numbers, then who you'd actually be working with. */
+.cp-proof {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 3px solid var(--color-primary);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
 @media (max-width: 760px) {
   /* Phones: no overlap; the stats stack two-up as before. */
   .cp-facts {
@@ -488,9 +499,20 @@
   font-size: 14px;
   font-weight: 700;
 }
-.cp-plan-price s {
-  color: #8a97a3;
-  font-size: 18px;
+.cp-plan-price {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.cp-plan-per {
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 700;
+}
+/* The other billing option (F-25): plain gray-600 text, no strike. */
+.cp-plan-alt {
+  margin-top: 6px;
+  color: var(--color-gray-600);
+  font-size: 14px;
   font-weight: 600;
 }
 .cp-plan-unit {

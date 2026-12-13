@@ -12,7 +12,7 @@ import '@/components/contact/contact.css';
 // This page is the form, so it doesn't add the shared CtaFormSection.
 
 const description =
-  'Tell us about your setup and get vendor-agnostic advice on internet, Voice, SD-WAN, security and more, at no cost to you. Email or phone, your choice.';
+  'Talk to an independent technology advisor about internet, Voice, SD-WAN, security and more. No cost to you, because the carriers pay us. Email or phone, your choice.';
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: 'Contact Insero: No-Cost Telecom Help and Bill Reviews | Insero',
     description,
     url: 'https://insero.cloud/contact',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/contact',
@@ -41,7 +41,7 @@ const contactPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
   name: 'Contact Insero',
-  description: 'Get in touch with Insero for cloud and connectivity advice at no cost to you, because the carriers pay us.',
+  description: 'Get in touch with Insero, an independent technology advisor, for technology sourcing help at no cost to you, because the carriers pay us.',
   url: 'https://insero.cloud/contact',
   mainEntity: {
     '@type': 'Organization',

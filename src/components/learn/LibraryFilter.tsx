@@ -10,6 +10,10 @@ import type { LearnCard } from '@/data/learn';
  * spam history; Back/Forward and a shared link still restore it). Every card
  * is in the server HTML, so all articles are crawlable before any filtering.
  * The result count is announced politely for screen readers.
+ *
+ * `featured`: the article already shown in the "Start here" block above. It
+ * stays out of the "All" view so it isn't listed twice (F-20); its topic
+ * filter still includes it.
  */
 
 type Topic = { slug: string; label: string };
@@ -27,7 +31,15 @@ const subscribe = (cb: () => void) => {
 };
 const readTopic = () => new URLSearchParams(window.location.search).get('topic') ?? 'all';
 
-export function LibraryFilter({ cards, topics }: { cards: LearnCard[]; topics: Topic[] }) {
+export function LibraryFilter({
+  cards,
+  topics,
+  featured,
+}: {
+  cards: LearnCard[];
+  topics: Topic[];
+  featured?: string;
+}) {
   const raw = useSyncExternalStore(subscribe, readTopic, () => 'all');
   const topic = topics.some((t) => t.slug === raw) ? raw : 'all';
 
@@ -39,7 +51,7 @@ export function LibraryFilter({ cards, topics }: { cards: LearnCard[]; topics: T
     window.dispatchEvent(new Event(TOPIC_EVENT));
   };
 
-  const shown = topic === 'all' ? cards : cards.filter((c) => c.topic === topic);
+  const shown = topic === 'all' ? cards.filter((c) => c.slug !== featured) : cards.filter((c) => c.topic === topic);
   const label = topic === 'all' ? 'all topics' : topics.find((t) => t.slug === topic)?.label;
 
   return (

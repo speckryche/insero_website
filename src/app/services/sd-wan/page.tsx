@@ -219,8 +219,7 @@ export default function SdWanPage() {
         <ChoiceAsk
           legend="How many locations do you have?"
           options={['1', '2–5', '6–20', '20+']}
-          initial="1"
-          message="SD-WAN / backup for {v} location(s)"
+          message="SD-WAN / backup, locations: {v}"
           note="We'll design a backup setup for your locations and compare providers. Free to you, because the carriers pay us."
         />
       </ServiceHero>

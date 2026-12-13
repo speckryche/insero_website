@@ -175,6 +175,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
               </>
             )}
           </p>
+          {c.proof && <p className="cp-proof">{c.proof}</p>}
         </div>
       </section>
 

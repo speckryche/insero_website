@@ -142,7 +142,7 @@ The palette: forest green leads, charcoal carries the text, burnt orange marks t
 ### Primary
 - **Forest Green** (#008838, `--color-primary`): the brand color. Links, focus rings, `::selection`, primary buttons, accented words in headlines. It shares its value with `--color-green-text` (#008838), the green for any text under 24px.
 - **Deep Forest** (#005C28, `--color-primary-dark`): hover state for primary buttons and links.
-- **Leaf** (#1FA855, `--color-primary-light`): gradient end for `.text-gradient`, homepage focus outline.
+- **Leaf** (#1FA855, `--color-primary-light`): homepage focus outline.
 - **Bright Green** (#1fa64a, `--color-green-bright`): display text 24px and up, fills, icons, outlines. Never for small text (3.1:1 on white). White text on a green-bright fill only at 19px+ bold (large text, 3.18:1); any smaller label (tabs, badges, pills, buttons) sits on `primary` #008838 instead (white 4.59:1).
 - **Mint Wash** (#E6F5EC, `--color-primary-50`) and **Mint** (#C6E8D3, `--color-primary-100`): tinted fills and inline code backgrounds.
 - **Forest Night** (#001A0A, `--color-primary-900`): end stop of `.hero-gradient`.
@@ -155,7 +155,7 @@ The palette: forest green leads, charcoal carries the text, burnt orange marks t
 ### Tertiary (accent)
 - **Burnt Orange** (#C95000, `--color-accent-cta`): every primary conversion button fill (header "Let's Connect", the homepage hero and pillar buttons, every lead-form submit, carrier and service-page CTAs). White on it is 4.53:1.
 - **Rust** (#9A3412, `--color-accent-cta-hover`): CTA hover.
-- **Tangerine** (#F97316, `--color-accent`) and **Amber** (#FFB02C, `--color-accent-light`): decorative only (2.80:1 on white). Used for the 5% glow behind testimonials, the header dropdown's gradient rule, `.text-gradient-warm`.
+- **Tangerine** (#F97316, `--color-accent`) and **Amber** (#FFB02C, `--color-accent-light`): decorative only (2.80:1 on white). Used for the 5% glow behind testimonials, the header dropdown's gradient rule. No gradient text anywhere: the old `.text-gradient` / `.text-gradient-warm` classes were removed (F-44).
 
 ### Service colors
 Six services, in the palette the scene art is painted in. Tokens in `globals.css`: `--color-<service>` and `--color-<service>-text`.
@@ -227,7 +227,7 @@ Mostly flat white surfaces, lifted with soft, cool-tinted shadows; green and ora
 ### Buttons
 Solid, rounded, bold display type.
 - **CTA (burnt orange):** `accent-cta` fill, white Jakarta 700, 10px radius, 14px 22px (homepage `.hm-btn`, 16px) or 13px 22px at 17px (header). Hover `accent-cta-hover`. Focus: 3px `primary-light` outline, 2px offset.
-- **`ui/Button` (shared component):** variants `primary` (forest green → primary-dark), `accent` (accent-cta → accent-cta-hover), `ghost` (transparent, 2px white/30 border, for dark backgrounds), `secondary`. `rounded-lg`, `font-medium`, sizes sm `px-4 py-2` / md `px-6 py-3` / lg `px-8 py-4`, framer-motion scale 1.02 on hover and 0.98 on tap, disabled 50% opacity. The `secondary` variant references `--color-dark` / `--color-dark-muted`, which aren't defined in globals.css.
+- **No shared button component.** The old `ui/Button` (and `ui/Card`, and the unused `components/sections/*` set) were deleted as dead code (F-15); buttons are styled where they're used, following the CTA rule above. The `--color-dark` / `--color-dark-muted` references went with `ui/Button`; neither is a token.
 
 ### Form fields
 One shared style (`.form-field` in `globals.css`) for every input, select and textarea in a lead form (CtaFormSection, /contact, DownloadModal): 1px `gray-500` (#5f7282) border on a white fill (4.98:1, above the 3:1 non-text minimum). No `outline: none`: on `:focus-visible` the border turns `primary` and a 2px solid `primary` outline sits 2px off the field. An invalid field (`aria-invalid="true"`) keeps its red border (#c0362c).

@@ -143,6 +143,16 @@
   line-height: 1.5;
   color: #2c3a47;
 }
+/* Insero's own proof line under the hero description (F-22). */
+.sp-proof {
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--a);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
 
 /* Phones: the scene sits under the copy instead of behind it. */
 @media (max-width: 760px) {

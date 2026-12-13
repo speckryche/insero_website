@@ -48,7 +48,7 @@ const STORY = [
   {
     img: '/how-it-works/step2.webp',
     alt: 'INZO the robot sorting glowing option cards on a desk',
-    t: 'We do the legwork',
+    t: 'We shop the market',
     d: 'We research the providers that serve you and line up real quotes, side by side.',
   },
   {
@@ -177,7 +177,7 @@ export default function HowItWorksPage() {
           </div>
           <div className="hw-sc hw-we">
             <small>INSERO</small>
-            <h3>The legwork</h3>
+            <h3>Everything else</h3>
             <ul>
               {WE.map((t) => (
                 <li key={t}>{t}</li>
@@ -244,7 +244,7 @@ export default function HowItWorksPage() {
                 <Check weight="bold" />
               </span>
               <b>You</b>
-              <span>Pay us $0</span>
+              <span>You pay $0</span>
             </li>
           </ol>
         </div>

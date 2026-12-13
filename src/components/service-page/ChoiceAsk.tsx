@@ -9,6 +9,10 @@ import { goToForm } from './goToForm';
  * pills, so keyboards and screen readers work natively. The button pre-fills
  * the shared form and jumps to it; `message` has "{v}" replaced with the
  * choice (multiple: the picks joined with commas, or `empty` if none).
+ *
+ * Pickers start with nothing selected (F-19): a preselected pill read like a
+ * recommendation and put values in leads that the visitor never chose. In
+ * single mode, submitting with no pick writes "Not specified".
  */
 
 type Props = {
@@ -16,7 +20,7 @@ type Props = {
   /** Shown after the legend in lighter type, e.g. "(pick all that apply)". */
   hint?: string;
   options: string[];
-  /** Single mode: the option selected at first. */
+  /** Single mode: the option selected at first. Leave unset: pickers start empty. */
   initial?: string;
   multiple?: boolean;
   /** Multiple mode: what "{v}" becomes when nothing is picked. */
@@ -34,7 +38,7 @@ export function ChoiceAsk({ legend, hint, options, initial, multiple, empty = ''
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const v = multiple ? options.filter((o) => picked.includes(o)).join(', ') || empty : picked[0] ?? '';
+    const v = multiple ? options.filter((o) => picked.includes(o)).join(', ') || empty : picked[0] ?? 'Not specified';
     goToForm(message.replace('{v}', v));
   };
 

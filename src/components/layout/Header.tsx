@@ -13,7 +13,7 @@ import {
   Globe,
   GitBranch,
   ShieldCheck,
-  PhoneDisconnect,
+  PhoneCall,
   HardDrives,
   type Icon,
 } from '@phosphor-icons/react';
@@ -28,7 +28,8 @@ const SERVICE_ICONS: Record<ServiceKey, Icon> = {
   voice: Microphone,
   sdwan: GitBranch,
   sec: ShieldCheck,
-  pots: PhoneDisconnect,
+  // A working phone line, not a hang-up icon (F-41).
+  pots: PhoneCall,
   colo: HardDrives,
 };
 

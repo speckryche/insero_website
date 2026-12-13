@@ -38,6 +38,7 @@ import { ringCentralStats, ringCentralStatsAttribution } from '@/data/ringcentra
 import { ringCentralAiAvailability } from '@/data/ringcentral-ai-availability';
 import { ringCentralPlatformClaims as rcClaims } from '@/data/ringcentral-platform-claims';
 import { zoomContactCenter, zoomPhone, lastVerified as zoomLastVerified } from '@/data/zoom-pricing';
+import { testimonials } from '@/data/testimonials';
 import { ringCentralFaq } from './faq';
 
 /*
@@ -126,6 +127,8 @@ const ringCxAiRange = range(ringCxAi.map((a) => ({ annual: a.price })));
 const professionalBundles = tierComparisons.find((c) => c.targetTier === 'Professional')?.addOns.length ?? 0;
 const air = ringCentralAiAvailability;
 const webinar = lineItem('RingCentral Webinar');
+
+const quote = testimonials.find((t) => t.id === 'tom-pepple' && t.approved);
 
 export const ringCentralConfig: CarrierPageConfig = {
   name: 'RingCentral',
@@ -421,6 +424,18 @@ export const ringCentralConfig: CarrierPageConfig = {
     ],
   },
 
+  proof: "Built by people who've run a phone company. You get a team that answers the phone.",
+
+  // Same approved quote and gate as /nextiva (F-22): only shown while
+  // approved is true in src/data/testimonials.ts.
+  testimonial: quote && {
+    quote: quote.quote,
+    name: quote.name,
+    title: quote.title,
+    company: quote.company,
+    headshot: quote.headshot,
+  },
+
   vs: {
     menu: 'vs Zoom',
     title: ['RingCentral vs Zoom Phone.', 'An honest side-by-side.'],
@@ -462,7 +477,9 @@ export const ringCentralConfig: CarrierPageConfig = {
     cover: '/resources/how-a-telecom-broker-works',
     links: [
       { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration' },
-      { href: '/resources/how-a-telecom-broker-works', title: 'How a Telecom Broker Actually Works (And Why It Costs You Nothing)' },
+      // Not the broker article again: it is already the cover (F-20). The other
+      // "How We Work" guide takes its place.
+      { href: '/resources/multi-location-quotes-without-the-legwork', title: 'Multi-Location Quotes Without the Legwork' },
     ],
   },
   formName: 'ringcentral-cta',

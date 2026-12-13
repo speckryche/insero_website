@@ -21,7 +21,6 @@ import { TypeTabs, type TabType } from '@/components/service-page/TypeTabs';
 import { StepsRow, type Step } from '@/components/service-page/StepsRow';
 import { PairBand } from '@/components/service-page/PairBand';
 import { FaqGrid, type Faq } from '@/components/service-page/FaqGrid';
-import { GuidesRow } from '@/components/service-page/GuidesRow';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { RackBuilder } from '@/components/services/colocation/RackBuilder';
 import '@/components/service-page/service-page.css';
@@ -225,11 +224,11 @@ export default function ColocationPage() {
           </>
         }
         desc="Power, cooling, security and a choice of carriers, without building it yourself. We compare data centers near you and line up the space you need."
+        proof="Built by people who&apos;ve run a phone company. You get a team that answers the phone."
       >
         <ChoiceAsk
           legend="How much space do you need?"
           options={['A few servers', 'Half rack', 'Full rack', 'Multiple racks / cage', 'Not sure']}
-          initial="Half rack"
           message="Colocation / data center: {v}"
           note="We'll compare data center options near you and send you what fits. Free to you, because the carriers pay us."
         />
@@ -329,12 +328,7 @@ export default function ColocationPage() {
         }
         faqs={FAQS}
       />
-      <GuidesRow
-        links={[
-          { href: '/resources/business-internet-buyers-guide', title: "The Business Internet Buyer's Guide: What Actually Matters" },
-          { href: '/resources/do-you-need-sdwan', title: 'Do You Actually Need SD-WAN? A Decision Framework' },
-        ]}
-      />
+      {/* No "Go deeper" row: no guide covers this service yet (F-20). */}
       <CtaFormSection formName="colo-cta" source="colocation-data-center-page" />
     </div>
   );

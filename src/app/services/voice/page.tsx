@@ -256,8 +256,7 @@ export default function VoicePage() {
         <ChoiceAsk
           legend="How many people take calls?"
           options={['1–5', '6–20', '21–50', '50+']}
-          initial="6–20"
-          message="Voice for a team of {v} people"
+          message="Voice, team size: {v}"
           note="We'll compare voice providers for a team your size and send you what fits. Free to you, because the carriers pay us."
         />
       </ServiceHero>

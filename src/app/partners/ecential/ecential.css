@@ -78,11 +78,9 @@ body:has(.ecential-landing) > footer { display: none !important; }
    ECENTIAL UTILITY CLASSES
    ═══════════════════════════════════════════════════════════ */
 
-.ec-text-gradient {
-  background: linear-gradient(135deg, var(--ec-blue) 0%, var(--ec-blue-light) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.ec-text-accent {
+  /* Solid, not clipped-gradient text (F-44; was .ec-text-gradient). */
+  color: var(--ec-blue);
 }
 
 .ec-container {

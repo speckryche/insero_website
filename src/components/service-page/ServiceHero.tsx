@@ -19,10 +19,12 @@ type Props = {
   alt: string;
   title: ReactNode;
   desc: ReactNode;
+  /** Optional line of Insero's own proof under the description (F-22). */
+  proof?: ReactNode;
   children?: ReactNode;
 };
 
-export function ServiceHero({ name, crumb, color, icon, img, alt, title, desc, children }: Props) {
+export function ServiceHero({ name, crumb, color, icon, img, alt, title, desc, proof, children }: Props) {
   return (
     <section className="sp-hero" aria-labelledby="sp-h1">
       <Image src={img} alt={alt} fill priority sizes="100vw" className="sp-hero-img" />
@@ -39,6 +41,7 @@ export function ServiceHero({ name, crumb, color, icon, img, alt, title, desc, c
         </div>
         <h1 id="sp-h1">{title}</h1>
         <p className="sp-d">{desc}</p>
+        {proof && <p className="sp-proof">{proof}</p>}
         {children}
       </div>
     </section>
