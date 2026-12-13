@@ -344,6 +344,34 @@
   }
 }
 
+/* "Who's the robot?" link to /meet-inzo (WEB 43): small and quiet, so it
+   reads as an aside, not a second CTA. The padding makes a 32px tap target;
+   the negative bottom margin gives most of it back to the panel. */
+.hm .hm-hero .hm-robot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 10px 0 -6px;
+  padding: 6px 0;
+  font-family: var(--hm-fd);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #1a2530;
+  text-decoration: underline;
+  text-decoration-color: rgba(26, 37, 48, 0.35);
+  text-underline-offset: 3px;
+  text-shadow: none;
+}
+.hm .hm-hero .hm-robot:hover {
+  text-decoration-color: currentColor;
+}
+@media (min-width: 1100px) {
+  .hm .hm-hero .hm-robot {
+    margin: 4px 0 -12px;
+  }
+}
+
 /* No backdrop-filter: a denser panel instead of a blurred one. */
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   @media (min-width: 1100px) {

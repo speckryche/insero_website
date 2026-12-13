@@ -1,4 +1,5 @@
 import { Medal, Handshake, Broadcast } from '@phosphor-icons/react/dist/ssr';
+import Link from 'next/link';
 
 /**
  * Homepage hero. Full-viewport looping video; INZO is inside the footage, so
@@ -57,6 +58,10 @@ export function HomeHero() {
             Let&apos;s Connect <span aria-hidden="true">→</span>
           </a>
         </div>
+        {/* A quiet aside to /meet-inzo, under the button and trust row. */}
+        <Link className="hm-robot" href="/meet-inzo">
+          Who&apos;s the robot? <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );

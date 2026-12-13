@@ -16,11 +16,49 @@ import { CaretLeft, CaretRight } from '@phosphor-icons/react';
  *   visually hidden, with the handle showing its focus ring.
  * - On first view it sweeps once to show it moves, unless the user has
  *   prefers-reduced-motion or has already touched it.
+ *
+ * Every prop is optional and defaults to the /how-it-works values, so that
+ * page renders exactly as before; /meet-inzo passes its SMZN/INZO pair.
+ * Names are plain strings (not a valuetext function) so a server page can
+ * pass them.
  */
+
+type BeforeAfterProps = {
+  beforeSrc?: string;
+  afterSrc?: string;
+  beforeAlt?: string;
+  afterAlt?: string;
+  /** Visible corner labels. */
+  beforeLabel?: string;
+  afterLabel?: string;
+  /** Slider label for screen readers. */
+  ariaLabel?: string;
+  /** Used in the spoken value: "40% showing {beforeName}, 60% showing {afterName}". */
+  beforeName?: string;
+  afterName?: string;
+  /** Extra class on the wrapper (e.g. a different aspect ratio). */
+  className?: string;
+  sizes?: string;
+  /** Load the images eagerly. True for the above-the-fold /how-it-works hero. */
+  priority?: boolean;
+};
 
 const clamp = (v: number) => Math.max(0, Math.min(100, v));
 
-export function BeforeAfter() {
+export function BeforeAfter({
+  beforeSrc = '/how-it-works/before.webp',
+  afterSrc = '/how-it-works/after.webp',
+  beforeAlt = 'Before: a storefront buried in tangled cables, with bills blowing down the street',
+  afterAlt = 'After: the same storefront on a sunny day, with tidy connections',
+  beforeLabel = 'Before',
+  afterLabel = 'With Insero',
+  ariaLabel = 'Before and after comparison',
+  beforeName = 'before',
+  afterName = 'with Insero',
+  className,
+  sizes = '(min-width: 1360px) 1300px, 94vw',
+  priority = true,
+}: BeforeAfterProps = {}) {
   const wrap = useRef<HTMLDivElement>(null);
   const [x, setX] = useState(50);
   const [used, setUsed] = useState(false);
@@ -100,7 +138,7 @@ export function BeforeAfter() {
   return (
     <div
       ref={wrap}
-      className={`hw-cmp${used ? ' is-used' : ''}`}
+      className={`hw-cmp${used ? ' is-used' : ''}${className ? ` ${className}` : ''}`}
       style={{ '--x': `${x}%` } as CSSProperties}
       onPointerDown={onDown}
       onPointerMove={onMove}
@@ -109,27 +147,27 @@ export function BeforeAfter() {
     >
       <Image
         className="hw-bf"
-        src="/how-it-works/before.webp"
-        alt="Before: a storefront buried in tangled cables, with bills blowing down the street"
+        src={beforeSrc}
+        alt={beforeAlt}
         fill
-        priority
-        sizes="(min-width: 1360px) 1300px, 94vw"
+        priority={priority}
+        sizes={sizes}
         draggable={false}
       />
       <Image
         className="hw-af"
-        src="/how-it-works/after.webp"
-        alt="After: the same storefront on a sunny day, with tidy connections"
+        src={afterSrc}
+        alt={afterAlt}
         fill
-        priority
-        sizes="(min-width: 1360px) 1300px, 94vw"
+        priority={priority}
+        sizes={sizes}
         draggable={false}
       />
       <span className="hw-tag hw-tag-l" aria-hidden="true">
-        Before
+        {beforeLabel}
       </span>
       <span className="hw-tag hw-tag-r" aria-hidden="true">
-        With Insero
+        {afterLabel}
       </span>
       <div className="hw-hand" aria-hidden="true">
         <i>
@@ -145,8 +183,8 @@ export function BeforeAfter() {
         max={100}
         step={1}
         value={pct}
-        aria-label="Before and after comparison"
-        aria-valuetext={`${pct}% showing before, ${100 - pct}% showing with Insero`}
+        aria-label={ariaLabel}
+        aria-valuetext={`${pct}% showing ${beforeName}, ${100 - pct}% showing ${afterName}`}
         onChange={(e) => {
           markUsed();
           setX(Number(e.target.value));

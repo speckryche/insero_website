@@ -63,6 +63,8 @@ const columns = [
       // Same target as the header's How It Works.
       { name: 'How It Works', href: '/how-it-works' },
       { name: 'About', href: '/about' },
+      // 44px tap target without changing the column's rhythm (WEB 43).
+      { name: 'Meet INZO', href: '/meet-inzo', tap: true },
       { name: 'Contact', href: '/contact' },
     ],
   },
@@ -73,6 +75,8 @@ const columns = [
 const heading = 'mb-[16px] text-[13px] font-extrabold! uppercase tracking-[.14em] text-white!';
 const link =
   'flex items-center gap-[10px] py-[6px] leading-[1.35] text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774]';
+// Grows the box to 44px tall; the negative margin keeps the visual spacing.
+const tapLink = 'min-h-[44px] -my-[5px]';
 const icon =
   'h-[18px] w-[18px] flex-[0_0_18px] fill-none stroke-green-bright [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2]';
 
@@ -118,7 +122,7 @@ export function Footer() {
           <nav key={col.title} aria-label={col.title}>
             <p className={heading}>{col.title}</p>
             {col.links.map((l) => (
-              <Link key={l.name} href={l.href} className={link}>
+              <Link key={l.name} href={l.href} className={l.tap ? `${link} ${tapLink}` : link}>
                 {l.name}
               </Link>
             ))}

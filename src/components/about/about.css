@@ -393,3 +393,24 @@
     right: -8px;
   }
 }
+
+/* Link to /meet-inzo under the story timeline (WEB 43). */
+.ab-inzo {
+  margin-top: 5vh;
+  text-align: center;
+}
+.ab-inzo a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 92, 40, 0.35);
+  text-underline-offset: 4px;
+}
+.ab-inzo a:hover {
+  text-decoration-color: currentColor;
+}

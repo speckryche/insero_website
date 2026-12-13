@@ -159,6 +159,11 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
+          <p className="ab-inzo">
+            <Link href="/meet-inzo">
+              Wondering about the robot? Meet INZO <span aria-hidden="true">→</span>
+            </Link>
+          </p>
         </div>
       </section>
 
