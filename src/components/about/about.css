@@ -243,7 +243,7 @@
   gap: 5vw;
   align-items: center;
 }
-/* Carrier logo box (WEB 47): three labelled groups of greyscale logo tiles. */
+/* Carrier logo box (WEB 47): three labelled groups of full-colour logo tiles. */
 .ab-lg {
   display: grid;
   gap: 22px;
@@ -271,7 +271,7 @@
 }
 .ab-lg-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -284,7 +284,7 @@
   justify-content: center;
   gap: 3px;
   height: 56px;
-  padding: 0 10px;
+  padding: 0 8px;
   border: 1px solid var(--color-gray-200);
   border-radius: 0.5rem;
   background: #fff;
@@ -293,25 +293,20 @@
 .ab-lg-tile img {
   width: auto;
   height: auto;
-  max-width: 86%;
+  max-width: 100%;
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.7;
-  transition: filter 250ms ease, opacity 250ms ease;
 }
 .ab-lg-tile:hover {
   border-color: var(--color-gray-300);
 }
-.ab-lg-tile:hover img {
-  filter: none;
-  opacity: 1;
-}
+/* Wraps to two lines in the narrow 5-column tiles rather than forcing the
+   column wider than its neighbours. */
 .ab-lg-cap {
   font-size: 9px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.1;
   color: var(--mut);
-  white-space: nowrap;
+  text-align: center;
 }
 .ab-lg-more {
   padding: 0 8px;
@@ -319,25 +314,30 @@
   background: var(--color-primary-50);
   color: var(--color-primary-dark);
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   text-align: center;
 }
 .ab-lg-more:hover {
   border-color: var(--color-primary-100);
 }
-@media (max-width: 760px) {
+@media (max-width: 1099px) {
   .ab-lg-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-@media (max-width: 480px) {
+@media (max-width: 759px) {
+  .ab-lg-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 479px) {
   .ab-lg {
     padding: 1.25rem;
   }
   .ab-lg-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
