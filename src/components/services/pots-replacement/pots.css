@@ -45,7 +45,8 @@
   height: 44px;
   border: 3px solid #fff;
   border-radius: 50%;
-  background: var(--a);
+  /* The darker POTS tone: white numbers on --a were 4.12:1. */
+  background: var(--at);
   color: #fff;
   font: inherit;
   font-weight: 800;
@@ -194,13 +195,59 @@
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 600px) {
+/* Phone list of the spots (F-23). */
+.pr-hsl {
+  display: none;
+}
+@media (max-width: 700px) {
   .pr-hs {
-    width: 34px;
-    height: 34px;
-    border-width: 2px;
-    font-size: 14px;
+    display: none;
   }
+  .pr-hsl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pr-hsl button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 14px 6px 8px;
+    border: 2px solid #ead8c8;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .pr-hsl b {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--at);
+    color: #fff;
+    font-weight: 800;
+  }
+  .pr-hsl button.is-on {
+    border-color: var(--at);
+    background: #fbf1e8;
+  }
+  .pr-hsl button:focus-visible {
+    outline: 3px solid var(--at);
+    outline-offset: 2px;
+  }
+}
+@media (max-width: 600px) {
   .pr-card {
     grid-template-columns: 1fr;
   }

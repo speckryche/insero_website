@@ -356,11 +356,13 @@
   font-size: 16px;
   line-height: 1.5;
 }
+/* F-40: heading and first row share a baseline; each row of the two-column
+   list shares a baseline too. */
 .sp-look {
   display: grid;
   grid-template-columns: 220px 1fr;
   gap: 20px;
-  align-items: start;
+  align-items: baseline;
   margin-top: 8vh;
   padding: 28px 32px;
   border-radius: 24px;
@@ -373,16 +375,19 @@
 .sp-look ul {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px 30px;
+  gap: 12px 30px;
+  align-items: baseline;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .sp-look li {
   display: flex;
+  align-items: baseline;
   gap: 10px;
   font-weight: 700;
   font-size: 16px;
+  line-height: 1.4;
 }
 .sp-look li::before {
   content: '✓';
@@ -769,12 +774,21 @@
   color: #8a97a3;
   font-size: 15px;
 }
+/* F-40: the + and = read as real operators: a 40px disc, 26px glyph. */
 .sp-plus {
-  text-align: center;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 40px;
+  height: 40px;
+  margin: -6px 0;
+  border: 1.5px solid color-mix(in srgb, var(--a-light) 55%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--a-light) 14%, transparent);
   color: var(--a-light);
   font-weight: 800;
-  font-size: 15px;
-  letter-spacing: 0.14em;
+  font-size: 26px;
+  line-height: 1;
 }
 .sp-pc.is-res {
   border-color: rgba(92, 247, 116, 0.35);
@@ -1093,6 +1107,72 @@
   }
   .dm-dctl p {
     font-size: 15px;
+  }
+}
+/* Phone key for the demos (F-21). Hidden on larger screens, where the
+   drawing's own labels are big enough. */
+.dm-pk,
+.dm-gn {
+  display: none;
+}
+@media (max-width: 600px) {
+  .dm-stage svg text {
+    display: none;
+  }
+  .dm-pk {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    color: #e6edf3;
+    font-size: 15px;
+  }
+  .dm-pk li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dm-pk i {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 8px;
+    border-radius: 4px;
+  }
+  .dm-pk b {
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .dm-pk span {
+    color: #b8c4ce;
+    font-weight: 600;
+  }
+  .dm-pk .dm-pk-ring {
+    width: 18px;
+    height: 18px;
+    border: 3px solid #9fb8ff;
+    border-radius: 50%;
+  }
+  .dm-pk .dm-pk-n,
+  .dm-gn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #b48cff;
+    color: #14102a;
+    font-size: 14px;
+    font-weight: 800;
+    font-style: normal;
+  }
+  .dm-gn {
+    position: absolute;
+    top: 6%;
+    display: grid;
+    place-items: center;
+    transform: translateX(-50%);
   }
 }
 @media (prefers-reduced-motion: reduce) {

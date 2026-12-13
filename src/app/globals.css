@@ -220,6 +220,8 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.2;
   color: var(--color-secondary);
+  /* F-38: even lines, no lone last word. */
+  text-wrap: balance;
 }
 
 /* Let prose typography plugin control spacing inside articles */
@@ -243,6 +245,27 @@ h1, h2, h3, h4, h5, h6 {
  * input back in, and nothing here can shadow a utility by accident.
  */
 @layer base {
+  /* F-38: no lone last words in running text. In base so a text-wrap
+     utility can still override it. */
+  p,
+  li,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  /* F-38: wrapped headings on phones get at least 1.2 line height. Many set
+     a tighter leading with an important utility (leading-[1.05]!); an
+     important declaration in an earlier layer beats an important one in a
+     later layer, so this base-layer rule wins over those on phones only. */
+  @media (max-width: 600px) {
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2 !important;
+    }
+  }
+
   input[type='number'] {
     -moz-appearance: textfield;
     appearance: textfield;

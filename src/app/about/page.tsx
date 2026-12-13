@@ -113,15 +113,8 @@ export default function AboutPage() {
       <section className="ab-hero" aria-labelledby="ab-h1">
         <div className="sp-w">
           <div className="ab-txt">
-            <div className="ab-badge">
-              <span className="sp-si" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="8" r="4" />
-                  <path d="M4 21a8 8 0 0 1 16 0" />
-                </svg>
-              </span>
-              <b>About Insero</b>
-            </div>
+            {/* F-39: a plain eyebrow, not a button-shaped badge that does nothing. */}
+            <span className="sp-eb">ABOUT INSERO</span>
             <h1 id="ab-h1">
               Built by people who&apos;ve <em>actually run a phone company.</em>
             </h1>

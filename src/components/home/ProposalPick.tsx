@@ -15,9 +15,13 @@ import { logoSize } from './carrier-logo-size';
  * header and footer "How It Works" links now go to the /how-it-works page.
  * Its scroll margin lands the section top just under the fixed header.
  *
- * Deviation from the spec: at 640px and below the TERM and INSTALL columns are
- * hidden and cells are tighter, so the table fits the card instead of being
- * clipped, and the headline box grows to hold two lines.
+ * Deviation from the spec: at 640px and below only CARRIER, MONTHLY and TERM
+ * show, at 14px (F-21), so the table fits the card instead of being clipped,
+ * and the headline box grows to hold two lines.
+ *
+ * The card's entrance is tilt and scale only. It used to fade up from 30%
+ * opacity too, which left the whole card failing contrast whenever the scene
+ * was at its start (axe color-contrast on /).
  */
 
 // Sample data, labelled as such on the card.
@@ -42,13 +46,14 @@ export function ProposalPick() {
     e,
     (v) => `translateY(${(1 - v) * 18}vh) rotateX(${(1 - v) * 38}deg) scale(${0.86 + 0.14 * v})`,
   );
-  const opacity = useTransform(e, (v) => 0.3 + 0.7 * v);
   useMotionValueEvent(scrollYProgress, 'change', (p) => setPick(p > 0.6));
 
   const fade = reduce ? '' : 'transition-[opacity,transform] duration-[350ms]';
   const rowFx = reduce ? '' : 'transition-[transform,color] duration-[400ms] [&_img]:transition-[opacity,filter] [&_img]:duration-[400ms]';
   const th = 'px-[14px] text-left font-bold max-[640px]:px-[8px]';
+  // Columns hidden on phones: carrier, monthly and term stay.
   const sm = 'max-[640px]:hidden';
+  const phone = 'hidden max-[640px]:table-cell';
 
   return (
     <section
@@ -57,7 +62,7 @@ export function ProposalPick() {
       aria-label="Sample proposal"
       className="relative h-[300vh] scroll-mt-(--header-h) bg-[#f6f8f9] font-display text-[#14202c]">
       <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden px-[4vw] [perspective:1400px]">
-        <div className="relative mb-[3vh] h-[clamp(56px,6vw,96px)] w-full text-center max-[640px]:h-[80px]">
+        <div className="relative mb-[3vh] h-[clamp(56px,6vw,96px)] w-full text-center max-[640px]:h-[84px]">
           <h2
             aria-hidden={pick}
             className={`absolute inset-0 text-[clamp(34px,4.4vw,72px)] font-extrabold! leading-[1.1]! tracking-[-.025em] text-[#14202c]! ${fade} ${pick ? '-translate-y-[14px] opacity-0' : ''}`}
@@ -73,7 +78,7 @@ export function ProposalPick() {
         </div>
 
         <motion.div
-          style={reduce ? undefined : { transform, opacity }}
+          style={reduce ? undefined : { transform }}
           className="w-[min(1000px,92vw)] origin-bottom rounded-[18px] bg-white p-[clamp(18px,2.2vw,34px)] shadow-[0_30px_80px_rgba(20,32,44,.18)] will-change-transform"
         >
           <div className="flex items-center justify-between text-[13px] font-semibold text-[#5b6875]">
@@ -89,14 +94,16 @@ export function ProposalPick() {
             Every Option. One Place.
           </h3>
 
-          <table className="mt-[14px] w-full border-separate border-spacing-x-0 border-spacing-y-[8px] text-[clamp(12px,1vw,15px)]">
+          <table className="mt-[14px] w-full border-separate border-spacing-x-0 border-spacing-y-[8px] text-[clamp(12px,1vw,15px)] max-[640px]:text-[14px]">
             <thead>
-              <tr className="text-left text-[12px] font-bold tracking-[.04em] text-[#5b6875]">
+              <tr className="text-left text-[12px] font-bold tracking-[.04em] text-[#5b6875] max-[640px]:text-[14px] max-[640px]:tracking-normal">
                 <th className={th}>CARRIER</th>
-                <th className={th}>TYPE</th>
-                <th className={th}>SPEED</th>
+                <th className={`${th} ${sm}`}>TYPE</th>
+                <th className={`${th} ${sm}`}>SPEED</th>
                 <th className={`${th} ${sm}`}>TERM</th>
                 <th className={th}>MONTHLY</th>
+                {/* Phones: TERM moves after MONTHLY (carrier / monthly / term). */}
+                <th className={`${th} ${phone}`}>TERM</th>
                 <th className={`${th} ${sm}`}>INSTALL</th>
                 <th className="px-[14px] max-[640px]:px-[8px]">
                   <span className="sr-only">Picked</span>
@@ -126,10 +133,11 @@ export function ProposalPick() {
                         decoding="async"
                       />
                     </td>
-                    <td className={cell}>{r.type}</td>
-                    <td className={cell}>{r.speed}</td>
+                    <td className={`${cell} ${sm}`}>{r.type}</td>
+                    <td className={`${cell} ${sm}`}>{r.speed}</td>
                     <td className={`${cell} ${sm}`}>{r.term}</td>
                     <td className={`${cell} ${r.low ? 'shadow-[inset_0_-3px_0_#7cf55a]' : ''}`}>{r.monthly}</td>
+                    <td className={`${cell} ${phone}`}>{r.term}</td>
                     <td className={`${cell} ${sm}`}>{r.install}</td>
                     <td className={`${cell} rounded-r-[10px] text-right`}>
                       <span

@@ -79,8 +79,9 @@ body:has(.ecential-landing) > footer { display: none !important; }
    ═══════════════════════════════════════════════════════════ */
 
 .ec-text-accent {
-  /* Solid, not clipped-gradient text (F-44; was .ec-text-gradient). */
-  color: var(--ec-blue);
+  /* Solid, not clipped-gradient text (F-44; was .ec-text-gradient).
+     --ec-blue-dark: 3.70:1 on white, above 3:1 for large text (--ec-blue was 2.90). */
+  color: var(--ec-blue-dark);
 }
 
 .ec-container {

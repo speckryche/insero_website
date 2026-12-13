@@ -233,7 +233,8 @@
 }
 .cp-sub-links a.is-on {
   background: var(--tint);
-  color: var(--gt);
+  /* #005C28: at least 4.5:1 on the tint (the shared green text token wasn't). */
+  color: #005c28;
 }
 .cp-sub-cta {
   flex: 0 0 auto;
@@ -1632,18 +1633,6 @@
   position: relative;
   background: var(--cp-mint);
 }
-/* Large faint number, decorative (aria-hidden). */
-.cp-why-n {
-  position: absolute;
-  top: 14px;
-  right: 20px;
-  color: var(--cp-mint-2);
-  font-family: var(--font-display);
-  font-size: 56px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
 .cp-why-t {
   margin-top: 16px;
   font-size: 20px;
@@ -2010,4 +1999,11 @@
   .cp-faq-pm::after {
     transition: none;
   }
+}
+
+/* F-38: carrier body text ran to ~105 characters a line. Cap it at about 68.
+   :where() keeps the specificity at one class, so narrower caps set elsewhere
+   (such as .sp-hd2 .sp-sub) still win. */
+:where(.cp-page) :is(.sp-sub, .cp-gloss, .cp-split-note, .cp-vs-sub, .cp-vs-foot, .cp-faq-a p, .cp-band-tx > p) {
+  max-width: 68ch;
 }

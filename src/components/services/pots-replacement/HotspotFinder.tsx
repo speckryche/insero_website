@@ -8,6 +8,9 @@ import Image from 'next/image';
  * on a cutaway of the shop; picking one fills the side panel with what that
  * line does and what usually replaces it. The spots are buttons labelled
  * with the device name, so the section works without seeing the picture.
+ *
+ * Below 700px the spots are too small and too close to tap, so they are
+ * hidden and the same five buttons appear as a list under the picture (F-23).
  */
 
 type Spot = { k: string; n: string; left: string; top: string; why: string; replace: string };
@@ -89,6 +92,16 @@ export function HotspotFinder() {
           </button>
         ))}
       </div>
+      <ol className="pr-hsl" aria-label="Spots in the building">
+        {SPOTS.map((p, n) => (
+          <li key={p.k}>
+            <button type="button" className={i === n ? 'is-on' : undefined} aria-pressed={i === n} onClick={() => setI(n)}>
+              <b aria-hidden="true">{n + 1}</b>
+              {p.n}
+            </button>
+          </li>
+        ))}
+      </ol>
       <div className="pr-hsp" aria-live="polite">
         <div className="pr-hsp-in" key={i ?? 'intro'}>
           <span className="sp-eb">{s ? 'WHAT THIS LINE DOES' : 'PICK A SPOT'}</span>

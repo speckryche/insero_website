@@ -253,6 +253,10 @@
   line-height: 1.5;
 }
 
+/* Mini rack under the buttons (F-32): stacked layouts only. */
+.co-mini {
+  display: none;
+}
 @media (max-width: 900px) {
   .co-rk,
   .co-mg {
@@ -260,6 +264,40 @@
   }
   .co-slots {
     height: 420px;
+  }
+  .co-meter {
+    display: none;
+  }
+  .co-mini {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .co-mini b {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .co-mini i {
+    display: flex;
+    flex: 1;
+    gap: 1px;
+    height: 22px;
+    padding: 3px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: repeating-linear-gradient(90deg, #24323f 0 calc(100% / 42 - 1px), #1b2733 0 calc(100% / 42));
+  }
+  .co-mini em {
+    flex: none;
+    border-radius: 3px;
+    box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.15);
+    transition: width 0.3s;
+  }
+  /* 1U slots are ~10px tall here: no room for a label. */
+  .co-dev.is-1u span {
+    display: none;
   }
 }
 @media (min-width: 601px) and (max-width: 900px) {
@@ -272,7 +310,8 @@
   .co-dev i {
     animation: none;
   }
-  .co-meter em {
+  .co-meter em,
+  .co-mini em {
     transition: none;
   }
 }

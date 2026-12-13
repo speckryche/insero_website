@@ -386,11 +386,9 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
             <p className="sp-sub">{c.why.sub}</p>
           </div>
           <ul className="cp-why-grid">
-            {c.why.cards.map(({ Icon, title, desc }, i) => (
+            {/* No 01-04 numerals (F-39): these are reasons, not steps. */}
+            {c.why.cards.map(({ Icon, title, desc }) => (
               <li key={title} className="cp-why-card">
-                <span className="cp-why-n" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
                 <span className="cp-ic" aria-hidden="true">
                   <Icon weight="duotone" />
                 </span>

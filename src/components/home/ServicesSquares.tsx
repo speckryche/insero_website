@@ -6,6 +6,9 @@ import Link from 'next/link';
  * tiles to the service pages, then the quieter ALSO row. Contact Center, POTS
  * Replacement, Colocation and SIP Trunking have no pages yet, so they point at
  * the form.
+ *
+ * Below 420px the tiles go to one column, in a wider crop so four of them
+ * don't make a 1,400px stack, and the label stops short of the arrow (F-23).
  */
 
 const SQUARES = [
@@ -39,13 +42,13 @@ export function ServicesSquares() {
         </p>
       </div>
 
-      <div className="mx-auto mt-[7vh] grid max-w-[1240px] grid-cols-4 gap-[clamp(14px,1.6vw,24px)] max-[900px]:grid-cols-2">
+      <div className="mx-auto mt-[7vh] grid max-w-[1240px] grid-cols-4 gap-[clamp(14px,1.6vw,24px)] max-[900px]:grid-cols-2 max-[420px]:grid-cols-1">
         {SQUARES.map((s) => (
           <Link
             key={s.name}
             href={s.href}
             style={{ '--c': s.c } as CSSProperties}
-            className="group relative block aspect-square overflow-hidden rounded-[24px] shadow-[0_14px_34px_rgba(20,32,44,.1)] transition-[transform,box-shadow] duration-[350ms] after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(0,0,0,0)_55%,rgba(10,18,26,.45))] after:content-[''] hover:-translate-y-[6px] hover:shadow-[0_22px_46px_rgba(20,32,44,.16)] motion-reduce:hover:translate-y-0"
+            className="group relative block aspect-square overflow-hidden max-[420px]:aspect-[16/10] rounded-[24px] shadow-[0_14px_34px_rgba(20,32,44,.1)] transition-[transform,box-shadow] duration-[350ms] after:pointer-events-none after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(0,0,0,0)_55%,rgba(10,18,26,.45))] after:content-[''] hover:-translate-y-[6px] hover:shadow-[0_22px_46px_rgba(20,32,44,.16)] motion-reduce:hover:translate-y-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -55,7 +58,7 @@ export function ServicesSquares() {
               decoding="async"
               className="block h-full w-full object-cover transition-transform duration-[600ms] group-hover:scale-[1.07] motion-reduce:group-hover:scale-100"
             />
-            <span className="absolute bottom-[16px] left-[18px] z-[2] text-[clamp(22px,2vw,30px)] font-extrabold tracking-[-.015em] text-white [text-shadow:0_2px_12px_rgba(0,0,0,.35)]">
+            <span className="absolute right-[66px] bottom-[16px] left-[18px] z-[2] text-left text-[clamp(22px,2vw,30px)] leading-[1.15] font-extrabold tracking-[-.015em] text-white [text-shadow:0_2px_12px_rgba(0,0,0,.35)]">
               {s.name}
             </span>
             <span

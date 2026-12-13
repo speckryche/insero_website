@@ -126,6 +126,7 @@
   max-width: 640px;
 }
 .sv-tm {
+  color: var(--tint);
   font-weight: 800;
   letter-spacing: 0.22em;
   font-size: 14px;
@@ -300,22 +301,39 @@
   .sv-scene.is-on .sv-img {
     transform: scale(1);
   }
+  /* Only the top band is shaded now, for the white "A day on our street"
+     label; the copy has its own panel. */
   .sv-shade {
     display: block;
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(90deg, rgba(8, 14, 22, 0.8), rgba(8, 14, 22, 0.4) 42%, rgba(8, 14, 22, 0) 68%);
+    background: linear-gradient(180deg, rgba(8, 14, 22, 0.62), rgba(8, 14, 22, 0.25) 18%, rgba(8, 14, 22, 0) 30%);
   }
+  /* F-27: the home pillar cards' frosted panel (white 84%, 10px blur, 22px). */
   .sv-copy {
     position: absolute;
     left: 5vw;
-    top: 28%;
+    top: 26%;
     z-index: 3;
-    max-width: 560px;
-    padding: 0;
+    max-width: 580px;
+    padding: 30px 28px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.84);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     transform: translateY(24px);
     transition: transform 0.6s;
+  }
+  .sv-tm {
+    color: var(--ct);
+  }
+  .sv-copy h2,
+  .sv-tg {
+    color: var(--ink);
+  }
+  .sv-ds {
+    color: #3d4b58;
   }
   .sv-scene.is-on .sv-copy {
     transform: none;
@@ -324,18 +342,25 @@
     font-size: 18px;
   }
   .sv-go {
-    margin-top: 26px;
+    margin-top: 22px;
     padding: 15px 24px;
     font-size: 19px;
   }
 
+  /* F-31: every dot is named, on a frosted panel so the names stay
+     readable over any scene; each is a button that jumps to its scene. */
   .sv-prog {
     display: grid;
-    gap: 16px;
+    gap: 2px;
     position: absolute;
-    right: 3.5vw;
+    right: 3vw;
     top: 50%;
     z-index: 3;
+    padding: 10px 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.84);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     transform: translateY(-50%);
   }
   .sv-prog button {
@@ -344,59 +369,66 @@
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
+    min-height: 32px;
     cursor: pointer;
   }
   .sv-prog button::after {
     content: '';
-    width: 12px;
-    height: 12px;
+    flex: none;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.35);
+    background: rgba(20, 32, 44, 0.3);
     transition: all 0.3s;
   }
   .sv-prog button span {
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    opacity: 0;
-    transition: opacity 0.3s;
+    color: #3d4b58;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .sv-prog button:hover span {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .sv-prog button.is-on::after {
-    background: #fff;
-    transform: scale(1.45);
-  }
-  .sv-prog button.is-on span,
-  .sv-prog:hover span,
-  .sv-prog button:focus-visible span {
-    opacity: 0.9;
-  }
-
-  .sv-skip {
-    display: block;
-    position: absolute;
-    left: 5vw;
-    bottom: 5vh;
-    z-index: 3;
-    color: #cfd9e3;
-    font-weight: 700;
-    font-size: 15px;
-    text-decoration: none;
-  }
-
-  /* While the light hero is up, dots and skip link go dark. */
-  .sv-stk:has(.sv-hero:not(.is-off)) .sv-prog button::after {
-    background: rgba(20, 32, 44, 0.3);
-  }
-  .sv-stk:has(.sv-hero:not(.is-off)) .sv-prog button.is-on::after {
     background: var(--ink);
+    transform: scale(1.4);
   }
-  .sv-stk:has(.sv-hero:not(.is-off)) .sv-prog span,
-  .sv-stk:has(.sv-hero:not(.is-off)) .sv-skip {
+  .sv-prog button.is-on span {
     color: var(--ink);
+    font-weight: 800;
   }
-  .sv-stk:has(.sv-hero:not(.is-off)) .sv-go:focus-visible,
-  .sv-stk:has(.sv-hero:not(.is-off)) .sv-prog button:focus-visible,
-  .sv-stk:has(.sv-hero:not(.is-off)) .sv-skip:focus-visible {
+  .sv-prog button:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* F-31: a real button, top right, level with the scene label. */
+  .sv-skip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    right: 3vw;
+    top: 7vh;
+    z-index: 4;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 16px;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(20, 32, 44, 0.18);
+  }
+  .sv-skip:hover {
+    background: #ecf8ef;
+  }
+  .sv-skip:focus-visible,
+  .sv-stk .sv-go:focus-visible {
     outline-color: var(--ink);
   }
 }

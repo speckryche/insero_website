@@ -142,23 +142,64 @@
   font-size: 13px;
   line-height: 1.5;
 }
+/* Phones (F-21): four rating columns don't fit at a readable size, so each
+   connection type becomes a small block with one labelled line per rating
+   (the label comes from data-label). The column headings stay in the DOM
+   for screen readers but are visually hidden. */
 @media (max-width: 560px) {
   .in-spec {
-    padding: 18px 14px;
+    padding: 18px 16px;
+  }
+  .in-spec table,
+  .in-spec tbody,
+  .in-spec tbody tr,
+  .in-spec tbody th,
+  .in-spec tbody td {
+    display: block;
+    width: auto;
+  }
+  .in-spec thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .in-spec tbody tr {
+    padding: 14px 0;
+    border-bottom: 1px solid #edf1f3;
+  }
+  .in-spec tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .in-spec tbody th,
+  .in-spec tbody td {
+    padding: 0;
+    border-bottom: 0;
   }
   .in-spec tbody th {
-    font-size: 15px;
+    margin-bottom: 8px;
+    font-size: 17px;
   }
-  .in-spec thead th {
-    font-size: 9px;
-    letter-spacing: 0.08em;
+  .in-spec tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+  .in-spec tbody td::before {
+    content: attr(data-label);
+    color: var(--color-gray-600);
+    font-size: 14px;
+    font-weight: 700;
   }
   .in-dt {
-    gap: 2px;
+    gap: 6px;
   }
   .in-dt i {
-    width: 8px;
-    height: 8px;
+    width: 12px;
+    height: 12px;
   }
 }
 

@@ -273,6 +273,23 @@ export function TrafficDemo() {
         </svg>
       </div>
 
+      {/* Phones (F-21): the drawing's labels would render at ~5px, so they
+          are hidden there and the same information is listed here as text. */}
+      <ul className="dm-pk">
+        <li>
+          <i style={{ background: fiberStroke }} aria-hidden="true" />
+          <b>MAIN · FIBER</b> <span>{c.m1[2]}</span>
+        </li>
+        <li>
+          <i style={{ background: '#4f7cff' }} aria-hidden="true" />
+          <b>SECOND · 4G/5G</b> <span>{c.m2[2]}</span>
+        </li>
+        <li>
+          <i className="dm-pk-ring" aria-hidden="true" />
+          <b>SD-WAN</b> <span>routes every packet</span>
+        </li>
+      </ul>
+
       <ul className="dm-leg" aria-label="Traffic types">
         {(Object.keys(KINDS) as Kind[]).map((k) => {
           const K = KINDS[k];

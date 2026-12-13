@@ -32,23 +32,8 @@
 .ab-txt {
   padding-bottom: 8vh;
 }
-.ab-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-}
-.ab-badge .sp-si {
-  background: var(--g);
-  box-shadow: 0 10px 22px rgba(31, 166, 74, 0.25);
-}
-.ab-badge b {
-  font-size: clamp(24px, 2.2vw, 34px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--g);
-}
 .sp-page .ab-hero h1 {
-  margin-top: 20px;
+  margin-top: 14px;
   font-size: clamp(40px, 5.4vw, 88px);
   font-weight: 800;
   letter-spacing: -0.035em;

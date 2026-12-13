@@ -11,6 +11,11 @@ import { ArrowCounterClockwise, Plus } from '@phosphor-icons/react';
  * The prototype also showed a "rough power" meter built from guessed kW per
  * device. The knowledge base has no power figures, so it's left out; the
  * panel says power is the spec we confirm from the real equipment list.
+ *
+ * F-32: where the layout stacks (900px and below) the rack drawing ends up far
+ * below the buttons, so a small horizontal rack right under them fills with
+ * each item as it is added, and it carries the "5U of 42U" count. The
+ * original meter is hidden there, so the count is announced once.
  */
 
 type Kind = { n: string; label: string; u: number; c: string };
@@ -62,6 +67,16 @@ export function RackBuilder() {
             </button>
           ))}
         </div>
+        <div className="co-mini" aria-live="polite">
+          <b>
+            {used}U of {RACK_U}U
+          </b>
+          <i aria-hidden="true">
+            {items.map((k, n) => (
+              <em key={n} style={{ width: `${(k.u * 100) / RACK_U}%`, background: k.c }} />
+            ))}
+          </i>
+        </div>
         <div className="co-rst">
           <button
             type="button"
@@ -111,7 +126,7 @@ export function RackBuilder() {
         <div className="co-rtop">42U RACK</div>
         <div className="co-slots">
           {items.map((k, n) => (
-            <div key={n} className="co-dev" style={{ height: `${(k.u * 100) / RACK_U}%`, background: k.c }}>
+            <div key={n} className={`co-dev${k.u === 1 ? ' is-1u' : ''}`} style={{ height: `${(k.u * 100) / RACK_U}%`, background: k.c }}>
               <span>{k.n}</span>
               <i />
               <i />

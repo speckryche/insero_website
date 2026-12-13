@@ -192,7 +192,7 @@ textarea.ct-inp {
 .ct-cps {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
   margin-top: 10px;
 }
 .ct-cp {
@@ -205,9 +205,12 @@ textarea.ct-inp {
   width: 1px;
   height: 1px;
 }
+/* 44px tall tap targets (F-23). */
 .ct-cp span {
-  display: inline-block;
-  padding: 9px 13px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 16px;
   border: 1.5px solid #9eabb6;
   border-radius: 99px;
   background: #fff;
@@ -404,9 +407,11 @@ textarea.ct-inp {
 .ct-w1 h2 em {
   color: #7dfc91;
 }
+/* F-40: the three steps stack, so each card's text gets the full column
+   (three across left about 120px of text width). */
 .ct-g3 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: 14px;
   margin: 0;
   padding: 0;
@@ -414,9 +419,9 @@ textarea.ct-inp {
 }
 .ct-g3 li {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   align-items: flex-start;
-  padding: 22px;
+  padding: 20px 24px;
   border-radius: 20px;
   background: #fff;
   color: var(--ink);

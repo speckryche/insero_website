@@ -299,7 +299,34 @@ export function LayerDemo() {
           <g ref={pkLayer} />
           <g ref={fxLayer} />
         </svg>
+        {/* Phones only: numbered badges over the three gates, explained in the key below. */}
+        {GATES.map((g, i) => (
+          <span key={g.x} className="dm-gn" style={{ left: `${g.x / 10}%` }} aria-hidden="true">
+            {i + 1}
+          </span>
+        ))}
       </div>
+
+      {/* Phones (F-21): the drawing's labels would render at ~5px, so they
+          are hidden there and the same information is listed here as text. */}
+      <ul className="dm-pk">
+        <li>
+          <i style={{ background: '#2bd45a' }} aria-hidden="true" />
+          <b>MAIN · FIBER</b>
+        </li>
+        <li>
+          <i style={{ background: '#4f7cff' }} aria-hidden="true" />
+          <b>SECOND · 4G/5G</b>
+        </li>
+        {GATES.map((g, i) => (
+          <li key={g.x}>
+            <i className="dm-pk-n" aria-hidden="true">
+              {i + 1}
+            </i>
+            <b>{[g.n[0], g.n[1]].filter(Boolean).join(' ')}</b>
+          </li>
+        ))}
+      </ul>
 
       <ul className="dm-leg" aria-label="Legend">
         <li>

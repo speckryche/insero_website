@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Buildings, Check, Handshake } from '@phosphor-icons/react/dist/ssr';
+import { Buildings, Check, Handshake } from '@phosphor-icons/react/dist/ssr';
 import { BeforeAfter } from '@/components/how-it-works/BeforeAfter';
 import { FaqAccordion } from '@/components/home/FaqAccordion';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
@@ -119,12 +119,8 @@ export default function HowItWorksPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <section className="hw-hero" aria-labelledby="hw-h1">
-        <div className="hw-badge">
-          <span className="sp-si" aria-hidden="true">
-            <ArrowRight size={28} weight="bold" color="#fff" />
-          </span>
-          <b>How It Works</b>
-        </div>
+        {/* F-39: a plain eyebrow, not a button-shaped badge that does nothing. */}
+        <span className="sp-eb">HOW IT WORKS</span>
         <h1 id="hw-h1">
           From tangled
           <br />
@@ -205,7 +201,8 @@ export default function HowItWorksPage() {
           <div>
             <span className="sp-eb">FREE TO YOU, BECAUSE THE CARRIERS PAY US</span>
             <h2 id="hw-paid-h" className="sp-h2 sp-mt">
-              The provider pays us.
+              {/* No-break space: "us." never lands alone on a line (F-38). */}
+              The provider pays&nbsp;us.
               <br />
               <em>You never do.</em>
             </h2>

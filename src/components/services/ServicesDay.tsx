@@ -13,6 +13,10 @@ import { SERVICES, prefetchFor } from './services-data';
  * fixed header: scene 0 is the blue-sky hero, scenes 1-6 are the services.
  * Scroll position picks the scene; the dots jump to one.
  *
+ * F-27/F-31: on the pinned stage the scene copy sits on a frosted panel (the
+ * home pillar cards' panel), the dots carry visible service names on a panel
+ * of their own, and the skip link is a button at the top right.
+ *
  * Below 900px, or under prefers-reduced-motion, services.css drops the tall
  * wrapper and the sticky stage, and the same markup reads as a plain stacked
  * list: hero, then one card per service. The JS below still runs but its
@@ -138,14 +142,14 @@ export function ServicesDay() {
                 <Image src={s.img} alt={s.alt} fill sizes="100vw" className="sv-img" />
               </div>
               <div className="sv-shade" aria-hidden="true" />
-              <div className="sv-copy">
-                <span className="sv-tm" style={{ color: s.tint }}>
+              <div className="sv-copy" style={{ '--tint': s.tint, '--ct': s.text } as CSSProperties}>
+                <span className="sv-tm">
                   {String(i + 1).padStart(2, '0')} / {String(SERVICES.length).padStart(2, '0')}
                 </span>
                 <h2 id={`sv-scene-${s.key}`}>{s.name}</h2>
                 <p className="sv-tg">{s.tagline}</p>
                 <p className="sv-ds">{s.desc}</p>
-                <Link href={s.href} prefetch={prefetchFor(s.href)} className="sv-go" style={{ '--ct': s.text } as CSSProperties}>
+                <Link href={s.href} prefetch={prefetchFor(s.href)} className="sv-go">
                   {s.cta} <span aria-hidden="true">→</span>
                 </Link>
               </div>

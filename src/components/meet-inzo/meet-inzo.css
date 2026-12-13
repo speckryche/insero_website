@@ -323,6 +323,8 @@
   padding: clamp(64px, 11vh, 110px) 6vw;
   background: var(--navy);
   text-align: center;
+  /* F-40: a band of white between this dark band and the dark footer. */
+  margin-bottom: clamp(48px, 8vh, 88px);
 }
 .sp-page .mi-cta h2 {
   color: #fff;

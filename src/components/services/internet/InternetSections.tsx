@@ -87,7 +87,7 @@ export function CompareTable() {
                 <tr key={r.name}>
                   <th scope="row">{r.name}</th>
                   {r.v.map((n, i) => (
-                    <td key={COLS[i]}>
+                    <td key={COLS[i]} data-label={COLS[i]}>
                       <span className="in-dt" aria-hidden="true">
                         {[0, 1, 2, 3, 4].map((k) => (
                           <i key={k} className={k < n ? 'on' : undefined} />
