@@ -48,7 +48,7 @@ export const ringCentralFaq: RingCentralFAQ[] = [
   },
   {
     q: 'Does RingCentral include AI?',
-    a: "Yes — some AI is built into every RingEX plan, like automatic call notes and a personal AI assistant that summarizes calls and drafts follow-ups. The deeper, agentic capabilities — a 24/7 AI receptionist, real-time in-call guidance, and full conversation intelligence with coaching and CRM (customer relationship management) updates — are paid add-ons or part of the RingCX contact center. So 'does it have AI' is yes; 'is all the AI included' is no. We help you figure out which pieces you actually need.",
+    a: "Yes — some AI is built into every RingEX plan, like automatic call notes and a personal AI assistant that summarizes calls and drafts follow-ups. The deeper, agentic capabilities — a 24/7 AI receptionist, real-time in-call guidance, and full conversation intelligence with coaching and CRM (customer relationship management) updates — are paid add-ons or part of the RingCX contact center. Real-time in-call guidance is still in early access (US and Canada, by waitlist). So 'does it have AI' is yes; 'is all the AI included' is no. We help you figure out which pieces you actually need.",
   },
   {
     q: 'What is RingSense / ACE?',

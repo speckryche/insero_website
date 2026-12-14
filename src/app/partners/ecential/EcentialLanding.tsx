@@ -24,6 +24,7 @@ import {
 } from '@phosphor-icons/react';
 import { submitEcentialForm, EcentialFormData } from './actions';
 import { useFormTimer } from '@/lib/use-form-timer';
+import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
 
 // ── Data ──────────────────────────────────────────────
 
@@ -248,7 +249,7 @@ export function EcentialLanding() {
       }
       setIsSubmitted(true);
     } else {
-      setSubmitError(result.error || 'An unexpected error occurred. Please try again.');
+      setSubmitError(result.error || SAVE_FAILED_MESSAGE);
     }
   };
 

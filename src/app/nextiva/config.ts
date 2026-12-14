@@ -282,7 +282,7 @@ export const nextivaConfig: CarrierPageConfig = {
     maybeNot: [
       `A busy team would outgrow Go's included allowances (${planMatrix.smsPerUserPerMonth[0]} texts and ${planMatrix.aiTranscriptionPerUserPerMonth[0]} AI transcriptions per user each month)`,
       'You need published contact center pricing beyond the CX plan',
-      'Your team already lives in Microsoft Teams or Zoom',
+      'Your team already runs its calls through Zoom',
     ],
   },
 
@@ -343,7 +343,7 @@ export const nextivaConfig: CarrierPageConfig = {
         label: 'Contact center',
         a: `Contact center tools on the CX plan (${formatUsd(plans[plans.length - 1].annual)} per user / month); Nextiva's separate contact center product is quote-only`,
         b: `${ringCx.name}: ${range(ringCx.tiers)} per user / month`,
-        c: `${zoomContactCenter.name}: from ${range(zoomContactCenter.tiers)} per user / month`,
+        c: `${zoomContactCenter.name}: ${range(zoomContactCenter.tiers)} per user / month (starting-at rates)`,
       },
       {
         label: 'Included AI',

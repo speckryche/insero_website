@@ -35,7 +35,7 @@ const THREATS: Record<Threat, { Icon: typeof Bug; gate: number; name: string; wh
     Icon: LockKey,
     gate: 2,
     name: 'Ransomware',
-    why: 'Endpoint protection caught the file trying to lock up a laptop and shut it down.',
+    why: 'Endpoint protection caught the file trying to lock up a laptop and stopped it.',
   },
   pass: {
     Icon: Key,

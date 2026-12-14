@@ -106,7 +106,7 @@ const TYPES: TabType[] = [
     icon: <PlugsConnected />,
     body: 'A small box, such as Ooma AirDial, that works like a copper line for the equipment plugged into it. It often uses a cellular connection with battery backup.',
     bestFor: 'Alarms, elevators, fire panels, gate entry',
-    ask: 'POTS replacement device',
+    ask: 'a POTS replacement device',
   },
   {
     id: 'fax',
@@ -114,7 +114,7 @@ const TYPES: TabType[] = [
     icon: <Printer />,
     body: 'Keep sending and receiving faxes, either on a fax-ready line or as emails.',
     bestFor: 'Pharmacies, medical, legal, ordering',
-    ask: 'Cloud fax or fax line',
+    ask: 'cloud fax or a fax line',
   },
   {
     id: 'voice',
@@ -122,7 +122,7 @@ const TYPES: TabType[] = [
     icon: <Cloud />,
     body: 'Move your everyday calling lines to a modern cloud voice system.',
     bestFor: 'Everyday calling lines',
-    ask: 'Hosted voice',
+    ask: 'hosted voice',
     more: { href: '/services/voice', label: 'See Voice' },
   },
   {
@@ -131,7 +131,7 @@ const TYPES: TabType[] = [
     icon: <CellSignalFull />,
     body: 'A cellular unit that lets an alarm or fire panel report without any phone line at all.',
     bestFor: 'Alarm and fire panels, when your alarm or fire vendor supports it',
-    ask: 'Cellular communicator',
+    ask: 'a cellular communicator',
   },
 ];
 
@@ -139,7 +139,7 @@ const STEPS: Step[] = [
   {
     Icon: ListMagnifyingGlass,
     t: 'We list every line',
-    d: 'Send us a bill and we’ll help you list every copper line: where it is, what it powers and who it calls.',
+    d: 'Send us a bill and we\'ll help you list every copper line: where it is, what it powers and who it calls.',
   },
   { Icon: ArrowsLeftRight, t: 'We match each one', d: 'The right replacement for each line, not one-size-fits-all.' },
   {
@@ -155,18 +155,18 @@ const LOOK = [
   'What each line actually powers',
   'Battery backup needs',
   'Sign-off from your local code official',
-  'Your vendors’ approval',
+  'Your vendors\' approval',
   'Total monthly cost vs. today',
 ];
 
 const FAQS: Faq[] = [
   {
     q: 'Is my copper line really going away?',
-    a: 'Carriers are retiring the copper lines that POTS service runs on, and timing varies by area. Knowing what’s on copper in your building now makes it easier to plan the switch on your schedule.',
+    a: 'Carriers are retiring the copper lines that POTS service runs on, and timing varies by area. Knowing what\'s on copper in your building now makes it easier to plan the switch on your schedule.',
   },
   {
     q: 'Will my alarm still work?',
-    a: 'It should, once it’s moved to a replacement your alarm company supports. We bring them in early so the switch is planned around them.',
+    a: 'It should, once it\'s moved to a replacement your alarm company supports. We bring them in early so the switch is planned around them.',
   },
   {
     q: 'Do I need new equipment?',
@@ -174,11 +174,11 @@ const FAQS: Faq[] = [
   },
   {
     q: 'What about battery backup?',
-    a: 'Many replacement devices include it. We’ll match the backup to what each line powers, like elevators and fire panels.',
+    a: 'Many replacement devices include it. We\'ll match the backup to what each line powers, like elevators and fire panels.',
   },
   {
     q: 'Does it need an internet connection?',
-    a: 'Some options do. Hosted voice and cloud fax run over your internet, while many replacement devices use cellular. We’ll tell you which each line needs.',
+    a: 'Some options do. Hosted voice and cloud fax run over your internet, while many replacement devices use cellular. We\'ll tell you what each line needs.',
     link: { href: '/services/internet', label: 'See Internet' },
   },
   {
@@ -337,7 +337,11 @@ export default function PotsReplacementPage() {
           { href: '/tools/pots-cost-estimator', title: 'POTS cost tool' },
         ]}
       />
-      <CtaFormSection formName="pots-cta" source="pots-replacement-page" />
+      <CtaFormSection
+        formName="pots-cta"
+        source="pots-replacement-page"
+        sub="We list your copper lines, compare replacements and help you plan the switch. It costs you nothing, because the carriers pay us."
+      />
     </div>
   );
 }

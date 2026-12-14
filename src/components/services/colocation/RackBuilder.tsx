@@ -120,7 +120,7 @@ export function RackBuilder() {
         </div>
 
         <div className="co-meter" aria-live="polite">
-          <span>SPACE USED</span>
+          <span>SPACE USED (RACK UNITS, U)</span>
           <b>
             {used}U of {RACK_U}U
           </b>

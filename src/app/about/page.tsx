@@ -18,7 +18,7 @@ import '@/components/about/about.css';
 // below; body copy says "our founder" (his call, Prompt 13).
 
 const description =
-  'Insero is built by people who’ve run a phone company. Independent, no quota with any single carrier, and paid by the providers, not by you.';
+  'Insero is built by people who\'ve run a phone company. Independent, no quota with any single carrier, and paid by the providers, not by you.';
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".

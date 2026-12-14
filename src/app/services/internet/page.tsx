@@ -22,7 +22,7 @@ import '@/components/services/internet/internet.css';
 // root layout; the form is the shared CtaFormSection (#get-started).
 
 const description =
-  'Fiber, cable, 4G/5G fixed wireless and satellite. Tell us your business address and we’ll compare the carriers available at your address, side by side.';
+  'Fiber, cable, 4G/5G fixed wireless and satellite. Tell us your business address and we\'ll compare the carriers available at your address, side by side.';
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
@@ -93,7 +93,7 @@ const LOGOS: CarrierLogo[] = [
 
 const FAQS: Faq[] = [
   {
-    q: 'How fast do I really need?',
+    q: 'How much speed do I really need?',
     a: 'Depends on your team and what they do online. Video calls and cloud apps add up fast. We recommend what fits, not the biggest number on the menu.',
   },
   {

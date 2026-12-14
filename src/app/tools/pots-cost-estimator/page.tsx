@@ -52,7 +52,7 @@ export default function PotsCostEstimatorPage() {
             POTS Replacement <span className="text-[#008838]">Cost Estimator</span>
           </h1>
           <p className="text-lg md:text-xl text-[#475569] max-w-2xl mx-auto">
-            Compare what you pay for POTS lines today with what replacement options typically cost.
+            Compare what you pay for POTS (plain old telephone service) lines today with what replacement options typically cost.
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default function PotsCostEstimatorPage() {
                 category: 'Voice',
                 title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration',
                 description:
-                  'If you’re replacing desk-phone POTS lines, cloud Voice is often the cheaper answer.',
+                  'If you\'re replacing desk-phone POTS lines, cloud Voice is often the cheaper answer.',
               },
             ]}
           />

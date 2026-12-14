@@ -126,7 +126,7 @@ export const nextivaPlans = {
           ],
         },
         { group: 'Customer Experience', items: ['Real-time supervisor dashboards', 'Supervisor listen, whisper & join', 'Screen recording'] },
-        { group: 'Access & Support', items: ['Professional services: available and recommended', 'AI business consulting: ask your seller'] },
+        { group: 'Access & Support', items: ['Professional services: available and recommended', 'AI business consulting (ask us for details)'] },
       ],
     },
   ] satisfies PlanTier[],

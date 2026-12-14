@@ -373,22 +373,40 @@ export const otherLineItems: LineItem[] = [
     // https://www.ringcentral.com/rooms.html shows "$49 month/room" (the monthly rate).
     sourceUrl: 'https://www.ringcentral.com/pricing/video',
   },
-  { name: 'RingCentral Webinar', price: 'From $30', note: 'Per organizer / month.' },
+  {
+    name: 'RingCentral Webinar',
+    price: 'From $30',
+    note: 'Per organizer / month, paid annually (500-attendee license).',
+    // Verified 2026-12-14: "Starts at $30 ... /organizer/month paid annually
+    // (for 500 attendee license)", under "Town Halls (RingCentral Webinar)".
+    sourceUrl: 'https://www.ringcentral.com/pricing/video',
+  },
   {
     name: 'RingCentral Events',
     price: '$99 / $199 / $299',
-    note: 'Pro / Pro+ / Enterprise, per organizer / month, annual.',
+    note: 'Pro / Pro+ / Enterprise, per organizer / month, paid annually.',
+    // Verified 2026-12-14: $99 / $199 / $299 paid annually ($119 / $239 / $359
+    // paid monthly).
+    sourceUrl: 'https://www.ringcentral.com/pricing/events',
   },
-  { name: 'Push to Talk', price: '$5', note: 'Per user / month.' },
-  { name: 'Additional toll-free or local numbers', price: '$4.99', note: 'Per month.' },
-  { name: 'Vanity numbers', price: '$30 one-time', note: 'Plus $4.99 setup.' },
   {
-    name: 'Additional international toll-free',
-    price: '$14.99',
-    note: 'Per user / month, plus $25 one-time.',
+    name: 'Push to Talk',
+    price: 'Add-on',
+    note: "RingCentral lists it as an add-on but doesn't publish the rate. We'll quote it.",
+    // Verified 2026-12-14: plan table row "Push-to-talk / walkie talkie" reads
+    // "Add-on option" on every plan, with no price. The old $5 had no source.
+    sourceUrl: 'https://www.ringcentral.com/office/plansandpricing.html',
   },
-  { name: 'Additional international numbers', price: 'From $5.99', note: 'Per user / month.' },
-  { name: 'High Volume SMS', price: 'From $0.0119', note: 'Per message.' },
+  {
+    // WEB 60c: the old per-item prices (numbers $4.99, vanity $30 + $4.99,
+    // international toll-free $14.99 + $25, international numbers from $5.99,
+    // High Volume SMS from $0.0119) were not found on any RingCentral pricing
+    // page on 2026-12-14 (the High Volume SMS page returns 404). No figure
+    // without a source, so they're grouped here as quote-only.
+    name: 'Extra numbers and high-volume texting',
+    price: 'Ask us',
+    note: "Extra local, toll-free, vanity and international numbers, and high-volume SMS. RingCentral doesn't list these rates on its pricing pages; we'll quote yours.",
+  },
 ];
 
 // --- Worked tier-vs-add-on math ------------------------------------------

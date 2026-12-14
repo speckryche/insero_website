@@ -28,11 +28,15 @@ const CARD_FOCUS = 'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-
 export function PotsCostEstimator() {
   const id = useId();
   const [lines, setLines] = useState(4);
-  const [costPerLine, setCostPerLine] = useState(150);
+  // Starts empty (WEB 60c): the old $150 default had no source and read as a
+  // typical POTS price. Until a cost is entered, "what you pay now" and the
+  // difference show a dash instead of a number.
+  const [costPerLine, setCostPerLine] = useState<number | null>(null);
+  const hasCost = costPerLine !== null;
   const [urgency, setUrgency] = useState<UrgencyId>('researching');
 
   const result = useMemo(() => {
-    const curMonthly = lines * costPerLine;
+    const curMonthly = lines * (costPerLine ?? 0);
     const curAnnual = curMonthly * 12;
     const cur3Year = curAnnual * 3;
 
@@ -76,7 +80,7 @@ export function PotsCostEstimator() {
           <p id={`${id}-cost-hint`} className="text-sm text-[#64748b] mb-3">Use the per-line amount from a recent bill.</p>
           <div className="flex items-center gap-3">
             <span className="text-lg font-semibold text-[#1e293b]" aria-hidden="true">$</span>
-            <input id={`${id}-cost`} aria-describedby={`${id}-cost-hint`} type="number" inputMode="numeric" min={0} max={500} value={costPerLine} onChange={e => setCostPerLine(Math.min(500, Math.max(0, Number(e.target.value) || 0)))} className="form-field w-28 px-4 py-2 rounded-xl font-semibold" />
+            <input id={`${id}-cost`} aria-describedby={`${id}-cost-hint`} type="number" inputMode="numeric" min={0} max={500} value={costPerLine ?? ''} placeholder="From your bill" onChange={e => setCostPerLine(e.target.value === '' ? null : Math.min(500, Math.max(0, Number(e.target.value) || 0)))} className="form-field w-28 px-4 py-2 rounded-xl font-semibold" />
             <span className="text-sm text-[#64748b]">/ line / month</span>
           </div>
         </div>
@@ -103,22 +107,22 @@ export function PotsCostEstimator() {
           <div className="bg-[#f8fafb] px-6 lg:px-8 py-4 border-b border-gray-200">
             <div className="flex items-center gap-2">
               <CurrencyDollar weight="fill" className="w-5 h-5 text-[#64748b]" />
-              <h2 className="font-display font-bold text-[#1e293b]">What You&apos;re Paying Now</h2>
+              <h2 className="font-display font-bold text-[#1e293b]">What you pay now</h2>
             </div>
           </div>
           <div className="bg-white px-6 lg:px-8 py-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <div className="text-sm text-[#64748b]">Monthly</div>
-                <div className="text-2xl font-display font-extrabold text-[#1e293b]">{fmt(result.curMonthly)}</div>
+                <div className="text-2xl font-display font-extrabold text-[#1e293b]">{hasCost ? fmt(result.curMonthly) : '—'}</div>
               </div>
               <div>
                 <div className="text-sm text-[#64748b]">Annual</div>
-                <div className="text-2xl font-display font-extrabold text-[#1e293b]">{fmt(result.curAnnual)}</div>
+                <div className="text-2xl font-display font-extrabold text-[#1e293b]">{hasCost ? fmt(result.curAnnual) : '—'}</div>
               </div>
               <div>
                 <div className="text-sm text-[#64748b]">3-Year</div>
-                <div className="text-2xl font-display font-extrabold text-[#1e293b]">{fmt(result.cur3Year)}</div>
+                <div className="text-2xl font-display font-extrabold text-[#1e293b]">{hasCost ? fmt(result.cur3Year) : '—'}</div>
               </div>
             </div>
           </div>
@@ -150,16 +154,18 @@ export function PotsCostEstimator() {
               </div>
             </div>
             <p className="text-sm text-[#475569] leading-relaxed">
-              Replacement solutions deliver analog dial tone via VoIP with cellular backup — a single on-premise device that your existing equipment plugs into. Functions like a POTS line.
+              One common option is a small box at your location that gives your equipment a dial tone over the internet, with cellular backup. It works like a POTS line.
             </p>
           </div>
         </div>
 
         {/* Section 3: Difference (rough estimate) */}
         <div className="bg-[#E6F5EC] rounded-2xl p-6 lg:p-8">
-          <h2 className="font-display font-bold text-[#1e293b] mb-1">Compare</h2>
+          <h2 className="font-display font-bold text-[#1e293b] mb-1">The difference</h2>
           <p className="text-sm text-[#475569] mb-4">
-            {result.annualDiff > 0
+            {!hasCost
+              ? 'Enter what you pay per line to see the difference.'
+              : result.annualDiff > 0
               ? 'Rough estimate: replacement comes in lower than what you pay now.'
               : result.annualDiff < 0
                 ? 'Rough estimate: replacement comes in higher than what you pay now.'
@@ -168,11 +174,11 @@ export function PotsCostEstimator() {
           <div className="grid grid-cols-2 gap-6">
             <div>
               <div className="text-sm text-[#475569]">Annual difference</div>
-              <div className="text-3xl font-display font-extrabold text-[#1e293b]">{fmt(Math.abs(result.annualDiff))}</div>
+              <div className="text-3xl font-display font-extrabold text-[#1e293b]">{hasCost ? fmt(Math.abs(result.annualDiff)) : '—'}</div>
             </div>
             <div>
               <div className="text-sm text-[#475569]">3-Year difference</div>
-              <div className="text-3xl font-display font-extrabold text-[#008838]">{fmt(Math.abs(result.diff3Year))}</div>
+              <div className="text-3xl font-display font-extrabold text-[#008838]">{hasCost ? fmt(Math.abs(result.diff3Year)) : '—'}</div>
             </div>
           </div>
         </div>

@@ -116,7 +116,7 @@ export function BandwidthCalculator() {
     if (activities.has('video') && videoCalls > 0) {
       downRaw += videoCalls * 3;
       upRaw += videoCalls * 3;
-      contributors.push(`${videoCalls} concurrent video calls driving upload need`);
+      contributors.push(`${videoCalls} concurrent video ${videoCalls === 1 ? 'call' : 'calls'} driving upload need`);
     }
 
     if (activities.has('cloud')) {
@@ -173,17 +173,17 @@ export function BandwidthCalculator() {
       connectionDetail = 'Your upload needs are modest enough that cable\'s asymmetric speeds work fine at this scale.';
     } else if (upTier <= 250) {
       connectionType = 'Fiber recommended';
-      connectionDetail = 'Your upload demands exceed what cable can reliably deliver. Fiber\'s symmetric speeds will prevent upstream bottlenecks.';
+      connectionDetail = 'Your upload needs are higher than many cable plans offer. Fiber\'s symmetric speeds will prevent upstream bottlenecks.';
     } else {
-      connectionType = 'Dedicated fiber required';
-      connectionDetail = 'Cable cannot deliver this level of upstream bandwidth. You need dedicated fiber with symmetric speeds and an SLA.';
+      connectionType = 'Dedicated fiber is worth pricing';
+      connectionDetail = 'At this upload level, most cable plans fall short. Dedicated internet access (DIA) gives matching upload and download speeds and an SLA (service level agreement). It\'s priced per address; we\'ll quote yours.';
     }
 
     // Build commentary from top contributors
     let commentary = '';
     if (contributors.length > 0) {
       const top = contributors.slice(0, 2).join(' and ');
-      commentary = `The biggest factors in your estimate: ${top}. `;
+      commentary = `${contributors.length === 1 ? 'The biggest factor' : 'The biggest factors'} in your estimate: ${top}. `;
     }
     if (factor > 1) {
       commentary += factor === 2.0

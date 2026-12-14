@@ -139,7 +139,7 @@ const TYPES: TabType[] = [
       </>
     ),
     bestFor: 'Most businesses replacing an old voice system',
-    ask: 'Hosted PBX / UCaaS',
+    ask: 'hosted PBX / UCaaS',
   },
   {
     id: 'contact-center',
@@ -147,7 +147,7 @@ const TYPES: TabType[] = [
     icon: <Headset />,
     body: 'Contact center as a service: smart routing, queues, call recording and reporting for teams that live on calls.',
     bestFor: 'Support desks, sales teams, appointment lines',
-    ask: 'Contact Center',
+    ask: 'contact center',
   },
   {
     id: 'sip-trunking',
@@ -155,7 +155,7 @@ const TYPES: TabType[] = [
     icon: <ArrowsLeftRight />,
     body: 'Keep the on-site system you already own and swap the old lines behind it for SIP (Session Initiation Protocol) trunks: modern voice lines that run over the internet.',
     bestFor: 'Businesses with a newer on-site system',
-    ask: 'SIP Trunking',
+    ask: 'SIP trunking',
   },
   {
     id: 'pots-replacement',
@@ -163,7 +163,7 @@ const TYPES: TabType[] = [
     icon: <Phone />,
     body: 'Copper POTS (plain old telephone service) lines are being retired. Move alarms, elevators, fax and gate lines to a modern service that works the same way.',
     bestFor: 'Alarm panels, elevators, fax, fire systems',
-    ask: 'POTS Replacement',
+    ask: 'POTS replacement',
     more: { href: '/services/pots-replacement', label: 'See POTS replacement' },
   },
 ];
@@ -256,7 +256,7 @@ export default function VoicePage() {
       >
         <ChoiceAsk
           legend="How many people take calls?"
-          options={['1–5', '6–20', '21–50', '50+']}
+          options={['1–5', '6–20', '21–50', '51+']}
           message="Voice, team size: {v}"
           note="We'll compare voice providers for a team your size and send you what fits. Free to you, because the carriers pay us."
         />

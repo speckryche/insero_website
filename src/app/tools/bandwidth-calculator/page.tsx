@@ -66,12 +66,12 @@ export default function BandwidthCalculatorPage() {
                 category: 'Internet',
                 title: 'Fiber vs Cable for Business: An Honest Comparison',
                 description:
-                  'Once you know your bandwidth target, here’s how to choose the right connection type for it.',
+                  'Once you know your bandwidth target, here\'s how to choose the right connection type for it.',
               },
               {
                 href: '/resources/business-internet-buyers-guide',
                 category: 'Internet',
-                title: 'The Business Internet Buyer’s Guide: What Actually Matters',
+                title: 'The Business Internet Buyer\'s Guide: What Actually Matters',
                 description:
                   'Beyond speed — SLA, redundancy, install timeline, and the contract terms to watch for.',
               },

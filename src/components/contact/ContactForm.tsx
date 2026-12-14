@@ -10,6 +10,7 @@ import { PREFILL_EVENT } from '@/components/home/CtaFormSection';
 import { trackLead } from '@/lib/analytics';
 import { useFormTimer } from '@/lib/use-form-timer';
 import { company as companyInfo } from '@/config/company';
+import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
 
 /*
  * One pane of the Contact page form. `kind="talk"` is the general form (with
@@ -102,10 +103,10 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
         }
         setDone(true);
       } else {
-        setFailed(result.error || 'Something went wrong. Please try again.');
+        setFailed(result.error || SAVE_FAILED_MESSAGE);
       }
     } catch {
-      setFailed('Something went wrong. Please try again.');
+      setFailed(SAVE_FAILED_MESSAGE);
     }
   };
 
@@ -157,7 +158,7 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
       {kind === 'bill' && (
         <div className="ct-bn">
           <p>
-            Send us your latest bill and we&apos;ll tell you, in plain English,{' '}
+            Fill this in, then email us your latest bill. We&apos;ll tell you, in plain English,{' '}
             <b>what you&apos;re paying for and what else is out there.</b> Free to you, because the carriers pay us. No
             obligation to switch.
           </p>

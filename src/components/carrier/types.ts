@@ -170,7 +170,9 @@ export type CarrierPageConfig = {
     vignette?: string;
   };
   hero: { line1: string; line2: string; sub: string; note: string };
-  stats: { items: CarrierStat[]; note: string; sourceUrl?: string };
+  /** `sources` gives each figure its own link (WEB 60c); `sourceUrl` is one
+   *  link for the whole band. */
+  stats: { items: CarrierStat[]; note: string; sourceUrl?: string; sources?: { label: string; url: string }[] };
   pricing: CarrierPricing;
   included: {
     title: [string, string];

@@ -99,11 +99,11 @@ const serviceSchema = {
 // What to look for. Items follow the knowledge base's checklist: redundant
 // power, carrier-neutral options, remote hands, growth headroom.
 const MUST = [
-  { Icon: Lightning, t: 'Power + backup', d: 'Redundant power feeds and generators, so one failure doesn’t cut power to your gear.' },
+  { Icon: Lightning, t: 'Power + backup', d: 'Redundant power feeds and generators, so one failure doesn\'t cut power to your gear.' },
   { Icon: Snowflake, t: 'Cooling', d: 'Climate control built for the heat a full rack gives off.' },
   { Icon: LockKey, t: 'Physical security', d: 'Badges, cameras and locked cabinets or cages, with access limited to people you approve.' },
   { Icon: Plugs, t: 'A choice of carriers', d: 'Carrier-neutral facilities let you pick your internet providers, and switch later.' },
-  { Icon: Wrench, t: 'Remote hands', d: 'On-site staff who can reboot, swap or check gear when you can’t be there.' },
+  { Icon: Wrench, t: 'Remote hands', d: 'On-site staff who can reboot, swap or check gear when you can\'t be there.' },
   { Icon: TrendUp, t: 'Room to grow', d: 'Space and power to add racks without moving everything.' },
 ];
 
@@ -115,7 +115,7 @@ const TYPES: TabType[] = [
     icon: <HardDrives />,
     body: 'Your servers, in their building. You rent space, power and cooling; the data center runs the building and keeps it secure.',
     bestFor: 'Businesses that own their hardware',
-    ask: 'Colocation',
+    ask: 'colocation',
   },
   {
     id: 'cage',
@@ -123,7 +123,7 @@ const TYPES: TabType[] = [
     icon: <LockKey />,
     body: 'A locked area just for your equipment, for more space or stricter security rules.',
     bestFor: 'Larger footprints and compliance needs',
-    ask: 'Private cage or suite',
+    ask: 'a private cage or suite',
     more: { href: '/services/security', label: 'See Security' },
   },
   {
@@ -132,15 +132,15 @@ const TYPES: TabType[] = [
     icon: <Cloud />,
     body: 'A direct private link from your racks to cloud providers, so your servers and cloud apps connect without crossing the public internet.',
     bestFor: 'Teams running both on-site servers and cloud',
-    ask: 'Cloud & hybrid connect',
+    ask: 'cloud and hybrid connections',
   },
   {
     id: 'dr',
     tab: 'Disaster recovery site',
     icon: <ArrowsClockwise />,
     body: 'A second location that keeps a copy of your systems ready if your main site has a bad day.',
-    bestFor: 'Anyone who can’t afford long downtime',
-    ask: 'Disaster recovery site',
+    bestFor: 'Anyone who can\'t afford long downtime',
+    ask: 'a disaster recovery site',
   },
 ];
 
@@ -179,11 +179,11 @@ const FAQS: Faq[] = [
   },
   {
     q: 'How much power do I need?',
-    a: 'It depends on your equipment, and it’s the most important spec to get right. Data centers price around power, not just floor space, so we work it out from your real equipment list.',
+    a: 'It depends on your equipment, and it\'s the most important spec to get right. Data centers price around power, not just floor space, so we work it out from your real equipment list.',
   },
   {
     q: 'Can I visit my equipment?',
-    a: 'Usually, yes. Most data centers give you secure access, and many offer “remote hands”: on-site staff who can help when you can’t be there.',
+    a: 'Usually, yes. Most data centers give you secure access, and many offer “remote hands”: on-site staff who can help when you can\'t be there.',
   },
   {
     q: 'Can I connect my office to it?',

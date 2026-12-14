@@ -35,11 +35,7 @@ export const zoomFaq: ZoomFAQ[] = [
   },
   {
     q: 'Does Zoom Phone include AI?',
-    a: "Yes. The AI features are native to Zoom Workplace and included at no extra cost with eligible paid plans, so call and meeting summaries, voicemail prioritization and task extraction come standard rather than as a line-item add-on. The most advanced pieces (the AI Concierge for voice, ZoomMate and the deeper sales-intelligence tiers) are paid add-ons.",
-  },
-  {
-    q: 'Is the AI in Zoom Workplace really included?',
-    a: "Yes, on eligible paid plans. The AI features are included at no additional charge with eligible paid Zoom Workplace plans rather than sold as a separate license, so summaries, task extraction and on-demand answers come with the seat. The caveats are that it applies to eligible paid plans, and that the most advanced agentic products, AI Concierge and ZoomMate, are paid add-ons. We'll confirm your specific plan covers what you're expecting.",
+    a: "Yes, on eligible paid plans. Zoom's core AI features are native to Zoom Workplace and included at no extra cost, so call and meeting summaries, voicemail prioritization, task extraction and on-demand answers come with the seat rather than as a separate license. The most advanced pieces (the AI Concierge for voice, ZoomMate and the deeper sales-intelligence tiers) are paid add-ons. We'll confirm your specific plan covers what you're expecting.",
   },
   {
     q: 'Does using Insero cost extra?',

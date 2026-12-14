@@ -6,6 +6,7 @@ import { sendLeadNotification } from '@/lib/email';
 import { checkForSpam, logSpamSubmission } from '@/lib/spam';
 import { newLeadRef } from '@/lib/lead-ref';
 import { HOME_INTAKE_SERVICES } from '@/data/home-intake';
+import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
 
 /**
  * Homepage intake: address-first lead form in the #get-started section.
@@ -118,7 +119,7 @@ export async function submitHomeIntake(data: HomeIntakeFormData): Promise<Submit
       console.error('Database error:', dbError);
       return {
         success: false,
-        error: 'Failed to save your information. Please try again.',
+        error: SAVE_FAILED_MESSAGE,
       };
     }
 
@@ -143,7 +144,7 @@ export async function submitHomeIntake(data: HomeIntakeFormData): Promise<Submit
     console.error('Homepage intake submission error:', error);
     return {
       success: false,
-      error: 'An unexpected error occurred. Please try again.',
+      error: SAVE_FAILED_MESSAGE,
     };
   }
 }

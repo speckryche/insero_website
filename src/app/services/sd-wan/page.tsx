@@ -30,7 +30,7 @@ import '@/components/services/sd-wan/sd-wan.css';
 // /services/sdwan URL redirects here (next.config.ts).
 
 const description =
-  'SD-WAN and backup internet for business: a second connection and smart failover, so one outage doesn’t stop you. We compare providers and line up the quotes.';
+  'SD-WAN and backup internet for business: a second connection and smart failover, so one outage doesn\'t stop you. We compare providers and line up the quotes.';
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
@@ -99,7 +99,7 @@ const TYPES: TabType[] = [
     icon: <ArrowsLeftRight />,
     body: 'A second connection on a different path (wireless or a different carrier) that you can switch to when the main line fails.',
     bestFor: 'Single locations that need a simple safety net',
-    ask: 'Backup internet line',
+    ask: 'a backup internet line',
     more: { href: '/services/internet', label: 'See Internet options' },
   },
   {
@@ -116,7 +116,7 @@ const TYPES: TabType[] = [
     icon: <Buildings />,
     body: 'Connects all your locations into one network you can see and manage from one screen.',
     bestFor: 'Businesses with 2+ locations',
-    ask: 'Multi-site SD-WAN',
+    ask: 'multi-site SD-WAN',
   },
   {
     id: 'sase',
@@ -124,7 +124,7 @@ const TYPES: TabType[] = [
     icon: <ShieldPlus />,
     body: 'SASE (secure access service edge) puts networking and security in one cloud service, so every location and remote worker is covered the same way.',
     bestFor: 'Multi-site and remote teams',
-    ask: 'SD-WAN + security (SASE)',
+    ask: 'SD-WAN plus security (SASE)',
     more: { href: '/services/security', label: 'See Security' },
   },
 ];
@@ -159,16 +159,16 @@ const LOGOS: CarrierLogo[] = [
 const FAQS: Faq[] = [
   {
     q: 'What is SD-WAN, in plain English?',
-    a: 'SD-WAN stands for software-defined wide area network. In practice it’s a small box that watches all your internet connections, sends traffic over the healthiest one, and moves it automatically if one fails.',
+    a: 'SD-WAN stands for software-defined wide area network. In practice it\'s a small box that watches all your internet connections, sends traffic over the healthiest one, and moves it automatically if one fails.',
   },
   {
     q: 'Do I need two internet lines?',
-    a: 'For automatic failover, yes. The second line should take a different path, like wireless or another carrier, so one problem can’t take out both.',
+    a: 'For automatic failover, yes. The second line should take a different path, like wireless or another carrier, so one problem can\'t take out both.',
     link: { href: '/services/internet', label: 'See Internet options' },
   },
   {
     q: 'Will calls drop when it switches?',
-    a: 'It depends on the provider and your lines. Many setups are built to keep calls and video connected through a switch, and we’ll design around the apps that matter most to you.',
+    a: 'It depends on the provider and your lines. Many setups are built to keep calls and video connected through a switch, and we\'ll design around the apps that matter most to you.',
     link: { href: '/services/voice', label: 'See Voice' },
   },
   {
@@ -177,7 +177,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Is SD-WAN the same as security?',
-    a: 'No, but they pair well. Many providers bundle both, often called SASE (secure access service edge). We’ll show you both ways.',
+    a: 'No, but they pair well. Many providers bundle both, often called SASE (secure access service edge). We\'ll show you both ways.',
   },
   {
     q: 'Does using Insero cost more?',
@@ -216,7 +216,7 @@ export default function SdWanPage() {
             <em>your backup takes over.</em>
           </>
         }
-        desc="SD-WAN (software-defined wide area network) gives you a second connection and smart failover, so one outage doesn't stop you."
+        desc="SD-WAN (software-defined wide area network) runs your main line and a second connection together, with smart failover, so one outage doesn't stop you."
       >
         <ChoiceAsk
           legend="How many locations do you have?"

@@ -7,6 +7,7 @@ import { submitContactForm } from '@/app/contact/actions';
 import { trackLead } from '@/lib/analytics';
 import { useFormTimer } from '@/lib/use-form-timer';
 import { logoSize } from './carrier-logo-size';
+import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
 
 /*
  * "How can we help?" with the lead form (spec section.cta3). This is the
@@ -91,7 +92,7 @@ export function CtaFormSection({
       <em className="text-green-text not-italic">We&apos;ll do the legwork.</em>
     </>
   ),
-  sub = 'We check the carriers available at your address, negotiate the quotes and help you decide what fits best. It costs you nothing, because the carriers pay us.',
+  sub = 'We compare the carriers, negotiate the pricing and help you decide what fits. It costs you nothing, because the carriers pay us.',
 }: CtaFormProps = {}) {
   const id = useId();
   const pathname = usePathname();
@@ -144,10 +145,10 @@ export function CtaFormSection({
         if (result.ref) trackLead({ form_name: formName, page_path: pathname });
         setDone(true);
       } else {
-        setFailed(result.error || 'Something went wrong. Please try again.');
+        setFailed(result.error || SAVE_FAILED_MESSAGE);
       }
     } catch {
-      setFailed('Something went wrong. Please try again.');
+      setFailed(SAVE_FAILED_MESSAGE);
     } finally {
       setSending(false);
     }

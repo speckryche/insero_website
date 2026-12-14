@@ -44,7 +44,7 @@ const services = [
   {
     name: 'RingCentral',
     href: '/ringcentral',
-    description: 'AI-powered business Voice',
+    description: 'AI-powered business voice',
     icon: Phone,
     // Insero green (--color-primary-dark), not a service colour: these two
     // are partner products, not service categories.
@@ -53,7 +53,7 @@ const services = [
   {
     name: 'Zoom',
     href: '/zoom',
-    description: 'AI-first business Voice',
+    description: 'AI-first business voice',
     icon: Phone,
     // See RingCentral above.
     color: '#005C28',
@@ -61,7 +61,7 @@ const services = [
   {
     name: 'Nextiva',
     href: '/nextiva',
-    description: 'Business Voice, texting and video',
+    description: 'Business voice, texting and video',
     icon: Phone,
     // See RingCentral above.
     color: '#005C28',
@@ -403,7 +403,7 @@ export function Header() {
                         href="/services"
                         className="flex items-center justify-center gap-2 py-2 text-sm font-medium text-[var(--color-primary)] hover:text-[var(--color-primary-dark)] transition-colors"
                       >
-                        View All Services
+                        View all services
                         <CaretDown weight="bold" className="w-3 h-3 -rotate-90" />
                       </Link>
                     </div>

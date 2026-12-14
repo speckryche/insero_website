@@ -114,7 +114,12 @@ export const zoomConfig: CarrierPageConfig = {
       value === '2019' ? { value, label: 'Year Zoom Phone launched' } : { value, label },
     ),
     note: zoomStatsAttribution,
-    sourceUrl: zoomStats[0]?.sourceUrl,
+    // One link per figure (WEB 60c): the seats post covers seats and launch
+    // year; the rebrand post covers the AI entitlement.
+    sources: [
+      { label: 'seats and launch year', url: zoomStats[0].sourceUrl },
+      { label: 'Zoom AI', url: zoomStats[2].sourceUrl },
+    ],
   },
 
   pricing: {
@@ -242,7 +247,7 @@ export const zoomConfig: CarrierPageConfig = {
         {
           name: 'Integrations',
           Icon: PuzzlePiece,
-          desc: 'Microsoft Teams (through Operator Connect), Salesforce and a catalog of CRM (customer relationship management) and productivity tools, by plan.',
+          desc: `${claims.integrations.text}.`,
         },
       ],
     },
@@ -258,7 +263,7 @@ export const zoomConfig: CarrierPageConfig = {
         {
           name: 'AI Concierge',
           Icon: Brain,
-          desc: `A 24/7 natural-voice agent that answers, routes and books appointments, on the same ${zoomPhone.name} platform.`,
+          desc: `${claims.aiConcierge.text}.`,
           price: 'Add-on',
           unit: 'Quote-based',
         },
@@ -369,7 +374,7 @@ export const zoomConfig: CarrierPageConfig = {
       },
       {
         label: 'Contact center',
-        a: `${zoomContactCenter.name}: from ${range(zoomContactCenter.tiers)} per user / month`,
+        a: `${zoomContactCenter.name}: ${range(zoomContactCenter.tiers)} per user / month (starting-at rates)`,
         b: `${ringCx.name}: ${range(ringCx.tiers)} per user / month`,
       },
       {

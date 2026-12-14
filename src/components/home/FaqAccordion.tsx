@@ -19,7 +19,7 @@ const HOME_QA = [
   },
   {
     q: "If carriers pay you, won't you just push one?",
-    a: 'No. We work with a long list of carriers, so we have no reason to favor one. We show you every option side by side and you pick.',
+    a: 'No. We have no quota with any single carrier, so we recommend what actually fits. You see every option side by side, and you pick.',
   },
   {
     q: 'What types of businesses do you work with?',

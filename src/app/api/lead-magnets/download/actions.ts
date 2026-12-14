@@ -12,7 +12,7 @@ const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KE
 type GuideMeta = { title: string; subject: string; button: string };
 
 const FIELD_GUIDE_META: GuideMeta = {
-  title: 'The POTS Replacement Field Guide',
+  title: 'the POTS Replacement Field Guide',
   subject: 'Your POTS Replacement Field Guide',
   button: 'Download Your Field Guide',
 };

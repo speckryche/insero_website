@@ -21,9 +21,23 @@ export interface PlatformClaim {
 }
 
 /** Each source below was fetched and read on this date. */
-export const lastVerified = '2026-12-10';
+export const lastVerified = '2026-12-14';
 
 export const zoomPlatformClaims = {
+  // WEB 60c: the Integrations and AI Concierge lines in "What's in Zoom",
+  // each read on its source on 2026-12-14.
+  integrations: {
+    text: "Microsoft Teams (through Direct Routing or Operator Connect, Microsoft's way of plugging an outside phone service into Teams), Salesforce, HubSpot and other business apps, by plan",
+    sourceUrl: 'https://www.zoom.com/en/products/voip-phone/features/microsoft-teams/',
+    caveat:
+      'Teams page: "an embedded Zoom Phone experience, advanced calling with Direct Routing, or simplified PSTN connectivity through Operator Connect"; Direct Routing is an add-on. Salesforce: /en/products/voip-phone/features/integrations/ ("The Zoom Phone for Salesforce integration adds click-to-dial, automatic call logging"). HubSpot: /en/products/voip-phone/ ("Integrate with Salesforce, HubSpot, PCIPal, and other compatible business apps").',
+  },
+  aiConcierge: {
+    text: 'Zoom Virtual Agent, routed to Zoom Phone as a 24/7 AI concierge: it greets callers in a natural-sounding voice, answers questions and routes calls',
+    sourceUrl: 'https://www.zoom.com/en/products/virtual-agent/',
+    caveat:
+      'Virtual Agent page: "With routing to Zoom Phone, Zoom Virtual Agent acts as a 24/7 AI concierge" and "greets callers with a clear, natural-sounding voice". Booking appointments is on the AI Receptionist page, not this one; don\'t merge the two products. No Virtual Agent price was read.',
+  },
   uptimeSla: {
     text: 'an available SLA of up to 99.999%',
     sourceUrl: 'https://www.zoom.com/en/blog/zoom-phone-reliability-zoom-node/',

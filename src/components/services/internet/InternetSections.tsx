@@ -51,7 +51,7 @@ export const INTERNET_WAYS: Way[] = [
 const COLS = ['Download', 'Upload', 'Availability', 'Value'] as const;
 const ROWS: { name: string; v: [number, number, number, number] }[] = [
   { name: 'Fiber', v: [5, 5, 3, 3] },
-  { name: 'Cable (coax)', v: [4, 2, 5, 4] },
+  { name: 'Cable (coax)', v: [4, 2, 4, 4] },
   { name: '4G/5G & fixed wireless', v: [3, 2, 4, 4] },
   { name: 'Satellite (Starlink)', v: [3, 2, 5, 3] },
 ];
@@ -141,8 +141,8 @@ export function BackupBand() {
             Stay online <em>when one line drops.</em>
           </h2>
           <p>
-            A wired main line plus a wireless or satellite backup don&apos;t share the same weak spots. Add SD-WAN
-            (a software-defined wide area network) and it switches over on its own.
+            A wired main line and a wireless or satellite backup don&apos;t share the same weak spots. Add SD-WAN
+            (a software-defined wide area network) and traffic moves to the backup on its own.
           </p>
           <Link href="/services/sd-wan">
             See SD-WAN <span aria-hidden="true">→</span>

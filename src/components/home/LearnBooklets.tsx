@@ -28,7 +28,7 @@ export const GUIDES: Guide[] = [
     title: 'How a Telecom Broker Actually Works (And Why It Costs You Nothing)',
     img: '/home/learn/broker.jpg',
     alt: 'INZO the robot at a chalkboard, pointing to a diagram of three carrier towers feeding one office building',
-    blurb: 'The honest answer to “how do you not charge me?” — plus what brokers do that going direct doesn’t.',
+    blurb: 'The honest answer to “how do you not charge me?” — plus what brokers do that going direct doesn\'t.',
   },
   {
     href: '/resources/pots-line-replacement-options',
@@ -48,7 +48,7 @@ export const GUIDES: Guide[] = [
     title: 'Fiber vs Cable for Business: An Honest Comparison',
     img: '/home/learn/fiber-vs-cable.jpg',
     alt: 'INZO the robot at a workbench comparing a glowing fiber optic strand with a coaxial cable',
-    blurb: 'Fiber is usually right — but not always. When cable still wins, and how to find what’s available at your address.',
+    blurb: 'Fiber is usually right — but not always. When cable still wins, and how to find what\'s available at your address.',
   },
 ];
 
@@ -91,7 +91,7 @@ export function GuideBooklet({
             label reads at 5.5:1 or better on every cover, whatever the art
             behind it (the 92% pill let the image through: 4.14-4.45:1). */}
         <span className="absolute bottom-[18px] left-[40px] z-[3] rounded-full bg-white px-[12px] py-[6px] text-[13px] font-extrabold text-[color-mix(in_srgb,var(--bg)_80%,#000)]">
-          insero · guide
+          Insero · guide
         </span>
       </div>
       {blurb && <p className="mt-[22px] px-[6px] text-[16px] leading-[1.5] text-[#33475b]">{g.blurb}</p>}

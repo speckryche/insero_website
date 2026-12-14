@@ -105,7 +105,7 @@ export function ProposalPick() {
         >
           <div className="flex items-center justify-between text-[13px] font-semibold text-[#5b6875]">
             <b className="text-[20px] font-extrabold text-[#14202c]">
-              insero <span className="text-green-text">×</span> Your Business
+              Insero <span className="text-green-text">×</span> Your Business
             </b>
             <span>Example proposal</span>
           </div>

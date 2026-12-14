@@ -288,17 +288,17 @@ export const ringCentralConfig: CarrierPageConfig = {
         {
           name: `Business Voice (${ringEx.name})`,
           Icon: PhoneCall,
-          desc: 'Auto-attendant, call routing and voicemail on desk phones, a desktop app and a smartphone app. Unlimited domestic calling on every plan.',
+          desc: rcClaims.voiceFeatures.text,
         },
         {
           name: 'Video meetings',
           Icon: VideoCamera,
-          desc: 'High-definition video meetings with transcripts and AI summaries.',
+          desc: rcClaims.videoMeetings.text,
         },
         {
           name: 'Team messaging',
           Icon: ChatsCircle,
-          desc: 'Team chat, file sharing and tasks in the same app as your calls.',
+          desc: rcClaims.teamMessaging.text,
         },
         {
           name: 'Business texting',
@@ -313,7 +313,7 @@ export const ringCentralConfig: CarrierPageConfig = {
         {
           name: 'Integrations',
           Icon: PuzzlePiece,
-          desc: `Microsoft Teams, Salesforce and a catalog of CRM (customer relationship management) and productivity tools.${crmFrom ? ` CRM integrations from ${crmFrom}.` : ''}`,
+          desc: `${rcClaims.integrations.text}${crmFrom ? `, from ${crmFrom} up` : ''}.`,
         },
       ],
       note: { title: 'AVA early access:', body: air.aiVirtualAssistant.note },
@@ -368,7 +368,7 @@ export const ringCentralConfig: CarrierPageConfig = {
         { Icon: Globe, text: '99.999% SLA uptime for Phone', abbr: { SLA: 'service level agreement' } },
         {
           Icon: ShieldCheck,
-          text: 'SOC 2+ (with HIPAA) and SOC 3 reports',
+          text: 'SOC 2+ report (covers HIPAA controls) and SOC 3 report',
           abbr: { 'SOC 2+': 'Service Organization Control 2, extended', 'SOC 3': 'Service Organization Control 3', HIPAA: 'US health privacy law' },
         },
         { Icon: ShieldCheck, text: 'ISO/IEC 27001, 27017 and 27018' },

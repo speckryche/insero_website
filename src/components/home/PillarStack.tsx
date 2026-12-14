@@ -49,7 +49,7 @@ const PILLARS: Pillar[] = [
     title: 'Internet.',
     lead: 'Every internet option.',
     leadEm: 'Side by side.',
-    body: 'Fiber, coax, 5G wireless and satellite. We compare the carriers available at your address and line up the quotes so you can compare in one place.',
+    body: 'Fiber, coax, 5G wireless and satellite. We check the carriers available at your address and line up their quotes in one place.',
     logos: [
       { name: 'AT&T', src: '/home/carriers/att.svg' },
       { name: 'Comcast Business', src: '/home/carriers/comcast.svg' },

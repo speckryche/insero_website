@@ -102,7 +102,7 @@ const TYPES: TabType[] = [
     icon: <Wall />,
     body: 'Guards the front door of every location, watching what comes in and out of your network.',
     bestFor: 'Every business with an office',
-    ask: 'Firewall & network security',
+    ask: 'firewall and network security',
   },
   {
     id: 'email',
@@ -110,7 +110,7 @@ const TYPES: TabType[] = [
     icon: <EnvelopeSimple />,
     body: "Filters phishing, fake invoices and bad attachments before they reach anyone's inbox.",
     bestFor: 'Any team that uses email (so, everyone)',
-    ask: 'Email security',
+    ask: 'email security',
   },
   {
     id: 'endpoint',
@@ -124,15 +124,15 @@ const TYPES: TabType[] = [
       </>
     ),
     bestFor: 'Teams with company computers',
-    ask: 'Endpoint protection',
+    ask: 'endpoint protection',
   },
   {
     id: 'sase',
     tab: 'SASE / Zero trust',
     icon: <GlobeHemisphereWest />,
-    body: 'SASE (secure access service edge) is security that follows your people anywhere, checking every login and connection, not just the office network. Zero trust is the idea behind it: nothing gets in just because it’s already inside.',
+    body: 'SASE (secure access service edge) is security that follows your people anywhere, checking every login and connection, not just the office network. Zero trust is the idea behind it: nothing is trusted just because it\'s already on your network.',
     bestFor: 'Remote teams and multiple locations',
-    ask: 'SASE / Zero trust',
+    ask: 'SASE and zero trust',
     more: { href: '/services/sd-wan', label: 'See SD-WAN' },
   },
 ];
@@ -182,7 +182,7 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Can you help with compliance or cyber insurance?',
-    a: "We can compare providers for the tools your industry rules or insurance application ask about, like multi-factor authentication (MFA) and EDR. We're not a compliance firm or an insurance broker, so check the requirements themselves with your advisor or insurer.",
+    a: "We can compare providers for the tools your industry rules or insurance application ask about, like multi-factor authentication (MFA) and EDR. We're not a compliance firm or an insurance broker, so check the requirements themselves with your insurer, counsel or compliance advisor.",
   },
   {
     q: 'Does using Insero cost more?',

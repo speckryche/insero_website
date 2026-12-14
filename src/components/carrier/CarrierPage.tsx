@@ -166,7 +166,20 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           </dl>
           <p className="cp-facts-note">
             {c.stats.note}
-            {c.stats.sourceUrl && (
+            {c.stats.sources ? (
+              <>
+                {' '}
+                Sources:{' '}
+                {c.stats.sources.map((s, i) => (
+                  <span key={s.url + s.label}>
+                    {i > 0 && ' · '}
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">
+                      {s.label}
+                    </a>
+                  </span>
+                ))}
+              </>
+            ) : c.stats.sourceUrl && (
               <>
                 {' '}
                 <a href={c.stats.sourceUrl} target="_blank" rel="noopener noreferrer">

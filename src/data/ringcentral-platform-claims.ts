@@ -28,12 +28,41 @@ export interface PlatformClaim {
 }
 
 /** Each source below was fetched and read on this date. */
-export const lastVerified = '2026-12-10';
+export const lastVerified = '2026-12-14';
 
 const TRUST_CENTER = 'https://www.ringcentral.com/trust-center.html';
 const COMPLIANCE = 'https://www.ringcentral.com/trust-center/compliance.html';
 
+const PLANS = 'https://www.ringcentral.com/pricing/business-phone';
+const VIDEO = 'https://www.ringcentral.com/pricing/video';
+
 export const ringCentralPlatformClaims = {
+  // WEB 60c: the "What's included" feature lines on /ringcentral, each read on
+  // its source on 2026-12-14.
+  voiceFeatures: {
+    text: 'Multi-level auto-attendant, call queues and visual voicemail, on desk phones, a desktop app and a mobile app. Unlimited calling in the US and Canada on every plan.',
+    sourceUrl: PLANS,
+    caveat:
+      'Plan table: "Multi-level auto attendant and IVR", "Call queues ... Advanced rules and routing", "Visual voicemail – voicemail transcriptions, voicemail to email", "Desk phone & conference phone rentals", "Mobile apps for iOS and Android", "Domestic calling in US/Canada: Unlimited" on all plans.',
+  },
+  teamMessaging: {
+    text: 'Team chat and file sharing in the same app as your calls.',
+    sourceUrl: PLANS,
+    caveat:
+      'Plan table: "Team messaging and file sharing", limited storage on Core and Advanced, unlimited on Ultra. "Tasks" was not found on the page; don\'t claim it.',
+  },
+  videoMeetings: {
+    text: 'HD video meetings with AI notes, summaries and transcription.',
+    sourceUrl: VIDEO,
+    caveat:
+      'Video pricing: "Save time with AI-powered meeting notes, summaries, and transcription". Plan table: "High-definition (HD) video" included.',
+  },
+  integrations: {
+    text: 'CRM (customer relationship management) and productivity integrations',
+    sourceUrl: PLANS,
+    caveat:
+      'Plan table: Advanced adds "CRM integrations"; the AI bundle lists "CRM and productivity integrations". Microsoft Teams and Salesforce are not named on the pricing pages (checked 2026-12-14), so the page doesn\'t name them.',
+  },
   uptimeSla: {
     text: 'a 99.999% SLA uptime for Phone',
     sourceUrl: TRUST_CENTER,

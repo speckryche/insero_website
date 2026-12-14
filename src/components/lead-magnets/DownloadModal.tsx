@@ -77,7 +77,7 @@ export function DownloadModal({
       setDownloadUrl(result.downloadUrl || null);
       setEmailSent(result.emailSent === true);
     } else {
-      setError(result.error || 'Something went wrong. Please try again.');
+      setError(result.error || SAVE_FAILED_MESSAGE);
     }
   };
 
@@ -267,7 +267,7 @@ export function DownloadModal({
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor={`${uid}-first`} className="block text-xs font-semibold text-[#1e293b] mb-1">First Name *</label>
+                        <label htmlFor={`${uid}-first`} className="block text-xs font-semibold text-[#1e293b] mb-1">First name *</label>
                         <input
                           id={`${uid}-first`} type="text" autoComplete="given-name" required value={firstName} onChange={e => setFirstName(e.target.value)}
                           className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
@@ -275,7 +275,7 @@ export function DownloadModal({
                         />
                       </div>
                       <div>
-                        <label htmlFor={`${uid}-last`} className="block text-xs font-semibold text-[#1e293b] mb-1">Last Name *</label>
+                        <label htmlFor={`${uid}-last`} className="block text-xs font-semibold text-[#1e293b] mb-1">Last name *</label>
                         <input
                           id={`${uid}-last`} type="text" autoComplete="family-name" required value={lastName} onChange={e => setLastName(e.target.value)}
                           className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
@@ -330,7 +330,7 @@ export function DownloadModal({
                       disabled={submitting}
                       className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-accent-cta text-white font-semibold rounded-xl hover:bg-accent-cta-hover transition-colors disabled:opacity-50"
                     >
-                      {submitting ? 'Sending...' : (
+                      {submitting ? 'Sending…' : (
                         <>
                           <span>{submitLabel}</span>
                           <ArrowRight weight="bold" className="w-4 h-4" />
