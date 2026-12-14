@@ -23,16 +23,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!article) return {};
 
   const { frontmatter } = article;
+  const title = frontmatter.seoTitle || frontmatter.title;
+  const description = frontmatter.seoDescription || frontmatter.excerpt;
   const ogImage = frontmatter.ogImage || '/og-default.png';
 
   return {
-    title: frontmatter.title,
-    description: frontmatter.excerpt,
+    title,
+    description,
     authors: [{ name: 'Insero', url: SITE }],
     alternates: { canonical: `${SITE}/resources/${frontmatter.slug}` },
     openGraph: {
-      title: frontmatter.title,
-      description: frontmatter.excerpt,
+      title,
+      description,
       url: `${SITE}/resources/${frontmatter.slug}`,
       type: 'article',
       publishedTime: frontmatter.date,
@@ -43,8 +45,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: frontmatter.title,
-      description: frontmatter.excerpt,
+      title,
+      description,
     },
   };
 }

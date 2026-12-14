@@ -126,7 +126,7 @@ export default function MeetInzoPage() {
             </h2>
             <p className="mi-lede">
               INZO doesn&apos;t source your internet, negotiate your pricing or pick your phone system. People do that:
-              real ones, with decades in telecom. INZO is here because every good company has a story, and ours happens
+              real ones, with 25+ years in telecom. INZO is here because every good company has a story, and ours happens
               to have a robot in it.
             </p>
             <InzoQuip>Yes, those are wrench hands. No, I can&apos;t fix your Wi-Fi.</InzoQuip>
@@ -213,7 +213,7 @@ export default function MeetInzoPage() {
               />
               <p className="mi-card-nm">
                 <b>INZO</b>
-                <span>EST. 2003</span>
+                <span>SINCE 2003</span>
               </p>
               <dl>
                 {SPECS.map(([k, v]) => (

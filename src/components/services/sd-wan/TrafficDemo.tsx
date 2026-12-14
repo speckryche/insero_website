@@ -117,7 +117,7 @@ export function TrafficDemo() {
         c.setAttribute('r', '13');
         c.setAttribute('fill', KINDS[k].color);
         const u = document.createElementNS(NS, 'use');
-        u.setAttribute('href', `#sw-ic-${k}`);
+        u.setAttribute('href', `#dm-ic-${k}`);
         u.setAttribute('x', '-7');
         u.setAttribute('y', '-7');
         u.setAttribute('width', '14');
@@ -259,7 +259,7 @@ export function TrafficDemo() {
           <path ref={p3} d="M572 262 H600" fill="none" stroke="none" />
           <g opacity={scn === 'down' ? 1 : 0} className="dm-cut">
             <circle cx="290" cy="120" r="24" fill="#ff6b4a" opacity=".3" />
-            <use href="#sw-ic-cut" x="277" y="107" width="26" height="26" />
+            <use href="#dm-ic-cut" x="277" y="107" width="26" height="26" />
           </g>
           <circle className="dm-pulse" cx="584" cy="262" r="22" fill="none" stroke="#7fa2ff" strokeWidth="3" />
           <circle cx="584" cy="262" r="15" fill="none" stroke="#9fb8ff" strokeWidth="3" />

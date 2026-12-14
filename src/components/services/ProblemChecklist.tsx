@@ -127,7 +127,7 @@ export function ProblemChecklist() {
                 ))}
               </div>
               <a className="sv-go2" href="#get-started" onClick={prefill}>
-                Let&apos;s Connect <span aria-hidden="true">→</span>
+                Ask about these <span aria-hidden="true">→</span>
               </a>
             </div>
           )}

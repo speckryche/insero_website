@@ -34,7 +34,7 @@ const description =
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
-  title: 'Business Voice: Hosted PBX, Contact Center, SIP & POTS Replacement',
+  title: 'Business Voice: Hosted PBX, Contact Center & SIP',
   description,
   keywords: [
     'business voice',
@@ -48,10 +48,10 @@ export const metadata: Metadata = {
     'VoIP for business',
   ],
   openGraph: {
-    title: 'Business Voice: Hosted PBX, Contact Center, SIP & POTS Replacement | Insero',
+    title: 'Business Voice: Hosted PBX, Contact Center & SIP | Insero',
     description,
     url: 'https://insero.cloud/services/voice',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/services/voice',

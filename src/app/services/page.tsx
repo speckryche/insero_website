@@ -13,7 +13,7 @@ const description =
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
-  title: 'Business Technology Services: Internet, Voice, SD-WAN, Security & More',
+  title: 'Business Internet, Voice, SD-WAN & Security',
   description,
   keywords: [
     'business internet',
@@ -27,10 +27,10 @@ export const metadata: Metadata = {
     'carrier comparison',
   ],
   openGraph: {
-    title: 'Business Technology Services | Insero',
+    title: 'Business Internet, Voice, SD-WAN & Security | Insero',
     description,
     url: 'https://insero.cloud/services',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/services',

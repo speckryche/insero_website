@@ -23,14 +23,14 @@ const description =
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
-  title: 'Learn: Plain-English Guides to Business Internet, Voice & More',
+  title: 'Plain-English Guides to Business Internet & Voice',
   description,
   alternates: { canonical: 'https://insero.cloud/resources' },
   openGraph: {
-    title: 'Learn: Plain-English Guides to Business Internet, Voice & More | Insero',
+    title: 'Plain-English Guides to Business Internet & Voice | Insero',
     description,
     url: 'https://insero.cloud/resources',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
 };
 

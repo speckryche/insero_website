@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { carrierAccessPhrase } from '@/data/carrier-access';
 import { HomeHero } from '@/components/home/HomeHero';
 import { CarrierBand } from '@/components/home/CarrierBand';
 import { HomeIntro } from '@/components/home/HomeIntro';
@@ -55,7 +56,7 @@ const homepageSchema = {
   '@type': 'ProfessionalService',
   name: 'Insero',
   description:
-    'Independent technology sourcing for businesses nationwide, at no cost to you because the carriers pay us. We compare voice, internet, SD-WAN and security options from 100+ providers.',
+    `Independent technology sourcing for businesses nationwide, at no cost to you because the carriers pay us. We compare voice, internet, SD-WAN and security options from ${carrierAccessPhrase}.`,
   url: 'https://insero.cloud',
   areaServed: { '@type': 'Country', name: 'United States' },
   address: {
@@ -66,7 +67,7 @@ const homepageSchema = {
   },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Cloud & Connectivity Services',
+    name: 'Technology Sourcing Services',
     itemListElement: [
       {
         '@type': 'Offer',

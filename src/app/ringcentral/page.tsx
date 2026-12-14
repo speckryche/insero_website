@@ -6,7 +6,7 @@ import { ringCentralConfig } from './config';
 // (WebPage, BreadcrumbList, Service, FAQPage) is emitted by CarrierPage from
 // the same config the visible page renders.
 export const metadata: Metadata = {
-  title: 'RingCentral Pricing: What It Actually Costs, All in One Place',
+  title: 'RingCentral Pricing: Every Plan, in Plain English',
   description:
     'RingEX and RingCX list pricing in one place, with the AI add-ons and where a higher tier costs less. Sourced through Insero at zero cost.',
   keywords: [
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     'business phone AI',
   ],
   openGraph: {
-    title: 'RingCentral Pricing: What It Actually Costs, All in One Place | Insero',
+    title: 'RingCentral Pricing: Every Plan, in Plain English | Insero',
     description:
       'RingEX and RingCX list pricing in one place, with the AI add-ons and where a higher tier costs less. Sourced through Insero at zero cost.',
     url: 'https://insero.cloud/ringcentral',
@@ -31,8 +31,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RingCentral Pricing: What It Actually Costs, All in One Place | Insero',
-    description: 'RingEX and RingCX list pricing in one place, explained honestly. Sourced through Insero at zero cost.',
+    title: 'RingCentral Pricing: Every Plan, in Plain English | Insero',
+    description:
+      'RingEX and RingCX list pricing in one place, with the AI add-ons and where a higher tier costs less. Sourced through Insero at zero cost.',
     images: ['/og/ringcentral.jpg'],
   },
   alternates: {

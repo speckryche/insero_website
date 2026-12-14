@@ -12,11 +12,11 @@ import '@/components/contact/contact.css';
 // This page is the form, so it doesn't add the shared CtaFormSection.
 
 const description =
-  'Talk to an independent technology advisor about internet, Voice, SD-WAN, security and more. No cost to you, because the carriers pay us. Email or phone, your choice.';
+  'Talk to an independent technology advisor about internet, voice, SD-WAN, security and more, or get a bill review. No cost to you, because the carriers pay us.';
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
-  title: 'Contact Insero: No-Cost Telecom Help and Bill Reviews',
+  title: 'Contact: No-Cost Telecom Help and Bill Reviews',
   description,
   keywords: [
     'no-cost telecom consultation',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     'connectivity consulting',
   ],
   openGraph: {
-    title: 'Contact Insero: No-Cost Telecom Help and Bill Reviews | Insero',
+    title: 'Contact: No-Cost Telecom Help and Bill Reviews | Insero',
     description,
     url: 'https://insero.cloud/contact',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],

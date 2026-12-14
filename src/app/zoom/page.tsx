@@ -6,9 +6,9 @@ import { zoomConfig } from './config';
 // (WebPage, BreadcrumbList, Service, FAQPage) is emitted by CarrierPage from
 // the same config the visible page renders.
 export const metadata: Metadata = {
-  title: 'Zoom Phone for Business: AI Phone, Contact Center & Pricing',
+  title: 'Zoom Phone Pricing: Every Plan, in Plain English',
   description:
-    'Zoom Phone and Zoom Contact Center pricing in one place, with Workplace AI included on paid plans. Sourced through Insero, an independent advisor, at zero cost.',
+    'Zoom Phone and Zoom Contact Center pricing in one place, with Workplace AI included on paid plans. Sourced through Insero at no cost to you.',
   keywords: [
     'Zoom',
     'Zoom for business',
@@ -26,17 +26,17 @@ export const metadata: Metadata = {
     'business phone AI',
   ],
   openGraph: {
-    title: 'Zoom Phone for Business: AI Phone, Contact Center & Pricing | Insero',
+    title: 'Zoom Phone Pricing: Every Plan, in Plain English | Insero',
     description:
-      'Zoom Phone and Zoom Contact Center pricing in one place, with Workplace AI included at no extra cost. Sourced through Insero at zero cost.',
+      'Zoom Phone and Zoom Contact Center pricing in one place, with Workplace AI included on paid plans. Sourced through Insero at no cost to you.',
     url: 'https://insero.cloud/zoom',
     images: [{ url: '/og/zoom.jpg', width: 1200, height: 630, alt: 'Zoom Phone pricing, in plain English.' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zoom Phone for Business: AI Phone, Contact Center & Pricing | Insero',
+    title: 'Zoom Phone Pricing: Every Plan, in Plain English | Insero',
     description:
-      'Zoom Phone with Workplace AI included — explained honestly, with published pricing. Source it through Insero at zero cost.',
+      'Zoom Phone and Zoom Contact Center pricing in one place, with Workplace AI included on paid plans. Sourced through Insero at no cost to you.',
     images: ['/og/zoom.jpg'],
   },
   alternates: {

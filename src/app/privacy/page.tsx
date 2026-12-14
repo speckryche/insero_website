@@ -4,12 +4,12 @@ import { company } from '@/config/company';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Privacy Policy for Insero - Learn how we collect, use, and protect your personal information.',
+  description: 'How Insero collects, uses and protects the personal information you share on insero.cloud, including through our contact forms and guide downloads.',
   openGraph: {
     title: 'Privacy Policy | Insero',
-    description: 'Privacy Policy for Insero - Learn how we collect, use, and protect your personal information.',
+    description: 'How Insero collects, uses and protects the personal information you share on insero.cloud, including through our contact forms and guide downloads.',
     url: 'https://insero.cloud/privacy',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/privacy',

@@ -38,7 +38,7 @@ export function ServicesSquares() {
           Whatever&apos;s on your list, <em className="text-green-bright not-italic">we shop it.</em>
         </h2>
         <p className="mt-[12px] text-[clamp(16px,1.25vw,19px)] text-[#5b6875]">
-          Start with one of the big four, or tell us what else you need.
+          Start with one of these four, or tell us what else you need.
         </p>
       </div>
 

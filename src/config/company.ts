@@ -3,7 +3,7 @@
 export const company = {
   name: 'Insero',
   phone: '844-252-3185',
-  phoneFormatted: '(844) 252-3185',
+  phoneFormatted: '844-252-3185',
   phoneLink: 'tel:+18442523185',
   email: 'sales@insero.cloud',
   emailLink: 'mailto:sales@insero.cloud',

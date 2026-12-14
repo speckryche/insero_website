@@ -36,7 +36,7 @@ const description =
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
-  title: 'Business Cybersecurity: Firewall, Email, Endpoint & SASE',
+  title: 'Business Cybersecurity Providers Compared',
   description,
   keywords: [
     'business cybersecurity',
@@ -51,10 +51,10 @@ export const metadata: Metadata = {
     'cyber insurance requirements',
   ],
   openGraph: {
-    title: 'Business Cybersecurity: Firewall, Email, Endpoint & SASE | Insero',
+    title: 'Business Cybersecurity Providers Compared | Insero',
     description,
     url: 'https://insero.cloud/services/security',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/services/security',
@@ -217,7 +217,7 @@ export default function SecurityPage() {
           </>
         }
         desc="Every line into your business is also a way in for threats. We compare security providers and find the layers that fit how you work."
-        proof="Built by people who&apos;ve run a phone company. If a carrier stalls, we step in to escalate."
+        proof="Built by people who&apos;ve run a phone company. If a provider stalls, we step in to escalate."
       >
         <ChoiceAsk
           legend="What's on your mind?"

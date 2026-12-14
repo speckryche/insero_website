@@ -23,7 +23,7 @@ const HOME_QA = [
   },
   {
     q: 'What types of businesses do you work with?',
-    a: 'Businesses of all sizes, from a single location to multiple sites across the country.',
+    a: 'From one location to hundreds. Small and mid-size businesses are our sweet spot, and we bring in carrier specialists for bigger projects.',
   },
   HOW_LONG_QA,
   {

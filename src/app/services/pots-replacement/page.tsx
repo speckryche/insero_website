@@ -47,7 +47,7 @@ const description =
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
-  title: 'POTS Line Replacement for Alarms, Elevators, Fax & Fire Panels',
+  title: 'POTS Line Replacement for Alarms, Elevators & Fax',
   description,
   keywords: [
     'POTS line replacement',
@@ -61,10 +61,10 @@ export const metadata: Metadata = {
     'Ooma AirDial',
   ],
   openGraph: {
-    title: 'POTS Line Replacement for Alarms, Elevators, Fax & Fire Panels | Insero',
+    title: 'POTS Line Replacement for Alarms, Elevators & Fax | Insero',
     description,
     url: 'https://insero.cloud/services/pots-replacement',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/services/pots-replacement',

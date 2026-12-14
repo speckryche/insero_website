@@ -14,11 +14,11 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Telecom Broker & Connectivity Consultant | Insero',
+    default: 'Independent Technology Sourcing & Telecom Broker | Insero',
     template: '%s | Insero',
   },
   description:
-    `Vendor-agnostic telecom broker comparing ${carrierAccessPhrase} for voice, internet, SD-WAN, and security. Zero cost to you.`,
+    `Insero is an independent telecom broker. We compare ${carrierAccessPhrase} for internet, voice, SD-WAN and security. The carriers pay us, never you.`,
   keywords: [
     'telecom broker',
     'telecom consultant',
@@ -50,9 +50,9 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: baseUrl,
     siteName: 'Insero',
-    title: 'Telecom Broker & Connectivity Consultant | Insero',
+    title: 'Independent Technology Sourcing & Telecom Broker | Insero',
     description:
-      `Vendor-agnostic telecom broker that compares ${carrierAccessPhrase}. Zero cost to you — we're paid by carriers, not clients.`,
+      `Insero is an independent telecom broker. We compare ${carrierAccessPhrase} for internet, voice, SD-WAN and security. The carriers pay us, never you.`,
     images: [
       {
         url: '/og-default.png',
@@ -64,9 +64,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Telecom Broker & Connectivity Consultant | Insero',
+    title: 'Independent Technology Sourcing & Telecom Broker | Insero',
     description:
-      `Vendor-agnostic telecom broker that compares ${carrierAccessPhrase}. Voice, internet, SD-WAN, and security solutions at zero cost to you.`,
+      `Insero is an independent telecom broker. We compare ${carrierAccessPhrase} for internet, voice, SD-WAN and security. The carriers pay us, never you.`,
     images: ['/og-default.png'],
   },
 };
@@ -106,7 +106,7 @@ const organizationSchema = {
   },
   image: `${baseUrl}/og-image.png`,
   description:
-    `Vendor-agnostic telecom broker comparing ${carrierAccessPhrase} to find the best voice, internet, SD-WAN, and security solutions for businesses at zero cost.`,
+    `Insero is an independent telecom broker. We compare ${carrierAccessPhrase} for internet, voice, SD-WAN and security. The carriers pay us, never you.`,
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: '+1-844-252-3185',

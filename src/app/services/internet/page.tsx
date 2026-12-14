@@ -26,7 +26,7 @@ const description =
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
-  title: 'Business Internet: Fiber, Cable, 5G & Satellite at Your Address',
+  title: 'Business Internet: Fiber, Cable, 5G & Satellite',
   description,
   keywords: [
     'business internet',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'Business Internet: Fiber, Cable, 5G & Satellite | Insero',
     description,
     url: 'https://insero.cloud/services/internet',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/services/internet',

@@ -25,7 +25,7 @@ export function FreeToYouBand() {
             <em>We do the shopping.</em>
           </h2>
           <p>
-            The providers pay us, never you. Your price is never higher than going to them yourself, and we often find
+            The carriers pay us, never you. Your price is never higher than going to them yourself, and we often find
             better pricing and promotions.
           </p>
           <div className="sv-free-links">

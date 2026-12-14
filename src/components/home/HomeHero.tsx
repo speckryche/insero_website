@@ -2,6 +2,7 @@ import { Medal, Handshake, Broadcast } from '@phosphor-icons/react/dist/ssr';
 import Link from 'next/link';
 import { preload } from 'react-dom';
 import { HomeHeroVideo } from './HomeHeroVideo';
+import { carrierAccessPhrase } from '@/data/carrier-access';
 
 /**
  * Homepage hero. Full-viewport looping video; INZO is inside the footage, so
@@ -14,7 +15,7 @@ import { HomeHeroVideo } from './HomeHeroVideo';
 const TRUST = [
   { icon: Medal, text: '25+ years in telecom' },
   { icon: Handshake, text: 'Former carrier owner' },
-  { icon: Broadcast, text: '100+ carriers' },
+  { icon: Broadcast, text: carrierAccessPhrase },
 ];
 
 export function HomeHero() {

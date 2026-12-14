@@ -26,13 +26,13 @@ const description =
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
-  title: 'How It Works: Technology Brokerage at No Cost to You',
+  title: 'How It Works: Tech Sourcing at No Cost to You',
   description,
   openGraph: {
-    title: 'How It Works | Insero',
+    title: 'How It Works: Tech Sourcing at No Cost to You | Insero',
     description,
     url: 'https://insero.cloud/how-it-works',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/how-it-works',
@@ -62,7 +62,7 @@ const STORY = [
     img: '/how-it-works/step4.webp',
     alt: 'The shop owner waving from the door of his storefront, a green line running in',
     t: "You're up and running",
-    d: "The provider's team installs. We coordinate the rollout and stay in your corner after.",
+    d: "The provider's team installs. We coordinate the rollout, then step in to escalate if you need us.",
   },
 ];
 
@@ -200,12 +200,12 @@ export default function HowItWorksPage() {
             <span className="sp-eb">FREE TO YOU, BECAUSE THE CARRIERS PAY US</span>
             <h2 id="hw-paid-h" className="sp-h2 sp-mt">
               {/* No-break space: "us." never lands alone on a line (F-38). */}
-              The provider pays&nbsp;us.
+              The carriers pay&nbsp;us.
               <br />
               <em>You never do.</em>
             </h2>
             <p className="hw-lead">
-              The carriers pay us, never you. Our help costs you nothing.
+              You pay your provider for service, the same as going direct. You don&apos;t pay us on top of it.
             </p>
             <p className="hw-note">
               Your price is never higher than going to the provider yourself, and we often find better pricing and

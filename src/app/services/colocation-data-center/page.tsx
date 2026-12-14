@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: 'Colocation & Data Center Space for Business | Insero',
     description,
     url: 'https://insero.cloud/services/colocation-data-center',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/services/colocation-data-center',
@@ -224,7 +224,7 @@ export default function ColocationPage() {
           </>
         }
         desc="Power, cooling, security and a choice of carriers, without building it yourself. We compare data centers near you and line up the space you need."
-        proof="Built by people who&apos;ve run a phone company. If a carrier stalls, we step in to escalate."
+        proof="Built by people who&apos;ve run a phone company. If a provider stalls, we step in to escalate."
       >
         <ChoiceAsk
           legend="How much space do you need?"

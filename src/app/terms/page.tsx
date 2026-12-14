@@ -4,12 +4,12 @@ import { company } from '@/config/company';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms of Service for Insero - Read our terms and conditions for using our website and services.',
+  description: 'The terms for using insero.cloud and Insero\'s technology sourcing services: what we provide, what we don\'t, and the rules for using this website.',
   openGraph: {
     title: 'Terms of Service | Insero',
-    description: 'Terms of Service for Insero - Read our terms and conditions for using our website and services.',
+    description: 'The terms for using insero.cloud and Insero\'s technology sourcing services: what we provide, what we don\'t, and the rules for using this website.',
     url: 'https://insero.cloud/terms',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/terms',

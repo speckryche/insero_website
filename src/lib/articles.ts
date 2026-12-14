@@ -9,6 +9,10 @@ export interface ArticleFrontmatter {
   title: string;
   slug: string;
   excerpt: string;
+  /** Optional search title (under 52 characters, so it stays within 60 with " | Insero"). Falls back to the title. */
+  seoTitle?: string;
+  /** Optional meta description (120–160 characters). Falls back to the excerpt. */
+  seoDescription?: string;
   /** One line for the /resources library card (N-21). Falls back to the excerpt. */
   summary?: string;
   date: string;
@@ -44,6 +48,8 @@ export function getArticleBySlug(slug: string): Article | null {
       title: data.title,
       slug: data.slug || slug,
       excerpt: data.excerpt || '',
+      seoTitle: data.seoTitle || undefined,
+      seoDescription: data.seoDescription || undefined,
       summary: data.summary || undefined,
       date: data.date,
       updated: data.updated || undefined,

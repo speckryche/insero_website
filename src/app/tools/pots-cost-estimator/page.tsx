@@ -73,7 +73,7 @@ export default function PotsCostEstimatorPage() {
               {
                 href: '/resources/ucaas-explained',
                 category: 'Voice',
-                title: 'UCaaS Explained (and Why It’s the Same Thing as Hosted PBX)',
+                title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration',
                 description:
                   'If you’re replacing desk-phone POTS lines, cloud Voice is often the cheaper answer.',
               },

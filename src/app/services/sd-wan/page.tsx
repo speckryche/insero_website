@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: 'SD-WAN & Internet Redundancy for Business | Insero',
     description,
     url: 'https://insero.cloud/services/sd-wan',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/services/sd-wan',
@@ -145,13 +145,13 @@ const LOOK = [
   'Total monthly cost, including both lines',
 ];
 
-// SD-WAN providers in the knowledge base with logo files in the repo.
+// SD-WAN providers in the knowledge base (services/sd-wan.md: VeloCloud and
+// Bigleaf) with logo files in the repo.
 // Arista acquired VeloCloud from Broadcom in July 2025, so VeloCloud shows
 // as the Arista mark with a caption.
 const LOGOS: CarrierLogo[] = [
   { name: 'VeloCloud by Arista', src: '/home/carriers/arista.png', w: 800, h: 125, maxH: 18, caption: 'VeloCloud by Arista' },
   { name: 'Bigleaf Networks', src: '/home/carriers/bigleaf.png', w: 293, h: 98, maxH: 30 },
-  { name: 'AireSpring', src: '/home/carriers/airespring.png', w: 278, h: 62, maxH: 28 },
 ];
 
 const FAQS: Faq[] = [

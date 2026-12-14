@@ -89,9 +89,8 @@ const PILLARS: Pillar[] = [
     leadEm: 'when a line goes down.',
     body: "Redundancy built in. Backup connections and SD-WAN (software that steers your traffic across more than one line) switch over on their own, so one outage doesn't stop the business.",
     logos: [
-      { name: 'AireSpring', src: '/home/carriers/airespring.png', h: 28 },
       { name: 'Bigleaf Networks', src: '/home/carriers/bigleaf.png' },
-      { name: 'Arista', src: '/home/carriers/arista.png', h: 18 },
+      { name: 'VeloCloud by Arista', src: '/home/carriers/arista.png', h: 18 },
     ],
     talk: "Let's talk SD-WAN",
     explore: 'Explore SD-WAN',

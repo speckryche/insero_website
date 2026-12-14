@@ -1,3 +1,4 @@
+import { carrierAccessPhrase } from '@/data/carrier-access';
 // Shared FAQ data for the RingCentral landing page.
 // Rendered by the carrier template's FAQ grid (FaqGrid), which also emits the
 // FAQPage JSON-LD from the same array, so the two never drift apart.
@@ -59,7 +60,7 @@ export const ringCentralFaq: RingCentralFAQ[] = [
   },
   {
     q: 'Can Insero get me better RingCentral pricing than going direct?',
-    a: "Often, yes. We work through national partners that give us access to 100+ carriers and providers, along with current promotions and pricing programs that aren't always surfaced to direct buyers. The bigger lever is usually structural: sizing the configuration to what you'll actually use and getting the contract term right, so add-on costs don't surprise you later. Even when the per-seat rate is identical, that structure can save real money. And if RingCentral isn't the best fit for you, we'll say so — we're not their sales team.",
+    a: `Often, yes. We work through national partners that give us access to ${carrierAccessPhrase}, along with current promotions and pricing programs that aren't always surfaced to direct buyers. The bigger lever is usually structural: sizing the configuration to what you'll actually use and getting the contract term right, so add-on costs don't surprise you later. Even when the per-seat rate is identical, that structure can save real money. And if RingCentral isn't the best fit for you, we'll say so — we're not their sales team.`,
   },
   {
     q: 'RingCentral vs Zoom for business?',

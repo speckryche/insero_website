@@ -346,7 +346,7 @@ export function BandwidthCalculator() {
           href="/contact"
           className="group inline-flex min-h-[48px] items-center gap-3 px-8 py-4 bg-[var(--color-accent-cta)] text-white font-semibold text-lg rounded-xl no-underline hover:bg-[var(--color-accent-cta-hover)] transition-colors shadow-[0_10px_15px_-3px_rgba(201,80,0,0.25)]"
         >
-          <span>Get Started</span>
+          <span>Check my address</span>
           <ArrowRight weight="bold" aria-hidden="true" className="w-5 h-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
         </Link>
       </div>

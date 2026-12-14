@@ -23,20 +23,20 @@ const description =
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
   // A team, not one person (F-28; PRODUCT.md positioning).
-  title: "About Insero: Built by people who've run a phone company",
+  title: "About: Built by people who've run a phone company",
   description,
   openGraph: {
-    title: "About Insero: Built by people who've run a phone company | Insero",
+    title: "About: Built by people who've run a phone company | Insero",
     description,
     url: 'https://insero.cloud/about',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/about',
   },
   twitter: {
     card: 'summary_large_image',
-    title: "About Insero: Built by people who've run a phone company | Insero",
+    title: "About: Built by people who've run a phone company | Insero",
     description,
     images: ['/og-image.png'],
   },
@@ -69,7 +69,7 @@ const aboutSchema = {
 
 const STATS = [
   { b: '25+', s: 'years in telecom' },
-  { b: carrierCountLabel, s: 'carriers and providers' },
+  { b: carrierCountLabel, s: 'carriers' },
   { b: '$0', s: 'cost to you' },
   { b: 'Oregon', s: 'based, serving the US' },
 ];
