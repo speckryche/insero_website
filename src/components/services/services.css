@@ -101,8 +101,6 @@
 }
 
 .sv-lbl,
-.sv-prog,
-.sv-skip,
 .sv-shade {
   display: none;
 }
@@ -170,11 +168,150 @@
 .sv-go:hover {
   background: color-mix(in srgb, var(--ct) 8%, #fff);
 }
-.sv-go:focus-visible,
-.sv-prog button:focus-visible,
-.sv-skip:focus-visible {
+.sv-go:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
+}
+
+/* ───────────── Services tour strip (WEB 61, option C-1) ─────────────
+   One frosted strip: Start, the six services, a divider, then the skip
+   link. Stacked layout (below 900px, or reduced motion): it sticks under the
+   header. The wrapper has no height, so it never pushes the page down; the
+   hero gets extra top padding instead. Pinned stage: top left of the stage,
+   see the block below. */
+.sv-nav {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 20;
+  height: 0;
+}
+.sv-nav-in {
+  position: absolute;
+  top: 10px;
+  left: 6vw;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: calc(100vw - 12vw);
+  padding: 3px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(15, 45, 61, 0.1);
+}
+.sv-nav-in::-webkit-scrollbar {
+  display: none;
+}
+.sv-nav-skip {
+  flex: none;
+  padding: 8px 10px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.sv-nav-in button {
+  all: unset;
+  flex: none;
+  padding: 8px 11px;
+  border-radius: 8px;
+  color: #1a2530;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* Text is #1a2530, not the mockup's #455563, and the active item is a
+   filled pill, not green text: over the darker scenes the 62% strip only
+   passes AA with dark text, and white on #008838 passes on its own fill. */
+.sv-nav-in button:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+.sv-nav-in button.is-on {
+  background: #008838;
+  color: #fff;
+}
+.sv-nav-div {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 6px;
+  background: rgba(69, 85, 99, 0.25);
+}
+.sv-nav-skip {
+  color: #1a2530;
+}
+.sv-nav-skip:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Inset ring: the strip scrolls sideways, which would clip an outer one.
+   The active pill is green, so its ring is dark with a white gap. */
+.sv-nav-in button:focus-visible,
+.sv-nav-skip:focus-visible {
+  outline: 2px solid #008838;
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.sv-nav-in button.is-on:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+
+/* Phones: a sideways-scrolling row of small frosted chips. */
+@media (max-width: 759px) {
+  .sv-nav-in {
+    left: 0;
+    right: 0;
+    gap: 6px;
+    width: auto;
+    max-width: none;
+    padding: 0 6vw;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .sv-nav-in button,
+  .sv-nav-skip {
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.62);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(15, 45, 61, 0.1);
+    font-size: 13px;
+  }
+  .sv-nav-in button.is-on {
+    border-color: #008838;
+  }
+  .sv-nav-div {
+    display: none;
+  }
+  .sv-nav-in button:focus-visible,
+  .sv-nav-skip:focus-visible {
+    border-radius: 99px;
+    outline-color: #1a2530;
+  }
+  .sv-nav-in button.is-on:focus-visible {
+    outline-color: #fff;
+  }
+  /* Room for the chips above the hero eyebrow. */
+  .sv-hero {
+    padding-top: 64px;
+  }
 }
 
 /* ───────────── Pinned stage (desktop, motion OK) ───────────── */
@@ -254,7 +391,8 @@
     display: block;
     position: absolute;
     left: 5vw;
-    top: 7vh;
+    /* Below the tour strip (14px + ~44px) with a little air. */
+    top: 76px;
     z-index: 3;
     color: #fff;
     opacity: 0;
@@ -347,87 +485,19 @@
     font-size: 19px;
   }
 
-  /* F-31: every dot is named, on a frosted panel so the names stay
-     readable over any scene; each is a button that jumps to its scene. */
-  .sv-prog {
-    display: grid;
-    gap: 2px;
+  /* WEB 61: the tour strip sits at the top left of the stage, level with
+     the copy panels' left edge, above the scene label. */
+  .sv-nav {
     position: absolute;
-    right: 3vw;
-    top: 50%;
-    z-index: 3;
-    padding: 10px 14px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.84);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    transform: translateY(-50%);
+    top: 14px;
+    left: 5vw;
+    z-index: 5;
+    height: auto;
   }
-  .sv-prog button {
-    all: unset;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    min-height: 32px;
-    cursor: pointer;
+  .sv-nav-in {
+    position: static;
+    max-width: calc(100vw - 10vw);
   }
-  .sv-prog button::after {
-    content: '';
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(20, 32, 44, 0.3);
-    transition: all 0.3s;
-  }
-  .sv-prog button span {
-    color: #3d4b58;
-    font-size: 15px;
-    font-weight: 600;
-  }
-  .sv-prog button:hover span {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .sv-prog button.is-on::after {
-    background: var(--ink);
-    transform: scale(1.4);
-  }
-  .sv-prog button.is-on span {
-    color: var(--ink);
-    font-weight: 800;
-  }
-  .sv-prog button:focus-visible {
-    outline-color: var(--ink);
-    outline-offset: 2px;
-    border-radius: 6px;
-  }
-
-  /* F-31: a real button, top right, level with the scene label. */
-  .sv-skip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    position: absolute;
-    right: 3vw;
-    top: 7vh;
-    z-index: 4;
-    min-height: 44px;
-    padding: 0 18px;
-    border-radius: 99px;
-    background: #fff;
-    color: var(--ink);
-    font-weight: 800;
-    font-size: 16px;
-    text-decoration: none;
-    box-shadow: 0 8px 22px rgba(20, 32, 44, 0.18);
-  }
-  .sv-skip:hover {
-    background: #ecf8ef;
-  }
-  .sv-skip:focus-visible,
   .sv-stk .sv-go:focus-visible {
     outline-color: var(--ink);
   }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePinProgress } from '@/components/home/usePinProgress';
@@ -12,11 +12,13 @@ import { SERVICES, prefetchFor } from './services-data';
  * Hero + "A day on our street" (prototype section.day). On desktop the
  * section is tall (one viewport per scene) and holds a sticky stage under the
  * fixed header: scene 0 is the blue-sky hero, scenes 1-6 are the services.
- * Scroll position picks the scene; the dots jump to one.
+ * Scroll position picks the scene; the "Services tour" strip jumps to one.
  *
- * F-27/F-31: on the pinned stage the scene copy sits on a frosted panel (the
- * home pillar cards' panel), the dots carry visible service names on a panel
- * of their own, and the skip link is a button at the top right.
+ * F-27: on the pinned stage the scene copy sits on a frosted panel (the home
+ * pillar cards' panel). WEB 61 (option C-1): one frosted strip at the top
+ * left of the stage names every scene and ends with the skip link; it
+ * replaces the right-hand dot panel and the top-right skip button. In the
+ * stacked layout it sticks under the header as a row of chips.
  *
  * Below 900px, or under prefers-reduced-motion, services.css drops the tall
  * wrapper and the sticky stage, and the same markup reads as a plain stacked
@@ -29,6 +31,15 @@ import { SERVICES, prefetchFor } from './services-data';
 
 const SCENES = SERVICES.length + 1; // hero + six services
 
+/** True when the tall wrapper and sticky stage are on (see services.css). */
+const isPinned = () => window.matchMedia('(min-width: 900px) and (prefers-reduced-motion: no-preference)').matches;
+const headerH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
+/** Height of the sticky strip in the stacked layout (0 when it isn't shown). */
+const stripH = () => document.querySelector<HTMLElement>('.sv-nav-in')?.offsetHeight ?? 0;
+/** Hero first, then the six service scenes, in tour order. */
+const sceneEls = (root: HTMLElement | null) =>
+  root ? Array.from(root.querySelectorAll<HTMLElement>('.sv-hero, .sv-scene')) : [];
+
 export function ServicesDay() {
   const ref = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -37,23 +48,74 @@ export function ServicesDay() {
   // on screen; the visitor's pause wins over all of it.
   const { srcOn, paused, toggle: togglePause } = useMotionVideo(videoRef);
 
+  const navRef = useRef<HTMLDivElement>(null);
+
   usePinProgress(ref, (p) => {
-    setActive(Math.min(SCENES - 1, Math.floor(Math.min(0.9999, p) * SCENES)));
+    if (isPinned()) {
+      setActive(Math.min(SCENES - 1, Math.floor(Math.min(0.9999, p) * SCENES)));
+      return;
+    }
+    // Stacked layout: the active scene is the last one whose top has
+    // passed the sticky strip.
+    const line = headerH() + stripH() + 40;
+    const scenes = sceneEls(ref.current);
+    let a = 0;
+    scenes.forEach((s, i) => {
+      if (s.getBoundingClientRect().top <= line) a = i;
+    });
+    setActive(a);
   });
+
+  // Keep the active chip in view when the row scrolls sideways (phones).
+  useEffect(() => {
+    const row = navRef.current;
+    const btn = row?.querySelectorAll('button')[active];
+    if (!row || !btn || row.scrollWidth <= row.clientWidth) return;
+    const left = btn.offsetLeft - (row.clientWidth - btn.offsetWidth) / 2;
+    row.scrollTo({ left, behavior: 'instant' });
+  }, [active]);
 
   const jump = useCallback((i: number) => {
     const el = ref.current;
     if (!el) return;
-    const nh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
-    const span = el.offsetHeight - (window.innerHeight - nh);
-    const top = el.getBoundingClientRect().top + window.scrollY - nh + span * ((i + 0.5) / SCENES);
+    const nh = headerH();
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let top: number;
+    if (isPinned()) {
+      const span = el.offsetHeight - (window.innerHeight - nh);
+      top = el.getBoundingClientRect().top + window.scrollY - nh + span * ((i + 0.5) / SCENES);
+    } else {
+      const target = sceneEls(el)[i];
+      if (!target) return;
+      top = target.getBoundingClientRect().top + window.scrollY - nh - (i === 0 ? 0 : stripH() + 8);
+    }
     window.scrollTo({ top, behavior: reduce ? 'instant' : 'smooth' });
   }, []);
 
   return (
     <section ref={ref} className="sv-day" aria-labelledby="sv-h1">
       <div className="sv-stk">
+        {/* WEB 61: one strip for every scene, top left of the stage. */}
+        <nav className="sv-nav" aria-label="Services tour">
+          <div className="sv-nav-in" ref={navRef}>
+            {['Start', ...SERVICES.map((s) => s.short)].map((label, i) => (
+              <button
+                key={label}
+                type="button"
+                className={active === i ? 'is-on' : undefined}
+                aria-current={active === i ? 'step' : undefined}
+                onClick={() => jump(i)}
+              >
+                {label}
+              </button>
+            ))}
+            <span className="sv-nav-div" aria-hidden="true" />
+            <a className="sv-nav-skip" href="#not-sure">
+              Not sure where to start? <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </nav>
+
         {/* Scene 0: hero */}
         <div className={`sv-hero${active > 0 ? ' is-off' : ''}`}>
           <Image
@@ -139,23 +201,6 @@ export function ServicesDay() {
           );
         })}
 
-        <nav className="sv-prog" aria-label="Jump to a service">
-          {['Start', ...SERVICES.map((s) => s.short)].map((label, i) => (
-            <button
-              key={label}
-              type="button"
-              className={active === i ? 'is-on' : undefined}
-              aria-current={active === i ? 'step' : undefined}
-              onClick={() => jump(i)}
-            >
-              <span>{label}</span>
-            </button>
-          ))}
-        </nav>
-
-        <a className="sv-skip" href="#not-sure">
-          Skip to &ldquo;Not sure where to start?&rdquo; <span aria-hidden="true">↓</span>
-        </a>
       </div>
     </section>
   );
