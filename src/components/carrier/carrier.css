@@ -23,6 +23,11 @@
 .cp-anchor {
   scroll-margin-top: calc(var(--header-h) + var(--cp-sub-h));
 }
+/* The shared lead form: jumps (#get-started, the estimator hand-off) land
+   below the header AND the sticky in-page bar, not under it (N-10). */
+.cp-page #get-started {
+  scroll-margin-top: calc(var(--header-h) + var(--cp-sub-h) + 16px);
+}
 .cp-sec {
   padding: 12vh 5vw;
 }

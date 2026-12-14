@@ -57,6 +57,8 @@
   box-shadow: 0 30px 70px rgba(20, 32, 44, 0.14);
 }
 .ct-pick {
+  /* #bill-review / ?tab= jumps land here: clear the fixed header (N-10). */
+  scroll-margin-top: calc(var(--header-h) + 24px);
   margin-bottom: 10px;
   color: var(--mut);
   font-size: 12px;

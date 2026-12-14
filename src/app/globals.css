@@ -698,7 +698,10 @@ main:focus {
 :root :is(.sv-hero-copy, .sv-fhd, .in-close, .ab-story, .ab-net, .hw-paid, .lr-hero, .lr-dls) :is(h1, h2, h3) em,
 :root .sp-page:not(.sp-pots, .sp-security, .sp-sdwan, .sp-colo, .sp-voice) :is(.sp-ways, .sp-fg) :is(h2 em, .sp-wtx h3),
 :root .lr-badge b,
-:root .lr-page .text-green-bright {
+:root .lr-page .text-green-bright,
+/* Hero phrases over photography: /contact, internet and carrier heroes (N-09). */
+:root .sp-page:not(.sp-pots, .sp-security, .sp-sdwan, .sp-colo, .sp-voice) .sp-hero h1 em,
+:root .ct-ban-t h1 em {
   color: var(--color-green-text);
 }
 :root .sp-page:not(.sp-pots, .sp-security, .sp-sdwan, .sp-colo, .sp-voice)
@@ -707,7 +710,14 @@ main:focus {
 :root .sv-also a,
 :root .ab-lg-label,
 :root .ar-more-all,
-:root .cp-trust-src {
+:root .cp-trust-src,
+/* Small green text on tints and over hero imagery (N-09, F-17): the carrier
+   "See the pricing" link, breadcrumbs on green pages and articles, and the
+   /how-it-works flow labels. */
+:root .cp-textlink,
+:root .sp-page:not(.sp-pots, .sp-security, .sp-sdwan, .sp-colo, .sp-voice) .sp-crumb a,
+:root .ar-crumb a,
+:root .hw-fa {
   color: var(--color-primary-dark);
 }
 

@@ -484,7 +484,7 @@ export function Header() {
         id={mobilePanelId}
         ref={menuPanelRef}
         inert={!isMobileMenuOpen}
-        className={`absolute top-full left-0 right-0 lg:hidden bg-white shadow-2xl border-t border-gray-100 overflow-hidden overscroll-contain transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none ${
+        className={`absolute top-full left-0 right-0 lg:hidden max-h-[calc(100dvh-var(--header-h))] bg-white shadow-2xl border-t border-gray-100 overflow-x-hidden overflow-y-auto overscroll-contain transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none ${
           isMobileMenuOpen ? 'visible opacity-100 translate-y-0' : 'invisible opacity-0 -translate-y-5'
         }`}
       >

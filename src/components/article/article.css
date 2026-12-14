@@ -114,6 +114,13 @@
 }
 .ar-side {
   position: relative;
+  /* The aside stretches to the article's height (grid default); the TOC nav
+     must too, or the sticky .ar-toc-desk inside it has no room to stick (N-04). */
+  display: flex;
+  flex-direction: column;
+}
+.ar-side > .ar-toc {
+  flex: 1 0 auto;
 }
 .ar-toc-desk {
   position: sticky;

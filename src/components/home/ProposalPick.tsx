@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useRef, useState, useSyncExternalStore } from 'react';
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
 import { logoSize } from './carrier-logo-size';
 
 /*
@@ -35,9 +35,26 @@ const ROWS = [
 
 const easeOutCubic = (q: number) => 1 - Math.pow(1 - q, 3);
 
+/*
+ * Reduced motion, hydration-safe (N-03). framer-motion's useReducedMotion
+ * reads the preference on the client's first render, so hydration "matches"
+ * a tree the server rendered without it: React keeps the server's tilted
+ * inline transform and transition classes. useSyncExternalStore hydrates with
+ * the server snapshot (false) and then re-renders with the real value, so the
+ * flat card actually reaches the DOM.
+ */
+const RM = '(prefers-reduced-motion: reduce)';
+const subscribeRM = (cb: () => void) => {
+  const mq = window.matchMedia(RM);
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+};
+const readRM = () => window.matchMedia(RM).matches;
+const serverRM = () => false;
+
 export function ProposalPick() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useSyncExternalStore(subscribeRM, readRM, serverRM);
   const [pick, setPick] = useState(false);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
@@ -78,7 +95,11 @@ export function ProposalPick() {
         </div>
 
         <motion.div
-          style={reduce ? undefined : { transform }}
+          // Reduced motion: framer-motion does not clear an inline transform when
+          // the style prop switches from a motion value to a static one, so a new
+          // key remounts the card flat, with every row visible (N-03).
+          key={reduce ? 'still' : 'scroll'}
+          style={{ transform: reduce ? 'none' : transform }}
           className="w-[min(1000px,92vw)] origin-bottom rounded-[18px] bg-white p-[clamp(18px,2.2vw,34px)] shadow-[0_30px_80px_rgba(20,32,44,.18)] will-change-transform"
         >
           <div className="flex items-center justify-between text-[13px] font-semibold text-[#5b6875]">
