@@ -2,14 +2,14 @@
 
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
+import { logoSize } from './carrier-logo-size';
 
 /*
  * Pinned proposal scene (spec section.prop). The section is 300vh with a
  * sticky 100vh stage. Over the first 45% of the scroll the card tilts from
- * rotateX(38deg) to flat; past 60% the headline swaps and the Carrier A row is
+ * rotateX(38deg) to flat; past 60% the headline swaps and the AT&T row is
  * picked. Under prefers-reduced-motion the card is flat from the start and
- * the swap is instant. Carriers are generic (Carrier A–E, per the KB):
- * never real carrier names or logos next to sample prices.
+ * the swap is instant.
  *
  * Its id is still #how-it-works, so old /#how-it-works links land here. The
  * header and footer "How It Works" links now go to the /how-it-works page.
@@ -24,13 +24,14 @@ import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-mot
  * was at its start (axe color-contrast on /).
  */
 
-// Sample data, labelled as such on the card.
+// Sample data with real carrier logos, labelled "Example only" on the card
+// (Speck's decision, KB CONFLICTS.md R33).
 const ROWS = [
-  { name: 'Carrier A', type: 'Fiber', speed: '1 Gig', term: '36 mo', monthly: '$189/mo', install: '$0', win: true },
-  { name: 'Carrier B', type: 'Fiber', speed: '1 Gig', term: '36 mo', monthly: '$215/mo', install: '$0' },
-  { name: 'Carrier C', type: 'Coax', speed: '600 Mbps', term: '24 mo', monthly: '$169/mo', install: '$99' },
-  { name: 'Carrier D', type: 'Coax', speed: '500 Mbps', term: '12 mo', monthly: '$149/mo', install: '$0', low: true },
-  { name: 'Carrier E', type: 'Fiber', speed: '500 Mbps', term: '36 mo', monthly: '$199/mo', install: '$250' },
+  { name: 'AT&T', src: '/home/carriers/att.svg', h: 22, type: 'Fiber', speed: '1 Gig', term: '36 mo', monthly: '$189/mo', install: '$0', win: true },
+  { name: 'Lumen', src: '/home/carriers/lumen.png', h: 16, type: 'Fiber', speed: '1 Gig', term: '36 mo', monthly: '$215/mo', install: '$0' },
+  { name: 'Comcast Business', src: '/home/carriers/comcast.svg', h: 26, type: 'Coax', speed: '600 Mbps', term: '24 mo', monthly: '$169/mo', install: '$99' },
+  { name: 'Spectrum Business', src: '/home/carriers/spectrum.png', h: 26, type: 'Coax', speed: '500 Mbps', term: '12 mo', monthly: '$149/mo', install: '$0', low: true },
+  { name: 'Ziply Fiber', src: '/home/carriers/ziply.svg', h: 24, type: 'Fiber', speed: '500 Mbps', term: '36 mo', monthly: '$199/mo', install: '$250' },
 ];
 
 const easeOutCubic = (q: number) => 1 - Math.pow(1 - q, 3);
@@ -139,10 +140,20 @@ export function ProposalPick() {
                 return (
                   <tr
                     key={r.name}
-                    className={`${rowFx} ${pick && !r.win ? 'text-[#5b6875]' : ''} ${won ? 'scale-[1.03] rounded-[10px] shadow-[0_10px_24px_rgba(31,166,74,.18)] outline-2 -outline-offset-1 outline-green-bright' : ''}`}
+                    className={`${rowFx} ${pick && !r.win ? 'text-[#5b6875] [&_img]:opacity-45 [&_img]:grayscale' : ''} ${won ? 'scale-[1.03] rounded-[10px] shadow-[0_10px_24px_rgba(31,166,74,.18)] outline-2 -outline-offset-1 outline-green-bright' : ''}`}
                   >
                     <td className={`${base} rounded-l-[10px] py-[10px] font-extrabold`}>
-                      {r.name}
+                      {/* Plain <img>: several of these are SVG, which next/image won't optimise. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={r.src}
+                        {...logoSize(r.src)}
+                        alt={r.name}
+                        style={{ height: r.h }}
+                        className="block w-auto max-w-[110px] object-contain"
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </td>
                     <td className={`${cell} ${sm}`}>{r.type}</td>
                     <td className={`${cell} ${sm}`}>{r.speed}</td>
@@ -176,12 +187,11 @@ export function ProposalPick() {
             aria-hidden={!pick}
             className={`mt-[10px] text-[clamp(13px,1vw,15px)] font-semibold text-[#14202c] ${reduce ? '' : 'transition-opacity duration-[400ms]'} ${pick ? 'opacity-100' : 'opacity-0'}`}
           >
-            <span className="text-green-text">Why Carrier A:</span> fiber at twice the speed, with the same price locked for 36
+            <span className="text-green-text">Why AT&amp;T:</span> fiber at twice the speed, with the same price locked for 36
             months. The lowest price was cable on a 12-month term.
           </p>
           <div className="mt-[8px] text-[11px] text-[#5b6875]">
-            Illustration only. Carrier names, prices and terms are sample data. Your proposal shows the
-            real options at your address.
+            Example only. Prices and terms are for illustration, not actual carrier quotes.
           </div>
         </motion.div>
       </div>
