@@ -129,7 +129,8 @@ export const zoomConfig: CarrierPageConfig = {
         tiers: toTiers(zoomPhone.tiers, phoneDescriptions, zoomPhoneTierFeatures),
         quoted: [],
         savingsPercent: maxSaving(zoomPhone.tiers),
-        footnote: `${zoomPhone.metered.name}: ${formatUsd(zoomPhone.metered.annual)} per user, per month billed annually, ${formatUsd(zoomPhone.metered.monthly)} month to month. ${zoomPhone.metered.note}`,
+        // No footnote: Zoom no longer publishes the Metered plan (WEB 58c
+        // follow-up, checked 2026-12-13), so it was removed.
         glossary: 'US & CA means the United States and Canada.',
         included: {
           eyebrow: `Free trial with ${zoomPhone.name} plans`,

@@ -42,7 +42,7 @@ export type PlansTab = {
   quoted: CarrierQuotedPlan[];
   /** Computed from the tiers in the data file, never read off marketing copy. */
   savingsPercent: number;
-  footnote: string;
+  footnote?: string;
   /** Plain-English definitions for acronyms inside the carrier's own tier lists. */
   glossary?: string;
   /** Card-weight notice under the cards (e.g. the published seat cap). */

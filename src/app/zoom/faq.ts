@@ -25,8 +25,7 @@ export const zoomFaq: ZoomFAQ[] = [
     q: 'How much does Zoom Phone cost?',
     a:
       `Zoom Phone plans start at ${phone('US & CA Unlimited')} per user, per month on annual billing for US & CA Unlimited, ` +
-      `${phone('Pro Plus')} for Pro Plus and ${phone('Business Plus')} for Business Plus; a metered option is ` +
-      `${formatUsd(zoomPhone.metered.annual)}, selected at checkout rather than sold as a separate tier. ` +
+      `${phone('Pro Plus')} for Pro Plus and ${phone('Business Plus')} for Business Plus. ` +
       `Zoom Contact Center is licensed separately, starting at ${ccRates.slice(0, -1).join(', ')}, or ${ccRates[ccRates.length - 1]} per user, per month. ` +
       `The full published rate card (every tier and the add-on groups) ` +
       'is laid out in the pricing cards on this page, under the Business Voice, Contact Center and Add-ons tabs, so you can add up ' +

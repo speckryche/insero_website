@@ -565,7 +565,7 @@ export function EcentialLanding() {
               <span className="ec-text-accent">Phone System Assessment</span>
             </h2>
             <p className="text-lg md:text-xl text-[var(--ec-gray-400)] max-w-xl mx-auto">
-              Tell us about your center and we&apos;ll have a recommendation within 24 hours.
+              Tell us about your center and we&apos;ll get back to you with a recommendation.
             </p>
           </motion.div>
 
@@ -587,7 +587,7 @@ export function EcentialLanding() {
                   </div>
                   <h3 className="text-2xl font-bold mb-3">Thank You!</h3>
                   <p className="text-[var(--ec-gray-400)] max-w-md mx-auto">
-                    We&apos;ll be in touch within 1 business day to get started on your assessment.
+                    We&apos;ll get back to you to get started on your assessment.
                   </p>
                 </motion.div>
               ) : (

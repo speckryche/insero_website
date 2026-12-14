@@ -197,7 +197,7 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
         </div>
       )}
 
-      <p className="cp-foot">{tab.footnote}</p>
+      {tab.footnote && <p className="cp-foot">{tab.footnote}</p>}
       {tab.glossary && <p className="cp-gloss">{tab.glossary}</p>}
 
       {tab.notice && (

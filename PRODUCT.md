@@ -33,7 +33,7 @@ Success for the visitor: the right service at a price no higher than going direc
 - **The carriers pay Insero, never the client.** Carriers pay a commission when the client signs, the same one they'd pay their own sales rep. The client's price is never higher than going direct, and often lower thanks to better pricing and promos. Cost to the client: $0.
 - **Built by people who've run a phone company.** The founder spent 25+ years in telecom and ran a carrier (a CLEC in the Pacific Northwest) for 20 of them before selling it to Hunter Communications in 2023. That carrier-side knowledge (what carriers will and won't do, where the contract gotchas hide, how installs really go) now works for the customer.
 - **Reach:** direct agent agreements with regional providers plus national partners that reach 100+ carriers and providers across the US.
-- **A team, not one person.** "You get a team that answers the phone." Engineers and specialists (including the carriers' own experts) come in when a project needs them. Copy speaks as "we".
+- **A team, not one person.** Engineers and specialists (including the carriers' own experts) come in when a project needs them. Copy speaks as "we". ("You get a team that answers the phone" is retired, Dec 13, 2026: after the sale the carrier supports the customer and we step in to escalate. See knowledge base CONFLICTS.md R13.)
 
 ## Operating Context
 

@@ -202,7 +202,7 @@ export function CtaFormSection({
             {done ? (
               <div role="status" className="py-[40px] text-center">
                 <p className="text-[clamp(22px,2vw,28px)] font-extrabold text-[#14202c]">
-                  Thanks — we&apos;ll be in touch shortly.
+                  Thanks — we&apos;ll get back to you.
                 </p>
               </div>
             ) : (

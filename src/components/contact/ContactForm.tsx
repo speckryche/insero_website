@@ -117,7 +117,7 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
         <p>
           {kind === 'bill'
             ? `If you haven't sent your bill yet, email it to ${companyInfo.email} now, or we'll follow up to get it.`
-            : 'A real person will get back to you within one business day.'}
+            : 'A real person will read it and get back to you.'}
         </p>
         <button
           type="button"

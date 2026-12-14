@@ -110,17 +110,8 @@ export const zoomPhone = {
     { name: 'Business Plus', annual: 24.5, monthly: 29 },
   ] satisfies PlanTier[],
   quoted: [] satisfies QuotedPlan[],
-  /**
-   * Metered calling is a checkout choice on the plans above, not a fourth tier,
-   * so it renders as a note rather than a card. Presenting it as a tier would
-   * imply you can buy it on its own.
-   */
-  metered: {
-    name: 'Metered calling',
-    annual: 10.5,
-    monthly: 12,
-    note: 'Selected at checkout rather than sold as a separate tier.',
-  },
+  // Metered calling removed 2026-12-13: Zoom's pricing page no longer shows
+  // it. `lastVerified` deliberately left unchanged.
   /**
    * Domestic texting. Zoom publishes no per-user text allowance: every plan
    * lists "Domestic SMS & MMS", "Available in United States & Canada", and

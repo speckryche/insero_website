@@ -53,7 +53,7 @@ export function PotsCostEstimator() {
     researching: "Want real numbers for your situation? Tell us your setup and we'll line up quotes for replacement options. No cost to you, because providers pay us, and no commitment.",
     sixMonths: "Planning ahead gives you more options. Tell us your setup and we'll line up quotes for replacement options.",
     ninetyDays: "Tell us your setup and what each line supports, and we'll line up quotes for replacement options.",
-    rightNow: "Call us or send your details. We reply within one business day.",
+    rightNow: "Call us or send your details, and we'll get back to you.",
   };
 
   return (
