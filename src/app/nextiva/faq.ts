@@ -57,7 +57,7 @@ export const nextivaFaq: NextivaFAQ[] = [
       'Nextiva offers HIPAA-eligible service and signs a BAA (business associate agreement) for healthcare organizations. It publishes a ' +
       'SOC 2 (Service Organization Control 2) report and an ISO/IEC 27001 certificate through its Trust Center, and PCI (payment card ' +
       "industry) compliance for specific products. The reports themselves are shared under a non-disclosure agreement. If you're in a " +
-      "regulated industry, we'll make sure the plan and paperwork match what your compliance team needs.",
+      "regulated industry, we'll help you check that the plan and paperwork match what your compliance team needs.",
   },
   {
     q: 'Does using Insero cost extra?',

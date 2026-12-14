@@ -297,7 +297,8 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
                         {from && <small>from </small>}
                         {price}
                       </strong>
-                      <span>{unit}</span>
+                      {/* N-11: dollar figures here are the carrier's list price too. */}
+                      <span>{/^\$/.test(price) ? `${unit}, list price` : unit}</span>
                     </p>
                   </li>
                 ))}

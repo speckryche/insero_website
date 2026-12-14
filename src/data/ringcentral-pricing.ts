@@ -361,7 +361,7 @@ export interface LineItem {
 }
 
 export const otherLineItems: LineItem[] = [
-  { name: 'Video Meetings', price: 'Included', note: 'Included free with RingEX.' },
+  { name: 'Video Meetings', price: 'Included', note: 'Included with RingEX.' },
   { name: 'RingCentral Rooms', price: '$39', note: 'Per room / month.' },
   { name: 'RingCentral Webinar', price: 'From $30', note: 'Per organizer / month.' },
   {

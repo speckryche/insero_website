@@ -55,7 +55,7 @@ const homepageSchema = {
   '@type': 'ProfessionalService',
   name: 'Insero',
   description:
-    'Expert cloud and connectivity consulting at zero cost. We help businesses find the best voice, internet, SD-WAN, and security solutions.',
+    'Independent technology sourcing for businesses nationwide, at no cost to you because the carriers pay us. We compare voice, internet, SD-WAN and security options from 100+ providers.',
   url: 'https://insero.cloud',
   areaServed: { '@type': 'Country', name: 'United States' },
   address: {

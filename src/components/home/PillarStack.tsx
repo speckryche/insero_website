@@ -106,7 +106,7 @@ const PILLARS: Pillar[] = [
     title: 'Security.',
     lead: 'Protection that fits',
     leadEm: 'how you work.',
-    body: 'Firewall, threat detection and compliance support from the providers we work with, quoted the same side-by-side way.',
+    body: 'Firewalls, managed security and endpoint protection, sized for you and quoted the same side-by-side way.',
     logos: [
       { name: 'Aryaka', src: '/home/carriers/aryaka.png', h: 24 },
       { name: 'Cato Networks', src: '/home/carriers/cato.png', h: 34 },

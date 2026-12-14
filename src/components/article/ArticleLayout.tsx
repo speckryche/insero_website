@@ -1,3 +1,4 @@
+import { formatVerifiedDate } from '@/lib/dates';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Clock } from '@phosphor-icons/react/dist/ssr';
@@ -20,8 +21,9 @@ import './article.css';
 /*
  * The new Learn article template. Everything comes from the article's MDX and
  * frontmatter (src/lib/articles.ts) plus the hub's cover and topic data
- * (src/data/learn.ts): no invented bylines or summaries. The publish date
- * lives in the structured data only, not on the page. Used for every article
+ * (src/data/learn.ts): no invented bylines or summaries. The page shows the
+ * last-updated date (or the publish date) so dated prices read in context
+ * (N-31). Used for every article
  * by src/app/resources/[slug]/page.tsx.
  */
 
@@ -36,13 +38,26 @@ const CATEGORY_SERVICE: Record<string, ServiceKey> = {
 
 const SITE = 'https://insero.cloud';
 
-/** Related reading: same category first, then the most recent others. */
+// Categories that read on from each other (N-31): POTS and Voice share
+// phones, Internet and SD-WAN share connections.
+const NEAR: Record<string, string[]> = {
+  'POTS Replacement': ['Voice'],
+  Voice: ['POTS Replacement'],
+  Internet: ['SD-WAN'],
+  'SD-WAN': ['Internet'],
+};
+
+/** Related reading: same category, then a related topic, then the most recent others. */
 function keepReading(current: Article, limit = 3) {
   const all = getAllArticles();
+  const cat = current.frontmatter.category;
+  const score = (a: Article) => (a.frontmatter.category === cat ? 2 : NEAR[cat]?.includes(a.frontmatter.category) ? 1 : 0);
   const others = all.filter((a) => a.frontmatter.slug !== current.frontmatter.slug);
-  const same = others.filter((a) => a.frontmatter.category === current.frontmatter.category);
-  const rest = others.filter((a) => a.frontmatter.category !== current.frontmatter.category);
-  return [...same, ...rest].slice(0, limit).map((a) => toLearnCard(a, all.indexOf(a)));
+  // all is newest first and sort is stable, so ties stay newest first.
+  return [...others]
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, limit)
+    .map((a) => toLearnCard(a, all.indexOf(a)));
 }
 
 export async function ArticleLayout({ article }: { article: Article }) {
@@ -92,13 +107,30 @@ export async function ArticleLayout({ article }: { article: Article }) {
               <Link className="ar-chip" href={`/resources?topic=${topic.slug}`} style={{ '--c': cover.bg } as CSSProperties}>
                 {topic.label}
               </Link>
-              <h1 id="ar-h1">{title}</h1>
+              <h1 id="ar-h1">
+                {/* N-31: "SD-WAN" stays on one line. */}
+                {title.split(/(SD-WAN)/).map((part, i) =>
+                  part === 'SD-WAN' ? (
+                    <span key={i} className="whitespace-nowrap">
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
+              </h1>
               {excerpt && <p className="ar-dek">{excerpt}</p>}
               <div className="ar-meta">
                 <span>
                   <Clock size={16} weight="bold" aria-hidden="true" /> {readingTime}
                 </span>
                 <span>By Insero</span>
+                {(updated || date) && (
+                  <span>
+                    {updated ? 'Updated' : 'Published'}{' '}
+                    <time dateTime={updated || date}>{formatVerifiedDate(updated || date)}</time>
+                  </span>
+                )}
                 <CopyLinkButton />
               </div>
             </div>

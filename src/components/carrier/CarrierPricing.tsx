@@ -88,7 +88,7 @@ export function CarrierPricing({ pricing, carrier }: { pricing: Pricing; carrier
       {pricing.tierMath && !pricing.tierMath.tab && <TierMathCard math={pricing.tierMath} />}
       {pricing.callout && !pricing.callout.tab && <CalloutCard callout={pricing.callout} />}
 
-      <Estimator pricing={pricing} carrier={carrier} />
+      <Estimator pricing={pricing} carrier={carrier} annual={annual} />
 
       <p className="cp-source">
         Prices from{' '}
@@ -123,14 +123,14 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
             <p className="cp-plan-price">
               {tab.startingAt && <small>from</small>}
               <b>{usd(annual ? t.annual : t.monthly)}</b>
-              <span className="cp-plan-per">/user/mo, {annual ? 'billed annually' : 'month to month'}</span>
+              <span className="cp-plan-per">/user/mo list price, {annual ? 'billed annually' : 'month to month'}</span>
             </p>
             {/* The other billing option as a plain second line, not struck
                 through: a strike read like a sale the carrier isn't running (F-25). */}
             {t.annual !== t.monthly && (
               <p className="cp-plan-alt">
                 {tab.startingAt && 'from '}
-                {annual ? `${usd(t.monthly)}/user/mo month to month` : `${usd(t.annual)}/user/mo, billed annually`}
+                {annual ? `${usd(t.monthly)}/user/mo list price, month to month` : `${usd(t.annual)}/user/mo list price, billed annually`}
               </p>
             )}
             {t.features && (
@@ -361,20 +361,25 @@ function CalloutCard({ callout }: { callout: NonNullable<Pricing['callout']> }) 
   );
 }
 
-function Estimator({ pricing, carrier }: { pricing: Pricing; carrier: string }) {
+function Estimator({ pricing, carrier, annual }: { pricing: Pricing; carrier: string; annual: boolean }) {
   const e = pricing.estimator;
   const uid = useId();
   const [plan, setPlan] = useState(e.defaultPlan);
   const [users, setUsers] = useState(e.defaultUsers);
-  const rate = e.plans.find((p) => p.name === plan)?.annual ?? e.plans[0].annual;
+  // N-11: follow the Annual/Monthly toggle above the plan cards.
+  const rateOf = (p: { annual: number; monthly: number }) => (annual ? p.annual : p.monthly);
+  const rate = rateOf(e.plans.find((p) => p.name === plan) ?? e.plans[0]);
   const total = rate * users;
+  const billing = annual ? 'billed annually' : 'month to month';
+  const setSeats = (n: number) => setUsers(Math.min(e.maxUsers, Math.max(1, n)));
 
   const ask = () =>
     goToForm(
       e.quoteMessage
         .replace('{plan}', plan)
         .replace('{users}', String(users))
-        .replace('{total}', usd(total)),
+        .replace('{total}', usd(total))
+        .replace('{billing}', billing),
     );
 
   return (
@@ -402,7 +407,7 @@ function Estimator({ pricing, carrier }: { pricing: Pricing; carrier: string }) 
               <label key={p.name} className={plan === p.name ? 'is-on' : undefined}>
                 <input type="radio" name={`${uid}-plan`} value={p.name} checked={plan === p.name} onChange={() => setPlan(p.name)} />
                 {p.name}
-                <small>{usd(p.annual)}</small>
+                <small>{usd(rateOf(p))}</small>
               </label>
             ))}
           </div>
@@ -412,19 +417,44 @@ function Estimator({ pricing, carrier }: { pricing: Pricing; carrier: string }) 
           <span>Users</span>
           <output htmlFor={`${uid}-users`}>{users}</output>
         </label>
-        <input
-          id={`${uid}-users`}
-          type="range"
-          min={1}
-          max={e.maxUsers}
-          value={users}
-          onChange={(ev) => setUsers(Number(ev.target.value))}
-          className="cp-range"
-          style={{ '--p': `${((users - 1) / (e.maxUsers - 1)) * 100}%` } as CSSProperties}
-        />
+        {/* N-11: −/+ steppers beside the slider on phones (CSS shows them
+            under 700px), where dragging to an exact count is fiddly. */}
+        <div className="cp-est-seats">
+          <button
+            type="button"
+            className="cp-step"
+            aria-label="One fewer user"
+            aria-controls={`${uid}-users`}
+            disabled={users <= 1}
+            onClick={() => setSeats(users - 1)}
+          >
+            <span aria-hidden="true">−</span>
+          </button>
+          <input
+            id={`${uid}-users`}
+            type="range"
+            min={1}
+            max={e.maxUsers}
+            value={users}
+            onChange={(ev) => setSeats(Number(ev.target.value))}
+            className="cp-range"
+            style={{ '--p': `${((users - 1) / (e.maxUsers - 1)) * 100}%` } as CSSProperties}
+          />
+          <button
+            type="button"
+            className="cp-step"
+            aria-label="One more user"
+            aria-controls={`${uid}-users`}
+            disabled={users >= e.maxUsers}
+            onClick={() => setSeats(users + 1)}
+          >
+            <span aria-hidden="true">+</span>
+          </button>
+        </div>
 
         <p className="cp-est-total" aria-live="polite">
-          <b>{usd(total)}</b> <span>/ month, billed annually</span>
+          <b>{usd(total)}</b> <span>/ month</span>
+          <small className="cp-est-bill">List price, {billing}</small>
         </p>
 
         <button type="button" className="cp-btn cp-btn-full" onClick={ask}>

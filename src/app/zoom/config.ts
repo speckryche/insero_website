@@ -29,6 +29,7 @@ import {
   receptionistPackaging,
   zoomContactCenter,
   zoomPhone,
+  zoomPhoneTierFeatures,
 } from '@/data/zoom-pricing';
 import { zoomStats, zoomStatsAttribution } from '@/data/zoom-stats';
 import { zoomPlatformClaims } from '@/data/zoom-platform-claims';
@@ -39,7 +40,6 @@ import {
   ringEx,
   addOnPrice as rcAddOnPrice,
 } from '@/data/ringcentral-pricing';
-import { testimonials } from '@/data/testimonials';
 import { zoomFaq } from './faq';
 
 /*
@@ -60,26 +60,32 @@ const range = (tiers: readonly { annual: number }[]) => {
 const maxSaving = (tiers: readonly { annual: number; monthly: number }[]) =>
   Math.floor(Math.max(...tiers.map((t) => ((t.monthly - t.annual) / t.monthly) * 100)));
 
+// N-08: say what each plan adds, from Zoom's own pricing page (see
+// zoomPhoneTierFeatures in zoom-pricing.ts).
 const phoneDescriptions: Record<string, string> = {
-  'US & CA Unlimited': 'Unlimited calling in the United States and Canada.',
-  'Pro Plus': 'A step up for teams that need more from their plan.',
-  'Business Plus': 'The fullest Zoom Phone plan Zoom publishes a rate for.',
+  'US & CA Unlimited': 'Calling, texting and fax for the US and Canada.',
+  'Pro Plus': 'Adds Zoom Workplace Pro, for teams that also meet on video.',
+  'Business Plus': 'Adds Zoom Workplace Business, for bigger meetings and admin controls.',
 };
 
-const toTiers = (tiers: readonly { name: string; annual: number; monthly: number }[], desc?: Record<string, string>): CarrierPlanTier[] =>
+const toTiers = (
+  tiers: readonly { name: string; annual: number; monthly: number }[],
+  desc?: Record<string, string>,
+  feats?: Record<string, { inherits?: string; items: string[] }>,
+): CarrierPlanTier[] =>
   // No "Most popular" badge: Zoom's pricing page doesn't flag one.
   tiers.map((t) => ({
     name: t.name,
     annual: t.annual,
     monthly: t.monthly,
     description: desc?.[t.name],
+    features: feats?.[t.name],
   }));
 
 const trial = zoomPhone.receptionistTrial;
 const zoomMate = addOnGroups.flatMap((g) => g.items).find((i) => i.name.startsWith('ZoomMate'));
 const claims = zoomPlatformClaims;
 
-const quote = testimonials.find((t) => t.id === 'tom-pepple' && t.approved);
 
 export const zoomConfig: CarrierPageConfig = {
   name: 'Zoom Phone',
@@ -120,7 +126,7 @@ export const zoomConfig: CarrierPageConfig = {
         id: 'phone',
         // First-use trademark symbol on the product name.
         label: `Business Voice (${zoomPhone.name}™)`,
-        tiers: toTiers(zoomPhone.tiers, phoneDescriptions),
+        tiers: toTiers(zoomPhone.tiers, phoneDescriptions, zoomPhoneTierFeatures),
         quoted: [],
         savingsPercent: maxSaving(zoomPhone.tiers),
         footnote: `${zoomPhone.metered.name}: ${formatUsd(zoomPhone.metered.annual)} per user, per month billed annually, ${formatUsd(zoomPhone.metered.monthly)} month to month. ${zoomPhone.metered.note}`,
@@ -188,11 +194,11 @@ export const zoomConfig: CarrierPageConfig = {
         'Which way that nets out depends on how much contact center AI you actually license, which is worth working through before you sign rather than after.',
     },
     estimator: {
-      plans: zoomPhone.tiers.map((t) => ({ name: t.name, annual: t.annual })),
+      plans: zoomPhone.tiers.map((t) => ({ name: t.name, annual: t.annual, monthly: t.monthly })),
       defaultPlan: zoomPhone.tiers[Math.floor((zoomPhone.tiers.length - 1) / 2)].name,
       maxUsers: 200,
       defaultUsers: 25,
-      quoteMessage: 'Zoom Phone quote: {plan} plan, {users} users. List estimate {total}/month, billed annually.',
+      quoteMessage: 'Zoom Phone quote: {plan} plan, {users} users. List estimate {total}/month, {billing}.',
     },
     howWePrice: [
       "We publish the list pricing because you should be able to see it before you talk to anyone. Those rates are Zoom's to set. What we add is the fit: requesting pricing on your behalf, setting the plan mix and contract term around how your team works, and making sure you're not licensing the same capability twice.",
@@ -344,17 +350,10 @@ export const zoomConfig: CarrierPageConfig = {
     ],
   },
 
-  proof: "Built by people who've run a phone company. You get a team that answers the phone.",
+  proof: "Built by people who've run a phone company. If a carrier stalls, we step in to escalate.",
 
-  // Same approved quote and gate as /nextiva (F-22): only shown while
-  // approved is true in src/data/testimonials.ts.
-  testimonial: quote && {
-    quote: quote.quote,
-    name: quote.name,
-    title: quote.title,
-    company: quote.company,
-    headshot: quote.headshot,
-  },
+  // N-16: no testimonial here. The only approved voice quote is about
+  // choosing Nextiva, so it lives on /services/voice and /nextiva.
 
   vs: {
     menu: 'vs RingCentral',

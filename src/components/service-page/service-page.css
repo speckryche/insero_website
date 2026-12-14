@@ -1343,3 +1343,71 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ───────────── Client quote (ServiceQuote; N-16) ─────────────
+   Same treatment as the carrier pages' .cp-quote. */
+.sp-qm {
+  padding: 0 5vw 11vh;
+  background: #fff;
+}
+.sp-quote {
+  display: flex;
+  gap: 28px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 56px;
+  border-radius: 32px;
+  background: var(--color-secondary);
+  box-shadow: 0 30px 60px rgba(26, 37, 48, 0.18);
+}
+.sp-quote-mark {
+  flex: 0 0 auto;
+  color: var(--color-green-bright);
+  font-family: var(--font-display);
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 0.8;
+}
+.sp-quote blockquote {
+  margin: 0;
+}
+.sp-quote blockquote p {
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.sp-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  color: var(--color-green-bright);
+  font-size: 16px;
+  font-weight: 600;
+}
+.sp-quote figcaption b {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+}
+.sp-quote-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+@media (max-width: 560px) {
+  .sp-quote {
+    flex-direction: column;
+    gap: 4px;
+    padding: 32px 24px;
+  }
+  .sp-quote-mark {
+    font-size: 80px;
+  }
+  .sp-quote blockquote p {
+    font-size: 19px;
+  }
+}

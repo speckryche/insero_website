@@ -696,3 +696,16 @@
     transform: none;
   }
 }
+
+/* N-31: neutral bullet in comparisons (they mix pros and cons). */
+.ar-cmp-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.6em;
+  border-radius: 50%;
+  background: #9aa7b2;
+}
+.ar-cmp-side.is-hi .ar-cmp-dot {
+  background: var(--g);
+}

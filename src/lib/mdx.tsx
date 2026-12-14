@@ -44,6 +44,31 @@ type Options = {
   headings?: Heading[];
 };
 
+/**
+ * N-31: keep "SD-WAN" on one line. Phones were breaking it at the hyphen
+ * ("SD-" / "WAN"). Wraps each one in a text node in a nowrap span; strings
+ * passed as component props (Comparison, FAQ) aren't text nodes and are left
+ * alone.
+ */
+type HNode = { type: string; value?: string; tagName?: string; properties?: Record<string, unknown>; children?: HNode[] };
+const rehypeNoBreakTerms = () => (tree: HNode) => {
+  const walk = (node: HNode) => {
+    if (!node.children || node.tagName === 'code' || node.tagName === 'pre') return;
+    node.children = node.children.flatMap((c) => {
+      if (c.type !== 'text' || !c.value?.includes('SD-WAN')) {
+        walk(c);
+        return [c];
+      }
+      return c.value.split(/(SD-WAN)/).filter(Boolean).map((part) =>
+        part === 'SD-WAN'
+          ? { type: 'element', tagName: 'span', properties: { className: ['whitespace-nowrap'] }, children: [{ type: 'text', value: part }] }
+          : { type: 'text', value: part },
+      );
+    });
+  };
+  walk(tree);
+};
+
 export async function renderMDX(source: string, options: Options = {}) {
   const compiled = await compile(source, {
     outputFormat: 'function-body',
@@ -52,6 +77,7 @@ export async function renderMDX(source: string, options: Options = {}) {
       rehypeSlug,
       ...(options.headings ? [collectH2(options.headings)] : []),
       [rehypeAutolinkHeadings, { behavior: 'wrap' }],
+      rehypeNoBreakTerms,
     ],
   });
 

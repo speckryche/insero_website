@@ -38,7 +38,6 @@ import { ringCentralStats, ringCentralStatsAttribution } from '@/data/ringcentra
 import { ringCentralAiAvailability } from '@/data/ringcentral-ai-availability';
 import { ringCentralPlatformClaims as rcClaims } from '@/data/ringcentral-platform-claims';
 import { zoomContactCenter, zoomPhone, lastVerified as zoomLastVerified } from '@/data/zoom-pricing';
-import { testimonials } from '@/data/testimonials';
 import { ringCentralFaq } from './faq';
 
 /*
@@ -128,7 +127,6 @@ const professionalBundles = tierComparisons.find((c) => c.targetTier === 'Profes
 const air = ringCentralAiAvailability;
 const webinar = lineItem('RingCentral Webinar');
 
-const quote = testimonials.find((t) => t.id === 'tom-pepple' && t.approved);
 
 export const ringCentralConfig: CarrierPageConfig = {
   name: 'RingCentral',
@@ -266,13 +264,13 @@ export const ringCentralConfig: CarrierPageConfig = {
         "Both examples use the published rates above. Matching the tier to what you'll actually use is part of every quote we put together.",
     },
     estimator: {
-      plans: ringEx.tiers.map((t) => ({ name: t.name, annual: t.annual })),
+      plans: ringEx.tiers.map((t) => ({ name: t.name, annual: t.annual, monthly: t.monthly })),
       defaultPlan: ringEx.tiers[Math.floor((ringEx.tiers.length - 1) / 2)].name,
       maxUsers: 200,
       defaultUsers: 25,
       capSeats: ringEx.publishedSeatCap,
       capNote: `${ringEx.aboveBandNote} This estimate uses the published 1–${ringEx.publishedSeatCap} user rate as a reference only.`,
-      quoteMessage: 'RingCentral quote: {plan} plan, {users} users. List estimate {total}/month, billed annually.',
+      quoteMessage: 'RingCentral quote: {plan} plan, {users} users. List estimate {total}/month, {billing}.',
     },
     howWePrice: [
       `We publish RingCentral's list pricing because you should be able to see it before you talk to anyone. Those rates are RingCentral's to set. What we add is the fit: requesting pricing on your behalf, setting the contract term and plan mix around how your team works, and matching each tier to what you'll use so you're not licensing the same capability twice.`,
@@ -424,17 +422,10 @@ export const ringCentralConfig: CarrierPageConfig = {
     ],
   },
 
-  proof: "Built by people who've run a phone company. You get a team that answers the phone.",
+  proof: "Built by people who've run a phone company. If a carrier stalls, we step in to escalate.",
 
-  // Same approved quote and gate as /nextiva (F-22): only shown while
-  // approved is true in src/data/testimonials.ts.
-  testimonial: quote && {
-    quote: quote.quote,
-    name: quote.name,
-    title: quote.title,
-    company: quote.company,
-    headshot: quote.headshot,
-  },
+  // N-16: no testimonial here. The only approved voice quote is about
+  // choosing Nextiva, so it lives on /services/voice and /nextiva.
 
   vs: {
     menu: 'vs Zoom',

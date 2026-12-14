@@ -1,5 +1,3 @@
-import { CheckCircle } from '@phosphor-icons/react/dist/ssr';
-
 /*
  * New-template <Comparison>. Same props as components/mdx/Comparison: two
  * sides, each with `points` or label/value `items`. The right-hand side is
@@ -17,8 +15,10 @@ export function Comparison({ left, right }: { left: Side; right: Side }) {
           {side.points && (
             <ul>
               {side.points.map((p) => (
+                // N-31: a plain dot, not a check: these lists mix pros and
+                // cons, and a check mark beside a drawback reads as praise.
                 <li key={p}>
-                  <CheckCircle size={18} weight="fill" aria-hidden="true" />
+                  <span className="ar-cmp-dot" aria-hidden="true" />
                   <span>{p}</span>
                 </li>
               ))}

@@ -157,7 +157,15 @@ export function ProposalPick() {
                     <td className={`${cell} ${sm}`}>{r.type}</td>
                     <td className={`${cell} ${sm}`}>{r.speed}</td>
                     <td className={`${cell} ${sm}`}>{r.term}</td>
-                    <td className={`${cell} ${r.low ? 'shadow-[inset_0_-3px_0_#7cf55a]' : ''}`}>{r.monthly}</td>
+                    <td className={`${cell} ${r.low ? 'shadow-[inset_0_-3px_0_#7cf55a]' : ''}`}>
+                      {r.monthly}
+                      {/* N-18: say it in words, not just the green tint. */}
+                      {r.low && (
+                        <span className="ml-[8px] inline-block rounded-full bg-white px-[8px] py-[2px] text-[12px] font-extrabold whitespace-nowrap text-green-text max-[640px]:mt-[4px] max-[640px]:ml-0 max-[640px]:block max-[640px]:w-fit">
+                          Lowest price
+                        </span>
+                      )}
+                    </td>
                     <td className={`${cell} ${phone}`}>{r.term}</td>
                     <td className={`${cell} ${sm}`}>{r.install}</td>
                     <td className={`${cell} rounded-r-[10px] text-right`}>
@@ -173,6 +181,14 @@ export function ProposalPick() {
               })}
             </tbody>
           </table>
+          {/* N-18: why the pick isn't the cheapest row. */}
+          <p
+            aria-hidden={!pick}
+            className={`mt-[10px] text-[clamp(13px,1vw,15px)] font-semibold text-[#14202c] ${reduce ? '' : 'transition-opacity duration-[400ms]'} ${pick ? 'opacity-100' : 'opacity-0'}`}
+          >
+            <span className="text-green-text">Why AT&amp;T:</span> fiber at twice the speed, with the same price locked for 36
+            months. The lowest price was cable on a 12-month term.
+          </p>
           <div className="mt-[8px] text-[11px] text-[#5b6875]">
             Illustration only. Logos show carriers we work with; prices and terms are sample data. Your proposal shows the
             real options at your address.

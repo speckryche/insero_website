@@ -207,7 +207,7 @@ export default function AboutPage() {
               <em>Big reach.</em>
             </h2>
             <p className="ab-lead">
-              You get a team that answers the phone, backed by direct relationships with regional providers and national
+              You work with real people, backed by direct relationships with regional providers and national
               partners that reach {carrierCountLabel} carriers. When a deal needs a specialist, we bring one in.
             </p>
           </div>

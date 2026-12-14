@@ -224,7 +224,7 @@ export default function ColocationPage() {
           </>
         }
         desc="Power, cooling, security and a choice of carriers, without building it yourself. We compare data centers near you and line up the space you need."
-        proof="Built by people who&apos;ve run a phone company. You get a team that answers the phone."
+        proof="Built by people who&apos;ve run a phone company. If a carrier stalls, we step in to escalate."
       >
         <ChoiceAsk
           legend="How much space do you need?"

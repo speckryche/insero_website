@@ -217,7 +217,7 @@ export default function SecurityPage() {
           </>
         }
         desc="Every line into your business is also a way in for threats. We compare security providers and find the layers that fit how you work."
-        proof="Built by people who&apos;ve run a phone company. You get a team that answers the phone."
+        proof="Built by people who&apos;ve run a phone company. If a carrier stalls, we step in to escalate."
       >
         <ChoiceAsk
           legend="What's on your mind?"
@@ -278,7 +278,7 @@ export default function SecurityPage() {
         eyebrow="SECURE EVERY WAY IN"
         title={
           <>
-            Network + security.
+            SD-WAN + security.
             <br />
             <em>One setup.</em>
           </>

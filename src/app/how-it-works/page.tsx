@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Buildings, Check, Handshake } from '@phosphor-icons/react/dist/ssr';
 import { BeforeAfter } from '@/components/how-it-works/BeforeAfter';
 import { FaqAccordion } from '@/components/home/FaqAccordion';
+import { HOW_LONG_QA } from '@/data/faq-shared';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
 import { GUIDES } from '@/components/home/LearnBooklets';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
@@ -82,10 +83,7 @@ const QA = [
     q: 'Do I sign a contract with Insero?',
     a: 'No. Your contract is directly with the provider you pick. We help you understand it before you sign.',
   },
-  {
-    q: 'How long does it take?',
-    a: "It depends on the service and how many locations you have. We'll give you a realistic timeline after our first conversation.",
-  },
+  HOW_LONG_QA,
   {
     q: "What if I'm still under contract?",
     a: 'Tell us your end date. We can line up the switch for then, or show you what switching early would cost.',
@@ -207,8 +205,7 @@ export default function HowItWorksPage() {
               <em>You never do.</em>
             </h2>
             <p className="hw-lead">
-              Providers pay us a commission, the same one they&apos;d pay their own sales rep. It comes out of their side
-              either way, so our help costs you nothing.
+              The carriers pay us, never you. Our help costs you nothing.
             </p>
             <p className="hw-note">
               Your price is never higher than going to the provider yourself, and we often find better pricing and
@@ -221,7 +218,7 @@ export default function HowItWorksPage() {
                 <Buildings />
               </span>
               <b>Provider</b>
-              <span>Pays us a commission</span>
+              <span>Pays us</span>
             </li>
             <li className="hw-fa" aria-hidden="true">
               <i>→</i>pays

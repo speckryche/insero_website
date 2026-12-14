@@ -104,15 +104,16 @@ export type PricingCallout = {
 };
 
 export type CarrierEstimator = {
-  /** Plans the visitor can pick, with their published annual per-user rate. */
-  plans: { name: string; annual: number }[];
+  /** Plans the visitor can pick, with their published per-user list rates.
+   *  The estimator uses whichever one the Annual/Monthly toggle shows (N-11). */
+  plans: { name: string; annual: number; monthly: number }[];
   defaultPlan: string;
   maxUsers: number;
   defaultUsers: number;
   /** Past this seat count the carrier publishes no rate. */
   capSeats?: number;
   capNote?: string;
-  /** Message pre-filled into the lead form: {plan}, {users} and {total} are replaced. */
+  /** Message pre-filled into the lead form: {plan}, {users}, {total} and {billing} are replaced. */
   quoteMessage: string;
 };
 
@@ -197,8 +198,10 @@ export type CarrierPageConfig = {
     extraLink?: { href: string; label: string };
   };
   /** Insero's own proof line under the carrier's published figures (F-22).
-   *  Approved positioning copy only (PRODUCT.md "Built by people who've run a
-   *  phone company", "You get a team that answers the phone"). */
+   *  Approved positioning copy only ("Built by people who've run a phone
+   *  company"). WEB 58c: "You get a team that answers the phone" was dropped,
+   *  since after the sale the carrier supports the customer and we escalate
+   *  (knowledge base R13). */
   proof?: string;
   /** Optional customer quote, shown after the "go direct?" cards. Taken verbatim from src/data/testimonials.ts. */
   testimonial?: { quote: string; name: string; title: string; company: string; headshot?: string };

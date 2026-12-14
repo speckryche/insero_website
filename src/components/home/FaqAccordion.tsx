@@ -1,6 +1,7 @@
 'use client';
 
 import { useId, useState, type ReactNode } from 'react';
+import { HOW_LONG_QA } from '@/data/faq-shared';
 
 /*
  * "Questions? Answers." (spec section.faq). One open at a time, first open
@@ -24,10 +25,7 @@ const HOME_QA = [
     q: 'What types of businesses do you work with?',
     a: 'Businesses of all sizes, from a single location to multiple sites across the country.',
   },
-  {
-    q: 'How long does it take?',
-    a: 'It depends on the service. Simple voice setups can be running in days. Bigger projects like SD-WAN can take a few weeks. We give you a realistic timeline up front.',
-  },
+  HOW_LONG_QA,
   {
     q: 'Do I have to switch everything at once?',
     a: 'Not at all. Many customers start with one service and add more later. No pressure.',

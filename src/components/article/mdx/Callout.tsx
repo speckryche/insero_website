@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Info, Lightbulb, Warning } from '@phosphor-icons/react/dist/ssr';
+import { FilmSlate, Info, Lightbulb, Warning } from '@phosphor-icons/react/dist/ssr';
 
 /* New-template <Callout>. Same props as components/mdx/Callout. */
 
@@ -7,6 +7,9 @@ const KINDS = {
   tip: { Icon: Lightbulb, label: 'Tip' },
   note: { Icon: Info, label: 'Note' },
   warning: { Icon: Warning, label: 'Heads up' },
+  // N-31: a real, approved client story (knowledge base S-001). Uses the
+  // tip colours.
+  story: { Icon: FilmSlate, label: 'Client story' },
 } as const;
 
 export function Callout({ type = 'note', children }: { type?: keyof typeof KINDS; children: ReactNode }) {

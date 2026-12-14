@@ -262,7 +262,8 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
       )}
 
       <button type="submit" className="ct-go" disabled={isSubmitting}>
-        {isSubmitting ? 'Sending…' : kind === 'bill' ? 'Request my bill review →' : "Let's Connect →"}
+        {/* R19: every form submit reads "Let's Connect". */}
+        {isSubmitting ? 'Sending…' : "Let's Connect →"}
       </button>
       {kind === 'bill' && (
         <>

@@ -57,8 +57,8 @@ export function AddressCheck() {
         {missing ? 'Enter your address first' : ''}
       </p>
       <small className="in-addr-note">
-        We&apos;ll compare the carriers available at your address and send you what we find. Free to you, because the
-        carriers pay us.
+        {/* N-22: the button doesn't look anything up itself; say who does. */}
+        We&apos;ll check every provider at this address for you. Free to you, because the carriers pay us.
       </small>
     </>
   );

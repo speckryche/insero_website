@@ -71,7 +71,7 @@ export function ReceiptSection() {
           &quot;If I&apos;m not paying you, how do you get <em className="text-[#5cf774] not-italic">paid?</em>&quot;
         </h2>
         <p className="mt-[20px] max-w-[28em] text-[clamp(16px,1.25vw,20px)] leading-[1.55] text-[#b8c4ce]">
-          The carriers pay us a commission, the same way they pay their own sales team. You get the research, quotes
+          The carriers pay us, never you. You get the research, quotes
           and help coordinating the switch. The bill stays at zero.
         </p>
         <p className="mt-[26px] max-w-[28em] text-[clamp(16px,1.25vw,20px)] leading-[1.55] font-bold text-white">

@@ -22,6 +22,7 @@ import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { ChoiceAsk } from '@/components/service-page/ChoiceAsk';
 import { TypeTabs, type TabType } from '@/components/service-page/TypeTabs';
 import { PairBand } from '@/components/service-page/PairBand';
+import { ServiceQuote } from '@/components/service-page/ServiceQuote';
 import '@/components/service-page/service-page.css';
 import '@/components/services/voice/voice.css';
 
@@ -337,6 +338,8 @@ export default function VoicePage() {
           </>
         }
       />
+      {/* N-16: the Nextiva/CRM quote lives here, where any provider can be the answer. */}
+      <ServiceQuote id="tom-pepple" />
       <FaqGrid
         title={
           <>

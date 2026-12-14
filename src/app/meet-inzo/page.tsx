@@ -56,7 +56,7 @@ const TIMELINE = [
     yr: '2023',
     t: 'SMZN retires',
     d: 'infoStructure is sold to Hunter Communications. SMZN hangs up his wrenches, and GCW becomes Insero.',
-    quip: 'Retirement lasted two years. I got bored.',
+    quip: 'Retirement lasted three years. I got bored.',
     img: '/meet-inzo/timeline-2023.webp',
     alt: 'SMZN in a fishing hat and sunglasses, fishing from a lawn chair on a lake dock at sunset',
   },

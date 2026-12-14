@@ -188,11 +188,11 @@ export const nextivaConfig: CarrierPageConfig = {
       },
     ],
     estimator: {
-      plans: plans.map((t) => ({ name: t.name, annual: t.annual })),
+      plans: plans.map((t) => ({ name: t.name, annual: t.annual, monthly: t.monthly })),
       defaultPlan: 'Business',
       maxUsers: 200,
       defaultUsers: 25,
-      quoteMessage: 'Nextiva quote: {plan} plan, {users} users. List estimate {total}/month, billed annually.',
+      quoteMessage: 'Nextiva quote: {plan} plan, {users} users. List estimate {total}/month, {billing}.',
     },
     howWePrice: [
       "We publish Nextiva's list pricing because you should be able to see it before you talk to anyone. Those rates are Nextiva's to set. What we add is the fit: requesting pricing on your behalf, matching each person to the plan their role needs (Nextiva lets you mix plans), and sizing the add-ons and AI to what your team will actually use.",

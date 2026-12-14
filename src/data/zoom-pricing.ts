@@ -161,6 +161,43 @@ export const zoomContactCenter = {
   quoted: [] satisfies QuotedPlan[],
 } as const;
 
+/**
+ * What each Zoom Phone plan adds over the one below it (N-08). Every line is
+ * from the plan cards and the Comparison table on Zoom's own pricing page,
+ * `pricingSourceUrl`, read 2026-12-13 (WEB 58c). Core phone features
+ * (texting, call recording, integrations) are the same on all three plans, so
+ * they're listed once, on the first. International calling is metered on all
+ * three. Re-check with `lastVerified`.
+ */
+export const zoomPhoneTierFeatures: Record<string, { inherits?: string; items: string[] }> = {
+  'US & CA Unlimited': {
+    items: [
+      'Unlimited calling in the US and Canada',
+      'Business texting (SMS and MMS)',
+      'Online fax, 50 pages a month',
+      'Call recording and AI call summaries',
+    ],
+  },
+  'Pro Plus': {
+    inherits: 'US & CA Unlimited',
+    items: [
+      'Zoom Workplace Pro included',
+      'Meetings up to 30 hours',
+      '10 GB of cloud recording per user',
+      'Unlimited AI meeting summaries',
+    ],
+  },
+  'Business Plus': {
+    inherits: 'Pro Plus',
+    items: [
+      'Zoom Workplace Business included',
+      'Meetings for up to 300 people',
+      'Unlimited online fax',
+      'Single sign-on and managed domains',
+    ],
+  },
+};
+
 // --- Add-ons --------------------------------------------------------------
 
 export const addOnGroups: AddOnGroup[] = [

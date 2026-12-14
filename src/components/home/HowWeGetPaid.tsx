@@ -8,8 +8,7 @@ export function HowWeGetPaid() {
           <div className="hm-eyebrow">The question everyone asks</div>
           <h2 id="hm-paid-title">&ldquo;If I&apos;m not paying you, how do you get paid?&rdquo;</h2>
           <p>
-            Carriers pay us a commission when you sign, the same one they&apos;d pay their own sales rep. It
-            comes out of their side either way.
+            The carriers pay us, never you. Our help costs you nothing.
           </p>
           <p>
             So going through us doesn&apos;t raise your price. What changes is who&apos;s on your side of the
