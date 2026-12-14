@@ -127,7 +127,7 @@ export function ServicesDay() {
         {/* Scene 0: hero */}
         <div className={`sv-hero${active > 0 ? ' is-off' : ''}`}>
           <Image
-            src="/services/hero-poster.webp"
+            src="/services/hero-poster-1440p.webp"
             alt=""
             fill
             priority
@@ -148,6 +148,9 @@ export function ServicesDay() {
           >
             {srcOn && (
               <>
+                {/* WEB 65: 2560x1440 from 1100px up, 1920x1080 below. */}
+                <source src="/services/hero-loop-1440p.webm" type="video/webm" media="(min-width: 1100px)" />
+                <source src="/services/hero-loop-1440p.mp4" type="video/mp4" media="(min-width: 1100px)" />
                 <source src="/services/hero-loop.webm" type="video/webm" />
                 <source src="/services/hero-loop.mp4" type="video/mp4" />
               </>

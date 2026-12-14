@@ -131,7 +131,7 @@ export default function MeetInzoPage() {
             </p>
             <InzoQuip>Yes, those are wrench hands. No, I can&apos;t fix your Wi-Fi.</InzoQuip>
           </div>
-          <LoopVideo name="idle-loop" label="INZO idle video" width={800} height={600} className="mi-loop mi-loop-idle" />
+          <LoopVideo name="idle-loop-2x" label="INZO idle video" width={1664} height={1248} className="mi-loop mi-loop-idle" />
         </div>
       </section>
 
@@ -175,8 +175,8 @@ export default function MeetInzoPage() {
           </h2>
           <BeforeAfter
             className="mi-cmp"
-            beforeSrc="/meet-inzo/smzn-2003.webp"
-            afterSrc="/meet-inzo/inzo-2025.webp"
+            beforeSrc="/meet-inzo/smzn-2003-2x.webp"
+            afterSrc="/meet-inzo/inzo-2026-2x.webp"
             beforeAlt="SMZN in 2003: a silver robot with a round head, wrench hands, tank treads and SMZN on his chest"
             afterAlt="INZO in 2026: the same robot rebuilt in green, with a glass dome head, the same wrench hands and treads"
             beforeLabel="SMZN · 2003"
@@ -206,10 +206,10 @@ export default function MeetInzoPage() {
             <div className="mi-card-in">
               <Image
                 className="mi-card-img"
-                src="/meet-inzo/spec-card.webp"
+                src="/meet-inzo/spec-card-2x.webp"
                 alt="INZO waving a wrench hand, with his glass dome head and tank treads"
-                width={675}
-                height={900}
+                width={725}
+                height={966}
                 sizes="380px"
               />
               <p className="mi-card-nm">

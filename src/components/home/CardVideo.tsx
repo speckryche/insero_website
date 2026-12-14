@@ -24,7 +24,9 @@ export function CardVideo({
   pos?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [near, setNear] = useState(false);
+  // WEB 65: the poster is the 4K still exported at 2480x1395 (2x the 1240px
+  // card) on screens 1100px and wider; smaller screens keep the 1920 one.
+  const [poster, setPoster] = useState<string>();
 
   useEffect(() => {
     const v = ref.current;
@@ -48,7 +50,8 @@ export function CardVideo({
     const nearIo = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          setNear(true);
+          const big = window.matchMedia('(min-width: 1100px)').matches;
+          setPoster(`/home/cards-v2/${name}-poster${big ? '-2x' : ''}.webp`);
           if (!reduce.matches) ensureLoaded();
           nearIo.disconnect();
         }
@@ -93,7 +96,7 @@ export function CardVideo({
       window.removeEventListener('resize', schedule);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [name]);
 
   return (
     <div role="img" aria-label={label} className="absolute inset-0">
@@ -103,7 +106,7 @@ export function CardVideo({
         loop
         playsInline
         preload="none"
-        poster={near ? `/home/cards-v2/${name}-poster.webp` : undefined}
+        poster={poster}
         aria-hidden="true"
         style={{ objectPosition: pos }}
         className="absolute inset-0 h-full w-full object-cover"

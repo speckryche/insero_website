@@ -5,6 +5,9 @@ import { Phone } from '@phosphor-icons/react';
 import { company } from '@/config/company';
 import { trackContactClick } from '@/lib/analytics';
 
+/** Screens that get the 2560x1440 media (WEB 65). */
+const BIG = '(min-width: 1100px)';
+
 /*
  * Final scene (spec section.final). The main clip plays once when the scene
  * is half way up the screen and holds its last frame; when it ends the living
@@ -40,9 +43,10 @@ export function FinalScene() {
   // Replay shows once the main clip has finished (or, under reduced motion,
   // from the start, since nothing plays until it is asked to).
   const [canReplay, setCanReplay] = useState(false);
-  // F-30: the 236 KB poster is set only once the scene is within a viewport
-  // of the screen (reduced motion included, where the poster is all there is).
-  const [showPoster, setShowPoster] = useState(false);
+  // F-30: the poster is set only once the scene is within a viewport of the
+  // screen (reduced motion included, where the poster is all there is).
+  // WEB 65: 2560x1440 on screens 1100px and wider, 1920x1080 below.
+  const [poster, setPoster] = useState<string>();
   useEffect(() => {
     // IntersectionObserver is in every browser this site supports.
     const scene = sceneRef.current;
@@ -50,7 +54,7 @@ export function FinalScene() {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          setShowPoster(true);
+          setPoster(window.matchMedia(BIG).matches ? '/home/final/poster-1440p.webp' : '/home/final/poster.jpg');
           io.disconnect();
         }
       },
@@ -217,10 +221,13 @@ export function FinalScene() {
         muted
         playsInline
         preload="none"
-        poster={showPoster ? '/home/final/poster.jpg' : undefined}
+        poster={poster}
         aria-hidden="true"
         className="block aspect-[1920/1080] w-full bg-[#7cb6ee] object-fill"
       >
+        {/* WEB 65: 2560x1440 from 1100px up, 1920x1080 below. */}
+        <source src="/home/final/main-1440p.webm" type="video/webm" media={BIG} />
+        <source src="/home/final/main-1440p.mp4" type="video/mp4" media={BIG} />
         <source src="/home/final/main.webm" type="video/webm" />
         <source src="/home/final/main.mp4" type="video/mp4" />
       </video>
@@ -233,6 +240,8 @@ export function FinalScene() {
         aria-hidden="true"
         className="absolute top-0 left-0 z-[1] block aspect-[1920/1080] w-full object-fill opacity-0 transition-opacity duration-[900ms] ease-in-out"
       >
+        <source src="/home/final/loop-1440p.webm" type="video/webm" media={BIG} />
+        <source src="/home/final/loop-1440p.mp4" type="video/mp4" media={BIG} />
         <source src="/home/final/loop.webm" type="video/webm" />
         <source src="/home/final/loop.mp4" type="video/mp4" />
       </video>

@@ -34,7 +34,7 @@ import { useEffect, useId, useRef } from 'react';
 
 /**
  * Where the hero cable trails off on the grass, as fractions of the hero
- * media's frame. Measured on public/hero/hero-poster.jpg (1920x1080): the
+ * media's frame. Measured on public/hero/hero-poster.webp (1920x1080): the
  * leftmost bright-green cable pixels end at about (555, 898).
  */
 export const HERO_LINE_START = { x: 0.289, y: 0.831 } as const;

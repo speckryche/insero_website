@@ -52,7 +52,7 @@ export function ServicesSquares() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`/home/cards/${s.img}-poster.jpg`}
+              src={`/home/cards/${s.img}-square.webp`}
               alt={s.alt}
               loading="lazy"
               decoding="async"
