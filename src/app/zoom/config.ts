@@ -133,9 +133,9 @@ export const zoomConfig: CarrierPageConfig = {
         // follow-up, checked 2026-12-13), so it was removed.
         glossary: 'US & CA means the United States and Canada.',
         included: {
-          eyebrow: `Free trial with ${zoomPhone.name} plans`,
+          eyebrow: `Trial included with ${zoomPhone.name} plans`,
           title: trial.name,
-          value: `${trial.allowance} free trial`,
+          value: `${trial.allowance}, no charge`,
           note: trial.note,
         },
       },
@@ -168,12 +168,12 @@ export const zoomConfig: CarrierPageConfig = {
       // About Zoom Phone's receptionist, so it shows under Business Voice only.
       tab: 'phone',
       title: 'How each prices an AI receptionist',
-      intro: `${zoomPhone.name} plans come with a free trial of the ${receptionistPackaging.zoomFeature}, and Zoom's pricing page shows no rate after it. RingCentral sells its equivalent as a separate license. That's a difference in packaging, not a verdict on either platform. The everyday Zoom AI features are still included on eligible paid Workplace plans.`,
+      intro: `${zoomPhone.name} plans come with a trial of the ${receptionistPackaging.zoomFeature} at no charge, and Zoom's pricing page shows no rate after it. RingCentral sells its equivalent as a separate license. That's a difference in packaging, not a verdict on either platform. The everyday Zoom AI features are still included on eligible paid Workplace plans.`,
       cards: [
         {
           eyebrow: zoomPhone.name,
-          value: 'Free trial',
-          desc: `${receptionistPackaging.zoomFeature}, ${receptionistPackaging.zoomTrialAllowance}, as a free trial with a ${zoomPhone.name} plan. No published rate after that.`,
+          value: '$0 trial',
+          desc: `${receptionistPackaging.zoomFeature}, ${receptionistPackaging.zoomTrialAllowance}, as a trial at no charge with a ${zoomPhone.name} plan. No published rate after that.`,
         },
         {
           eyebrow: 'RingCentral',
@@ -252,7 +252,7 @@ export const zoomConfig: CarrierPageConfig = {
           name: trial.name,
           Icon: Robot,
           desc: 'Answers, routes and covers after-hours calls. No published rate after the trial.',
-          price: 'Free trial',
+          price: '$0 trial',
           unit: trial.allowance,
         },
         {
@@ -281,7 +281,7 @@ export const zoomConfig: CarrierPageConfig = {
       ],
       note: {
         title: 'Receptionist trial:',
-        body: `${zoomPhone.name} plans come with a free trial of the ${trial.name}, ${trial.allowance}. ${trial.note}`,
+        body: `${zoomPhone.name} plans come with a trial of the ${trial.name} at no charge, ${trial.allowance}. ${trial.note}`,
       },
     },
     // Short forms of zoom-platform-claims.ts, qualifiers kept ("available",
@@ -341,7 +341,7 @@ export const zoomConfig: CarrierPageConfig = {
       {
         Icon: ShieldCheck,
         title: 'Escalation and advocacy',
-        desc: "When a ticket stalls, we escalate it and push on your behalf, for as long as you have the service. Front-line support still comes from Zoom's support team. What we add is someone with leverage.",
+        desc: "When a ticket stalls, we escalate it and push on your behalf, for as long as you have the service. Front-line support still comes from Zoom's support team. What we add is someone who knows who to call.",
       },
       {
         Icon: ArrowsClockwise,
@@ -374,7 +374,7 @@ export const zoomConfig: CarrierPageConfig = {
       },
       {
         label: 'AI receptionist',
-        a: `${trial.name}: free trial with ${trial.allowance} on ${zoomPhone.name} plans`,
+        a: `${trial.name}: trial at no charge, ${trial.allowance}, on ${zoomPhone.name} plans`,
         b: `${rcAiReceptionist.name}: ${formatUsd(rcAiReceptionist.withRingEx)} ${rcAiReceptionist.billingUnit} with ${ringEx.name}, ${rcAiReceptionist.includedMinutes} minutes included`,
       },
       {

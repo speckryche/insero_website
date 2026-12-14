@@ -224,7 +224,7 @@ export function DownloadModal({
                     <>
                       <h3 id={titleId} className="font-display font-bold text-xl text-[#1e293b] mb-2">Check your email!</h3>
                       <p className="text-sm text-[#64748b] mb-6">
-                        We&apos;ve sent <strong>{guideTitle}</strong> to <strong>{email}</strong>. It may take a minute.
+                        We&apos;ve sent <strong>{guideTitle}</strong> to <strong>{email}</strong>. If you don&apos;t see it, check your spam folder.
                       </p>
                     </>
                   ) : (

@@ -132,7 +132,7 @@ export function PotsCostEstimator() {
                 unlayered CSS beats @layer utilities no matter the source order. The
                 plain utility was already here and was being silently dropped, which
                 rendered this heading #1a2530 on #008838 -- 3.39:1. */}
-            <h2 className="font-display font-bold text-white!">Replacement Cost: Rough Estimate</h2>
+            <h2 className="font-display font-bold text-white!">Replacement Cost: Rough Estimate (typical $55/line)</h2>
           </div>
           <div className="bg-white px-6 lg:px-8 py-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
@@ -220,7 +220,7 @@ export function PotsCostEstimator() {
 
         {/* Disclaimer */}
         <p className="text-xs text-[var(--color-gray-500)] text-center max-w-xl mx-auto">
-          All figures are a rough estimate, not a quote. Replacement pricing uses a typical per-line cost, and the 3-year figures assume today&apos;s prices. Actual quotes vary with your address, the provider, line count, hardware and what your alarm or elevator contractor requires. We&apos;ll line up real quotes on request.
+          All figures are a rough estimate, not a quote. Replacement pricing uses a typical $55 per line per month (POTS replacement devices usually run $45–$75 per line per month, plus the device), and the 3-year figures assume today&apos;s prices. Actual quotes vary with your address, the provider, line count, hardware and what your alarm or elevator contractor requires. We&apos;ll line up real quotes on request.
         </p>
       </div>
     </div>

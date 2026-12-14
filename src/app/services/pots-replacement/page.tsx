@@ -147,14 +147,14 @@ const STEPS: Step[] = [
     t: 'We bring in your vendors',
     d: 'Your alarm, elevator and fire companies, early, so they can confirm what works with their equipment.',
   },
-  { Icon: Check, t: 'You switch with a plan', d: 'Line by line, planned so there’s no gap in monitoring.' },
+  { Icon: Check, t: 'You switch with a plan', d: 'Line by line, planned with your alarm vendor to keep monitoring running.' },
 ];
 
 const LOOK = [
   'Every copper line on your bill',
   'What each line actually powers',
   'Battery backup needs',
-  'What your local code official requires',
+  'Sign-off from your local code official',
   'Your vendors’ approval',
   'Total monthly cost vs. today',
 ];

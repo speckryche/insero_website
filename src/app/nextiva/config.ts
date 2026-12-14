@@ -303,7 +303,7 @@ export const nextivaConfig: CarrierPageConfig = {
       {
         Icon: ShieldCheck,
         title: 'Escalation and advocacy',
-        desc: 'When a ticket stalls, we escalate it and push on your behalf, for as long as you have the service. Front-line support still comes from Nextiva. What we add is someone with leverage.',
+        desc: 'When a ticket stalls, we escalate it and push on your behalf, for as long as you have the service. Front-line support still comes from Nextiva. What we add is someone who knows who to call.',
       },
       {
         Icon: ArrowsClockwise,
@@ -349,7 +349,7 @@ export const nextivaConfig: CarrierPageConfig = {
         label: 'Included AI',
         a: `XBert AI receptionist with ${xbert.includedConversations} conversations, plus AI transcription and summaries (${planMatrix.aiTranscriptionPerUserPerMonth.join(' / ')} per user each month by plan)`,
         b: `AI notes, summaries and transcription on every ${ringEx.name} plan; ${rcAiReceptionist.name} is ${rcUsd(rcAiReceptionist.withRingEx)} ${rcAiReceptionist.billingUnit}`,
-        c: `AI features on eligible paid Workplace plans; ${zoomPhone.receptionistTrial.name} free trial with ${zoomPhone.receptionistTrial.allowance}`,
+        c: `AI features on eligible paid Workplace plans; ${zoomPhone.receptionistTrial.name} trial at no charge, ${zoomPhone.receptionistTrial.allowance}`,
       },
       {
         label: 'Texting',

@@ -55,7 +55,7 @@ export function HomeHero() {
             ))}
           </ul>
           <a className="hm-btn" href="#get-started">
-            Let&apos;s Connect <span aria-hidden="true">→</span>
+            Get my options <span aria-hidden="true">→</span>
           </a>
         </div>
         {/* A quiet aside to /meet-inzo, under the button and trust row. */}

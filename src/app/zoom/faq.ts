@@ -29,7 +29,7 @@ export const zoomFaq: ZoomFAQ[] = [
       `Zoom Contact Center is licensed separately, starting at ${ccRates.slice(0, -1).join(', ')}, or ${ccRates[ccRates.length - 1]} per user, per month. ` +
       `The full published rate card (every tier and the add-on groups) ` +
       'is laid out in the pricing cards on this page, under the Business Voice, Contact Center and Add-ons tabs, so you can add up ' +
-      `your own configuration. Zoom Phone plans also come with a free trial of the ${zoomPhone.receptionistTrial.name} ` +
+      `your own configuration. Zoom Phone plans also come with a trial of the ${zoomPhone.receptionistTrial.name} at no charge ` +
       `(${zoomPhone.receptionistTrial.allowance}). Where the number moves is the advanced add-ons. Those are list prices; ask us for a quote and we'll price your real configuration.`,
   },
   {
@@ -42,7 +42,7 @@ export const zoomFaq: ZoomFAQ[] = [
   },
   {
     q: 'Does using Insero cost extra?',
-    a: 'No. Insero is an independent advisor, and the provider pays us, never you. You never pay more than going direct, and we often find better pricing and promotions. You also get honest guidance and someone in your corner for contracts and support.',
+    a: 'No. Insero is an independent advisor, and the provider pays us, never you. You never pay more than going direct, and we often find better pricing and promotions. You also get honest guidance on contracts, and if a ticket with the provider stalls, we step in to escalate.',
   },
   {
     q: 'Can Insero get me better Zoom Phone pricing than going direct?',

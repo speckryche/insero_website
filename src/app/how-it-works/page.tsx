@@ -171,7 +171,7 @@ export default function HowItWorksPage() {
           </div>
           <div className="hw-sc hw-we">
             <small>INSERO</small>
-            <h3>Everything else</h3>
+            <h3>The legwork</h3>
             <ul>
               {WE.map((t) => (
                 <li key={t}>{t}</li>
@@ -238,7 +238,7 @@ export default function HowItWorksPage() {
                 <Check weight="bold" />
               </span>
               <b>You</b>
-              <span>You pay $0</span>
+              <span>Our help: $0 to you</span>
             </li>
           </ol>
         </div>

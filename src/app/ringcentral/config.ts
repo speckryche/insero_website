@@ -412,7 +412,7 @@ export const ringCentralConfig: CarrierPageConfig = {
       {
         Icon: ShieldCheck,
         title: 'Escalation and advocacy',
-        desc: 'When a ticket stalls, we escalate it and push on your behalf, for as long as you have the service. Front-line support still comes from RingCentral. What we add is someone with leverage.',
+        desc: 'When a ticket stalls, we escalate it and push on your behalf, for as long as you have the service. Front-line support still comes from RingCentral. What we add is someone who knows who to call.',
       },
       {
         Icon: ArrowsClockwise,
@@ -446,7 +446,7 @@ export const ringCentralConfig: CarrierPageConfig = {
       {
         label: 'AI receptionist',
         a: `${aiReceptionist.name}: ${formatUsd(aiReceptionist.withRingEx)} ${aiReceptionist.billingUnit} with ${ringEx.name}, ${aiReceptionist.includedMinutes} minutes included`,
-        b: `${zoomPhone.receptionistTrial.name}: free trial with ${zoomPhone.receptionistTrial.allowance} on ${zoomPhone.name} plans`,
+        b: `${zoomPhone.receptionistTrial.name}: trial at no charge, ${zoomPhone.receptionistTrial.allowance}, on ${zoomPhone.name} plans`,
       },
       {
         label: 'Everyday AI',

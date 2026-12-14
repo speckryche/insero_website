@@ -15,7 +15,7 @@ import { HOW_LONG_QA } from '@/data/faq-shared';
 const HOME_QA = [
   {
     q: 'What does Insero cost?',
-    a: 'Nothing. Carriers pay us when we help you find the right solution. Your price is never higher than going to the carrier yourself.',
+    a: 'Nothing. The carriers pay us, never you. Our help costs you nothing. Your price is never higher than going to the carrier yourself.',
   },
   {
     q: "If carriers pay you, won't you just push one?",

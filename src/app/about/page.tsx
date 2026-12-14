@@ -179,7 +179,7 @@ export default function AboutPage() {
             WHY INSERO EXISTS
           </h2>
           <p className="ab-big">
-            <span>Most businesses shop for technology blind: one carrier, one sales rep, no leverage.</span> Insero is the
+            <span>Most businesses shop for technology blind: one carrier, one sales rep, nobody on their side.</span> Insero is the
             other side of the table. Independent, no quota with any single carrier, and paid by the providers. You pay
             your provider for service; you don&apos;t pay us on top of it.
           </p>

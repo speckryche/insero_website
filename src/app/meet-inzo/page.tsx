@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { preload } from 'react-dom';
 import { company } from '@/config/company';
+import { carrierCountLabel } from '@/data/carrier-access';
 import { BeforeAfter } from '@/components/how-it-works/BeforeAfter';
 import { InzoQuip } from '@/components/meet-inzo/InzoQuip';
 import { LoopVideo } from '@/components/meet-inzo/LoopVideo';
@@ -76,7 +77,7 @@ const SPECS: [string, string][] = [
   ['Hands', 'Wrenches'],
   ['Drive', 'Tank treads'],
   ['Top speed', 'Leisurely'],
-  ['Carriers chased', '0 (we handle 100+)'],
+  ['Carriers chased', `0 (we work with ${carrierCountLabel})`],
 ];
 
 export default function MeetInzoPage() {

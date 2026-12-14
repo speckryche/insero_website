@@ -61,7 +61,7 @@ export const nextivaFaq: NextivaFAQ[] = [
   },
   {
     q: 'Does using Insero cost extra?',
-    a: 'No. Insero is an independent advisor, and the provider pays us, never you. You never pay more than going direct, and we often find better pricing and promotions. You also get honest guidance and someone in your corner for contracts and support.',
+    a: 'No. Insero is an independent advisor, and the provider pays us, never you. You never pay more than going direct, and we often find better pricing and promotions. You also get honest guidance on contracts, and if a ticket with the provider stalls, we step in to escalate.',
   },
   {
     q: 'Is Nextiva a good fit for a small business?',

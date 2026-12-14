@@ -27,9 +27,9 @@ export const pricingSourceUrl = 'https://www.ringcentral.com/pricing/business-ph
  *
  * Enumerated 2026-08-15. Note this is the set of pages we consolidate, which
  * is the claim the page actually makes — not a census of every pricing page on
- * RingCentral's site. Two gaps worth knowing about: RingCentral publishes no
- * standalone Rooms pricing page (the $39/room rate in `otherLineItems` still
- * needs its own source), and `international-rates.html` is a further rate card
+ * RingCentral's site. Two gaps worth knowing about: the $39/room Rooms rate
+ * in `otherLineItems` is sourced separately (pricing/video, verified
+ * 2026-12-14), and `international-rates.html` is a further rate card
  * this file does not currently draw from.
  */
 export interface PricingPage {
@@ -358,11 +358,21 @@ export interface LineItem {
    *  to share one numeric shape (per room, per organizer, per message, one-time). */
   price: string;
   note?: string;
+  /** Where the price was read, when it isn't on the main plans page. */
+  sourceUrl?: string;
 }
 
 export const otherLineItems: LineItem[] = [
   { name: 'Video Meetings', price: 'Included', note: 'Included with RingEX.' },
-  { name: 'RingCentral Rooms', price: '$39', note: 'Per room / month.' },
+  {
+    name: 'RingCentral Rooms',
+    price: '$39',
+    note: 'Per room / month, paid annually ($49 paid monthly).',
+    // Verified 2026-12-14 on https://www.ringcentral.com/pricing/video (Rooms card:
+    // "$39" / "Price when paid monthly: $49" / "/room/month paid annually").
+    // https://www.ringcentral.com/rooms.html shows "$49 month/room" (the monthly rate).
+    sourceUrl: 'https://www.ringcentral.com/pricing/video',
+  },
   { name: 'RingCentral Webinar', price: 'From $30', note: 'Per organizer / month.' },
   {
     name: 'RingCentral Events',

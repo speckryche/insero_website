@@ -1,4 +1,4 @@
-import { Lightning, Handshake, UsersThree } from '@phosphor-icons/react/dist/ssr';
+import { ListChecks, Handshake, UsersThree } from '@phosphor-icons/react/dist/ssr';
 import type { Icon } from '@phosphor-icons/react';
 
 /*
@@ -8,9 +8,9 @@ import type { Icon } from '@phosphor-icons/react';
  */
 const POINTS: { icon: Icon; lead: string; rest: string }[] = [
   {
-    icon: Lightning,
-    lead: 'Fast turnaround:',
-    rest: 'our software helps us line up your options quickly.',
+    icon: ListChecks,
+    lead: 'Every quote in one place:',
+    rest: 'our software lines up your options side by side.',
   },
   {
     icon: Handshake,

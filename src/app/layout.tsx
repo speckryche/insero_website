@@ -25,7 +25,6 @@ export const metadata: Metadata = {
     'telecom brokerage services',
     'vendor agnostic telecom consulting',
     'compare telecom providers for business',
-    'telecom cost reduction consultant',
     'cloud consulting',
     'VoIP',
     'business internet',
