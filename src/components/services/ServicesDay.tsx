@@ -110,8 +110,16 @@ export function ServicesDay() {
               </button>
             ))}
             <span className="sv-nav-div" aria-hidden="true" />
-            <a className="sv-nav-skip" href="#not-sure">
-              Not sure where to start? <span aria-hidden="true">↓</span>
+            {/* Short label under 1100px (WEB 61 follow-up); the full text
+                stays the accessible name at every width. */}
+            <a className="sv-nav-skip" href="#not-sure" aria-label="Not sure where to start?">
+              <span className="sv-nav-long" aria-hidden="true">
+                Not sure where to start?
+              </span>
+              <span className="sv-nav-short" aria-hidden="true">
+                Not sure?
+              </span>{' '}
+              <span aria-hidden="true">↓</span>
             </a>
           </div>
         </nav>

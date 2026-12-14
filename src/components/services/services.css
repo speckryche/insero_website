@@ -250,6 +250,19 @@
 .sv-nav-skip {
   color: #1a2530;
 }
+.sv-nav-short {
+  display: none;
+}
+/* Under 1100px the skip link shortens to "Not sure? ↓" so the whole strip
+   fits without scrolling at 768 and 1024. Phones keep the scrolling chips. */
+@media (max-width: 1099px) {
+  .sv-nav-long {
+    display: none;
+  }
+  .sv-nav-short {
+    display: inline;
+  }
+}
 .sv-nav-skip:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
