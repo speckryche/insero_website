@@ -83,6 +83,7 @@ const toTiers = (
   }));
 
 const trial = zoomPhone.receptionistTrial;
+const trialRate = trial.published;
 const zoomMate = addOnGroups.flatMap((g) => g.items).find((i) => i.name.startsWith('ZoomMate'));
 const claims = zoomPlatformClaims;
 
@@ -173,12 +174,12 @@ export const zoomConfig: CarrierPageConfig = {
       // About Zoom Phone's receptionist, so it shows under Business Voice only.
       tab: 'phone',
       title: 'How each prices an AI receptionist',
-      intro: `${zoomPhone.name} plans come with a trial of the ${receptionistPackaging.zoomFeature} at no charge, and Zoom's pricing page shows no rate after it. RingCentral sells its equivalent as a separate license. That's a difference in packaging, not a verdict on either platform. The everyday Zoom AI features are still included on eligible paid Workplace plans.`,
+      intro: `${zoomPhone.name} plans come with a trial of the ${receptionistPackaging.zoomFeature} at no charge. After that, Zoom publishes a rate: from ${formatUsd(trialRate.withPhonePerMinute)} a minute (billed annually) on top of ${zoomPhone.name}, or ${formatUsd(trialRate.standaloneMonthly)} a month (billed annually) for ${trialRate.standaloneMinutes} minutes as a standalone product. RingCentral sells its equivalent as a separate license. That's a difference in packaging, not a verdict on either platform. The everyday Zoom AI features are still included on eligible paid Workplace plans.`,
       cards: [
         {
           eyebrow: zoomPhone.name,
           value: '$0 trial',
-          desc: `${receptionistPackaging.zoomFeature}, ${receptionistPackaging.zoomTrialAllowance}, as a trial at no charge with a ${zoomPhone.name} plan. No published rate after that.`,
+          desc: `${receptionistPackaging.zoomFeature}, ${receptionistPackaging.zoomTrialAllowance}, as a trial at no charge with a ${zoomPhone.name} plan. After that, from ${formatUsd(trialRate.withPhonePerMinute)} a minute, billed annually.`,
         },
         {
           eyebrow: 'RingCentral',
@@ -256,7 +257,7 @@ export const zoomConfig: CarrierPageConfig = {
         {
           name: trial.name,
           Icon: Robot,
-          desc: 'Answers, routes and covers after-hours calls. No published rate after the trial.',
+          desc: `Answers, routes and covers after-hours calls. After the trial, from ${formatUsd(trialRate.withPhonePerMinute)} a minute (billed annually) on top of ${zoomPhone.name}.`,
           price: '$0 trial',
           unit: trial.allowance,
         },

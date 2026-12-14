@@ -87,8 +87,12 @@ export interface AddOnGroup {
  *
  * Until 2026-12-10 this was modelled as permanently included. Zoom's plan
  * cards now read "Free trial with 100 minutes - included with Phone plans",
- * and the pricing page shows no rate after the trial, so the page treats it
- * as a trial only. Do not describe it as included at no charge.
+ * so the page treats it as a trial only. Do not describe it as included at
+ * no charge.
+ *
+ * WEB 60c follow-up: Zoom now publishes a rate on the product page (see
+ * `published` below), so the page shows that rate after the trial instead of
+ * saying there is none.
  */
 export interface TrialFeature {
   name: string;
@@ -97,6 +101,16 @@ export interface TrialFeature {
   /** Zoom's own wording, verbatim from the plan cards. */
   publishedWording: string;
   note: string;
+  /** Zoom's published rate after the trial, with where and when it was read. */
+  published?: {
+    /** USD per minute, "Starting at", billed annually, on top of Zoom Phone. */
+    withPhonePerMinute: number;
+    /** USD per month, "starts at", billed annually, standalone product. */
+    standaloneMonthly: number;
+    standaloneMinutes: number;
+    sourceUrl: string;
+    verified: string;
+  };
 }
 
 // --- Zoom Phone -----------------------------------------------------------
@@ -132,7 +146,21 @@ export const zoomPhone = {
     name: 'Virtual Agent Receptionist',
     allowance: '100 minutes',
     publishedWording: 'Free trial with 100 minutes - included with Phone plans.',
-    note: "Zoom's pricing page shows no rate after the trial.",
+    note: 'After the trial, Zoom publishes a rate: see `published`.',
+    // Read 2026-12-14 on the AI Receptionist product page (its footer says
+    // "Pricing accurate as of October 2026"):
+    //  - bundle tile "Zoom Phone + Zoom Virtual Agent Receptionist":
+    //    "Starting at $0.25 /minute billed annually + the cost of Zoom Phone"
+    //  - FAQ: "Zoom Virtual Agent Receptionist starts at $25 per month
+    //    (billed annually) for 100 minutes of call handling."
+    // No monthly-billed rate was readable on the page; don't add one.
+    published: {
+      withPhonePerMinute: 0.25,
+      standaloneMonthly: 25,
+      standaloneMinutes: 100,
+      sourceUrl: 'https://www.zoom.com/en/products/voip-phone/features/ai-receptionist/',
+      verified: '2026-12-14',
+    },
   } satisfies TrialFeature,
 } as const;
 
@@ -287,7 +315,7 @@ export const receptionistPackaging: ReceptionistPackaging = {
   rcAllowance: `${rcAiReceptionist.includedMinutes} minutes`,
   rcBillingUnit: rcAiReceptionist.billingUnit,
   caveat:
-    "Both list 100 minutes, but they aren't the same thing: Zoom's are a free trial with no published rate after it, while RingCentral's come with each paid receptionist license, every month.",
+    `Both list 100 minutes, but they aren't the same thing: Zoom's are a free trial, then from ${formatUsd(zoomPhone.receptionistTrial.published.withPhonePerMinute)} a minute (billed annually) on top of Zoom Phone, while RingCentral's come with each paid receptionist license, every month.`,
 };
 
 /** One comparable contact center AI capability, priced by both vendors. */
