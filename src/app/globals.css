@@ -722,6 +722,47 @@ main:focus {
 }
 
 /* ═══════════════════════════════════════════════════════════
+   HERO TEXT WASH (N-09)
+   A soft frosted wash behind hero text that sits on photography (/contact,
+   carrier heroes), so the green phrase and "See the pricing" clear contrast
+   over the darkest parts of the scene. Same material as the home hero panel
+   (white over a 6px blur) but with no edge: the mask fades it out over
+   --wash-fade (--wash-fade-x at the sides) so it reads as light, not as a box. The photo
+   is not repainted or cropped. Carrier phones stack the text above the
+   photo on a plain gradient, so there it's desktop only.
+   ═══════════════════════════════════════════════════════════ */
+.ct-ban-t::before,
+.cp-hero .sp-hero-in::before {
+  --wash-fade: 56px;
+  --wash-fade-x: 110px;
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--wash-fade)) calc(-1 * var(--wash-fade-x));
+  background: rgba(255, 255, 255, var(--wash-a, 0.55));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask:
+    linear-gradient(90deg, transparent, #000 var(--wash-fade-x), #000 calc(100% - var(--wash-fade-x)), transparent),
+    linear-gradient(180deg, transparent, #000 var(--wash-fade), #000 calc(100% - var(--wash-fade)), transparent);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(90deg, transparent, #000 var(--wash-fade-x), #000 calc(100% - var(--wash-fade-x)), transparent),
+    linear-gradient(180deg, transparent, #000 var(--wash-fade), #000 calc(100% - var(--wash-fade)), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .cp-hero .sp-hero-in::before {
+    content: none;
+  }
+  .ct-ban-t::before {
+    --wash-fade: 36px;
+    --wash-fade-x: 36px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
    PLACEHOLDERS AND FINE PRINT (F-16)
    Placeholder text was the browser default (#8a9096, 3.2:1). gray-500 is
    4.98:1 on the white fields. opacity: 1 because Firefox dims placeholders.
