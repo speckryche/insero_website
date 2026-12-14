@@ -160,9 +160,6 @@
 .mi-loop-idle {
   aspect-ratio: 4 / 3;
 }
-.mi-loop-wave {
-  aspect-ratio: 3 / 4;
-}
 
 /* ───────────── c. Timeline ───────────── */
 
@@ -356,11 +353,136 @@
 
 /* ───────────── f. Say hi ───────────── */
 
-.mi-hi {
-  display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: clamp(32px, 5vw, 64px);
-  align-items: center;
+/* WEB 63, option C. The wave loop's backdrop samples #d9e7dd at the top to
+   #e0eae3 at the bottom (mint, flat); the section uses the same colours so
+   the video's edges disappear into it. */
+.mi-say {
+  /* INZO's width (3:4, so about 680px tall on desktop) and the bottom
+     padding; the bubble and floor shadow are placed from these, because
+     they are positioned on the section (so the pause button can sit in
+     the section's corner). */
+  --stage-w: max(300px, min(510px, 46.5vw, calc((100vh - 120px) * 0.75)));
+  --pb: clamp(48px, 7vh, 72px);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 9vh, 88px) 5vw var(--pb);
+  background:
+    radial-gradient(70% 60% at 50% 68%, #e0eae3 0%, #dce9e2 55%, rgba(220, 233, 226, 0) 100%),
+    linear-gradient(#d9e7dd, #dfeae3);
+  text-align: center;
+}
+.mi-say-head {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.mi-say-head .mi-lede {
+  margin-right: auto;
+  margin-left: auto;
+}
+/* On mint, the eyebrow takes the darker green (as on the grey shelf). */
+.mi-say .sp-eb {
+  color: var(--color-primary-dark);
+}
+.mi-say-stage {
+  width: var(--stage-w);
+  margin: clamp(16px, 3vh, 32px) auto 0;
+}
+.mi-say-box {
+  /* Not positioned, so the pause button lands in the section's corner. */
+  position: static;
+}
+.mi-say-box > button {
+  right: clamp(12px, 2vw, 28px);
+  bottom: clamp(12px, 2vw, 28px);
+}
+.mi-say-video {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  background: #dce9e2;
+  /* Soft radial fade so no rectangle shows; solid well past INZO's wrenches
+     and halo. */
+  -webkit-mask-image: radial-gradient(54% 54% at 50% 52%, #000 84%, transparent 100%);
+  mask-image: radial-gradient(54% 54% at 50% 52%, #000 84%, transparent 100%);
+}
+/* Floor shadow under the treads (which end ~95% down the frame). It sits
+   above the video, multiplied, so it darkens the floor like a real one. */
+.mi-say-floor {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(var(--pb) + var(--stage-w) * 0.02);
+  width: calc(var(--stage-w) * 0.62);
+  height: calc(var(--stage-w) * 0.09);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(26, 37, 48, 0.2), rgba(26, 37, 48, 0));
+  filter: blur(4px);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* Speech bubble to the right of his head, tail pointing at him. */
+.mi-say .mi-quip {
+  position: absolute;
+  z-index: 3;
+  /* Level with his eyes, just right of the dome. */
+  bottom: calc(var(--pb) + var(--stage-w) * 0.72);
+  left: calc(50% + var(--stage-w) * 0.36);
+  width: max-content;
+  max-width: 240px;
+  margin: 0;
+}
+.mi-say .mi-quip::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: -11px;
+  width: 18px;
+  height: 18px;
+  border-bottom: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  background: #fff;
+  transform: rotate(45deg);
+}
+@media (max-width: 899px) {
+  .mi-say .mi-quip {
+    left: calc(50% + var(--stage-w) * 0.3);
+    max-width: 200px;
+  }
+}
+/* Phones: INZO large, the bubble under him, tail pointing up. */
+@media (max-width: 759px) {
+  .mi-say {
+    --stage-w: min(88vw, 420px);
+    /* Clear room under the bubble for the pause button. */
+    --pb: 76px;
+  }
+  .mi-say .mi-quip {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    display: block;
+    width: auto;
+    max-width: 300px;
+    margin: 18px auto 0;
+  }
+  .mi-say .mi-quip::after {
+    top: -11px;
+    left: 50%;
+    margin-left: -9px;
+    border-bottom: 0;
+    border-left: 2px solid var(--ink);
+    border-top: 2px solid var(--ink);
+  }
+  .mi-say .mi-quip-tag {
+    z-index: 1;
+  }
+  .mi-say-floor {
+    display: none;
+  }
 }
 
 /* ───────────── g. CTA ───────────── */
@@ -437,13 +559,8 @@
 /* ───────────── Responsive ───────────── */
 
 @media (max-width: 900px) {
-  .mi-two,
-  .mi-hi {
+  .mi-two {
     grid-template-columns: 1fr;
-  }
-  .mi-loop-wave,
-  .mi-loop-box:has(> .mi-loop-wave) {
-    max-width: 300px;
   }
   .mi-card {
     margin-top: 8px;

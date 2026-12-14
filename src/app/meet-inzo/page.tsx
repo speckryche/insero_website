@@ -229,20 +229,30 @@ export default function MeetInzoPage() {
         </div>
       </section>
 
-      {/* f. Say hi */}
-      <section className="mi-sec" aria-labelledby="mi-hi-h">
-        <div className="mi-w mi-hi">
-          <LoopVideo name="wave-loop" label="INZO wave video" width={600} height={800} className="mi-loop mi-loop-wave" />
-          <div>
-            <p className="sp-eb">SAY HI</p>
-            <h2 id="mi-hi-h" className="sp-h2 sp-mt">
-              He&apos;s watching. <em>Politely.</em>
-            </h2>
-            <p className="mi-lede">
-              He waves when you scroll past. That&apos;s about the extent of his job description.
-            </p>
-            <InzoQuip>Hi. I&apos;ll be here. Rolling around.</InzoQuip>
-          </div>
+      {/* f. Say hi: full-width center stage (WEB 63, option C). The section's
+          backdrop matches the wave loop's own mint studio, so the video
+          blends in with no card edge. */}
+      <section className="mi-say" aria-labelledby="mi-hi-h">
+        <div className="mi-say-head">
+          <p className="sp-eb">SAY HI</p>
+          <h2 id="mi-hi-h" className="sp-h2 sp-mt">
+            He&apos;s watching. <em>Politely.</em>
+          </h2>
+          <p className="mi-lede">
+            He waves when you scroll past. That&apos;s about the extent of his job description.
+          </p>
+        </div>
+        <div className="mi-say-stage">
+          <span className="mi-say-floor" aria-hidden="true" />
+          <LoopVideo
+            name="wave-loop"
+            label="INZO wave video"
+            width={1020}
+            height={1360}
+            className="mi-say-video"
+            boxClassName="mi-say-box"
+          />
+          <InzoQuip>Hi. I&apos;ll be here. Rolling around.</InzoQuip>
         </div>
       </section>
 

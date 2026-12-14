@@ -22,6 +22,7 @@ export function LoopVideo({
   width,
   height,
   className,
+  boxClassName,
 }: {
   /** File stem in /public/meet-inzo: {name}.webm, {name}.mp4, {name}-poster.webp. */
   name: string;
@@ -30,12 +31,14 @@ export function LoopVideo({
   width: number;
   height: number;
   className?: string;
+  /** Extra class on the wrapper (it positions the pause button). */
+  boxClassName?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const { srcOn, paused, toggle } = useMotionVideo(ref, 0.2);
 
   return (
-    <div className="mi-loop-box">
+    <div className={`mi-loop-box${boxClassName ? ` ${boxClassName}` : ''}`}>
       <video
         ref={ref}
         className={className}
