@@ -259,6 +259,11 @@
   letter-spacing: 0.16em;
   color: #8a97a3;
 }
+.in-sbh-r {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 .in-on1 {
   display: flex;
   align-items: center;
@@ -333,8 +338,36 @@
   }
 }
 
+/* N-12: the two-state version is only for reduced motion. */
+.in-sbd-pair {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .in-ln {
     transition: none;
+  }
+  .in-sbd-live {
+    display: none;
+  }
+  .in-sbd-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 22px;
+  }
+  /* Half the width each: drop the line icons so the names fit on fewer lines. */
+  .in-sbd-pair .in-ln {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .in-sbd-pair .in-ic {
+    display: none;
+  }
+  .in-sbd-pair .in-ln b {
+    font-size: 16px;
+  }
+  .in-sbd-pair .in-bar {
+    font-size: 14px;
   }
 }

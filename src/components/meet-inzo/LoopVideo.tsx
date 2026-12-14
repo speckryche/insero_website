@@ -1,96 +1,63 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { MotionToggle } from '@/components/ui/MotionToggle';
+import { useMotionVideo } from '@/components/ui/useMotionVideo';
 
 /**
  * A short, silent, seamless loop for /meet-inzo (idle and wave).
  *
- * - Lazy: preload="none" until it is about one viewport away, then loaded.
+ * - Lazy (N-13): its sources attach only once it is on screen and motion is
+ *   allowed, so it costs nothing until then; the poster shows meanwhile.
  * - Plays only while on screen, pauses when scrolled away.
  * - Never plays under prefers-reduced-motion: the poster stays up.
- * - Decorative (the copy beside it carries the meaning), so it is hidden from
- *   screen readers.
+ * - N-12 / WCAG 2.2.2: a pause button in its corner (hidden under reduced
+ *   motion, where nothing moves). The visitor's pause sticks while they stay.
+ * - The video itself is decorative (the copy beside it carries the meaning),
+ *   so it is hidden from screen readers; the button is not.
  */
 export function LoopVideo({
   name,
+  label,
   width,
   height,
   className,
 }: {
   /** File stem in /public/meet-inzo: {name}.webm, {name}.mp4, {name}-poster.webp. */
   name: string;
+  /** Names the pause button: "INZO idle video" gives "Pause INZO idle video". */
+  label: string;
   width: number;
   height: number;
   className?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let loaded = false;
-    let onScreen = false;
-
-    // Safari will not fetch after preload="none" without an explicit load().
-    const ensureLoaded = () => {
-      if (loaded) return;
-      loaded = true;
-      v.preload = 'auto';
-      v.load();
-    };
-    const sync = () => {
-      if (onScreen && !reduce.matches) {
-        ensureLoaded();
-        if (v.paused) v.play().catch(() => {});
-      } else if (!v.paused) {
-        v.pause();
-      }
-    };
-
-    const near = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting && !reduce.matches) {
-          ensureLoaded();
-          near.disconnect();
-        }
-      },
-      { rootMargin: '100% 0px' },
-    );
-    const io = new IntersectionObserver(
-      ([e]) => {
-        onScreen = e.isIntersecting;
-        sync();
-      },
-      { threshold: 0.2 },
-    );
-    near.observe(v);
-    io.observe(v);
-    reduce.addEventListener('change', sync);
-    return () => {
-      near.disconnect();
-      io.disconnect();
-      reduce.removeEventListener('change', sync);
-    };
-  }, []);
+  const { srcOn, paused, toggle } = useMotionVideo(ref, 0.2);
 
   return (
-    <video
-      ref={ref}
-      className={className}
-      width={width}
-      height={height}
-      muted
-      loop
-      playsInline
-      preload="none"
-      poster={`/meet-inzo/${name}-poster.webp`}
-      aria-hidden="true"
-      tabIndex={-1}
-    >
-      <source src={`/meet-inzo/${name}.webm`} type="video/webm" />
-      <source src={`/meet-inzo/${name}.mp4`} type="video/mp4" />
-    </video>
+    <div className="mi-loop-box">
+      <video
+        ref={ref}
+        className={className}
+        width={width}
+        height={height}
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster={`/meet-inzo/${name}-poster.webp`}
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        {srcOn && (
+          <>
+            <source src={`/meet-inzo/${name}.webm`} type="video/webm" />
+            <source src={`/meet-inzo/${name}.mp4`} type="video/mp4" />
+          </>
+        )}
+      </video>
+      <MotionToggle paused={paused} onToggle={toggle} label={label} className="absolute right-2 bottom-2" />
+    </div>
   );
 }
 

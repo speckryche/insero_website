@@ -177,6 +177,7 @@ export default function PrivacyPolicyPage() {
               <div className="mt-12 pt-8 border-t border-[var(--color-secondary)]/10">
                 <Link
                   href="/"
+                  prefetch={false}
                   className="inline-flex items-center gap-2 text-[var(--color-primary)] hover:underline font-medium"
                 >
                   &larr; Back to Home

@@ -654,6 +654,14 @@
   .ar-toc-mob ol {
     margin: 0 18px 16px;
   }
+  /* N-32: 44px-tall rows to tap (they were 33px). */
+  .ar-toc-mob li a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
   .ar-more-g {
     grid-template-columns: 1fr 1fr;
   }

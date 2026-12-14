@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePinProgress } from '@/components/home/usePinProgress';
 import { MotionToggle } from '@/components/ui/MotionToggle';
+import { useMotionVideo } from '@/components/ui/useMotionVideo';
 import { SERVICES, prefetchFor } from './services-data';
 
 /*
@@ -32,36 +33,13 @@ export function ServicesDay() {
   const ref = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(0);
-  // F-26: the visitor's pause wins over autoplay.
-  const [paused, setPaused] = useState(false);
-  const pausedRef = useRef(false);
-  const togglePause = () => {
-    const v = videoRef.current;
-    const next = !pausedRef.current;
-    pausedRef.current = next;
-    setPaused(next);
-    if (!v) return;
-    if (next) v.pause();
-    else v.play().catch(() => {});
-  };
+  // F-26 + N-13: sources attach only when motion is allowed and the video is
+  // on screen; the visitor's pause wins over all of it.
+  const { srcOn, paused, toggle: togglePause } = useMotionVideo(videoRef);
 
   usePinProgress(ref, (p) => {
     setActive(Math.min(SCENES - 1, Math.floor(Math.min(0.9999, p) * SCENES)));
   });
-
-  // No looping video under reduced motion: the poster image stays.
-  useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const apply = () => {
-      if (mq.matches || pausedRef.current) v.pause();
-      else v.play().catch(() => {});
-    };
-    apply();
-    mq.addEventListener('change', apply);
-    return () => mq.removeEventListener('change', apply);
-  }, []);
 
   const jump = useCallback((i: number) => {
     const el = ref.current;
@@ -92,19 +70,23 @@ export function ServicesDay() {
           <video
             ref={videoRef}
             className="sv-hero-bg sv-hero-video"
-            autoPlay
             muted
             loop
             playsInline
             preload="metadata"
             aria-hidden="true"
           >
-            <source src="/services/hero-loop.webm" type="video/webm" />
-            <source src="/services/hero-loop.mp4" type="video/mp4" />
+            {srcOn && (
+              <>
+                <source src="/services/hero-loop.webm" type="video/webm" />
+                <source src="/services/hero-loop.mp4" type="video/mp4" />
+              </>
+            )}
           </video>
           <MotionToggle
             paused={paused}
             onToggle={togglePause}
+            label="hero video"
             className="sv-hero-pause absolute right-3 bottom-3 z-[3]"
           />
           <div className="sv-hero-copy">

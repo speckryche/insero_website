@@ -44,6 +44,7 @@ export function CarrierBand() {
       <MotionToggle
         paused={paused}
         onToggle={() => setPaused((p) => !p)}
+        label="carrier logos"
         tone="light"
         className="absolute top-[14px] right-[max(12px,4.5%)]"
       />

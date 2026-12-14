@@ -130,7 +130,7 @@ export default function MeetInzoPage() {
             </p>
             <InzoQuip>Yes, those are wrench hands. No, I can&apos;t fix your Wi-Fi.</InzoQuip>
           </div>
-          <LoopVideo name="idle-loop" width={800} height={600} className="mi-loop mi-loop-idle" />
+          <LoopVideo name="idle-loop" label="INZO idle video" width={800} height={600} className="mi-loop mi-loop-idle" />
         </div>
       </section>
 
@@ -230,7 +230,7 @@ export default function MeetInzoPage() {
       {/* f. Say hi */}
       <section className="mi-sec" aria-labelledby="mi-hi-h">
         <div className="mi-w mi-hi">
-          <LoopVideo name="wave-loop" width={600} height={800} className="mi-loop mi-loop-wave" />
+          <LoopVideo name="wave-loop" label="INZO wave video" width={600} height={800} className="mi-loop mi-loop-wave" />
           <div>
             <p className="sp-eb">SAY HI</p>
             <h2 id="mi-hi-h" className="sp-h2 sp-mt">

@@ -204,6 +204,7 @@ export default function StyleGuidePage() {
             </div>
             <Link
               href="/"
+              prefetch={false}
               className="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm font-medium text-gray-700 transition-colors"
             >
               Back to Home

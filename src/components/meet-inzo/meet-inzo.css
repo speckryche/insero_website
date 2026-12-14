@@ -142,6 +142,13 @@
 
 /* ───────────── Loops ───────────── */
 
+/* Positions the loop's pause button (N-12) in its corner; the box is the
+   grid item, the video fills it. */
+.mi-loop-box {
+  position: relative;
+  min-width: 0;
+}
+
 .mi-loop {
   display: block;
   width: 100%;
@@ -395,7 +402,8 @@
   .mi-hi {
     grid-template-columns: 1fr;
   }
-  .mi-loop-wave {
+  .mi-loop-wave,
+  .mi-loop-box:has(> .mi-loop-wave) {
     max-width: 300px;
   }
   .mi-card {

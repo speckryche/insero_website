@@ -73,10 +73,14 @@ const columns = [
 // Column labels are styled <p>, not headings: the footer has no section
 // heading above them, so h4 broke the page's heading order.
 const heading = 'mb-[16px] text-[13px] font-extrabold! uppercase tracking-[.14em] text-white!';
+// N-32: on phones every footer link is a 44px-tall row (it was 32px). On
+// wider screens, where a mouse is likely, the tighter 6px padding stays.
 const link =
-  'flex items-center gap-[10px] py-[6px] leading-[1.35] text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774]';
+  'flex items-center gap-[10px] py-[6px] leading-[1.35] text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774] max-[760px]:min-h-[44px] max-[760px]:py-0';
 // Grows the box to 44px tall; the negative margin keeps the visual spacing.
-const tapLink = 'min-h-[44px] -my-[5px]';
+// On phones every link is already 44px (above), so the margin is dropped
+// there, or neighbouring rows would overlap.
+const tapLink = 'min-h-[44px] -my-[5px] max-[760px]:my-0';
 const icon =
   'h-[18px] w-[18px] flex-[0_0_18px] fill-none stroke-green-bright [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2]';
 
@@ -87,7 +91,8 @@ export function Footer() {
     <footer className="bg-[#111c26] px-[6vw] pt-[clamp(56px,7vw,96px)] font-display text-[15px] font-medium text-[#b8c4ce]">
       <div className="mx-auto grid max-w-[1320px] grid-cols-[1.5fr_1fr_1.15fr_.8fr_1fr] gap-[clamp(24px,3.5vw,56px)] max-[1000px]:grid-cols-2 max-[560px]:grid-cols-1">
         <div className="max-[1000px]:col-span-full">
-          <Link href="/" className="inline-block">
+          {/* prefetch={false}: see the header logo (N-26). */}
+          <Link href="/" prefetch={false} className="inline-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/insero-logo-dark-with-tagline-retina.webp"
@@ -106,7 +111,7 @@ export function Footer() {
             href={companyInfo.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-[20px] inline-flex items-center gap-[10px] font-semibold text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774]"
+            className="mt-[20px] inline-flex items-center gap-[10px] font-semibold text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774] max-[760px]:min-h-[44px]"
           >
             <span
               aria-hidden="true"

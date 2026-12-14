@@ -8,7 +8,7 @@ import { submitLeadMagnetDownload } from '@/app/api/lead-magnets/download/action
 import { SAVE_FAILED_MESSAGE } from '@/lib/lead-magnets/messages';
 import { trackDownload } from '@/lib/analytics';
 
-interface DownloadModalProps {
+export interface DownloadModalProps {
   isOpen: boolean;
   onClose: () => void;
   guideSlug: string;

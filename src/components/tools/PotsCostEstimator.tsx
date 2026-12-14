@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useId, useState, useMemo } from 'react';
 import { trackContactClick } from '@/lib/analytics';
 import Link from 'next/link';
 import { Phone, ArrowRight, CurrencyDollar, Info } from '@phosphor-icons/react';
@@ -21,7 +21,12 @@ function fmt(n: number): string {
   return '$' + Math.round(n).toLocaleString();
 }
 
+// N-07: the shared .form-field border and focus ring (globals.css), plus a
+// visible ring on the whole option card when its radio has focus.
+const CARD_FOCUS = 'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-primary)]';
+
 export function PotsCostEstimator() {
+  const id = useId();
   const [lines, setLines] = useState(4);
   const [costPerLine, setCostPerLine] = useState(150);
   const [urgency, setUrgency] = useState<UrgencyId>('researching');
@@ -57,36 +62,37 @@ export function PotsCostEstimator() {
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-8 space-y-8">
         {/* Line count */}
         <div>
-          <label className="block font-display font-bold text-[#1e293b] mb-2 text-lg">How many POTS lines do you currently have?</label>
+          <label htmlFor={`${id}-lines`} className="block font-display font-bold text-[#1e293b] mb-2 text-lg">How many POTS lines do you currently have?</label>
           <div className="flex items-center gap-4">
-            <input type="range" min={1} max={50} value={lines} onChange={e => setLines(Number(e.target.value))} className="flex-grow accent-[#008838] h-2" />
-            <input type="number" inputMode="numeric" min={1} max={50} value={lines} onChange={e => setLines(Math.min(50, Math.max(1, Number(e.target.value) || 1)))} className="w-20 px-3 py-2 border-2 border-gray-200 rounded-xl text-center font-semibold focus:border-[#008838] focus:outline-none" />
+            <label htmlFor={`${id}-lines-r`} className="sr-only">How many POTS lines do you currently have? (slider)</label>
+            <input id={`${id}-lines-r`} type="range" min={1} max={50} value={lines} onChange={e => setLines(Number(e.target.value))} className="flex-grow accent-[#008838] h-2" />
+            <input id={`${id}-lines`} type="number" inputMode="numeric" min={1} max={50} value={lines} onChange={e => setLines(Math.min(50, Math.max(1, Number(e.target.value) || 1)))} className="form-field w-20 px-3 py-2 rounded-xl text-center font-semibold" />
           </div>
         </div>
 
         {/* Cost per line */}
         <div>
-          <label className="block font-display font-bold text-[#1e293b] mb-2 text-lg">What are you currently paying per POTS line per month?</label>
-          <p className="text-sm text-[#64748b] mb-3">Use the per-line amount from a recent bill.</p>
+          <label htmlFor={`${id}-cost`} className="block font-display font-bold text-[#1e293b] mb-2 text-lg">What are you currently paying per POTS line per month?</label>
+          <p id={`${id}-cost-hint`} className="text-sm text-[#64748b] mb-3">Use the per-line amount from a recent bill.</p>
           <div className="flex items-center gap-3">
-            <span className="text-lg font-semibold text-[#1e293b]">$</span>
-            <input type="number" inputMode="numeric" min={0} max={500} value={costPerLine} onChange={e => setCostPerLine(Math.min(500, Math.max(0, Number(e.target.value) || 0)))} className="w-28 px-4 py-2 border-2 border-gray-200 rounded-xl font-semibold focus:border-[#008838] focus:outline-none" />
+            <span className="text-lg font-semibold text-[#1e293b]" aria-hidden="true">$</span>
+            <input id={`${id}-cost`} aria-describedby={`${id}-cost-hint`} type="number" inputMode="numeric" min={0} max={500} value={costPerLine} onChange={e => setCostPerLine(Math.min(500, Math.max(0, Number(e.target.value) || 0)))} className="form-field w-28 px-4 py-2 rounded-xl font-semibold" />
             <span className="text-sm text-[#64748b]">/ line / month</span>
           </div>
         </div>
 
         {/* Urgency */}
-        <div>
-          <label className="block font-display font-bold text-[#1e293b] mb-3 text-lg">How urgent is this for you?</label>
+        <fieldset>
+          <legend className="block font-display font-bold text-[#1e293b] mb-3 text-lg">How urgent is this for you?</legend>
           <div className="space-y-2">
             {URGENCY_OPTIONS.map(opt => (
-              <label key={opt.id} className={`flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition-colors ${urgency === opt.id ? 'border-[#008838] bg-[#E6F5EC]' : 'border-gray-200 hover:border-[#008838]/50'}`}>
+              <label key={opt.id} className={`flex items-center gap-3 p-3 rounded-xl border-2 cursor-pointer transition-colors ${urgency === opt.id ? 'border-[#008838] bg-[#E6F5EC]' : 'border-gray-200 hover:border-[#008838]/50'} ${CARD_FOCUS}`}>
                 <input type="radio" name="urgency" checked={urgency === opt.id} onChange={() => setUrgency(opt.id)} className="w-5 h-5 shrink-0 text-[#008838] focus:ring-[#008838] cursor-pointer" />
                 <span className="text-sm text-[#1e293b]">{opt.label}</span>
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
       </div>
 
       {/* Results */}
@@ -97,7 +103,7 @@ export function PotsCostEstimator() {
           <div className="bg-[#f8fafb] px-6 lg:px-8 py-4 border-b border-gray-200">
             <div className="flex items-center gap-2">
               <CurrencyDollar weight="fill" className="w-5 h-5 text-[#64748b]" />
-              <h3 className="font-display font-bold text-[#1e293b]">What You&apos;re Paying Now</h3>
+              <h2 className="font-display font-bold text-[#1e293b]">What You&apos;re Paying Now</h2>
             </div>
           </div>
           <div className="bg-white px-6 lg:px-8 py-5">
@@ -126,7 +132,7 @@ export function PotsCostEstimator() {
                 unlayered CSS beats @layer utilities no matter the source order. The
                 plain utility was already here and was being silently dropped, which
                 rendered this heading #1a2530 on #008838 -- 3.39:1. */}
-            <h3 className="font-display font-bold text-white!">Replacement Cost: Rough Estimate</h3>
+            <h2 className="font-display font-bold text-white!">Replacement Cost: Rough Estimate</h2>
           </div>
           <div className="bg-white px-6 lg:px-8 py-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
@@ -151,7 +157,7 @@ export function PotsCostEstimator() {
 
         {/* Section 3: Difference (rough estimate) */}
         <div className="bg-[#E6F5EC] rounded-2xl p-6 lg:p-8">
-          <h3 className="font-display font-bold text-[#1e293b] mb-1">Compare</h3>
+          <h2 className="font-display font-bold text-[#1e293b] mb-1">Compare</h2>
           <p className="text-sm text-[#475569] mb-4">
             {result.annualDiff > 0
               ? 'Rough estimate: replacement comes in lower than what you pay now.'
@@ -191,19 +197,23 @@ export function PotsCostEstimator() {
           <p className="text-[#475569] mb-6 max-w-xl mx-auto">{urgencyCta[urgency]}</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             {urgency === 'rightNow' && (
-              <a href={company.phoneLink}
-                onClick={() => trackContactClick({ method: 'phone' })}>
-                <button className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#008838] font-semibold rounded-xl border-2 border-[#008838] hover:bg-[#008838] hover:text-white transition-colors">
-                  <Phone weight="fill" className="w-5 h-5" />
-                  <span>Call {company.phoneFormatted}</span>
-                </button>
+              <a
+                href={company.phoneLink}
+                onClick={() => trackContactClick({ method: 'phone' })}
+                className="inline-flex min-h-[48px] items-center gap-2 px-6 py-3 bg-white text-[#008838] font-semibold rounded-xl border-2 border-[#008838] no-underline hover:bg-[#008838] hover:text-white transition-colors"
+              >
+                <Phone weight="fill" aria-hidden="true" className="w-5 h-5" />
+                <span>Call {company.phoneFormatted}</span>
               </a>
             )}
-            <Link href="/contact">
-              <button className="group inline-flex items-center gap-3 px-8 py-4 bg-[#008838] text-white font-semibold text-lg rounded-xl hover:bg-[#005C28] transition-colors shadow-lg shadow-[#008838]/20">
-                <span>Get Started</span>
-                <ArrowRight weight="bold" className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+            {/* N-07: one link, not a <button> inside a <Link>; orange because
+                it is the page's main action (One Orange Rule). */}
+            <Link
+              href="/contact"
+              className="group inline-flex min-h-[48px] items-center gap-3 px-8 py-4 bg-[var(--color-accent-cta)] text-white font-semibold text-lg rounded-xl no-underline hover:bg-[var(--color-accent-cta-hover)] transition-colors shadow-[0_10px_15px_-3px_rgba(201,80,0,0.25)]"
+            >
+              <span>Get Started</span>
+              <ArrowRight weight="bold" aria-hidden="true" className="w-5 h-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
             </Link>
           </div>
         </div>

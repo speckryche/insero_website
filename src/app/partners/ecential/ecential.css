@@ -20,6 +20,12 @@ body:has(.ecential-landing) > footer { display: none !important; }
   /* Primary - Ecential Blue (from logo's blue circle mark) */
   --ec-blue: #4A9FD9;
   --ec-blue-dark: #3A8BC4;
+  /* Ink: the brand blue darkened for anything that carries text (N-06).
+     White on it is 5.18:1, and it reads 4.69:1 as text on --ec-blue-50.
+     --ec-blue (2.90:1) and --ec-blue-dark (3.70:1) stay for icons, dots and
+     the large accent headings only. */
+  --ec-blue-ink: #2672A8;
+  --ec-blue-ink-hover: #1D5E8C;
   --ec-blue-light: #6BB5E3;
   --ec-blue-50: #EBF5FC;
   --ec-blue-100: #D1E9F7;
@@ -133,7 +139,7 @@ body:has(.ecential-landing) > footer { display: none !important; }
 }
 
 .ec-input::placeholder {
-  color: var(--ec-gray-300);
+  color: var(--ec-gray-400);
 }
 
 .ec-input.error {

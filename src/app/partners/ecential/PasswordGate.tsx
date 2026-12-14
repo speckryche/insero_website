@@ -75,7 +75,7 @@ export function PasswordGate({ children }: { children: React.ReactNode }) {
           )}
           <button
             type="submit"
-            className="w-full py-3 bg-[var(--ec-blue)] text-white font-semibold text-base rounded-xl hover:bg-[var(--ec-blue-dark)] transition-colors"
+            className="w-full py-3 bg-[var(--ec-blue-ink)] text-white font-semibold text-base rounded-xl hover:bg-[var(--ec-blue-ink-hover)] transition-colors"
           >
             Access Page
           </button>

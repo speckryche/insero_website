@@ -87,7 +87,10 @@ export function GuideBooklet({
             />
           </div>
         )}
-        <span className="absolute bottom-[18px] left-[40px] z-[3] rounded-full bg-[rgba(255,255,255,.92)] px-[12px] py-[6px] text-[13px] font-extrabold text-(--bg)">
+        {/* N-30: a solid white pill and the cover colour darkened 20%, so the
+            label reads at 5.5:1 or better on every cover, whatever the art
+            behind it (the 92% pill let the image through: 4.14-4.45:1). */}
+        <span className="absolute bottom-[18px] left-[40px] z-[3] rounded-full bg-white px-[12px] py-[6px] text-[13px] font-extrabold text-[color-mix(in_srgb,var(--bg)_80%,#000)]">
           insero · guide
         </span>
       </div>

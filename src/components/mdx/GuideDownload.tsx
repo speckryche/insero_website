@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { DownloadSimple } from '@phosphor-icons/react';
-import { DownloadModal } from '@/components/lead-magnets/DownloadModal';
+// N-26: the modal's code (and framer-motion) loads on first open.
+import { LazyDownloadModal as DownloadModal } from '@/components/lead-magnets/LazyDownloadModal';
 
 const GUIDES: Record<string, { title: string; description: string }> = {
   'pots-replacement-field-guide': {

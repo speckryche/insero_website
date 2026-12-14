@@ -7,14 +7,21 @@ import { Pause, Play } from '@phosphor-icons/react';
  * hero videos and the carrier logo band. Low-key on purpose: a 32px
  * translucent disc inside a 44px hit area, with a visible focus ring.
  * Hidden under prefers-reduced-motion, where nothing moves to begin with.
+ *
+ * `label` names what it controls ("hero video", "carrier logos"), so two
+ * toggles on one page never share a name (N-23): "Pause hero video",
+ * "Play hero video".
  */
 export function MotionToggle({
   paused,
   onToggle,
+  label,
   className = '',
   tone = 'dark',
 }: {
   paused: boolean;
+  /** What moves, in lower case: "hero video", "carrier logos". */
+  label: string;
   onToggle: () => void;
   /** Positioning classes from the caller. */
   className?: string;
@@ -29,7 +36,7 @@ export function MotionToggle({
     <button
       type="button"
       onClick={onToggle}
-      aria-label={paused ? 'Play animation' : 'Pause animation'}
+      aria-label={`${paused ? 'Play' : 'Pause'} ${label}`}
       className={`group/mt grid h-11 w-11 place-items-center rounded-full motion-reduce:hidden focus-visible:outline-none ${className}`}
     >
       <span

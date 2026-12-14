@@ -1,5 +1,6 @@
 import { Medal, Handshake, Broadcast } from '@phosphor-icons/react/dist/ssr';
 import Link from 'next/link';
+import { preload } from 'react-dom';
 import { HomeHeroVideo } from './HomeHeroVideo';
 
 /**
@@ -17,6 +18,15 @@ const TRUST = [
 ];
 
 export function HomeHero() {
+  // N-13: below 1100px the hero stacks and its poster is the largest paint
+  // (LCP), so fetch it straight away instead of waiting for the video element
+  // or home.css to ask for it. preload() puts one <link> in <head>.
+  preload('/hero/hero-poster.webp', {
+    as: 'image',
+    type: 'image/webp',
+    media: '(max-width: 1099px)',
+    fetchPriority: 'high',
+  });
   return (
     <section className="hm-hero" data-line="start" aria-labelledby="hm-hero-title">
       {/* The looping video and its pause control (client island). */}

@@ -271,9 +271,12 @@ export function Header() {
       >
       <div className="px-[4.5%] py-[14px]">
         <nav className="flex items-center justify-between gap-3 h-[calc(var(--header-h)-28px)]">
-          {/* Logo */}
+          {/* Logo. prefetch={false} (N-26): prefetching "/" pulled the home
+              page's framer-motion chunk (ProposalPick) into every page. The
+              home page still loads instantly on click; it's static. */}
           <Link
             href="/"
+            prefetch={false}
             className="flex items-center relative group shrink-0"
           >
             <div className="transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none">

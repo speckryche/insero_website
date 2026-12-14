@@ -1,35 +1,27 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { MotionToggle } from '@/components/ui/MotionToggle';
+import { useMotionVideo } from '@/components/ui/useMotionVideo';
 
 /**
- * The homepage hero's looping video plus its pause control (F-26). The video
- * markup is unchanged from HomeHero; under reduced motion home.css hides the
- * video (the poster shows) and the toggle hides itself.
+ * The homepage hero's looping video plus its pause control (F-26).
+ *
+ * N-13: the <source> elements are attached only when motion is allowed and
+ * the video is on screen (useMotionVideo), so under reduced motion, where
+ * home.css hides the video and shows the poster as a background, no video
+ * is downloaded. Until it starts, the poster shows; HomeHero preloads it on
+ * phones and tablets, where it is the largest thing on screen.
  */
 export function HomeHeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
-
-  const toggle = () => {
-    const v = ref.current;
-    if (!v) return;
-    if (paused) {
-      v.play().catch(() => {});
-      setPaused(false);
-    } else {
-      v.pause();
-      setPaused(true);
-    }
-  };
+  const { srcOn, paused, toggle } = useMotionVideo(ref);
 
   return (
     <>
       <video
         ref={ref}
         className="hm-hero-video"
-        autoPlay
         muted
         loop
         playsInline
@@ -37,10 +29,19 @@ export function HomeHeroVideo() {
         poster="/hero/hero-poster.webp"
         aria-hidden="true"
       >
-        <source src="/hero/hero-loop.webm" type="video/webm" />
-        <source src="/hero/hero-loop.mp4" type="video/mp4" />
+        {srcOn && (
+          <>
+            <source src="/hero/hero-loop.webm" type="video/webm" />
+            <source src="/hero/hero-loop.mp4" type="video/mp4" />
+          </>
+        )}
       </video>
-      <MotionToggle paused={paused} onToggle={toggle} className="hm-hero-pause absolute right-3 bottom-3 z-[5]" />
+      <MotionToggle
+        paused={paused}
+        onToggle={toggle}
+        label="hero video"
+        className="hm-hero-pause absolute right-3 bottom-3 z-[5]"
+      />
     </>
   );
 }
