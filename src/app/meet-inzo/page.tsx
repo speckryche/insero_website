@@ -41,7 +41,7 @@ const TIMELINE = [
   {
     yr: '2003',
     t: 'SMZN is born',
-    d: "GCW acquires infoStructure, a local internet provider, and turns it into a phone company by the end of the year. Its new mascot is named after Speck's dog at the time, Sampson.",
+    d: "Speck and his business partner acquired infoStructure, a local internet provider that became a phone company. That's also where our mascot was born: they named him SMZN, after Speck's dog, Sampson.",
     quip: "Named after a dog. I've made peace with it.",
     img: '/meet-inzo/timeline-2003.webp',
     alt: 'SMZN, a silver robot with SMZN on his chest, stands in an early-2000s office next to a black and white dog',
@@ -171,7 +171,7 @@ export default function MeetInzoPage() {
         <div className="mi-w">
           <p className="sp-eb">THEN AND NOW</p>
           <h2 id="mi-then-h" className="sp-h2 sp-mt">
-            Drag to see <em>20 years of upgrades.</em>
+            Drag to see <em>23 years of upgrades.</em>
           </h2>
           <BeforeAfter
             className="mi-cmp"
@@ -181,7 +181,8 @@ export default function MeetInzoPage() {
             afterAlt="INZO in 2026: the same robot rebuilt in green, with a glass dome head, the same wrench hands and treads"
             beforeLabel="SMZN · 2003"
             afterLabel="INZO · 2026"
-            ariaLabel="SMZN in 2003 and INZO in 2026 comparison"
+            ariaLabel="Time scrubber: left for SMZN in 2003, right for INZO in 2026"
+            scrubber
             beforeName="SMZN, 2003"
             afterName="INZO, 2026"
             sizes="(min-width: 960px) 880px, 92vw"

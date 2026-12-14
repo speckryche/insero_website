@@ -17,6 +17,12 @@ import { CaretLeft, CaretRight } from '@phosphor-icons/react';
  * - On first view it sweeps once to show it moves, unless the user has
  *   prefers-reduced-motion or has already touched it.
  *
+ * `scrubber` (/meet-inzo, WEB 62) makes it a time scrubber: the handle's
+ * position is the year, so far left shows only the before picture (SMZN,
+ * 2003) and far right only the after (INZO, 2026). The before picture sits to
+ * the RIGHT of the handle, and the two labels move to a small scale under
+ * the picture. Left arrow = toward the before year.
+ *
  * Every prop is optional and defaults to the /how-it-works values, so that
  * page renders exactly as before; /meet-inzo passes its SMZN/INZO pair.
  * Names are plain strings (not a valuetext function) so a server page can
@@ -41,6 +47,8 @@ type BeforeAfterProps = {
   sizes?: string;
   /** Load the images eagerly. True for the above-the-fold /how-it-works hero. */
   priority?: boolean;
+  /** Time-scrubber mode (see above). */
+  scrubber?: boolean;
 };
 
 const clamp = (v: number) => Math.max(0, Math.min(100, v));
@@ -58,6 +66,7 @@ export function BeforeAfter({
   className,
   sizes = '(min-width: 1360px) 1300px, 94vw',
   priority = true,
+  scrubber = false,
 }: BeforeAfterProps = {}) {
   const wrap = useRef<HTMLDivElement>(null);
   const [x, setX] = useState(50);
@@ -134,8 +143,19 @@ export function BeforeAfter({
   }, []);
 
   const pct = Math.round(x);
+  // .hw-bf is drawn left of the handle and .hw-af right of it. A scrubber
+  // swaps the pictures so the before one shrinks as the handle moves right.
+  const left = scrubber
+    ? { src: afterSrc, alt: afterAlt }
+    : { src: beforeSrc, alt: beforeAlt };
+  const right = scrubber
+    ? { src: beforeSrc, alt: beforeAlt }
+    : { src: afterSrc, alt: afterAlt };
+  const valueText = scrubber
+    ? `${100 - pct}% showing ${beforeName}, ${pct}% showing ${afterName}`
+    : `${pct}% showing ${beforeName}, ${100 - pct}% showing ${afterName}`;
 
-  return (
+  const slider = (
     <div
       ref={wrap}
       className={`hw-cmp${used ? ' is-used' : ''}${className ? ` ${className}` : ''}`}
@@ -147,8 +167,8 @@ export function BeforeAfter({
     >
       <Image
         className="hw-bf"
-        src={beforeSrc}
-        alt={beforeAlt}
+        src={left.src}
+        alt={left.alt}
         fill
         priority={priority}
         sizes={sizes}
@@ -156,19 +176,23 @@ export function BeforeAfter({
       />
       <Image
         className="hw-af"
-        src={afterSrc}
-        alt={afterAlt}
+        src={right.src}
+        alt={right.alt}
         fill
         priority={priority}
         sizes={sizes}
         draggable={false}
       />
-      <span className="hw-tag hw-tag-l" aria-hidden="true">
-        {beforeLabel}
-      </span>
-      <span className="hw-tag hw-tag-r" aria-hidden="true">
-        {afterLabel}
-      </span>
+      {!scrubber && (
+        <>
+          <span className="hw-tag hw-tag-l" aria-hidden="true">
+            {beforeLabel}
+          </span>
+          <span className="hw-tag hw-tag-r" aria-hidden="true">
+            {afterLabel}
+          </span>
+        </>
+      )}
       <div className="hw-hand" aria-hidden="true">
         <i>
           <CaretLeft size={18} weight="bold" />
@@ -184,13 +208,24 @@ export function BeforeAfter({
         step={1}
         value={pct}
         aria-label={ariaLabel}
-        aria-valuetext={`${pct}% showing ${beforeName}, ${100 - pct}% showing ${afterName}`}
+        aria-valuetext={valueText}
         onChange={(e) => {
           markUsed();
           setX(Number(e.target.value));
         }}
         onPointerDown={(e) => e.stopPropagation()}
       />
+    </div>
+  );
+
+  if (!scrubber) return slider;
+  return (
+    <div className="hw-scrub">
+      {slider}
+      <div className="hw-scale" aria-hidden="true">
+        <span>{beforeLabel}</span>
+        <span>{afterLabel}</span>
+      </div>
     </div>
   );
 }

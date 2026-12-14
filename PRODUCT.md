@@ -67,7 +67,7 @@ Success for the visitor: the right service at a price no higher than going direc
 ## Evidence on Hand
 
 - **Testimonials (approved):** Scott Anderson (SVP, Kelley Create, partner company), Tom Pepple (Owner, Retail Profit Systems), James Sandberg (VP & CTO, Coming Attractions Theatres). Headshots and logos in `public/images/testimonials/`. A fourth entry is a placeholder (`approved: false`) and must never ship.
-- **Founder history:** company started 1996 (as GCW); infoStructure CLEC; Rio Communications acquisition; sold to Hunter Communications in 2023 (`/about`, `/meet-inzo`).
+- **Founder history:** company started 1996 (as GCW); infoStructure CLEC (acquired 2003 by Speck and his business partner, not by GCW); Rio Communications acquisition; sold to Hunter Communications in 2023 (`/about`, `/meet-inzo`).
 - **Figures:** 25+ years in telecom, 100+ carriers and providers (a deliberate floor, `src/data/carrier-access.ts`), $0 cost to the client.
 - **Collateral:** `src/assets/collateral/*.pdf`, `docs/collateral/`.
 - **Absent, do not invent:** client counts, savings percentages, case-study numbers, certifications, awards, press.

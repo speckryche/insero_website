@@ -79,14 +79,14 @@ const TIMELINE = [
   { yr: '1996', t: 'It starts with GCW', d: "Speck starts GCW, the company that's now Insero." },
   {
     yr: '2003',
-    t: 'GCW acquires infoStructure',
-    d: 'GCW acquires infoStructure, a local internet service provider (ISP), and turns it into a phone company (CLEC).',
+    t: 'infoStructure is acquired',
+    d: 'Speck and his business partner acquire infoStructure, a local internet service provider (ISP), and turn it into a phone company (CLEC).',
   },
   { yr: '2013', t: 'infoStructure grows', d: 'infoStructure acquires Rio Communications.' },
   {
     yr: '2023',
     t: 'Sold to Hunter Communications',
-    d: 'After 20 years of running a carrier, infoStructure is sold to Hunter. GCW becomes Insero.',
+    d: 'After 20 years as a carrier, infoStructure is sold to Hunter. GCW becomes Insero.',
   },
   { yr: 'Today', t: 'Insero, all in', d: 'Everything we learned on the carrier side, now working for the customer.', now: true },
 ];
