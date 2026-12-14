@@ -11,10 +11,6 @@ import { SERVICE_BY_KEY, type ServiceKey } from '@/components/services/services-
 import { coverFor, toLearnCard, topicFor } from '@/data/learn';
 import { ArticleToc } from './ArticleToc';
 import { CopyLinkButton } from './CopyLinkButton';
-import { Callout } from './mdx/Callout';
-import { Comparison } from './mdx/Comparison';
-import { FAQ } from './mdx/FAQ';
-import { GuideDownload } from './mdx/GuideDownload';
 import '@/components/service-page/service-page.css';
 import './article.css';
 
@@ -65,7 +61,7 @@ export async function ArticleLayout({ article }: { article: Article }) {
   const { slug, title, excerpt, category, date, updated } = frontmatter;
 
   const headings: Heading[] = [];
-  const body = await renderMDX(content, { components: { Callout, Comparison, FAQ, GuideDownload }, headings });
+  const body = await renderMDX(content, { headings });
 
   const topic = topicFor(category);
   const cover = coverFor(slug, category);
@@ -104,7 +100,7 @@ export async function ArticleLayout({ article }: { article: Article }) {
                   <ArrowLeft size={14} weight="bold" aria-hidden="true" /> Learn
                 </Link>
               </nav>
-              <Link className="ar-chip" href={`/resources?topic=${topic.slug}`} style={{ '--c': cover.bg } as CSSProperties}>
+              <Link className="ar-chip" href={`/resources?topic=${topic.slug}#library`} style={{ '--c': cover.bg } as CSSProperties}>
                 {topic.label}
               </Link>
               <h1 id="ar-h1">

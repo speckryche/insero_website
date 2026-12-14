@@ -179,7 +179,7 @@ export function CtaFormSection({
         >
           {title}
         </h2>
-        <p className="mt-[14px] text-[clamp(16px,1.25vw,19px)] leading-[1.5] text-[#33475b]">{sub}</p>
+        <p className="mx-auto mt-[14px] max-w-[35rem] text-[clamp(16px,1.25vw,19px)] leading-[1.5] text-[#33475b]">{sub}</p>
 
         <div className="relative mt-[max(7vh,64px)] mb-[max(13vh,130px)]">
           {CHIPS.map((c, i) => (
@@ -309,7 +309,7 @@ export function CtaFormSection({
                 >
                   {sending ? 'Sending…' : "Let's Connect →"}
                 </button>
-                <p className="mx-auto mt-[10px] max-w-[46em] text-center text-[14px] leading-[1.5] text-[#5b6875]">
+                <p className="mx-auto mt-[10px] max-w-[27rem] text-center text-[14px] leading-[1.5] text-[#5b6875]">
                   By submitting, you agree we can contact you about your request. We only share your details with
                   carriers as needed to get your quotes.{' '}
                   <Link href="/privacy" className="font-bold text-green-text">

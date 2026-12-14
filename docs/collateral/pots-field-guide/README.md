@@ -40,6 +40,5 @@ pdffonts src/assets/collateral/pots-replacement-field-guide.pdf   # both fonts e
 ```
 
 If the page count changes, update the "three-page" wording in
-`src/data/guides.ts`, `src/components/lead-magnets/FieldGuidePromo.tsx`,
-`src/components/mdx/GuideDownload.tsx` and
+`src/data/guides.ts`, `src/components/lead-magnets/FieldGuidePromo.tsx` and
 `src/components/article/mdx/GuideDownload.tsx`.

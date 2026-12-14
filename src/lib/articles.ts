@@ -9,6 +9,8 @@ export interface ArticleFrontmatter {
   title: string;
   slug: string;
   excerpt: string;
+  /** One line for the /resources library card (N-21). Falls back to the excerpt. */
+  summary?: string;
   date: string;
   updated?: string;
   category: string;
@@ -42,6 +44,7 @@ export function getArticleBySlug(slug: string): Article | null {
       title: data.title,
       slug: data.slug || slug,
       excerpt: data.excerpt || '',
+      summary: data.summary || undefined,
       date: data.date,
       updated: data.updated || undefined,
       category: data.category || 'Uncategorized',

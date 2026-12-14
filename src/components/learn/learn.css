@@ -63,6 +63,32 @@
 .lr-hero h1 em {
   color: var(--g);
 }
+/* N-21: jump links under the hero (Guides · Tools · Downloads). Text links,
+   44px tall for touch. */
+.lr-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.lr-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.lr-jump a:hover {
+  text-decoration-color: transparent;
+}
+.lr-jump span {
+  color: var(--mut);
+}
 .lr-stats {
   display: flex;
   gap: 28px;
@@ -290,7 +316,8 @@
   background: linear-gradient(180deg, #ecf8ef, #d8f1e0);
   scroll-margin-top: var(--header-h);
 }
-.lr-tools {
+.lr-tools,
+.lr-lib {
   scroll-margin-top: var(--header-h);
 }
 .lr-dg {

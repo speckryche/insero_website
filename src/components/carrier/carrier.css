@@ -330,8 +330,6 @@
    numbers, then who you'd actually be working with. */
 .cp-proof {
   margin-top: 10px;
-  padding-left: 12px;
-  border-left: 3px solid var(--color-primary);
   color: var(--ink);
   font-size: 16px;
   font-weight: 700;
@@ -2060,3 +2058,29 @@
     outline-offset: 2px;
   }
 }
+
+/* ───────────── Line length (F-38) ─────────────
+   Body text stays at or under ~70 characters a line. Widths are in rem, sized
+   to each block's font size (this face sets ~0.46em a character, so a 16px
+   line of 31rem holds ~68). Measured at 1440 with
+   Range.getClientRects() per character. Centred blocks keep auto margins. */
+.cp-page .sp-sub { max-width: 35rem; }
+.cp-page .sp-c2hd .sp-sub { margin-inline: auto; } /* centred section heads */
+.cp-page .cp-proof { max-width: 31rem; }
+.cp-page .cp-faq-a p,
+.cp-page .cp-card-intro,
+.cp-page .cp-card-close { max-width: 30rem; }
+.cp-page .cp-band-tx > p { max-width: 33rem; }
+.cp-page .cp-vs-sub { max-width: 35rem; }
+.cp-page .cp-split-sub,
+.cp-page .cp-incl .cp-incl-note { max-width: 29rem; }
+.cp-page .cp-split-note,
+.cp-page .cp-callout-caveat,
+.cp-page .cp-vs-foot { max-width: 27rem; }
+.cp-page .cp-callout-cards p,
+.cp-page .cp-callout-cards > div { max-width: 28rem; }
+.cp-page .cp-gloss { max-width: 27rem; margin-inline: auto; }
+.cp-page .cp-foot { max-width: 29rem; margin-inline: auto; }
+.cp-page .cp-source { max-width: 27rem; margin-inline: auto; }
+.cp-page .cp-tm { max-width: 25rem; margin-inline: auto; }
+.cp-page .cp-quote blockquote p { max-width: 42rem; }

@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowCounterClockwise, Plus } from '@phosphor-icons/react';
+import { ArrowCounterClockwise, ArrowRight, Plus } from '@phosphor-icons/react';
+import { goToForm } from '@/components/service-page/goToForm';
 
 /*
  * "Try it. Build your rack." (prototype .rk). Add equipment and watch a 42U
@@ -16,6 +17,11 @@ import { ArrowCounterClockwise, Plus } from '@phosphor-icons/react';
  * below the buttons, so a small horizontal rack right under them fills with
  * each item as it is added, and it carries the "5U of 42U" count. The
  * original meter is hidden there, so the count is announced once.
+ *
+ * N-20: "This rack is full" only when nothing fits (no free U). When the item
+ * picked is bigger than the space left, it says so and keeps the read. "Ask
+ * about this rack" hands the result to the form message ("Rack: 9U, partial
+ * rack").
  */
 
 type Kind = { n: string; label: string; u: number; c: string };
@@ -29,30 +35,42 @@ const KINDS: Kind[] = [
 ];
 
 const RACK_U = 42;
+const SMALLEST_U = Math.min(...KINDS.map((k) => k.u));
 const START: Kind[] = [KINDS[1], KINDS[3], KINDS[0], KINDS[0]];
 
-function fitFor(u: number, overflow: boolean) {
-  if (overflow) return { t: 'Multiple racks or a cage', d: "This rack is full. You'd need more than one, or a private cage." };
-  if (!u) return { t: 'Add some gear to see', d: 'Partial rack, half rack, full rack or a private cage.' };
-  if (u <= 10) return { t: 'A partial rack', d: 'A few rack units in a shared rack. The easiest way to start.' };
-  if (u <= 21) return { t: 'A half rack', d: 'Room for a small setup to grow, with its own locked door.' };
-  return { t: 'A full rack', d: 'A whole cabinet to yourself.' };
+/** `short`: the label that goes into the form message. */
+function fitFor(u: number, full: boolean) {
+  if (full)
+    return { t: 'Multiple racks or a cage', short: 'more than one rack or a cage', d: "This rack is full. You'd need more than one, or a private cage." };
+  if (!u) return { t: 'Add some gear to see', short: '', d: 'Partial rack, half rack, full rack or a private cage.' };
+  if (u <= 10) return { t: 'A partial rack', short: 'partial rack', d: 'A few rack units in a shared rack. The easiest way to start.' };
+  if (u <= 21) return { t: 'A half rack', short: 'half rack', d: 'Room for a small setup to grow, with its own locked door.' };
+  return { t: 'A full rack', short: 'full rack', d: 'A whole cabinet to yourself.' };
 }
 
 export function RackBuilder() {
   const [items, setItems] = useState<Kind[]>(START);
-  const [overflow, setOverflow] = useState(false);
+  // The item that didn't fit, if the last add overflowed.
+  const [blocked, setBlocked] = useState<Kind | null>(null);
   const used = items.reduce((a, i) => a + i.u, 0);
-  const fit = fitFor(used, overflow);
+  const left = RACK_U - used;
+  // Full only when no item fits at all, and someone tried to add more.
+  const full = !!blocked && left < SMALLEST_U;
+  const fit = fitFor(used, full);
+  const note =
+    blocked && !full
+      ? `Only ${left}U left: the ${blocked.label.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())} needs ${blocked.u}U. Add something smaller, or plan for a second rack.`
+      : null;
 
   const add = (k: Kind) => {
-    if (used + k.u > RACK_U) {
-      setOverflow(true);
+    if (k.u > left) {
+      setBlocked(k);
       return;
     }
-    setOverflow(false);
+    setBlocked(null);
     setItems((prev) => [...prev, k]);
   };
+  const ask = () => goToForm(`Rack: ${used}U, ${fit.short}`);
 
   return (
     <div className="co-rk">
@@ -82,7 +100,7 @@ export function RackBuilder() {
             type="button"
             disabled={!items.length}
             onClick={() => {
-              setOverflow(false);
+              setBlocked(null);
               setItems((prev) => prev.slice(0, -1));
             }}
           >
@@ -93,7 +111,7 @@ export function RackBuilder() {
             type="button"
             disabled={!items.length}
             onClick={() => {
-              setOverflow(false);
+              setBlocked(null);
               setItems([]);
             }}
           >
@@ -113,8 +131,12 @@ export function RackBuilder() {
         <div className="co-fit" aria-live="polite">
           <span>LOOKS LIKE</span>
           <b>{fit.t}</b>
-          <p>{fit.d}</p>
+          <p>{note ?? fit.d}</p>
         </div>
+        <button type="button" className="co-ask" disabled={!used} onClick={ask}>
+          Ask about this rack <ArrowRight size={16} weight="bold" aria-hidden="true" />
+        </button>
+        <p className="sr-only">Opens the contact form below with your rack size filled in.</p>
         <p className="co-power">
           <b>Power is the real spec.</b> Data centers price around how much power your gear draws, not just the space
           it takes. We confirm it from your actual equipment list.

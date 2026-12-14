@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { FilmSlate, Info, Lightbulb, Warning } from '@phosphor-icons/react/dist/ssr';
 
-/* New-template <Callout>. Same props as components/mdx/Callout. */
+/* New-template <Callout>. Same props as the old components/mdx/Callout (removed in N-29). */
 
 const KINDS = {
   tip: { Icon: Lightbulb, label: 'Tip' },

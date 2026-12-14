@@ -86,6 +86,14 @@ export default function LearnPage() {
               Short guides and tools that help you understand your internet, Voice and the rest of your tech, so you can
               decide with confidence.
             </p>
+            {/* N-21: jump links to the three parts of the hub. */}
+            <nav className="lr-jump" aria-label="On this page">
+              <a href="#library">Guides</a>
+              <span aria-hidden="true">·</span>
+              <a href="#tools">Tools</a>
+              <span aria-hidden="true">·</span>
+              <a href="#downloads">Downloads</a>
+            </nav>
             <ul className="lr-stats">
               {stats.map((s) => (
                 <li key={s.s}>

@@ -79,7 +79,7 @@ export function coverFor(slug: string, category: string) {
   return { bg: c?.bg ?? topicFor(category).bg, img: c?.img, alt: c?.alt ?? '' };
 }
 
-export type LearnCard = Guide & { slug: string; category: string; topic: string; readingTime: string };
+export type LearnCard = Guide & { slug: string; category: string; topic: string; readingTime: string; summary: string };
 
 const TILTS = ['1.5deg', '-1deg', '2deg', '-1.5deg', '1deg', '-2deg'];
 
@@ -98,6 +98,7 @@ export function toLearnCard(a: Article, i: number): LearnCard {
     img: cover?.img,
     alt: cover?.alt ?? '',
     blurb: a.frontmatter.excerpt,
+    summary: a.frontmatter.summary ?? a.frontmatter.excerpt,
     topic: topic.slug,
     readingTime: a.readingTime,
   };

@@ -75,7 +75,8 @@ export function LibraryFilter({
       <ul className="lr-lg">
         {shown.map((c) => (
           <li key={c.slug}>
-            <GuideBooklet g={c} blurb={false} meta={c.readingTime} />
+            {/* N-21: one-line summary under each cover. */}
+            <GuideBooklet g={{ ...c, blurb: c.summary }} meta={c.readingTime} />
           </li>
         ))}
       </ul>

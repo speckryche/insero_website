@@ -3,17 +3,17 @@ import * as runtime from 'react/jsx-runtime';
 import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import { Callout } from '@/components/mdx/Callout';
-import { Comparison } from '@/components/mdx/Comparison';
-import { ArticleCTA } from '@/components/mdx/ArticleCTA';
-import { ArticleFAQ } from '@/components/mdx/ArticleFAQ';
-import { GuideDownload } from '@/components/mdx/GuideDownload';
+import { Callout } from '@/components/article/mdx/Callout';
+import { Comparison } from '@/components/article/mdx/Comparison';
+import { FAQ } from '@/components/article/mdx/FAQ';
+import { GuideDownload } from '@/components/article/mdx/GuideDownload';
 
+// The article template's MDX components (N-29: the old components/mdx set,
+// only ever overridden, is gone). No article uses <CTA>.
 const components = {
   Callout,
   Comparison,
-  CTA: ArticleCTA,
-  FAQ: ArticleFAQ,
+  FAQ,
   GuideDownload,
 };
 
