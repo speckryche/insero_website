@@ -31,7 +31,7 @@ export const CONTACT_SERVICES = [
   'Internet',
   'Voice',
   'POTS Replacement',
-  'SD-WAN',
+  'SD-WAN (backup internet)',
   'Colocation & Data Center',
   'Security',
   'Not sure',

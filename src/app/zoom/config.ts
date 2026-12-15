@@ -172,7 +172,7 @@ export const zoomConfig: CarrierPageConfig = {
       // About Zoom Phone's receptionist, so it shows under Business Voice only.
       tab: 'phone',
       title: 'How each prices an AI receptionist',
-      intro: `${zoomPhone.name} plans come with a trial of the ${receptionistPackaging.zoomFeature} at no charge. After that, Zoom publishes a rate: from ${formatUsd(trialRate.withPhonePerMinute)} a minute (billed annually) on top of ${zoomPhone.name}, or ${formatUsd(trialRate.standaloneMonthly)} a month (billed annually) for ${trialRate.standaloneMinutes} minutes as a standalone product. RingCentral sells its equivalent as a separate license. That's a difference in packaging, not a verdict on either platform. The everyday Zoom AI features are still included on eligible paid Workplace plans.`,
+      intro: `${zoomPhone.name} plans come with a trial of the ${receptionistPackaging.zoomFeature} at no charge. After that, Zoom publishes a rate: from ${formatUsd(trialRate.withPhonePerMinute)} a minute (billed annually) on top of ${zoomPhone.name}, or ${formatUsd(trialRate.standaloneMonthly)} a month (billed annually) for ${trialRate.standaloneMinutes} minutes as a standalone product. RingCentral sells its equivalent as a separate license. Neither approach is better; they just package it differently. The everyday Zoom AI features are still included on eligible paid Workplace plans.`,
       cards: [
         {
           eyebrow: zoomPhone.name,
@@ -326,7 +326,7 @@ export const zoomConfig: CarrierPageConfig = {
       'You need deep contact-center and conversation-intelligence tools (RingCentral tends to pull ahead there)',
       'You want agentic voice AI at the core of the system rather than as an add-on',
       'You rely on heavy, specialized contact-center customization out of the box',
-      "You'd rather assemble best-of-breed point tools than run one unified suite",
+      "You'd rather assemble a separate tool for each job than run one unified suite",
     ],
   },
 

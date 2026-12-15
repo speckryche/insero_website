@@ -4,7 +4,11 @@
 // throw on an unknown plan name, so a rename in the data file fails the build
 // instead of shipping a stale price as structured data.
 
-import { aiSolutions, annualRate, formatUsd, monthlyRate, nextivaAddOns, xbert } from '@/data/nextiva-pricing';
+import { aiSolutions, annualRate, formatUsd, monthlyRate, nextivaAddOns, planMatrix, xbert } from '@/data/nextiva-pricing';
+
+// Go / Business / CX allowances, from the plan matrix (copy-review L156).
+const [goTx, bizTx, cxTx] = planMatrix.aiTranscriptionPerUserPerMonth;
+const goSms = planMatrix.smsPerUserPerMonth[0];
 
 export interface NextivaFAQ {
   q: string;
@@ -35,8 +39,8 @@ export const nextivaFaq: NextivaFAQ[] = [
     q: 'Does Nextiva include AI?',
     a:
       `Yes, with limits. Every plan includes XBert, Nextiva's AI receptionist, with ${xbert.includedConversations} conversations ` +
-      'at no charge, plus AI transcription and summaries. The allowance grows by plan: Go includes 10 transcribed conversations ' +
-      'per user each month, Business 200 and CX unlimited. ' +
+      'at no charge, plus AI transcription and summaries. ' +
+      `The allowance grows by plan: Go includes ${goTx} transcribed conversations per user each month, Business ${bizTx} and CX ${cxTx.toLowerCase()}. ` +
       `Beyond the included ${xbert.includedConversations}, XBert is ${formatUsd(payg.price)} per conversation, or ` +
       `${formatUsd(premium.price)} a month for ${premium.includedConversations} conversations on XBert Premium. ` +
       `The AI Super Pack (${addOn('AI Super Pack')} per user, per month on annual billing) makes transcription, summaries and ` +
@@ -68,8 +72,9 @@ export const nextivaFaq: NextivaFAQ[] = [
     a:
       `It can be. The Go plan starts at ${formatUsd(annualRate('Go'))} per user, per month on annual billing, and Nextiva's ` +
       `packaged AI solutions start at ${formatUsd(aiSolutions.tiers[0].monthly)} a month for teams of up to 5 that want AI ` +
-      'answering their calls, texts and chats around the clock. The tradeoff is that the included allowances on Go are modest (50 texts ' +
-      'and 10 transcribed conversations per user each month), so a busy team can outgrow it quickly. We compare Nextiva against the other ' +
+      'answering their calls, texts and chats around the clock. ' +
+      `The tradeoff is that the included allowances on Go are modest (${goSms} texts and ${goTx} transcribed conversations per user each month), ` +
+      'so a busy team can outgrow it quickly. We compare Nextiva against the other ' +
       "providers we source, and if another one fits you better, we'll say so.",
   },
 ];

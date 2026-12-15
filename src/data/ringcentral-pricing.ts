@@ -278,7 +278,7 @@ export const aiReceptionist: UsagePricedProduct = {
   includedMinutes: 100,
   overagePerMinute: 0.5,
   overageNote: 'Billed in 30-second increments, rounded up.',
-  bundleNote: 'Additional minute bundles available for purchase.',
+  bundleNote: 'You can add extra minute bundles.',
 };
 
 // --- Add-ons --------------------------------------------------------------

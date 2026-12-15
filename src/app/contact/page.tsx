@@ -54,7 +54,7 @@ const contactPageSchema = {
 };
 
 const NEXT = [
-  { t: 'We read your note', d: 'A real person, not an auto-responder, reads it and gets back to you.' },
+  { t: 'We read your note', d: 'A real person reads your request and gets back to you.' },
   { t: 'We set up a quick conversation', d: 'Email or phone, your choice. You talk, we listen. No sales pitch.' },
   { t: 'We do the legwork', d: 'Research, quotes, and our honest pick.' },
 ];

@@ -38,8 +38,8 @@ export const ringCentralFaq: RingCentralFAQ[] = [
       `${rate(ringEx.tiers, 'Advanced')} for Advanced and ${rate(ringEx.tiers, 'Ultra')} for Ultra; ` +
       `the RingCX contact center is licensed separately at ${rate(ringCx.tiers, 'Standard')}, ` +
       `${rate(ringCx.tiers, 'Professional')}, or ${rate(ringCx.tiers, 'Elite')} per user, per month. ` +
-      'The full published rate card — every tier, the AI add-ons, AI Receptionist, and the per-number ' +
-      'and per-message line items — is laid out in the pricing cards on this page, under the Business ' +
+      'The full published rate card (every tier, the AI add-ons, AI Receptionist, and the per-number ' +
+      'and per-message line items) is laid out in the pricing cards on this page, under the Business ' +
       'Voice, Contact Center, AI Receptionist, and Everything else tabs, so you can add up your own ' +
       'configuration. Two things those cards also make clear: RingCentral publishes no rate above ' +
       `${ringEx.publishedSeatCap} seats, and adding AI features à la carte can cost more than the ` +
@@ -48,11 +48,11 @@ export const ringCentralFaq: RingCentralFAQ[] = [
   },
   {
     q: 'Does RingCentral include AI?',
-    a: "Yes — some AI is built into every RingEX plan, like automatic call notes and a personal AI assistant that summarizes calls and drafts follow-ups. The deeper, agentic capabilities — a 24/7 AI receptionist, real-time in-call guidance, and full conversation intelligence with coaching and CRM (customer relationship management) updates — are paid add-ons or part of the RingCX contact center. Real-time in-call guidance is still in early access (US and Canada, by waitlist). So 'does it have AI' is yes; 'is all the AI included' is no. We help you figure out which pieces you actually need.",
+    a: "Yes. Some AI is built into every RingEX plan, like automatic call notes and a personal AI assistant that summarizes calls and drafts follow-ups. The deeper, agentic capabilities are paid add-ons or part of the RingCX contact center: a 24/7 AI receptionist, real-time in-call guidance, and full conversation intelligence with coaching and CRM (customer relationship management) updates. Real-time in-call guidance is still in early access (US and Canada, by waitlist). So 'does it have AI' is yes; 'is all the AI included' is no. We help you figure out which pieces you actually need.",
   },
   {
     q: 'What is RingSense / ACE?',
-    a: "ACE (AI Conversation Expert) is RingCentral's conversation-intelligence layer — the product previously known as RingSense. It listens to calls and meetings and turns them into searchable summaries, surfaces coaching opportunities, tracks topics and sentiment, and can push notes and next steps into your CRM automatically. It's most valuable for sales and support teams that spend the day on calls, and it's an add-on rather than part of the base seat.",
+    a: "ACE (AI Conversation Expert) is RingCentral's conversation-intelligence layer, the product previously known as RingSense. It listens to calls and meetings and turns them into searchable summaries, surfaces coaching opportunities, tracks topics and sentiment, and can push notes and next steps into your CRM automatically. It's most valuable for sales and support teams that spend the day on calls, and it's an add-on rather than part of the base seat.",
   },
   {
     q: 'Does using Insero cost extra?',
@@ -60,10 +60,10 @@ export const ringCentralFaq: RingCentralFAQ[] = [
   },
   {
     q: 'Can Insero get me better RingCentral pricing than going direct?',
-    a: `Often, yes. We work through national partners that give us access to ${carrierAccessPhrase}, along with current promotions and pricing programs that aren't always surfaced to direct buyers. The bigger lever is usually structural: sizing the configuration to what you'll actually use and getting the contract term right, so add-on costs don't surprise you later. Even when the per-seat rate is identical, that structure can save real money. And if RingCentral isn't the best fit for you, we'll say so — we're not their sales team.`,
+    a: `Often, yes. We work through national partners that give us access to ${carrierAccessPhrase}, along with current promotions and pricing programs that aren't always surfaced to direct buyers. The bigger lever is usually structural: sizing the configuration to what you'll actually use and getting the contract term right, so add-on costs don't surprise you later. Even when the per-seat rate is identical, that structure still matters. And if RingCentral isn't the best fit for you, we'll say so. We're not their sales team.`,
   },
   {
     q: 'RingCentral vs Zoom for business?',
-    a: "Both are strong, mature platforms — the honest difference usually comes down to AI packaging and price. RingCentral offers a broad set of agentic voice-AI and contact-center tools, but the most advanced pieces are add-ons. Zoom includes its AI features at no extra cost on eligible paid Workplace plans, which can be more cost-effective if you want capable AI without assembling add-ons. If you need deep contact-center and conversation intelligence, RingCentral often pulls ahead; if you want solid AI included in the base price, Zoom is worth a look. We'll compare both against your actual needs.",
+    a: "Both are strong, mature platforms. The honest difference usually comes down to AI packaging and price. RingCentral offers a broad set of agentic voice-AI and contact-center tools, but the most advanced pieces are add-ons. Zoom includes its AI features at no extra cost on eligible paid Workplace plans, which can be more cost-effective if you want capable AI without assembling add-ons. If you need deep contact-center and conversation intelligence, RingCentral often pulls ahead; if you want solid AI included in the base price, Zoom is worth a look. We'll compare both against your actual needs.",
   },
 ];

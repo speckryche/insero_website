@@ -42,7 +42,7 @@ export const zoomStats: Stat[] = [
     // at no extra charge — which the post below confirms. The separate paid
     // agentic product, ZoomMate, is priced in zoom-pricing.ts.
     value: '$0',
-    label: 'Extra cost for Zoom AI features on paid Workplace plans',
+    label: 'Extra cost for Zoom AI features on eligible paid Workplace plans',
     sourceUrl: REBRAND_POST,
   },
 ];

@@ -133,7 +133,7 @@ export default function HowItWorksPage() {
         <h2 id="hw-story-h" className="sp-h2 sp-mt">
           Here&apos;s how <em>it goes.</em>
         </h2>
-        <p className="hw-lead">Most of our customers start out stuck. Here&apos;s what happens next.</p>
+        <p className="hw-lead">Most people come to us stuck. Here&apos;s what happens next.</p>
         <ol className="hw-caps">
           {STORY.map((s, i) => (
             <li key={s.t}>
@@ -221,7 +221,7 @@ export default function HowItWorksPage() {
               <span>Pays us</span>
             </li>
             <li className="hw-fa" aria-hidden="true">
-              <i>→</i>pays
+              <i>→</i>
             </li>
             <li className="hw-fn">
               <span className="hw-ic" aria-hidden="true">

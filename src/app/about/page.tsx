@@ -72,7 +72,7 @@ const STATS = [
   { b: '25+', s: 'years in telecom' },
   { b: carrierCountLabel, s: 'carriers' },
   { b: '$0', s: 'cost to you' },
-  { b: 'Oregon', s: 'based, serving the US' },
+  { b: 'Medford', s: 'Oregon. We serve the whole US.' },
 ];
 
 const TIMELINE = [
@@ -81,7 +81,7 @@ const TIMELINE = [
   {
     yr: '2003',
     t: 'infoStructure is acquired',
-    d: 'Speck and his business partner acquire infoStructure, a local internet service provider (ISP), and turn it into a phone company (CLEC).',
+    d: 'Speck and his business partner acquire infoStructure, a local internet service provider (ISP), and turn it into a competitive local exchange carrier (CLEC), a phone company.',
   },
   { yr: '2013', t: 'infoStructure grows', d: 'infoStructure acquires Rio Communications.' },
   {

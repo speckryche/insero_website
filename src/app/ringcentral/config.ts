@@ -172,7 +172,7 @@ export const ringCentralConfig: CarrierPageConfig = {
         savingsPercent: maxAnnualSavingPercent(ringEx.tiers),
         footnote: ringEx.seatBandNote,
         glossary:
-          'In the plan lists: SMS means text messages, HD means high definition, and CRM means customer relationship management software (your sales and customer database).',
+          'In the plan lists: SMS means text messages, HD means high definition, and CRM means customer relationship management software (your sales and customer database). LLM means large language model (the AI behind chat assistants), and MCP (Model Context Protocol) connectors link AI tools to your other apps.',
       },
       {
         kind: 'plans',
@@ -382,7 +382,7 @@ export const ringCentralConfig: CarrierPageConfig = {
     sub: "We'd rather you land on the right platform than the one this page is about. Here's the straight version.",
     good: [
       'You want deep AI and contact-center capability, not just call summaries',
-      'Agentic voice AI (an AI receptionist, live agent assist, conversation intelligence) would genuinely move the needle',
+      'Agentic voice AI (an AI receptionist, live agent assist, conversation intelligence) would change how your team handles calls',
       'You want Voice, video, messaging and a contact center from one provider',
       'Sales or support teams spend the day on calls and coaching matters',
     ],

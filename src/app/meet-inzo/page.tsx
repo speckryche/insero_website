@@ -115,7 +115,7 @@ export default function MeetInzoPage() {
               <source src="/meet-inzo/reborn.mp4" type="video/mp4" />
             </video>
           </div>
-          <figcaption>The 24-second version. Keep scrolling for the long one.</figcaption>
+          <figcaption>The 24-second version. Keep scrolling for the full story.</figcaption>
         </figure>
       </section>
 
@@ -128,7 +128,7 @@ export default function MeetInzoPage() {
               He doesn&apos;t do anything. <em>That&apos;s the point.</em>
             </h2>
             <p className="mi-lede">
-              INZO doesn&apos;t source your internet, negotiate your pricing or pick your phone system. People do that:
+              INZO doesn&apos;t source your internet, negotiate your pricing or pick your Voice service. People do that:
               real ones, with 25+ years in telecom. INZO is here because every good company has a story, and ours happens
               to have a robot in it.
             </p>
@@ -242,7 +242,7 @@ export default function MeetInzoPage() {
             He&apos;s watching. <em>Politely.</em>
           </h2>
           <p className="mi-lede">
-            He waves when you scroll past. That&apos;s about the extent of his job description.
+            He waves while you&apos;re here. That&apos;s about the extent of his job description.
           </p>
         </div>
         <div className="mi-say-stage">
