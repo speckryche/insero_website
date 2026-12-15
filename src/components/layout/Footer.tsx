@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useSyncExternalStore } from 'react';
+import { useId, useState, useSyncExternalStore } from 'react';
 import { trackContactClick } from '@/lib/analytics';
 import { company as companyInfo } from '@/config/company';
 import { NAV_SERVICES, SERVICE_BY_KEY } from '@/components/services/services-data';
@@ -81,16 +81,22 @@ const link =
 // On phones every link is already 44px (above), so the margin is dropped
 // there, or neighbouring rows would overlap.
 const tapLink = 'min-h-[44px] -my-[5px] max-[760px]:my-0';
+// Phones (<760px, WEB 71a): each link group is a tap-to-open row, closed by
+// default, so the footer is about one screen instead of two.
+const toggle =
+  'flex min-h-[52px] w-full items-center justify-between border-t border-white/10 text-left text-[13px] font-extrabold uppercase tracking-[.14em] text-white min-[760px]:hidden';
 const icon =
   'h-[18px] w-[18px] flex-[0_0_18px] fill-none stroke-green-bright [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2]';
 
 export function Footer() {
   const year = useCurrentYear();
+  const uid = useId();
+  const [openCol, setOpenCol] = useState<string | null>(null);
 
   return (
-    <footer className="bg-[#111c26] px-[6vw] pt-[clamp(56px,7vw,96px)] font-display text-[15px] font-medium text-[#b8c4ce]">
-      <div className="mx-auto grid max-w-[1320px] grid-cols-[1.5fr_1fr_1.15fr_.8fr_1fr] gap-[clamp(24px,3.5vw,56px)] max-[1000px]:grid-cols-2 max-[560px]:grid-cols-1">
-        <div className="max-[1000px]:col-span-full">
+    <footer className="bg-[#111c26] px-[6vw] pt-[clamp(56px,7vw,96px)] font-display max-[759px]:pt-[40px] text-[15px] font-medium text-[#b8c4ce]">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-[1.5fr_1fr_1.15fr_.8fr_1fr] gap-[clamp(24px,3.5vw,56px)] max-[1000px]:grid-cols-2 max-[759px]:grid-cols-1 max-[759px]:gap-0">
+        <div className="max-[1000px]:col-span-full max-[759px]:mb-[22px]">
           {/* prefetch={false}: see the header logo (N-26). */}
           <Link href="/" prefetch={false} className="inline-block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -104,14 +110,14 @@ export function Footer() {
               className="-ml-[6px] block h-auto w-[190px] mix-blend-screen"
             />
           </Link>
-          <p className="mt-[18px] max-w-[22em] leading-[1.6]">
+          <p className="mt-[18px] max-w-[22em] leading-[1.6] max-[759px]:hidden">
             Independent technology sourcing for businesses nationwide. No cost to you, because the carriers pay us.
           </p>
           <a
             href={companyInfo.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-[20px] inline-flex items-center gap-[10px] font-semibold text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774] max-[760px]:min-h-[44px]"
+            className="mt-[20px] inline-flex items-center gap-[10px] font-semibold max-[759px]:mt-[12px] text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774] max-[760px]:min-h-[44px]"
           >
             <span
               aria-hidden="true"
@@ -123,19 +129,41 @@ export function Footer() {
           </a>
         </div>
 
-        {columns.map((col) => (
-          <nav key={col.title} aria-label={col.title}>
-            <p className={heading}>{col.title}</p>
-            {col.links.map((l) => (
-              <Link key={l.name} href={l.href} className={l.tap ? `${link} ${tapLink}` : link}>
-                {l.name}
-              </Link>
-            ))}
-          </nav>
-        ))}
+        {columns.map((col) => {
+          const open = openCol === col.title;
+          const listId = `${uid}-${col.title}`;
+          return (
+            <nav key={col.title} aria-label={col.title}>
+              <p className={`${heading} max-[759px]:hidden`}>{col.title}</p>
+              <button
+                type="button"
+                className={toggle}
+                aria-expanded={open}
+                aria-controls={listId}
+                onClick={() => setOpenCol(open ? null : col.title)}
+              >
+                {col.title}
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className={`h-[18px] w-[18px] fill-none stroke-green-bright [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.5] motion-safe:transition-transform ${open ? 'rotate-180' : ''}`}
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id={listId} className={open ? 'max-[759px]:pb-[10px]' : 'max-[759px]:hidden'}>
+                {col.links.map((l) => (
+                  <Link key={l.name} href={l.href} className={l.tap ? `${link} ${tapLink}` : link}>
+                    {l.name}
+                  </Link>
+                ))}
+              </div>
+            </nav>
+          );
+        })}
 
-        <div>
-          <p className={heading}>Contact</p>
+        <div className="max-[759px]:border-t max-[759px]:border-white/10 max-[759px]:pt-[12px]">
+          <p className={`${heading} max-[759px]:hidden`}>Contact</p>
           <a href={companyInfo.phoneLink} onClick={() => trackContactClick({ method: 'phone' })} className={link}>
             <svg viewBox="0 0 24 24" aria-hidden="true" className={icon}>
               <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
@@ -159,7 +187,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto mt-[clamp(40px,5vw,72px)] flex max-w-[1320px] flex-wrap items-center justify-between gap-x-[16px] gap-y-[4px] border-t border-white/10 pt-[10px] pb-[18px] text-[13px] text-[#8a97a3]">
+      <div className="mx-auto mt-[clamp(40px,5vw,72px)] flex max-w-[1320px] max-[759px]:mt-[16px] flex-wrap items-center justify-between gap-x-[16px] gap-y-[4px] border-t border-white/10 pt-[10px] pb-[18px] text-[13px] text-[#8a97a3]">
         <span>&copy; {year} Insero, LLC. All rights reserved.</span>
         <span>
           <Link

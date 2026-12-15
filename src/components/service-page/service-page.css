@@ -1411,3 +1411,111 @@
     font-size: 19px;
   }
 }
+
+/* ───────────── Phones: guides row as a SwipeRow (WEB 71a) ─────────────
+   Below 760px the cover and the link list are replaced by one swipe row of
+   compact covers (GuidesRow renders both; SwipeRow hides itself from 760px
+   up). */
+@media (max-width: 759px) {
+  .sp-lr {
+    padding: 56px 5vw;
+  }
+  .sp-lr-cover,
+  .sp-lr .sp-links {
+    display: none;
+  }
+  .sp-lr-swipe {
+    margin-top: 18px;
+  }
+  .sp-lr .sp-all {
+    margin-top: 10px;
+  }
+}
+
+/* ───────────── Phones: FAQ as a closed accordion (WEB 71a) ─────────────
+   FaqGrid renders the desktop grid and this accordion; each shows on its
+   side of 760px. Same look as the carrier pages' FAQ. */
+.sp-fqacc {
+  display: none;
+}
+@media (max-width: 759px) {
+  .sp-fg {
+    padding: 56px 5vw;
+  }
+  .sp-fg .sp-fgrid {
+    display: none;
+  }
+  .sp-fqacc {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .sp-fqd {
+    border: 1px solid #e3e8ec;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .sp-fqd summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 52px;
+    padding: 14px 16px 14px 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .sp-fqd summary::-webkit-details-marker {
+    display: none;
+  }
+  .sp-fqd summary:focus-visible {
+    outline: 3px solid var(--gt);
+    outline-offset: 2px;
+  }
+  .sp-page .sp-fqd h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .sp-fqd-pm {
+    position: relative;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e3f5e9;
+  }
+  .sp-fqd-pm::before,
+  .sp-fqd-pm::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: var(--gt);
+    transform: translate(-50%, -50%);
+  }
+  .sp-fqd-pm::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .sp-fqd[open] .sp-fqd-pm::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  .sp-fqd-a {
+    padding: 0 18px 18px;
+  }
+  .sp-fqd-a p {
+    color: #33475b;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}
+@media (max-width: 759px) and (prefers-reduced-motion: no-preference) {
+  .sp-fqd-pm::after {
+    transition: transform 0.2s;
+  }
+}

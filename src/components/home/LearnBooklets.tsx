@@ -17,6 +17,8 @@ export type Guide = {
   img?: string;
   alt: string;
   blurb: string;
+  /** Pill text on the cover; defaults to "Insero · guide". */
+  pill?: string;
 };
 
 export const GUIDES: Guide[] = [
@@ -52,31 +54,47 @@ export const GUIDES: Guide[] = [
   },
 ];
 
+// Cover box. FULL is the tilted booklet; COMPACT (phone SwipeRow, WEB 71a) is
+// shorter, flat, with a shadow small enough not to be clipped by the row.
+const FULL =
+  'aspect-[3/4.1] shadow-[0_26px_50px_rgba(20,32,44,.22),inset_14px_0_0_rgba(0,0,0,.18)] transition-[transform,box-shadow] duration-[350ms] group-hover:[transform:rotate(0)_translateY(-8px)] group-hover:shadow-[0_34px_64px_rgba(20,32,44,.28),inset_14px_0_0_rgba(0,0,0,.18)] motion-reduce:transition-none motion-reduce:group-hover:[transform:rotate(0)]';
+const COMPACT = 'aspect-[5/4] shadow-[0_6px_14px_rgba(20,32,44,.16),inset_14px_0_0_rgba(0,0,0,.18)]';
+
 /** One tilted guide cover with its blurb. Shared with the service pages. */
 export function GuideBooklet({
   g,
   blurb = true,
   meta,
   asLink = true,
+  compact = false,
 }: {
   g: Guide;
   blurb?: boolean;
   meta?: string;
   /** false renders the cover as a plain figure (e.g. on the article itself). */
   asLink?: boolean;
+  /** Shorter, untilted card for the phone SwipeRow (WEB 71a). */
+  compact?: boolean;
 }) {
-  const style = { '--bg': g.bg, '--r': g.r } as CSSProperties;
+  const style = { '--bg': g.bg, '--r': compact ? '0deg' : g.r } as CSSProperties;
   const inner = (
     <>
-      <div className="relative flex aspect-[3/4.1] [transform:rotate(var(--r))] flex-col overflow-hidden rounded-[10px_22px_22px_10px] bg-(--bg) text-white shadow-[0_26px_50px_rgba(20,32,44,.22),inset_14px_0_0_rgba(0,0,0,.18)] transition-[transform,box-shadow] duration-[350ms] group-hover:[transform:rotate(0)_translateY(-8px)] group-hover:shadow-[0_34px_64px_rgba(20,32,44,.28),inset_14px_0_0_rgba(0,0,0,.18)] motion-reduce:transition-none motion-reduce:group-hover:[transform:rotate(0)]">
-        <span className="pt-[28px] pr-[26px] pl-[40px] text-[12px] font-extrabold tracking-[.16em]">
+      <div className={`relative flex ${compact ? COMPACT : FULL} [transform:rotate(var(--r))] flex-col overflow-hidden rounded-[10px_22px_22px_10px] bg-(--bg) text-white`}
+      >
+        <span
+          className={`${compact ? 'pt-[20px] pl-[34px]' : 'pt-[28px] pl-[40px]'} pr-[26px] text-[12px] font-extrabold tracking-[.16em]`}
+        >
           {g.kicker}
         </span>
-        <b className="relative z-[2] pt-[12px] pr-[24px] pl-[40px] text-[clamp(20px,1.9vw,28px)] leading-[1.14] font-extrabold tracking-[-.02em]">
+        <b
+          className={`relative z-[2] pr-[24px] ${compact ? 'pt-[8px] pl-[34px] text-[19px]' : 'pt-[12px] pl-[40px] text-[clamp(20px,1.9vw,28px)]'} leading-[1.14] font-extrabold tracking-[-.02em]`}
+        >
           {g.title}
         </b>
         {g.img && (
-          <div className="absolute right-0 bottom-0 left-0 h-[62%] [mask-image:linear-gradient(transparent,#000_22%)]">
+          <div
+            className={`absolute right-0 bottom-0 left-0 ${compact ? 'h-[52%]' : 'h-[62%]'} [mask-image:linear-gradient(transparent,#000_22%)]`}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={g.img}
@@ -90,8 +108,10 @@ export function GuideBooklet({
         {/* N-30: a solid white pill and the cover colour darkened 20%, so the
             label reads at 5.5:1 or better on every cover, whatever the art
             behind it (the 92% pill let the image through: 4.14-4.45:1). */}
-        <span className="absolute bottom-[18px] left-[40px] z-[3] rounded-full bg-white px-[12px] py-[6px] text-[13px] font-extrabold text-[color-mix(in_srgb,var(--bg)_80%,#000)]">
-          Insero · guide
+        <span
+          className={`absolute ${compact ? 'bottom-[14px] left-[34px]' : 'bottom-[18px] left-[40px]'} z-[3] rounded-full bg-white px-[12px] py-[6px] text-[13px] font-extrabold text-[color-mix(in_srgb,var(--bg)_80%,#000)]`}
+        >
+          {g.pill ?? 'Insero · guide'}
         </span>
       </div>
       {blurb && <p className="mt-[22px] px-[6px] text-[16px] leading-[1.5] text-[#33475b]">{g.blurb}</p>}

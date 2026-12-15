@@ -2084,3 +2084,25 @@
 .cp-page .cp-source { max-width: 27rem; margin-inline: auto; }
 .cp-page .cp-tm { max-width: 25rem; margin-inline: auto; }
 .cp-page .cp-quote blockquote p { max-width: 42rem; }
+
+/* Phones (WEB 71a): tighter FAQ. All questions start closed (CarrierFaq). */
+@media (max-width: 759px) {
+  .cp-faq.sp-fg {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .cp-faq-cols {
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .cp-faq-item summary {
+    min-height: 52px;
+    padding: 14px 16px 14px 18px;
+  }
+  .cp-page .cp-faq-item h3 {
+    font-size: 17px;
+  }
+  .cp-faq-a {
+    padding: 0 18px 18px;
+  }
+}

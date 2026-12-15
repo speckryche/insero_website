@@ -1,0 +1,65 @@
+/* SwipeRow (WEB 71a): phones only. From 760px up the desktop layout shows
+   unchanged and the row is not rendered. --swr-bleed is the page's side
+   padding, so the row can run to the screen edge while the first card lines
+   up with the text above it. */
+.swr-desk {
+  display: contents;
+}
+.swr {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .swr-desk {
+    display: none;
+  }
+  .swr {
+    display: block;
+    --swr-bleed: 5vw;
+    /* The row's content must not widen its parent (a grid or flex item would
+       otherwise grow to the full width of every card). */
+    contain: inline-size;
+  }
+  .swr-track {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(-1 * var(--swr-bleed));
+    padding: 6px var(--swr-bleed) 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--swr-bleed);
+    scrollbar-width: none;
+  }
+  .swr-track::-webkit-scrollbar {
+    display: none;
+  }
+  .swr-track:focus-visible {
+    outline: 3px solid var(--color-primary-dark, #00693a);
+    outline-offset: -3px;
+    border-radius: 14px;
+  }
+  .swr-item {
+    flex: 0 0 82%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .swr-item:only-child {
+    flex-basis: 100%;
+  }
+  .swr-count {
+    margin: 4px 0 0;
+    color: #5b6875;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+}
+
+@media (max-width: 759px) and (prefers-reduced-motion: no-preference) {
+  .swr-track {
+    scroll-behavior: smooth;
+  }
+}

@@ -3,7 +3,9 @@ import Link from 'next/link';
 import { prefetchFor } from '@/components/services/services-data';
 
 /*
- * Service FAQ as a grid of open cards (prototype section.fg). Also emits
+ * Service FAQ as a grid of open cards (prototype section.fg). On phones
+ * (<760px, WEB 71a) the same questions show as a closed accordion of native
+ * <details> instead (the grid is hidden there, the accordion on desktop). Also emits
  * FAQPage JSON-LD from the same data, so the markup and the schema can't
  * drift apart.
  */
@@ -38,6 +40,24 @@ export function FaqGrid({ title, faqs }: { title: ReactNode; faqs: Faq[] }) {
                 </Link>
               )}
             </div>
+          ))}
+        </div>
+        <div className="sp-fqacc">
+          {faqs.map((f) => (
+            <details key={f.q} className="sp-fqd">
+              <summary>
+                <h3>{f.q}</h3>
+                <span className="sp-fqd-pm" aria-hidden="true" />
+              </summary>
+              <div className="sp-fqd-a">
+                <p>{f.a}</p>
+                {f.link && (
+                  <Link href={f.link.href} prefetch={prefetchFor(f.link.href)} className="sp-fq-link">
+                    {f.link.label} <span aria-hidden="true">→</span>
+                  </Link>
+                )}
+              </div>
+            </details>
           ))}
         </div>
       </div>
