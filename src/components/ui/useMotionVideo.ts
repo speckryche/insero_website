@@ -15,8 +15,9 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
  * - The visitor's pause (`toggle`, wired to MotionToggle) wins over all of
  *   the above (F-26).
  *
- * The caller renders `{srcOn && <source … />}` inside its <video> and does
- * not set autoPlay: playback is started here.
+ * The caller renders `{srcOn && <source … />}` inside its <video>. Playback
+ * is started here; a caller may also set autoPlay (WEB 81: the hero loops
+ * do, for iOS), since a play nobody wanted is paused again below.
  */
 export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshold = 0) {
   const [srcOn, setSrcOn] = useState(false);
@@ -65,6 +66,58 @@ export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshol
       mq.removeEventListener('change', onChange);
     };
   }, [ref, sync, threshold]);
+
+  // WEB 81 (iOS loop): keep it looping. The native loop attribute does the
+  // work everywhere; this is the safety net for when iOS Safari pauses or
+  // stalls at the loop point (a seek back to frame 0 that fires waiting) and
+  // nothing else would call play() again until the visitor scrolled.
+  // - ended (loop not honoured): rewind and play.
+  // - pause we did not ask for (not the visitor's button, not off screen,
+  //   not reduced motion): resume.
+  // - play we did not want (autoPlay after the visitor paused, or off
+  //   screen): pause again, so F-26 and N-13 still win.
+  // - watchdog: playing but currentTime frozen for 2 s: nudge play().
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !srcOn) return;
+    const wanted = () => onScreen.current && !reduced.current && !pausedRef.current;
+    let lastResume = 0;
+    const resume = () => {
+      const now = Date.now();
+      if (now - lastResume < 400) return; // never spin if play() keeps failing
+      lastResume = now;
+      v.play().catch(() => {});
+    };
+    const onEnded = () => {
+      if (!wanted()) return;
+      v.currentTime = 0;
+      resume();
+    };
+    const onPause = () => {
+      if (wanted() && !v.ended) resume();
+    };
+    const onPlay = () => {
+      if (!wanted()) v.pause();
+    };
+    let lastT = -1;
+    const watchdog = window.setInterval(() => {
+      if (!wanted() || v.readyState < 2) {
+        lastT = -1;
+        return;
+      }
+      if (v.paused || v.currentTime === lastT) resume();
+      lastT = v.currentTime;
+    }, 2000);
+    v.addEventListener('ended', onEnded);
+    v.addEventListener('pause', onPause);
+    v.addEventListener('play', onPlay);
+    return () => {
+      window.clearInterval(watchdog);
+      v.removeEventListener('ended', onEnded);
+      v.removeEventListener('pause', onPause);
+      v.removeEventListener('play', onPlay);
+    };
+  }, [srcOn, ref]);
 
   // Sources just rendered: pick one, then play if nothing has changed since.
   useEffect(() => {

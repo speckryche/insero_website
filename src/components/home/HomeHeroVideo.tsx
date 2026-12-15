@@ -32,6 +32,7 @@ export function HomeHeroVideo() {
         muted
         loop
         playsInline
+        autoPlay
         preload="auto"
         aria-hidden="true"
       >

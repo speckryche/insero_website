@@ -143,6 +143,7 @@ export function ServicesDay() {
             muted
             loop
             playsInline
+            autoPlay
             preload="metadata"
             aria-hidden="true"
           >
