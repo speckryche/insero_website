@@ -190,7 +190,7 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
         <div className="absolute top-[56px] bottom-[28px] left-[28px] z-[2] flex w-[440px] flex-col rounded-[22px] bg-white/84 px-[24px] py-[30px] backdrop-blur-[10px] max-[899px]:static max-[899px]:w-auto max-[899px]:rounded-none max-[899px]:bg-transparent max-[899px]:px-[clamp(20px,5vw,32px)] max-[899px]:pt-[24px] max-[899px]:pb-[28px] max-[899px]:backdrop-blur-none max-[759px]:pt-[18px] max-[759px]:pb-[20px]">
           <h2
             id={`${p.id}-h`}
-            className="text-[52px] font-extrabold! leading-[1]! tracking-[-.03em] text-(--tx)! max-[899px]:text-[clamp(40px,11vw,52px)]"
+            className="text-[min(38px,var(--h1-cap,38px))] font-extrabold! leading-[1]! tracking-[-.03em] text-(--tx)!"
           >
             {p.title}
           </h2>

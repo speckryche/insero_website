@@ -771,3 +771,11 @@ main:focus {
   color: var(--color-gray-500);
   opacity: 1;
 }
+
+/* WEB 73: a heading's second, coloured line after a <br> is balanced on its
+   own, since balance doesn't redistribute past a forced break (it left
+   "Staying protected is / better." and "Tell us what's bugging / you."). */
+h2 br + em {
+  display: inline-block;
+  text-wrap: balance;
+}

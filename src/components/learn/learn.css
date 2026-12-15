@@ -156,7 +156,7 @@
 }
 .sp-page .lr-fc h2 {
   margin-top: 10px;
-  font-size: clamp(28px, 2.8vw, 42px);
+  font-size: clamp(28px, 2.8vw, 38px); /* WEB 73 */
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.1;

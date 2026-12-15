@@ -7,7 +7,7 @@ export function HomeIntro() {
       <h2 className="mb-[14px] text-[13px] font-extrabold! uppercase leading-[1.4]! tracking-[.16em] text-green-text!">
         Business internet, voice, SD-WAN and security
       </h2>
-      <h2 className="text-[clamp(34px,4.2vw,68px)] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!">
+      <h2 className="text-[min(clamp(34px,4.2vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!">
         Your tech, in <em className="text-green-bright not-italic">four simple pieces.</em>
       </h2>
       <p className="mt-[14px] text-[clamp(16px,1.25vw,20px)] text-[#5b6875]">

@@ -262,6 +262,17 @@
    the panel's inner width. The hero grows instead of clipping (or riding
    under the header) when a short window can't hold the panel. */
 @media (min-width: 1100px) {
+  /* WEB 73 (N-19): the home H1's size, as --h1-cap, so the section H2s on
+     this page never outgrow it (it shrinks with the panel below ~1440px).
+     Same formula as .hm-hero-copy's --pw / --pad and the H1 below. */
+  :root:has(.hm-hero) {
+    --h1-cap: min(
+      48px,
+      calc(
+        (min(600px, 41vw, calc(44vw - 11.6vh - 16px)) - 2 * clamp(22px, min(2.4vw, 3.8vh), 35px)) / 10.9
+      )
+    );
+  }
   .hm .hm-hero {
     height: auto;
     min-height: 100vh;
@@ -291,7 +302,8 @@
   }
   .hm .hm-hero h1 {
     max-width: none;
-    font-size: calc((var(--pw) - 2 * var(--pad)) / 10.9);
+    /* WEB 73 (N-19): fit to the panel, 48px at most. */
+    font-size: min(48px, calc((var(--pw) - 2 * var(--pad)) / 10.9));
     line-height: 1.06;
     text-shadow: none;
   }

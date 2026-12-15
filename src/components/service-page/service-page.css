@@ -48,7 +48,7 @@
   color: var(--at);
 }
 .sp-h2 {
-  font-size: clamp(32px, 3.8vw, 58px);
+  font-size: clamp(32px, 3.8vw, 38px); /* WEB 73: section H2s top out at 38px */
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.05;

@@ -83,13 +83,13 @@ export function ProposalPick() {
         <div className="relative mb-[3vh] h-[clamp(56px,6vw,96px)] w-full text-center max-[640px]:h-[84px]">
           <h2
             aria-hidden={pick}
-            className={`absolute inset-0 text-[clamp(34px,4.4vw,72px)] font-extrabold! leading-[1.1]! tracking-[-.025em] text-[#14202c]! ${fade} ${pick ? '-translate-y-[14px] opacity-0' : ''}`}
+            className={`absolute inset-0 text-[min(clamp(34px,4.4vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.1]! tracking-[-.025em] text-[#14202c]! ${fade} ${pick ? '-translate-y-[14px] opacity-0' : ''}`}
           >
             No more <em className="text-green-text not-italic">chasing quotes.</em>
           </h2>
           <h2
             aria-hidden={!pick}
-            className={`absolute inset-0 text-[clamp(34px,4.4vw,72px)] font-extrabold! leading-[1.1]! tracking-[-.025em] text-[#14202c]! ${fade} ${pick ? '' : 'translate-y-[14px] opacity-0'}`}
+            className={`absolute inset-0 text-[min(clamp(34px,4.4vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.1]! tracking-[-.025em] text-[#14202c]! ${fade} ${pick ? '' : 'translate-y-[14px] opacity-0'}`}
           >
             Just pick <em className="text-green-text not-italic">what fits.</em>
           </h2>

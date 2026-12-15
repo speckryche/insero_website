@@ -66,7 +66,7 @@ export function ReceiptSection() {
       <div>
         <h2
           id="hm-paid-h"
-          className="text-[clamp(34px,3.8vw,62px)] font-extrabold! leading-[1.05]! tracking-[-.025em] text-white!"
+          className="text-[min(clamp(34px,3.8vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.05]! tracking-[-.025em] text-white!"
         >
           &quot;If I&apos;m not paying you, how do you get <em className="text-[#5cf774] not-italic">paid?</em>&quot;
         </h2>

@@ -272,7 +272,7 @@ export function FinalScene() {
       <div className="absolute top-[28%] left-[6vw] z-[2] -ml-[clamp(14px,1.6vw,26px)] rounded-[22px] bg-white/84 px-[clamp(14px,1.6vw,26px)] py-[clamp(10px,1.2vw,20px)] backdrop-blur-[10px] max-[600px]:top-[22%] max-[600px]:rounded-[16px]">
         <h2
           id="hm-final-h"
-          className="text-[clamp(28px,3.6vw,60px)] font-extrabold! leading-[1.05]! tracking-[-.02em] text-[#14202c]!"
+          className="text-[min(clamp(28px,3.6vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.05]! tracking-[-.02em] text-[#14202c]!"
         >
           One clean line.
           <br />

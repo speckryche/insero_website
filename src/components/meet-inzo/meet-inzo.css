@@ -496,7 +496,7 @@
 }
 .sp-page .mi-cta h2 {
   color: #fff;
-  font-size: clamp(32px, 3.8vw, 56px);
+  font-size: clamp(32px, 3.8vw, 38px); /* WEB 73 */
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.08;

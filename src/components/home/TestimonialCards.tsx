@@ -94,7 +94,7 @@ export function TestimonialCards() {
       <div className="mb-[5vh] text-center max-[759px]:mb-[20px]">
         <h2
           id="hm-tst-h"
-          className="text-[clamp(34px,4.2vw,68px)] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!"
+          className="text-[min(clamp(34px,4.2vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!"
         >
           Don&apos;t take our word for it
         </h2>

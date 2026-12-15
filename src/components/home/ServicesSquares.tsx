@@ -33,7 +33,7 @@ export function ServicesSquares() {
       <div>
         <h2
           id="hm-svc-h"
-          className="text-[clamp(34px,4vw,64px)] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!"
+          className="text-[min(clamp(34px,4vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!"
         >
           Whatever&apos;s on your list, <em className="text-green-bright not-italic">we shop it.</em>
         </h2>

@@ -171,7 +171,7 @@ export function CtaFormSection({
       <div className="mx-auto max-w-[760px]">
         <h2
           id={`${id}-h`}
-          className="text-[clamp(34px,3.9vw,62px)] font-extrabold! leading-[1.06]! tracking-[-.025em] text-[#14202c]!"
+          className="text-[min(clamp(34px,3.9vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.06]! tracking-[-.025em] text-[#14202c]!"
         >
           {title}
         </h2>

@@ -401,7 +401,7 @@ textarea.ct-inp {
 }
 .sp-page .ct-w1 h2 {
   color: #fff;
-  font-size: clamp(30px, 3.2vw, 48px);
+  font-size: clamp(30px, 3.2vw, 38px); /* WEB 73 */
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.05;

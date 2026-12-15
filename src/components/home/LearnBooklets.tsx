@@ -141,7 +141,7 @@ export function LearnBooklets() {
           <div>
             <h2
               id="hm-learn-h"
-              className="text-[clamp(34px,4vw,64px)] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!"
+              className="text-[min(clamp(34px,4vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.05]! tracking-[-.025em] text-[#14202c]!"
             >
               Learn the <em className="text-green-text not-italic">basics.</em>
             </h2>

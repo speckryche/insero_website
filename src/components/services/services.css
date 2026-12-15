@@ -132,7 +132,7 @@
 .sv-copy h2 {
   margin-top: 10px;
   color: #fff;
-  font-size: clamp(32px, 5vw, 80px);
+  font-size: clamp(32px, 4.6vw, 38px); /* WEB 73: 38px cap; 4.6vw keeps it under the H1 at tablet */
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -594,7 +594,7 @@
   text-align: center;
 }
 .sv-fhd h2 {
-  font-size: clamp(32px, 4vw, 60px);
+  font-size: clamp(32px, 4vw, 38px); /* WEB 73 */
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -906,7 +906,7 @@
   color: #9fe0b4;
 }
 .sv-free h2 {
-  font-size: clamp(32px, 3.8vw, 56px);
+  font-size: clamp(32px, 3.8vw, 38px); /* WEB 73 */
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.05;
