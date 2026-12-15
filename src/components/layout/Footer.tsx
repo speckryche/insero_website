@@ -59,7 +59,6 @@ const columns = [
   {
     title: 'Company',
     links: [
-      { name: 'Services', href: '/services' },
       // Same target as the header's How It Works.
       { name: 'How It Works', href: '/how-it-works' },
       { name: 'About', href: '/about' },

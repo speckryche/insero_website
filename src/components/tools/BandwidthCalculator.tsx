@@ -7,11 +7,11 @@ import { ArrowRight, WifiHigh, Monitor, Cloud, VideoCamera, Headset, FilmStrip, 
 const ACTIVITIES = [
   { id: 'baseline' as const, label: 'Email, browsing, basic office work', icon: Monitor, always: true },
   { id: 'video' as const, label: 'Video calls (Zoom, Teams, Meet)', icon: VideoCamera, always: false },
-  { id: 'cloud' as const, label: 'Cloud-hosted apps (Salesforce, Google Workspace, M365)', icon: Cloud, always: false },
-  { id: 'largeFiles' as const, label: 'Large file uploads/downloads (CAD, video, design, dev)', icon: FilmStrip, always: false },
-  { id: 'voip' as const, label: 'VoIP business phone system', icon: Headset, always: false },
+  { id: 'cloud' as const, label: 'Cloud-hosted apps (Salesforce, Google Workspace, Microsoft 365)', icon: Cloud, always: false },
+  { id: 'largeFiles' as const, label: 'Large file uploads/downloads (CAD drawings, video, design, dev)', icon: FilmStrip, always: false },
+  { id: 'voip' as const, label: 'Voice over the internet (VoIP)', icon: Headset, always: false },
   { id: 'streaming' as const, label: 'Streaming for break rooms or lobbies', icon: FilmStrip, always: false },
-  { id: 'hosted' as const, label: 'Hosted services (servers, cameras, VPN, remote desktop)', icon: HardDrives, always: false },
+  { id: 'hosted' as const, label: 'Hosted services: servers, cameras, VPN (virtual private network), remote desktop', icon: HardDrives, always: false },
 ];
 
 type ActivityId = typeof ACTIVITIES[number]['id'];
@@ -187,7 +187,7 @@ export function BandwidthCalculator() {
     }
     if (factor > 1) {
       commentary += factor === 2.0
-        ? 'Your zero-tolerance requirement doubles the headroom — worth it when downtime costs real money.'
+        ? "We've doubled the headroom, since slowdowns cost you money."
         : 'We\'ve added 50% headroom for consistent performance during peak hours.';
     }
 
@@ -353,7 +353,7 @@ export function BandwidthCalculator() {
 
       {/* Disclaimer */}
       <p className="mt-6 text-xs text-[var(--color-gray-500)] text-center max-w-xl mx-auto">
-        This is a starting estimate. Actual needs vary based on real-world usage patterns. We can refine this with a quick conversation about your business.
+        This is a starting estimate, based on common rules of thumb, not a measurement. Actual needs vary based on real-world usage patterns. We can refine this with a quick conversation about your business.
       </p>
     </div>
   );

@@ -33,7 +33,7 @@ export function FieldGuidePromo() {
         onClose={() => setOpen(false)}
         guideSlug="pots-replacement-field-guide"
         guideTitle="The POTS Replacement Field Guide"
-        guideDescription="A three-page guide for businesses still on copper phone lines: what still runs on POTS, the main replacement options, and typical pricing for each."
+        guideDescription="A three-page guide for businesses still on copper phone lines: what still runs on POTS (plain old telephone service) lines, the main replacement options, and typical pricing for each."
       />
     </>
   );

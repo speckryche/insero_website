@@ -51,7 +51,7 @@ export default function BandwidthCalculatorPage() {
             Business Internet <span className="text-[#008838]">Bandwidth Calculator</span>
           </h1>
           <p className="text-lg md:text-xl text-[#475569] max-w-2xl mx-auto">
-            How much internet does your business actually need? Answer a few questions and get a defensible recommendation in under a minute.
+            How much internet does your business actually need? Answer a few questions and get a starting estimate.
           </p>
         </div>
       </section>

@@ -43,7 +43,7 @@ export function DownloadModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!consent) { setError('Please agree to receive the guide.'); return; }
+    if (!consent) { setError('Please tick the box so we can email you the guide.'); return; }
     setError(null);
     setSubmitting(true);
 

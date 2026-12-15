@@ -75,7 +75,7 @@ export default function PotsCostEstimatorPage() {
                 category: 'Voice',
                 title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration',
                 description:
-                  'If you\'re replacing desk-phone POTS lines, cloud Voice is often the cheaper answer.',
+                  'If you\'re replacing desk-phone POTS lines, cloud Voice is often worth pricing.',
               },
             ]}
           />

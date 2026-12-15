@@ -76,7 +76,7 @@ export async function submitLeadMagnetDownload(data: LeadMagnetFormData): Promis
   const name = `${firstName} ${lastName}`.trim();
 
   const guide = GUIDE_META[guideSlug];
-  if (!guide) return { success: false, error: 'Unknown guide.' };
+  if (!guide) return { success: false, error: "We couldn't find that guide. Email sales@insero.cloud and we'll send it." };
 
   // Basic validation
   if (!firstName || !lastName || !company || !email) {
@@ -136,7 +136,7 @@ export async function submitLeadMagnetDownload(data: LeadMagnetFormData): Promis
             </p>
             <p>This link expires in 7 days. If you need it again, just reply to this email.</p>
             <hr style="border: none; border-top: 1px solid #e2e8ec; margin: 24px 0;" />
-            <p>If you'd like help with your POTS replacement project — or just want a second opinion on what you're being quoted — reply to this email or call us at <strong>(844) 252-3185</strong>. We do this every day, and it costs you nothing.</p>
+            <p>If you'd like help with your POTS replacement project — or just want a second opinion on what you're being quoted — reply to this email or call us at <strong>(844) 252-3185</strong>. It costs you nothing, because the carriers pay us.</p>
             ${signatureHtml ? `<div style="margin-top: 24px;">${signatureHtml}</div>` : '<p>— Speck Hansen<br/>Insero</p>'}
             <p style="font-size: 12px; color: #94a3b8; margin-top: 24px;">
               Insero, LLC · insero.cloud · (844) 252-3185<br/>

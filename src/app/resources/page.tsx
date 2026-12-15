@@ -216,7 +216,7 @@ export default function LearnPage() {
             Still have <em className="text-green-bright not-italic">questions?</em>
           </>
         }
-        sub="Ask a real person. Free to you, because the carriers pay us, and there's no sales pitch."
+        sub="Ask a real person. Free to you, because the carriers pay us."
       />
     </div>
   );

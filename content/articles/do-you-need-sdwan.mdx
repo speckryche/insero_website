@@ -22,9 +22,9 @@ A typical business has one internet connection per location. If it goes down, th
 SD-WAN sits between your internet connections and your network. It does four things:
 
 - **Combines multiple connections into one logical network.** You can have fiber primary + cable secondary, or fiber + cellular, or two fibers from different carriers — and SD-WAN treats them as one resource pool.
-- **Fails over automatically when something breaks.** When your primary connection drops, traffic shifts to the secondary in seconds, often without users noticing. No manual intervention.
+- **Fails over automatically when something breaks.** When your primary connection drops, traffic shifts to the secondary automatically, often without users noticing. No manual intervention.
 - **Steers traffic intelligently based on what it is.** Voice and video go on the best-quality path. Bulk file transfers go on whichever connection has capacity. Latency-sensitive apps get priority.
-- **Connects multiple locations as one network.** Sites talk to each other directly without going through a central hub. Centralized policy and visibility across the whole network.
+- **Connects multiple locations as one network.** Locations talk to each other directly without going through a central hub. Centralized policy and visibility across the whole network.
 
 In practice, the value is concentrated in specific situations.
 
@@ -32,11 +32,11 @@ In practice, the value is concentrated in specific situations.
 
 Some scenarios where SD-WAN is worth the cost almost every time:
 
-- **Multi-location businesses.** Five, ten, fifty sites. The connectivity, policy, and visibility benefits scale with the number of sites. Below 3–4 locations, the math gets thinner.
+- **Multi-location businesses.** Five, ten, fifty locations. The connectivity, policy, and visibility benefits scale with the number of locations. Below 3–4 locations, the math gets thinner.
 - **Voice or video that must not drop.** If your phone system or constant video calls go through your internet, automatic failover is the difference between "internet hiccup" and "we lost the customer call." For revenue-critical voice, SD-WAN earns its cost.
-- **Cloud-heavy operations across locations.** If every site is constantly hitting Salesforce, Microsoft 365, Adobe Creative Cloud, AWS (Amazon Web Services), then traffic optimization across sites matters.
+- **Cloud-heavy operations across locations.** If every location is constantly hitting Salesforce, Microsoft 365, Adobe Creative Cloud, AWS (Amazon Web Services), then traffic optimization across locations matters.
 - **Healthcare, legal, or financial with strict uptime requirements.** If your industry has uptime requirements, ask your compliance lead what redundancy they expect.
-- **Replacing MPLS.** If you have an aging MPLS (Multiprotocol Label Switching) network, SD-WAN can replace it while running the same sites over ordinary business broadband instead of dedicated circuits. Broadband is generally cheaper per megabit than MPLS, though what that is worth to you depends entirely on what you pay per site today.
+- **Replacing MPLS.** If you have an aging MPLS (Multiprotocol Label Switching) network, SD-WAN can replace it while running the same locations over ordinary business broadband instead of dedicated circuits. Broadband is generally cheaper per megabit than MPLS, though what that is worth to you depends entirely on what you pay per location today.
 - **Real-time logistics, dispatch, or operations.** Where minutes of downtime cost real money.
 
 ## When SD-WAN is probably overkill
@@ -60,7 +60,7 @@ A clear comparison helps:
   left={{
     title: "Without SD-WAN",
     points: [
-      "One internet connection per site",
+      "One internet connection per location",
       "Manual or no failover when something breaks",
       "Static routing — same path for all traffic",
       "Site-to-site VPNs for multi-location",
@@ -71,11 +71,11 @@ A clear comparison helps:
   right={{
     title: "With SD-WAN",
     points: [
-      "Multiple connections combined per site",
-      "Automatic failover in seconds",
+      "Multiple connections combined per location",
+      "Automatic failover",
       "Traffic intelligently steered by app type",
-      "Sites connected directly, no central hub needed",
-      "Unified visibility and policy across all sites",
+      "Locations connected directly, no central hub needed",
+      "Unified visibility and policy across all locations",
       "Higher cost, worth it when outages hurt"
     ]
   }}
@@ -83,11 +83,11 @@ A clear comparison helps:
 
 For businesses with just one or two locations and modest reliability needs, the row "manual or no failover" is acceptable. Use a cellular backup router. Done.
 
-For businesses where the row "automatic failover in seconds" is the difference between operating and not operating, SD-WAN is genuinely the right tool.
+For businesses where the row "automatic failover" is the difference between operating and not operating, SD-WAN is genuinely the right tool.
 
 ## How it's priced
 
-Carriers don't publish SD-WAN prices. It's priced per address; we'll quote yours. What drives the price: the speed of the connections at each site, each site's distance to the carrier's network, and the contract term.
+Carriers don't publish SD-WAN prices. It's priced per address; we'll quote yours. What drives the price: the speed of the connections at each location, each location's distance to the carrier's network, and the contract term.
 
 The total is usually structured as a per-site monthly fee plus the underlying internet connections plus optional features like a cellular failover circuit or security add-ons (firewall, IDS/IPS: intrusion detection and prevention systems).
 
@@ -104,7 +104,7 @@ Tradeoffs:
 - **Carrier-managed SD-WAN** is simpler — one bill, one support number, often bundled pricing. The downside is you're locked into their internet and their SD-WAN. Switching either means switching both.
 - **Independent SD-WAN** is more flexible — you can use whatever internet you want, change carriers without changing SD-WAN. The downside is more vendors to coordinate.
 
-Most SMBs do well with independent SD-WAN because it preserves flexibility. Larger enterprises often go carrier-managed because the simplicity matters at scale.
+Most SMBs (small and midsize businesses) do well with independent SD-WAN because it preserves flexibility. Larger enterprises often go carrier-managed because the simplicity matters at scale.
 
 ## The decision framework
 
@@ -117,7 +117,7 @@ Six questions, in order:
 5. **Are you replacing MPLS?** If yes, SD-WAN is usually worth a close look.
 6. **Do you have IT staff or a partner to manage it?** SD-WAN is more complex than basic networking. Either you need internal expertise or a managed service.
 
-If you answered "no" or "doesn't matter" to most of these, you probably don't need SD-WAN. A solid primary internet connection plus a cellular failover router is much cheaper and handles the most common outage scenarios for single sites.
+If you answered "no" or "doesn't matter" to most of these, you probably don't need SD-WAN. A solid primary internet connection plus a cellular failover router is much cheaper and handles the most common outage scenarios for single locations.
 
 If you answered "yes" to most of these, SD-WAN is likely the right tool.
 
@@ -135,7 +135,7 @@ Other SD-WAN providers exist too, and the right one depends on your environment.
 <FAQ items={[
   {
     q: "Is SD-WAN the same as a firewall or VPN?",
-    a: "No, but they overlap. SD-WAN handles traffic routing and failover; firewalls handle security; VPNs handle encrypted site-to-site connections. Many SD-WAN products include firewall and VPN functionality, but they're separate concepts. Buying SD-WAN doesn't automatically replace a security product."
+    a: "No, but they overlap. SD-WAN handles traffic routing and failover; firewalls handle security; VPNs handle encrypted site-to-site connections. Many SD-WAN products include firewall and VPN functionality, but they're separate concepts. Adding SD-WAN doesn't automatically replace a security product."
   },
   {
     q: "Can I use SD-WAN with just one internet connection?",
@@ -143,7 +143,7 @@ Other SD-WAN providers exist too, and the right one depends on your environment.
   },
   {
     q: "How long does SD-WAN deployment take?",
-    a: "Typical timelines: single-site deployment, 2–4 weeks. Multi-site rollout: typically 2–6 months depending on scope, with sites going live in batches. Larger or complex environments take longer."
+    a: "Typical timelines: single-site deployment, 2–4 weeks. Multi-site rollout: typically 2–6 months depending on scope, with locations going live in batches. Larger or complex environments take longer."
   },
   {
     q: "Does SD-WAN replace my existing routers?",
@@ -163,6 +163,6 @@ Other SD-WAN providers exist too, and the right one depends on your environment.
 
 SD-WAN is genuinely valuable for the right business. For multi-location, voice-critical, or cloud-heavy operations, it does work that simpler tools can't replicate.
 
-It's also not the right fit for everyone. Some businesses would be better served by better internet or a basic failover router at a fraction of the cost.
+It's also not the right fit for everyone. Some businesses would be better served by better internet or a basic failover router for much less.
 
 The honest answer for any specific business depends on the questions above. If you're trying to figure out whether SD-WAN is right for you, we can run through the framework together and give you a real recommendation — including "you don't need it" when that's the right answer. You never pay more than going direct, and we often find better pricing and promotions.
