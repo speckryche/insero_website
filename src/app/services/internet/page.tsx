@@ -148,7 +148,7 @@ export default function InternetPage() {
             at <em>your address?</em>
           </>
         }
-        desc="Wired, wireless or satellite. Every address is different. Tell us yours and we'll compare the carriers available at your address."
+        desc="Wired, wireless or satellite. Every address is different. Tell us yours and we'll compare the carriers that serve it."
       >
         <AddressCheck />
       </ServiceHero>

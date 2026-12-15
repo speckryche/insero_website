@@ -161,7 +161,7 @@ const TYPES: TabType[] = [
     id: 'pots-replacement',
     tab: 'POTS Replacement',
     icon: <Phone />,
-    body: 'Copper POTS (plain old telephone service) lines are being retired. Move alarms, elevators, fax and gate lines to a modern service that works the same way.',
+    body: 'Copper POTS (plain old telephone service) lines are being retired. Move alarms, elevators, fire panels, fax and gate lines to a modern service that works the same way.',
     bestFor: 'Alarm panels, elevators, fax, fire systems',
     ask: 'POTS replacement',
     more: { href: '/services/pots-replacement', label: 'See POTS replacement' },
@@ -352,7 +352,7 @@ export default function VoicePage() {
         cover={ucaasGuide}
         links={[
           { href: '/resources/pots-line-replacement-options', title: 'POTS Lines Are Going Away. Here Are Your Replacement Options.' },
-          { href: '/tools/pots-cost-estimator', title: 'POTS cost tool' },
+          { href: '/tools/pots-cost-estimator', title: 'POTS replacement cost estimator' },
         ]}
       />
       <CtaFormSection formName="voice-cta" source="voice-page" />

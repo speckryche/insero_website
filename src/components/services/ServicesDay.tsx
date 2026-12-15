@@ -170,7 +170,7 @@ export function ServicesDay() {
               <em>Every option.</em>
             </h1>
             <p>
-              Internet, Voice, backup connections, security, copper line replacement and data center space. We shop
+              Internet, Voice, copper line replacement, backup connections, data center space and security. We shop
               the providers for each one. Free to you, because the carriers pay us.
             </p>
             <div className="sv-cue" aria-hidden="true">

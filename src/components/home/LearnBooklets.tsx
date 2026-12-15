@@ -41,7 +41,7 @@ export const GUIDES: Guide[] = [
     title: 'POTS Lines Are Going Away. Here Are Your Replacement Options.',
     img: '/home/learn/pots.jpg',
     alt: 'INZO the robot holding an old rotary telephone in one hand and a small modern router in the other',
-    blurb: 'Copper is being decommissioned and priced off. How to plan the migration for alarms, elevators, fax, and more.',
+    blurb: 'Copper lines are being retired and getting pricier. How to plan the move for alarms, elevators, fax and more.',
   },
   {
     href: '/resources/fiber-vs-cable-business-internet',

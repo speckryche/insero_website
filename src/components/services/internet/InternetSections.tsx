@@ -22,8 +22,8 @@ export const INTERNET_WAYS: Way[] = [
     w: 700,
     h: 524,
     lead: 'Fiber and cable, underground or on the pole.',
-    body: 'The fastest, most reliable connections. Which wires reach your door depends on your address.',
-    inc: 'Fiber (incl. dedicated) · Cable (coax)',
+    body: 'Fiber is the fastest and most reliable; cable is widely available. Which wires reach your door depends on your address.',
+    inc: 'Fiber (including dedicated internet access) · Cable (coax)',
   },
   {
     title: 'Through the air',
@@ -43,13 +43,13 @@ export const INTERNET_WAYS: Way[] = [
     h: 525,
     lead: 'Satellite service that reaches almost anywhere.',
     body: "The answer when nothing else reaches, or a backup that doesn't share a single wire with your main line.",
-    inc: 'Low-orbit (like Starlink) · Traditional satellite',
+    inc: 'Low Earth orbit (like Starlink) · Traditional satellite',
   },
 ];
 
 /* ───────────── Compare, up close ───────────── */
 
-const COLS = ['Download', 'Upload', 'Availability', 'Value'] as const;
+const COLS = ['Download', 'Upload', 'Availability', 'Price for speed'] as const;
 const ROWS: { name: string; v: [number, number, number, number] }[] = [
   { name: 'Fiber', v: [5, 5, 3, 3] },
   { name: 'Cable (coax)', v: [4, 2, 4, 4] },
@@ -66,7 +66,7 @@ export function CompareTable() {
           <h2 id="in-close-h" className="sp-h2 sp-mt">
             Not all connections <em>are equal.</em>
           </h2>
-          <p className="sp-sub">Here&apos;s how they compare up close, with wired split into fiber and cable.</p>
+          <p className="sp-sub">Here&apos;s how they stack up, with wired split into fiber and cable.</p>
         </div>
         {/* Phones (WEB 71c): the table starts folded behind this button. */}
         <PhoneToggle label="Compare in detail" controls="in-spec" />
@@ -118,7 +118,7 @@ export function CompareTable() {
 
 export const INTERNET_STEPS: Step[] = [
   { Icon: MapPin, t: 'You tell us where', d: 'Your address, plus anything we should know: team size, current provider, contract end date.' },
-  { Icon: MagnifyingGlass, t: 'We compare the carriers available at your address', d: 'Wired, wireless and satellite: who actually serves your building, not just your zip code.' },
+  { Icon: MagnifyingGlass, t: 'We check who serves you', d: 'Wired, wireless and satellite: who actually serves your building, not just your zip code.' },
   { Icon: FileText, t: 'We get the quotes', d: 'Real pricing and install timelines, straight from each carrier.' },
   { Icon: Check, t: 'You pick what fits', d: 'We lay it out and give you our honest pick. No pressure.' },
 ];

@@ -40,9 +40,8 @@ export function HomeHero() {
           <em>We chase the carriers.</em>
         </h1>
         <p className="hm-lead">
-          Independent technology sourcing for businesses nationwide. We help you find the right internet,
-          voice, backup and other technology for your exact needs. The best part? The carriers pay us, never
-          you.
+          Independent technology sourcing for businesses nationwide. We find the right internet,
+          voice, backup and other technology for how you work. The carriers pay us, never you.
         </p>
         {/* Trust row and button. On the desktop panel they sit side by side,
             button first (CSS order); stacked elsewhere, trust row first. */}

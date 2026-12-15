@@ -73,16 +73,16 @@ const homepageSchema = {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Voice Connectivity',
-          description: 'VoIP, Cloud PBX, and unified communications solutions',
+          name: 'Business Voice',
+          description: 'Hosted PBX (UCaaS), contact center, SIP trunking and POTS replacement',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Internet Connectivity',
-          description: 'Fiber, dedicated internet, and broadband solutions',
+          name: 'Business Internet',
+          description: 'Fiber, dedicated internet and broadband',
         },
       },
       {
@@ -97,8 +97,8 @@ const homepageSchema = {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Network Security',
-          description: 'Firewall, threat protection, and VPN services',
+          name: 'Business Security',
+          description: 'Firewall, threat protection and VPN services',
         },
       },
     ],

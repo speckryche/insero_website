@@ -54,13 +54,13 @@ const SPOTS: Spot[] = [
     left: '75%',
     top: '48%',
     why: 'Buzzers and gate boxes often dial a phone to let visitors in.',
-    replace: 'A POTS replacement line, or a modern cloud-based entry system.',
+    replace: 'A POTS replacement device, or a modern cloud-based entry system.',
   },
 ];
 
 const INTRO = {
   title: 'Five lines, one building',
-  why: 'Most buildings have more copper lines than anyone remembers. Pick a number to see what each one does.',
+  why: 'Many buildings have more copper lines than anyone remembers. Pick a number to see what each one does.',
   replace: "Something that works the same way, on a line that isn't being retired.",
 };
 

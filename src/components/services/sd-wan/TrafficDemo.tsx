@@ -312,7 +312,7 @@ export function TrafficDemo() {
         </div>
         <p>{c.exp}</p>
       </div>
-      <p className="dm-note">Illustration. Real speeds depend on your lines and provider.</p>
+      <p className="dm-note">Illustration. Real performance depends on your lines and provider.</p>
     </div>
   );
 }

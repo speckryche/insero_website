@@ -25,8 +25,8 @@ const PROBLEMS: { label: string; match: ServiceKey[] }[] = [
 ];
 
 const ALSO = [
-  { name: 'Contact Center', href: '/services/voice' },
-  { name: 'SIP Trunking', href: '/services/voice' },
+  { name: 'Contact Center', href: '/services/voice#contact-center' },
+  { name: 'SIP Trunking', href: '/services/voice#sip-trunking' },
   { name: 'RingCentral', href: '/ringcentral' },
   { name: 'Zoom', href: '/zoom' },
   { name: 'Nextiva', href: '/nextiva' },

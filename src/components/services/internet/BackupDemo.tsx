@@ -70,7 +70,7 @@ export function BackupDemo() {
   return (
     <figure className="in-sbd">
       <figcaption className="sr-only">
-        Illustration: a wired main line and a 5G or satellite backup. When the main line drops, traffic switches to
+        Illustration: a wired main line and a 4G/5G or satellite backup. When the main line drops, traffic switches to
         the backup.
       </figcaption>
 

@@ -119,7 +119,7 @@ const TYPES: TabType[] = [
     body: (
       <>
         Endpoint detection and response (EDR) watches laptops and servers for ransomware and suspicious behavior, and
-        can stop it in its tracks. Add managed detection and response (MDR) and the provider&apos;s security team
+        can stop it before it spreads. Add managed detection and response (MDR) and the provider&apos;s security team
         watches the alerts around the clock.
       </>
     ),
@@ -130,7 +130,7 @@ const TYPES: TabType[] = [
     id: 'sase',
     tab: 'SASE / Zero trust',
     icon: <GlobeHemisphereWest />,
-    body: 'SASE (secure access service edge) is security that follows your people anywhere, checking every login and connection, not just the office network. Zero trust is the idea behind it: nothing is trusted just because it\'s already on your network.',
+    body: 'SASE (secure access service edge) is security that follows your people anywhere, checking every login and connection, in the office or anywhere else. Zero trust is the idea behind it: nothing is trusted just because it\'s already on your network.',
     bestFor: 'Remote teams and multiple locations',
     ask: 'SASE and zero trust',
     more: { href: '/services/sd-wan', label: 'See SD-WAN' },
@@ -148,7 +148,7 @@ const STEPS: Step[] = [
   {
     Icon: Check,
     t: 'You pick what fits',
-    d: 'We lay it out, give you our honest pick, and coordinate the rollout with the provider and your IT team or MSP.',
+    d: 'We lay it out, give you our honest pick, and coordinate the rollout with the provider and your IT team or MSP (managed service provider).',
   },
 ];
 
@@ -164,7 +164,7 @@ const LOOK = [
 const FAQS: Faq[] = [
   {
     q: 'Do you monitor or manage our security?',
-    a: "No. We're not a managed security provider. We help you find and compare the providers who do the monitoring and response, and we coordinate with your IT team or MSP (managed service provider).",
+    a: "No. We're not a managed security provider. We help you find and compare the providers who do the monitoring and response, and we coordinate with your IT team or MSP.",
   },
   {
     q: 'Do I need every layer?',
@@ -291,7 +291,7 @@ export default function SecurityPage() {
         // Security's own equation (F-20: it was the same as SD-WAN's).
         a={{ icon: <LockKey />, t: 'Locks on every door', d: 'Firewall, email filters and endpoint tools' }}
         b={{ icon: <ShieldCheck />, t: 'Checks on every login', d: 'Zero trust for staff on any network' }}
-        result={{ icon: <Check weight="bold" />, t: 'Every way in, covered.', d: 'One plan for office and remote' }}
+        result={{ icon: <Check weight="bold" />, t: 'Every way in, covered.', d: 'The same rules in the office and at home' }}
       />
       <FaqGrid
         title={

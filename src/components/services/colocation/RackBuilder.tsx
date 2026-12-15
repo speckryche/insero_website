@@ -43,8 +43,8 @@ function fitFor(u: number, full: boolean) {
   if (full)
     return { t: 'Multiple racks or a cage', short: 'more than one rack or a cage', d: "This rack is full. You'd need more than one, or a private cage." };
   if (!u) return { t: 'Add some gear to see', short: '', d: 'Partial rack, half rack, full rack or a private cage.' };
-  if (u <= 10) return { t: 'A partial rack', short: 'partial rack', d: 'A few rack units in a shared rack. The easiest way to start.' };
-  if (u <= 21) return { t: 'A half rack', short: 'half rack', d: 'Room for a small setup to grow, with its own locked door.' };
+  if (u <= 10) return { t: 'A partial rack', short: 'partial rack', d: 'A few rack units in a shared rack. A simple way to start.' };
+  if (u <= 21) return { t: 'A half rack', short: 'half rack', d: 'Room for a small setup to grow, often with its own locked door.' };
   return { t: 'A full rack', short: 'full rack', d: 'A whole cabinet to yourself.' };
 }
 

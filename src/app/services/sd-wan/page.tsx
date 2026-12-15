@@ -86,7 +86,7 @@ const serviceSchema = {
 };
 
 const PILLARS = [
-  { k: 'ALWAYS', t: 'Both lines working', d: 'Not a spare sitting idle. SD-WAN uses both connections at the same time.' },
+  { k: 'ALWAYS', t: 'Both lines working', d: 'SD-WAN uses both connections at the same time, so neither sits idle.' },
   { k: 'SMART', t: 'Important traffic first', d: "Voice and video get the best path. Music and big downloads take what's left." },
   { k: 'AUTOMATIC', t: 'Reroutes on its own', d: 'Slow line? It reroutes. Dead line? Everything moves over. Nobody has to flip a switch.' },
 ];
@@ -114,7 +114,7 @@ const TYPES: TabType[] = [
     id: 'multisite',
     tab: 'Multi-site SD-WAN',
     icon: <Buildings />,
-    body: 'Connects all your locations into one network you can see and manage from one screen.',
+    body: 'Connects all your locations into one network, with one view of all of them.',
     bestFor: 'Businesses with 2+ locations',
     ask: 'multi-site SD-WAN',
   },
@@ -168,12 +168,12 @@ const FAQS: Faq[] = [
   },
   {
     q: 'Will calls drop when it switches?',
-    a: 'It depends on the provider and your lines. Many setups are built to keep calls and video connected through a switch, and we\'ll design around the apps that matter most to you.',
+    a: 'It depends on the provider and your lines. Many setups are built to keep calls and video connected through a switch, and we\'ll plan around the apps that matter most to you.',
     link: { href: '/services/voice', label: 'See Voice' },
   },
   {
     q: 'Does it work for one location?',
-    a: 'Yes. A single office with two lines is one of the most common setups. Multi-site networks are where it really shines.',
+    a: 'Yes. A single office with two lines is one of the most common setups. It pays off even more across several locations.',
   },
   {
     q: 'Is SD-WAN the same as security?',
@@ -217,12 +217,13 @@ export default function SdWanPage() {
           </>
         }
         desc="SD-WAN (software-defined wide area network) runs your main line and a second connection together, with smart failover, so one outage doesn't stop you."
+        proof="Built by people who&apos;ve run a phone company. If a provider stalls, we step in to escalate."
       >
         <ChoiceAsk
           legend="How many locations do you have?"
           options={['1', '2–5', '6–20', '20+']}
           message="SD-WAN / backup, locations: {v}"
-          note="We'll design a backup setup for your locations and compare providers. Free to you, because the carriers pay us."
+          note="We'll plan a backup setup for your locations and compare providers. Free to you, because the carriers pay us."
         />
       </ServiceHero>
 
@@ -285,14 +286,14 @@ export default function SdWanPage() {
             <em>Staying protected is better.</em>
           </>
         }
-        body="Every line into your building is also a way in for threats. Many SD-WAN providers bundle security too. We'll show you both options."
+        body="Every connection is also a way in for threats. Many SD-WAN providers bundle security too. We'll show you both options."
         links={[
           { href: '/services/security', label: 'See Security' },
           { href: '/services/internet', label: 'See Internet' },
         ]}
         a={{ icon: <Plug />, t: 'Two ways in', d: 'Main line + backup on a different path' }}
         b={{ icon: <ShieldCheck />, t: 'Security at the door', d: 'Firewall and threat protection' }}
-        result={{ icon: <Check weight="bold" />, t: 'Backup and security, together.', d: 'One plan for every location' }}
+        result={{ icon: <Check weight="bold" />, t: 'Backup and security, together.', d: 'Same protection at each location' }}
       />
       <CarrierGrid
         title={
@@ -302,7 +303,7 @@ export default function SdWanPage() {
         }
         sub="SD-WAN, backup connectivity and SASE providers."
         logos={LOGOS}
-        more="And many more."
+        more="And more. We'll tell you who serves your locations."
       />
       <FaqGrid
         title={

@@ -9,6 +9,7 @@ import { useFormTimer } from '@/lib/use-form-timer';
 import { logoSize } from './carrier-logo-size';
 import { DEFAULT_FORM_LOGOS, FORM_LOGOS, PHONE_LOGOS, type FormLogoKey } from './form-logos';
 import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
+import { carrierCountLabel } from '@/data/carrier-access';
 
 /*
  * "How can we help?" with the lead form (spec section.cta3). This is the
@@ -315,7 +316,7 @@ function LogoStrip({ id, logos }: { id: string; logos: readonly FormLogoKey[] })
   return (
     <div className="mt-[28px]">
       <p id={id} className="text-[14px] font-semibold text-[#44515d]">
-        We compare 100+ carriers and providers, including
+        We compare {carrierCountLabel} carriers and providers, including
       </p>
       <ul
         aria-labelledby={id}

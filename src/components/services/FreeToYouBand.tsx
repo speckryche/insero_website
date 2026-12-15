@@ -9,7 +9,7 @@ import Link from 'next/link';
 
 const STEPS = [
   { t: 'You tell us what you need', d: 'One quick request, any service' },
-  { t: 'We shop the carriers at your address', d: 'Real quotes, lined up for you' },
+  { t: 'We shop the carriers for you', d: 'Real quotes, lined up for you' },
   { t: 'You pick what fits', d: 'We coordinate the rollout with your carrier' },
 ];
 

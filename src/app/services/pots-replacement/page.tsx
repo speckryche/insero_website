@@ -113,7 +113,7 @@ const TYPES: TabType[] = [
     tab: 'Cloud fax or fax line',
     icon: <Printer />,
     body: 'Keep sending and receiving faxes, either on a fax-ready line or as emails.',
-    bestFor: 'Pharmacies, medical, legal, ordering',
+    bestFor: 'Pharmacies, clinics, law offices, supplier orders',
     ask: 'cloud fax or a fax line',
   },
   {
@@ -121,7 +121,7 @@ const TYPES: TabType[] = [
     tab: 'Hosted voice',
     icon: <Cloud />,
     body: 'Move your everyday calling lines to a modern cloud voice system.',
-    bestFor: 'Everyday calling lines',
+    bestFor: 'Front desks and staff lines',
     ask: 'hosted voice',
     more: { href: '/services/voice', label: 'See Voice' },
   },
@@ -138,7 +138,7 @@ const TYPES: TabType[] = [
 const STEPS: Step[] = [
   {
     Icon: ListMagnifyingGlass,
-    t: 'We list every line',
+    t: 'We help you list every line',
     d: 'Send us a bill and we\'ll help you list every copper line: where it is, what it powers and who it calls.',
   },
   { Icon: ArrowsLeftRight, t: 'We match each one', d: 'The right replacement for each line, not one-size-fits-all.' },
@@ -224,7 +224,7 @@ export default function PotsReplacementPage() {
           multiple
           empty="not sure yet"
           message="POTS replacement for: {v}"
-          note="We'll find replacements that work with your equipment. Free to you, because the carriers pay us."
+          note="We'll compare replacements for your equipment, and your equipment vendors confirm the fit. Free to you, because the carriers pay us."
         />
       </ServiceHero>
 
@@ -288,9 +288,9 @@ export default function PotsReplacementPage() {
             <em>costing you?</em>
           </>
         }
-        body="Use our POTS cost tool to see what you're paying for copper today and what replacing it could look like."
+        body="Use our POTS replacement cost estimator to see what you're paying for copper today and what replacing it could look like."
         links={[
-          { href: '/tools/pots-cost-estimator', label: 'Try the POTS cost tool' },
+          { href: '/tools/pots-cost-estimator', label: 'Try the cost estimator' },
           { href: '/services/voice', label: 'See Voice' },
         ]}
         a={{ icon: <Phone />, t: 'Old copper lines', d: 'Alarms, fax, elevator, fire, gate' }}
@@ -334,7 +334,7 @@ export default function PotsReplacementPage() {
         cover={potsGuide}
         links={[
           { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration' },
-          { href: '/tools/pots-cost-estimator', title: 'POTS cost tool' },
+          { href: '/tools/pots-cost-estimator', title: 'POTS replacement cost estimator' },
         ]}
       />
       <CtaFormSection

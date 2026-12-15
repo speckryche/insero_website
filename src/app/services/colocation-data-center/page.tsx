@@ -138,7 +138,7 @@ const TYPES: TabType[] = [
     id: 'dr',
     tab: 'Disaster recovery site',
     icon: <ArrowsClockwise />,
-    body: 'A second location that keeps a copy of your systems ready if your main site has a bad day.',
+    body: 'A second location that keeps a copy of your systems ready if your main location has a bad day.',
     bestFor: 'Anyone who can\'t afford long downtime',
     ask: 'a disaster recovery site',
   },
@@ -171,7 +171,7 @@ const LOOK = [
 const FAQS: Faq[] = [
   {
     q: 'How much power do I need?',
-    a: 'It depends on your equipment, and it\'s the most important spec to get right. Data centers price around power, not just floor space, so we work it out from your real equipment list.',
+    a: 'It depends on your equipment. Power drives the price, so we work it out from your equipment list.',
   },
   {
     q: 'What is colocation?',
@@ -316,7 +316,7 @@ export default function ColocationPage() {
             <em>your cloud. Linked.</em>
           </>
         }
-        body="A private fiber link or SD-WAN ties your office to your data center, and a direct connection reaches your cloud apps. We'll compare options for all three."
+        body="A private fiber link or SD-WAN ties your office to your data center, and a direct connection reaches your cloud apps. We'll compare the data center and both links."
         links={[
           { href: '/services/internet', label: 'See Internet' },
           { href: '/services/sd-wan', label: 'See SD-WAN' },
