@@ -47,8 +47,8 @@ const PILLARS: Pillar[] = [
     id: 'svc-internet',
     tab: 'Internet',
     title: 'Internet.',
-    lead: 'Every internet option.',
-    leadEm: 'Side by side.',
+    lead: 'Your internet options,',
+    leadEm: 'compared.',
     body: 'Fiber, coax, 5G wireless and satellite. We check the carriers available at your address and line up their quotes in one place.',
     logos: [
       { name: 'AT&T', src: '/home/carriers/att.svg' },
