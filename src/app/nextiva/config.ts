@@ -250,7 +250,7 @@ export const nextivaConfig: CarrierPageConfig = {
     // points-of-presence and data-center detail is left out to keep one row.
     trust: {
       items: [
-        { Icon: Globe, text: '99.999% published uptime' },
+        { Icon: Globe, text: '99.999% published uptime', source: { url: claims.reliability.sourceUrl, label: "Nextiva's network page" } },
         { Icon: ShieldCheck, text: 'SOC 2 report', abbr: { 'SOC 2': 'Service Organization Control 2' } },
         { Icon: ShieldCheck, text: 'ISO/IEC 27001' },
         {

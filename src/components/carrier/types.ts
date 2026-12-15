@@ -145,8 +145,15 @@ export type ExtraRow = IncludedRow & {
 };
 
 /** One short item in the trust strip under the panels. `abbr` expands the
- *  acronyms in `text` (rendered as <abbr title>). */
-export type TrustItem = { Icon: Icon; text: string; abbr?: Record<string, string> };
+ *  acronyms in `text` (rendered as <abbr title>). `source` links the item to
+ *  its own page when that isn't the strip's main source (WEB 76d: the uptime
+ *  figures live on a different page from the compliance claims). */
+export type TrustItem = {
+  Icon: Icon;
+  text: string;
+  abbr?: Record<string, string>;
+  source?: { url: string; label: string };
+};
 
 /** Early-access or trial note at the foot of the panel it belongs to. */
 export type PanelNote = { title: string; body: string };

@@ -294,9 +294,14 @@ export const zoomConfig: CarrierPageConfig = {
     // "up to"; FedRAMP only on the government platform; "50+" as Zoom words it).
     trust: {
       items: [
-        { Icon: Globe, text: 'Up to 99.999% SLA available', abbr: { SLA: 'service level agreement' } },
-        { Icon: MapPin, text: 'Local telephony in 50+ countries' },
-        { Icon: ArrowsClockwise, text: 'Bring-your-own-carrier option' },
+        {
+          Icon: Globe,
+          text: 'Up to 99.999% SLA available',
+          abbr: { SLA: 'service level agreement' },
+          source: { url: claims.uptimeSla.sourceUrl, label: "Zoom's Zoom Phone reliability post" },
+        },
+        { Icon: MapPin, text: 'Local telephony in 50+ countries', source: { url: claims.countryCoverage.sourceUrl, label: "Zoom's global coverage page" } },
+        { Icon: ArrowsClockwise, text: 'Bring-your-own-carrier option', source: { url: claims.byoc.sourceUrl, label: "Zoom's bring-your-own-carrier guide" } },
         { Icon: ShieldCheck, text: 'GDPR support', abbr: { GDPR: 'EU General Data Protection Regulation' } },
         {
           Icon: LockKey,

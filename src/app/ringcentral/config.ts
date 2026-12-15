@@ -364,7 +364,12 @@ export const ringCentralConfig: CarrierPageConfig = {
     // ringcentral.com page says one is signed.
     trust: {
       items: [
-        { Icon: Globe, text: '99.999% SLA uptime for Phone', abbr: { SLA: 'service level agreement' } },
+        {
+          Icon: Globe,
+          text: '99.999% SLA uptime for Phone',
+          abbr: { SLA: 'service level agreement' },
+          source: { url: rcClaims.uptimeSla.sourceUrl, label: "RingCentral's Trust Center" },
+        },
         {
           Icon: ShieldCheck,
           text: 'SOC 2+ report (covers HIPAA controls) and SOC 3 report',

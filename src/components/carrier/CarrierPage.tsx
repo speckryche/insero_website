@@ -334,11 +334,22 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           {c.included.trust && (
             <div className="cp-trust">
               <ul className="cp-trust-list">
-                {c.included.trust.items.map(({ Icon, text, abbr }) => (
+                {c.included.trust.items.map(({ Icon, text, abbr, source }) => (
                   <li key={text}>
                     <Icon weight="duotone" aria-hidden="true" />
                     <span>
                       <WithAbbr text={text} abbr={abbr} />
+                      {source && (
+                        <a
+                          className="cp-trust-isrc"
+                          href={source.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Source: ${source.label} (opens in a new tab)`}
+                        >
+                          source
+                        </a>
+                      )}
                     </span>
                   </li>
                 ))}

@@ -1534,6 +1534,14 @@
   text-decoration: underline dotted;
   text-underline-offset: 3px;
 }
+.cp-trust-isrc {
+  margin-left: 5px;
+  color: var(--color-primary-dark); /* 7.4:1 on the strip grey; --gt is lighter here */
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .cp-trust-src {
   margin-left: auto;
   color: var(--gt);
