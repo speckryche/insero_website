@@ -12,6 +12,13 @@ import { useMotionVideo } from '@/components/ui/useMotionVideo';
  * home.css hides the video and shows the poster as a background, no video
  * is downloaded. Until it starts, the poster shows; HomeHero preloads it on
  * phones and tablets, where it is the largest thing on screen.
+ *
+ * WEB 76f (loop glitch): the poster is a CSS background on the video (see
+ * home.css) rather than a poster attribute, so it also covers any blank
+ * frame while the loop seeks back to the start, and desktop gets the 2560
+ * still. preload="auto" keeps the whole short clip (1.6-2 MB) buffered once
+ * its sources attach, so the seek at the loop point is served from memory.
+ * Sources still attach only on screen with motion allowed (N-13).
  */
 export function HomeHeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -25,8 +32,7 @@ export function HomeHeroVideo() {
         muted
         loop
         playsInline
-        preload="metadata"
-        poster="/hero/hero-poster.webp"
+        preload="auto"
         aria-hidden="true"
       >
         {srcOn && (

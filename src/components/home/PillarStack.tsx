@@ -30,7 +30,9 @@ type Pillar = {
   lead: string;
   leadEm: string;
   body: string;
-  logos: { name: string; src: string; h?: number }[];
+  /** `pre`: small text above the mark, for a logo that doesn't carry the
+   *  product name (WEB 76f: "VeloCloud by" over the Arista mark). */
+  logos: { name: string; src: string; h?: number; pre?: string }[];
   talk: string;
   explore: string;
   href: string;
@@ -92,7 +94,7 @@ const PILLARS: Pillar[] = [
     logos: [
       { name: 'AireSpring', src: '/home/carriers/airespring.png', h: 28 },
       { name: 'Bigleaf Networks', src: '/home/carriers/bigleaf.png' },
-      { name: 'VeloCloud by Arista', src: '/home/carriers/arista.png', h: 18 },
+      { name: 'VeloCloud by Arista', src: '/home/carriers/arista.png', h: 18, pre: 'VeloCloud by' },
     ],
     talk: "Let's talk SD-WAN",
     explore: 'Explore SD-WAN',
@@ -207,14 +209,17 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
               {p.logos.map((l) => (
                 <span
                   key={l.name}
-                  className="grid h-[44px] w-[92px] place-items-center rounded-[10px] bg-white shadow-[0_2px_8px_rgba(20,32,44,.08)]"
+                  className={`grid h-[44px] w-[92px] place-items-center rounded-[10px] bg-white shadow-[0_2px_8px_rgba(20,32,44,.08)]${l.pre ? ' content-center gap-[3px]' : ''}`}
                 >
+                  {l.pre && (
+                    <span className="text-[10px] leading-none font-bold tracking-[.01em] text-[#33475b]">{l.pre}</span>
+                  )}
                   {/* Plain <img>: several of these are SVG, which next/image won't optimise. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={l.src}
                     {...logoSize(l.src)}
-                    alt={`${l.name} logo`}
+                    alt={l.pre ? `${l.name.replace(l.pre, '').trim()} logo` : `${l.name} logo`}
                     style={{ maxHeight: Math.round((l.h ?? 26) * 0.85) }}
                     className="h-auto w-auto max-w-[74px]"
                     loading="lazy"
