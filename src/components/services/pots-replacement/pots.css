@@ -18,7 +18,7 @@
 
 .pr-find {
   padding: 13vh 5vw 12vh;
-  background: #fff;
+  background: var(--color-white);
 }
 .pr-hsw {
   display: grid;
@@ -43,11 +43,11 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 3px solid #fff;
+  border: 3px solid var(--color-white);
   border-radius: 50%;
   /* The darker POTS tone: white numbers on --a were 4.12:1. */
   background: var(--at);
-  color: #fff;
+  color: var(--color-white);
   font: inherit;
   font-weight: 800;
   font-size: 17px;
@@ -57,12 +57,12 @@
 }
 .pr-hs.is-on {
   border-color: var(--a);
-  background: #fff;
+  background: var(--color-white);
   color: var(--a);
   animation: none;
 }
 .pr-hs:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--color-white);
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--at);
 }
@@ -142,7 +142,7 @@
   padding: clamp(26px, 3vw, 44px);
   border: 1px solid var(--line2);
   border-radius: 28px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 20px 50px rgba(var(--shadow-rgb), 0.08);
 }
 .pr-big {
@@ -219,7 +219,7 @@
     padding: 6px 14px 6px 8px;
     border: 2px solid #ead8c8;
     border-radius: 14px;
-    background: #fff;
+    background: var(--color-white);
     color: var(--ink);
     font: inherit;
     font-size: 16px;
@@ -235,7 +235,7 @@
     height: 32px;
     border-radius: 50%;
     background: var(--at);
-    color: #fff;
+    color: var(--color-white);
     font-weight: 800;
   }
   .pr-hsl button.is-on {

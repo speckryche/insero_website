@@ -8,8 +8,8 @@
 .sp-page {
   --ink: #14202c;
   --mut: #5b6875;
-  --g: #1fa64a;
-  --gt: #008838;
+  --g: var(--color-green-bright);
+  --gt: var(--color-primary);
   /* Page accent. Internet uses the brand green; other pages override these
      on their own modifier class (see .sp-voice). */
   --a: var(--color-internet);
@@ -161,7 +161,7 @@
     align-items: stretch;
     min-height: 0;
     padding: 36px 6vw calc(56vw + 20px);
-    background: linear-gradient(180deg, #fff 0%, #eaf4fd 55%, #cfe6fb 100%);
+    background: linear-gradient(180deg, var(--color-white) 0%, #eaf4fd 55%, #cfe6fb 100%);
   }
   .sp-hero-img {
     top: auto !important;
@@ -180,7 +180,7 @@
 
 .sp-ways {
   padding: 13vh 5vw 12vh;
-  background: #fff;
+  background: var(--color-white);
 }
 .sp-hd2 {
   display: flex;
@@ -226,7 +226,7 @@
   margin-left: -12px;
   border: 6px solid var(--c, var(--a));
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-white);
 }
 .sp-wimg {
   position: relative;
@@ -287,7 +287,7 @@
 
 .sp-steps {
   padding: 12vh 5vw;
-  background: #fff;
+  background: var(--color-white);
 }
 .sp-c2hd {
   max-width: 760px;
@@ -325,7 +325,7 @@
   width: 58px;
   height: 58px;
   margin: 0 auto;
-  border: 3px solid #fff;
+  border: 3px solid var(--color-white);
   border-radius: 50%;
   background: var(--tint);
   box-shadow: 0 0 0 2px var(--ring);
@@ -333,7 +333,7 @@
 }
 .sp-row4 li.is-last .sp-hn {
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-white);
   box-shadow: 0 0 0 2px var(--g);
 }
 .sp-row4 small {
@@ -445,7 +445,7 @@
   margin-top: 28px;
   padding: 20px 22px;
   border-radius: 20px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 22px 54px rgba(var(--shadow-rgb), 0.18);
 }
 .sp-ask fieldset {
@@ -474,7 +474,7 @@
   padding: 10px 16px;
   border: 2px solid var(--line2);
   border-radius: 99px;
-  background: #fff;
+  background: var(--color-white);
   font-weight: 700;
   font-size: 16px;
   cursor: pointer;
@@ -503,7 +503,7 @@
   border-radius: 12px;
   /* One Orange Rule: the primary conversion button is accent-cta. */
   background: var(--color-accent-cta);
-  color: #fff;
+  color: var(--color-white);
   font: inherit;
   font-weight: 800;
   font-size: 19px;
@@ -544,7 +544,7 @@
   padding: 16px 18px;
   border: 1.5px solid var(--line2);
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-white);
   color: var(--ink);
   font: inherit;
   font-weight: 800;
@@ -585,17 +585,17 @@
 }
 .sp-tt-ti {
   font-size: 32px;
-  color: #fff;
+  color: var(--color-white);
 }
 .sp-tt-tb.is-on .sp-tt-tii {
-  background: #fff;
+  background: var(--color-white);
 }
 .sp-tt-tip {
   margin-top: 18px;
   padding: 16px 18px;
   border-left: 3px solid var(--a);
   border-radius: 0 12px 12px 0;
-  background: #fff;
+  background: var(--color-white);
   color: #33475b;
   font-size: 15px;
   line-height: 1.5;
@@ -617,7 +617,7 @@
   min-height: 380px;
   padding: 36px;
   border-radius: 28px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 24px 60px rgba(var(--shadow-rgb), 0.1);
 }
 .sp-tt-pn:not([hidden]) {
@@ -699,7 +699,7 @@
 .sp-pb {
   padding: 12vh 5vw;
   background: #0f1c27;
-  color: #fff;
+  color: var(--color-white);
 }
 .sp-pb .sp-w {
   display: grid;
@@ -711,7 +711,7 @@
   color: var(--a-light);
 }
 .sp-page .sp-pb h2 {
-  color: #fff;
+  color: var(--color-white);
 }
 .sp-pb h2 em {
   color: var(--a-light);
@@ -812,7 +812,7 @@
   padding: 16px 18px;
   border-left: 3px solid var(--a);
   border-radius: 0 12px 12px 0;
-  background: #fff;
+  background: var(--color-white);
   color: #33475b;
   font-size: 15px;
   line-height: 1.5;
@@ -858,7 +858,7 @@
 
 .dm-try {
   padding: 13vh 5vw 12vh;
-  background: #fff;
+  background: var(--color-white);
 }
 .dm-hd {
   display: flex;
@@ -884,7 +884,7 @@
   max-width: 40em;
   margin-top: 18px;
   padding: 14px 18px;
-  border-left: 3px solid #008838;
+  border-left: 3px solid var(--color-primary);
   border-radius: 0 12px 12px 0;
   background: #eaf7ee;
   color: #33475b;
@@ -901,7 +901,7 @@
   padding: 28px;
   border-radius: 30px;
   background: var(--demo-bg);
-  color: #fff;
+  color: var(--color-white);
 }
 .dm-scn {
   display: flex;
@@ -927,8 +927,8 @@
   border-color: rgba(255, 255, 255, 0.35);
 }
 .dm-scn button.is-on {
-  border-color: #fff;
-  background: #fff;
+  border-color: var(--color-white);
+  background: var(--color-white);
   color: #0f1c27;
 }
 .dm-scn button:focus-visible {
@@ -953,7 +953,7 @@
   height: 100%;
 }
 .dm-lbl {
-  fill: #fff;
+  fill: var(--color-white);
   font-size: 17px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -963,7 +963,7 @@
   stroke-linejoin: round;
 }
 .dm-ms {
-  fill: #fff;
+  fill: var(--color-white);
   font-size: 14px;
   font-weight: 800;
   paint-order: stroke;
@@ -971,7 +971,7 @@
   stroke-width: 4px;
 }
 .dm-sdl {
-  fill: #fff;
+  fill: var(--color-white);
   font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.5px;
@@ -1214,7 +1214,7 @@
 
 .sp-car {
   padding: 11vh 5vw;
-  background: #fff;
+  background: var(--color-white);
   text-align: center;
 }
 .sp-cl {
@@ -1234,7 +1234,7 @@
   height: 76px;
   border: 1px solid #edf1f3;
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 6px 18px rgba(20, 32, 44, 0.05);
 }
 .sp-clg img {
@@ -1286,7 +1286,7 @@
   padding: 26px;
   border: 1px solid #e9edf0;
   border-radius: 22px;
-  background: #fff;
+  background: var(--color-white);
 }
 .sp-page .sp-fqc h3 {
   font-size: 19px;
@@ -1315,7 +1315,7 @@
 
 .sp-lr {
   padding: 11vh 5vw;
-  background: #fff;
+  background: var(--color-white);
 }
 .sp-lr .sp-w {
   display: grid;
@@ -1371,7 +1371,7 @@
    Same treatment as the carrier pages' .cp-quote. */
 .sp-qm {
   padding: 0 5vw 11vh;
-  background: #fff;
+  background: var(--color-white);
 }
 .sp-quote {
   display: flex;
@@ -1395,7 +1395,7 @@
   margin: 0;
 }
 .sp-quote blockquote p {
-  color: #fff;
+  color: var(--color-white);
   font-family: var(--font-display);
   font-size: 24px;
   font-weight: 600;
@@ -1476,7 +1476,7 @@
   .sp-fqd {
     border: 1px solid #e3e8ec;
     border-radius: 16px;
-    background: #fff;
+    background: var(--color-white);
   }
   .sp-fqd summary {
     display: flex;
@@ -1653,7 +1653,7 @@
     padding: 12px 18px;
     border: 1px solid #e3e8ec;
     border-radius: 14px;
-    background: #fff;
+    background: var(--color-white);
     color: var(--ink);
     font: inherit;
     font-size: 17px;

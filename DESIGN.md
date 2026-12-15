@@ -173,6 +173,8 @@ Six services, in the palette the scene art is painted in. Tokens in `globals.css
 
 **The One Orange Rule.** Every primary conversion button (anything that submits a lead form or takes the visitor to one) is `accent-cta` with `accent-cta-hover`, with no exceptions: not green, not a service colour. Green is for secondary actions only (text links, outline buttons). Brand tangerine never carries text or a control.
 
+**The Token-First Rule (F-15, WEB 76g, Dec 15, 2026).** In component CSS, a colour, shadow, radius or font size that equals a `globals.css` token is written as that token (`var(--color-white)`, `var(--color-secondary)`, `var(--color-primary)` …), not as a literal. The WEB 76g pass converted 266 exact matches in 16 CSS files with no visual change (pixel-diffed on all 22 pages at 1440, 768 and 390). Where a hex is shared by two tokens, it maps to one: #008838 → `primary`, #1fa64a → `green-bright`, #2d3b47 / #1a252e / #0d1419 → `gray-700` / `-800` / `-900`. Values with no exact token were left as they are (about 1,000 occurrences: px font sizes and radii, which equal the rem tokens only at the default root size, and local colours such as #33475b and #5cf774). Tailwind arbitrary values in TSX were not touched. A new component should use the tokens; a local value is labelled "(local)" here.
+
 ## Typography
 
 **Display Font:** Plus Jakarta Sans (self-hosted variable woff2, weights 500–800, `--font-jakarta`, fallback `system-ui, sans-serif`). Geometric and confident; used for headings, nav, buttons, labels.

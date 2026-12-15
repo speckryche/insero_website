@@ -22,7 +22,7 @@
   padding: 18px 18px 18px 16px;
   border: 1px solid var(--line2);
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-white);
   color: var(--ink);
   text-decoration: none;
   box-shadow: 0 10px 24px rgba(var(--shadow-rgb), 0.06);

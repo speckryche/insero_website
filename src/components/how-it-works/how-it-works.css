@@ -14,7 +14,7 @@
 
 .hw-hero {
   padding: 8vh 4vw 10vh;
-  background: linear-gradient(180deg, #fff, #f6f8f9);
+  background: linear-gradient(180deg, var(--color-white), #f6f8f9);
   text-align: center;
 }
 .sp-page .hw-hero h1 {
@@ -79,7 +79,7 @@
   z-index: 3;
   width: 6px;
   margin-left: -3px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
   pointer-events: none;
 }
@@ -96,7 +96,7 @@
   margin: -38px 0 0 -38px;
   border: 4px solid var(--g);
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-white);
   color: var(--g);
   font-style: normal;
   animation: hw-pulse 1.8s infinite;
@@ -109,7 +109,7 @@
   border-radius: 99px;
   /* Primary, not green-bright: white 15px text needs 4.5:1 (4.59 here). */
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-white);
   font-style: normal;
   font-weight: 800;
   font-size: 15px;
@@ -189,7 +189,7 @@
   height: 34px;
   border-radius: 50%;
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-white);
   font-weight: 800;
 }
 .hw-caps b {
@@ -208,7 +208,7 @@
 
 .hw-split {
   padding: 12vh 4vw;
-  background: #fff;
+  background: var(--color-white);
 }
 .hw-hdx {
   max-width: 780px;
@@ -266,13 +266,13 @@
 }
 .hw-we {
   background: #0f1c27;
-  color: #fff;
+  color: var(--color-white);
 }
 .hw-we small {
   color: #9fe0b4;
 }
 .sp-page .hw-we h3 {
-  color: #fff;
+  color: var(--color-white);
 }
 .hw-we li::before {
   content: '✓';
@@ -328,7 +328,7 @@
 .hw-fn {
   padding: 22px 16px;
   border-radius: 20px;
-  background: #fff;
+  background: var(--color-white);
   text-align: center;
   box-shadow: 0 14px 30px rgba(20, 32, 44, 0.08);
 }

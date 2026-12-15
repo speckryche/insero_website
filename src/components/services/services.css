@@ -12,8 +12,8 @@
 .sv-page {
   --ink: #14202c;
   --mut: #5b6875;
-  --g: #1fa64a;
-  --gt: #008838;
+  --g: var(--color-green-bright);
+  --gt: var(--color-primary);
   padding-top: var(--header-h);
   overflow-x: clip;
   font-family: var(--font-display);
@@ -46,7 +46,7 @@
   flex-direction: column;
   justify-content: flex-start;
   padding: 40px 6vw calc(56.2vw + 16px);
-  background: linear-gradient(180deg, #fff 0%, #eaf4fd 40%, #cfe6fb 100%);
+  background: linear-gradient(180deg, var(--color-white) 0%, #eaf4fd 40%, #cfe6fb 100%);
 }
 /* Phones: the footage is a 16:9 strip under the copy, so INZO is never
    hidden behind the text. !important beats next/image's inline fill styles;
@@ -107,7 +107,7 @@
 
 .sv-scene {
   position: relative;
-  color: #fff;
+  color: var(--color-white);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .sv-media {
@@ -131,7 +131,7 @@
 }
 .sv-copy h2 {
   margin-top: 10px;
-  color: #fff;
+  color: var(--color-white);
   font-size: clamp(32px, 4.6vw, 38px); /* WEB 73: 38px cap; 4.6vw keeps it under the H1 at tablet */
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -158,7 +158,7 @@
   padding: 14px 22px;
   border: 1.5px solid var(--ct);
   border-radius: 14px;
-  background: #fff;
+  background: var(--color-white);
   color: var(--ct);
   font-weight: 800;
   font-size: 18px;
@@ -166,10 +166,10 @@
   transition: background-color 0.2s;
 }
 .sv-go:hover {
-  background: color-mix(in srgb, var(--ct) 8%, #fff);
+  background: color-mix(in srgb, var(--ct) 8%, var(--color-white));
 }
 .sv-go:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--color-white);
   outline-offset: 3px;
 }
 
@@ -222,7 +222,7 @@
   flex: none;
   padding: 8px 11px;
   border-radius: 8px;
-  color: #1a2530;
+  color: var(--color-secondary);
   font-family: var(--font-display);
   font-size: 13.5px;
   font-weight: 600;
@@ -237,8 +237,8 @@
   background: rgba(255, 255, 255, 0.7);
 }
 .sv-nav-in button.is-on {
-  background: #008838;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-white);
 }
 .sv-nav-div {
   flex: none;
@@ -248,7 +248,7 @@
   background: rgba(69, 85, 99, 0.25);
 }
 .sv-nav-skip {
-  color: #1a2530;
+  color: var(--color-secondary);
 }
 .sv-nav-short {
   display: none;
@@ -271,12 +271,12 @@
    The active pill is green, so its ring is dark with a white gap. */
 .sv-nav-in button:focus-visible,
 .sv-nav-skip:focus-visible {
-  outline: 2px solid #008838;
+  outline: 2px solid var(--color-primary);
   outline-offset: -2px;
   border-radius: 8px;
 }
 .sv-nav-in button.is-on:focus-visible {
-  outline-color: #fff;
+  outline-color: var(--color-white);
   outline-offset: -4px;
 }
 
@@ -308,7 +308,7 @@
     font-size: 13px;
   }
   .sv-nav-in button.is-on {
-    border-color: #008838;
+    border-color: var(--color-primary);
   }
   .sv-nav-div {
     display: none;
@@ -316,10 +316,10 @@
   .sv-nav-in button:focus-visible,
   .sv-nav-skip:focus-visible {
     border-radius: 99px;
-    outline-color: #1a2530;
+    outline-color: var(--color-secondary);
   }
   .sv-nav-in button.is-on:focus-visible {
-    outline-color: #fff;
+    outline-color: var(--color-white);
   }
   /* Room for the chips above the hero eyebrow. */
   .sv-hero {
@@ -407,7 +407,7 @@
     /* Below the tour strip (14px + ~44px) with a little air. */
     top: 76px;
     z-index: 3;
-    color: #fff;
+    color: var(--color-white);
     opacity: 0;
     transition: opacity 0.6s;
   }
@@ -624,7 +624,7 @@
   padding: 16px 18px;
   border: 1.5px solid #e3e8ec;
   border-radius: 14px;
-  background: #fff;
+  background: var(--color-white);
   color: var(--ink);
   font: inherit;
   font-weight: 700;
@@ -641,7 +641,7 @@
   height: 24px;
   border: 2px solid #cfd6dc;
   border-radius: 7px;
-  color: #fff;
+  color: var(--color-white);
   font-style: normal;
   font-size: 14px;
   transition: all 0.2s;
@@ -687,7 +687,7 @@
   overflow: hidden;
   border: 1px solid #e3e8ec;
   border-radius: 18px;
-  background: #fff;
+  background: var(--color-white);
   text-decoration: none;
   transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -725,7 +725,7 @@
   margin: 0 auto;
   padding: 28px;
   border-radius: 26px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 24px 60px rgba(20, 32, 44, 0.1);
   animation: sv-in 0.35s ease;
 }
@@ -814,7 +814,7 @@
   padding: 15px;
   border-radius: 14px;
   background: var(--color-accent-cta);
-  color: #fff;
+  color: var(--color-white);
   text-align: center;
   font-weight: 800;
   font-size: 19px;
@@ -887,7 +887,7 @@
 .sv-free {
   padding: 11vh 5vw;
   background: #0f1c27;
-  color: #fff;
+  color: var(--color-white);
 }
 .sv-free-w {
   display: grid;
@@ -910,7 +910,7 @@
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.05;
-  color: #fff;
+  color: var(--color-white);
 }
 .sv-free h2 em {
   color: #5cf774;

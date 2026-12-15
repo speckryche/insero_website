@@ -36,7 +36,7 @@ body:has(.ecential-landing) > footer { display: none !important; }
   --ec-navy-dark: #0F172A;
 
   /* Neutrals */
-  --ec-white: #FFFFFF;
+  --ec-white: var(--color-white);
   --ec-off-white: #F8FAFC;
   --ec-gray-50: #F1F5F9;
   --ec-gray-100: #E2E8F0;

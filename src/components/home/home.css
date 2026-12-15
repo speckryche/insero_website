@@ -9,18 +9,18 @@
  */
 
 .hm {
-  --hm-green: #008838;
-  --hm-green-dk: #005c28;
-  --hm-green-lt: #1fa855;
-  --hm-green-50: #e6f5ec;
-  --hm-navy: #1a2530;
-  --hm-navy-dk: #0d1419;
-  --hm-body: #2d3b47;
+  --hm-green: var(--color-primary);
+  --hm-green-dk: var(--color-primary-dark);
+  --hm-green-lt: var(--color-primary-light);
+  --hm-green-50: var(--color-primary-50);
+  --hm-navy: var(--color-secondary);
+  --hm-navy-dk: var(--color-gray-900);
+  --hm-body: var(--color-gray-700);
   --hm-muted: #5b6b78;
-  --hm-orange-cta: #c95000;
-  --hm-orange-cta-hover: #9a3412;
-  --hm-grey: #e2e8ec;
-  --hm-line: #dde4e8;
+  --hm-orange-cta: var(--color-accent-cta);
+  --hm-orange-cta-hover: var(--color-accent-cta-hover);
+  --hm-grey: var(--color-gray-50);
+  --hm-line: var(--color-gray-200);
   --hm-fd: var(--font-jakarta), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --hm-fb: var(--font-open-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -70,7 +70,7 @@
   font-size: 16px;
   line-height: 1.2;
   background: var(--hm-orange-cta);
-  color: #fff;
+  color: var(--color-white);
   border: 0;
   border-radius: 10px;
   padding: 14px 22px;
@@ -325,7 +325,7 @@
     margin-top: clamp(10px, 1.8vh, 16px);
     font-size: clamp(15px, 1.18vw, 19px);
     line-height: 1.55;
-    color: #1a2530;
+    color: var(--color-secondary);
     text-shadow: none;
   }
   /* Button first, trust list to its right; on the narrowest panels
@@ -351,7 +351,7 @@
     margin: 0;
     font-size: 13.5px;
     line-height: 1.35;
-    color: #1a2530;
+    color: var(--color-secondary);
     text-shadow: none;
   }
   .hm .hm-hero .hm-trust svg {
@@ -373,7 +373,7 @@
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
-  color: #1a2530;
+  color: var(--color-secondary);
   text-decoration: underline;
   text-decoration-color: rgba(26, 37, 48, 0.35);
   text-underline-offset: 3px;
@@ -530,8 +530,8 @@
 }
 
 .hm .hm-city .card .bx {
-  fill: #fff;
-  stroke: #dde4e8;
+  fill: var(--color-white);
+  stroke: var(--color-gray-200);
   stroke-width: 2;
   transition: all 0.4s;
 }
@@ -552,16 +552,16 @@
 }
 
 .hm .hm-city .card.on .bx {
-  fill: #e6f5ec;
-  stroke: #008838;
+  fill: var(--color-primary-50);
+  stroke: var(--color-primary);
 }
 
 .hm .hm-city .card.on .ttl {
-  fill: #005c28;
+  fill: var(--color-primary-dark);
 }
 
 .hm .hm-city .card.on .ico {
-  stroke: #008838;
+  stroke: var(--color-primary);
 }
 
 .hm .hm-city .card .it text {
@@ -571,16 +571,16 @@
 }
 
 .hm .hm-city .card .it circle {
-  fill: #dde4e8;
+  fill: var(--color-gray-200);
   transition: fill 0.4s;
 }
 
 .hm .hm-city .card .it.on text {
-  fill: #1a2530;
+  fill: var(--color-secondary);
 }
 
 .hm .hm-city .card .it.on circle {
-  fill: #008838;
+  fill: var(--color-primary);
 }
 
 .hm .hm-city .track,
@@ -591,7 +591,7 @@
 
 .hm .hm-city .flow {
   fill: none;
-  stroke: #fff;
+  stroke: var(--color-white);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 3 22;
@@ -616,11 +616,11 @@
   gap: clamp(8px, 1.6vw, 26px);
   width: min(1440px, 97vw);
   margin: 0 auto calc(18px + env(safe-area-inset-bottom, 0px));
-  background: #fff;
+  background: var(--color-white);
   border-radius: 18px;
   padding: clamp(10px, 1.4vw, 18px) clamp(12px, 2vw, 30px);
   box-shadow: 0 10px 30px rgba(13, 20, 25, 0.1);
-  border: 1px solid #dde4e8;
+  border: 1px solid var(--color-gray-200);
   z-index: 2;
 }
 
@@ -701,8 +701,8 @@
     margin: 0 auto 10px;
   }
   .hm .hm-city .mcard {
-    background: #fff;
-    border: 1.5px solid #dde4e8;
+    background: var(--color-white);
+    border: 1.5px solid var(--color-gray-200);
     border-radius: 12px;
     padding: 7px 12px;
     opacity: 0;
@@ -715,8 +715,8 @@
     opacity: 1;
   }
   .hm .hm-city .mcard.on {
-    background: #e6f5ec;
-    border-color: #008838;
+    background: var(--color-primary-50);
+    border-color: var(--color-primary);
   }
   .hm .hm-city .mcard h3 {
     font: 800 14px var(--hm-fd);
@@ -724,7 +724,7 @@
     transition: color 0.4s;
   }
   .hm .hm-city .mcard.on h3 {
-    color: #005c28;
+    color: var(--color-primary-dark);
   }
   .hm .hm-city .mcard ul {
     list-style: none;
@@ -747,14 +747,14 @@
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #dde4e8;
+    background: var(--color-gray-200);
     transition: background-color 0.4s;
   }
   .hm .hm-city .mcard li.on {
-    color: #1a2530;
+    color: var(--color-secondary);
   }
   .hm .hm-city .mcard li.on::before {
-    background: #008838;
+    background: var(--color-primary);
   }
   /* Thirteen logos cannot share one row at phone width without shrinking to
      illegibility, so the bar wraps to two rows of seven. */
@@ -803,12 +803,12 @@
 }
 
 .hm .hm-prop {
-  background: #fff;
+  background: var(--color-white);
   border-radius: 16px;
   box-shadow: 0 30px 70px rgba(13, 20, 25, 0.22);
   border: 1px solid var(--hm-line);
   overflow: hidden;
-  color: #2d3b47;
+  color: var(--color-gray-700);
   width: min(760px, 92vw);
   transform-origin: 50% 0;
   will-change: transform;
@@ -842,7 +842,7 @@
 
 .hm .hm-prop .h h3 {
   font-size: clamp(18px, 2.6vw, 26px);
-  color: #1a2530;
+  color: var(--color-secondary);
 }
 
 .hm .hm-prop .stats {
@@ -862,18 +862,18 @@
 }
 
 .hm .hm-prop .stats div:first-child {
-  background: #1a2530;
+  background: var(--color-secondary);
   color: #9aa8b3;
 }
 
 .hm .hm-prop .stats b {
   display: block;
   font: 800 22px var(--hm-fd);
-  color: #1a2530;
+  color: var(--color-secondary);
 }
 
 .hm .hm-prop .stats div:first-child b {
-  color: #1fa855;
+  color: var(--color-primary-light);
 }
 
 .hm .hm-prop .tblwrap {
@@ -898,14 +898,14 @@
 
 .hm .hm-prop td {
   padding: 9px 18px;
-  border-top: 1px solid #eef2f4;
+  border-top: 1px solid var(--color-gray-100);
   white-space: nowrap;
 }
 
 .hm .hm-prop td.n {
   font-family: var(--hm-fd);
   font-weight: 700;
-  color: #1a2530;
+  color: var(--color-secondary);
 }
 
 .hm .hm-prop tr {
@@ -928,7 +928,7 @@
   margin-left: 8px;
   font: 700 10px var(--hm-fd);
   background: var(--hm-green);
-  color: #fff;
+  color: var(--color-white);
   padding: 2px 7px;
   border-radius: 999px;
 }
@@ -991,7 +991,7 @@
 /* ═══════════════ Intake ═══════════════ */
 
 .hm .hm-intake {
-  background: #1a2530;
+  background: var(--color-secondary);
   color: #c9d3da;
   padding: 90px 0;
   position: relative;
@@ -1000,7 +1000,7 @@
 }
 
 .hm .hm-intake h2 {
-  color: #fff;
+  color: var(--color-white);
   font-size: clamp(30px, 4.6vw, 52px);
   line-height: 1.05;
   margin-top: 8px;
@@ -1033,7 +1033,7 @@
 }
 
 .hm .hm-promise li b {
-  color: #fff;
+  color: var(--color-white);
   font-family: var(--hm-fd);
 }
 
@@ -1043,10 +1043,10 @@
 }
 
 .hm .hm-form {
-  background: #fff;
+  background: var(--color-white);
   border-radius: 18px;
   padding: 24px;
-  color: #2d3b47;
+  color: var(--color-gray-700);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
 
@@ -1083,10 +1083,10 @@
   width: 100%;
   font: 16px var(--hm-fb);
   padding: 12px 14px;
-  border: 1.5px solid #dde4e8;
+  border: 1.5px solid var(--color-gray-200);
   border-radius: 10px;
-  color: #1a2530;
-  background: #fff;
+  color: var(--color-secondary);
+  background: var(--color-white);
 }
 
 .hm .hm-form input:focus {
@@ -1128,9 +1128,9 @@
 
 .hm .hm-chips button {
   font: 600 14px var(--hm-fd);
-  border: 1.5px solid #dde4e8;
-  background: #fff;
-  color: #2d3b47;
+  border: 1.5px solid var(--color-gray-200);
+  background: var(--color-white);
+  color: var(--color-gray-700);
   border-radius: 999px;
   padding: 8px 14px;
   cursor: pointer;
@@ -1236,7 +1236,7 @@
 }
 
 .hm .hm-paid .hm-zero {
-  background: #1a2530;
+  background: var(--color-secondary);
   border-radius: 20px;
   padding: 34px;
   color: #9aa8b3;
@@ -1246,13 +1246,13 @@
 .hm .hm-paid .hm-zero b {
   display: block;
   font: 800 clamp(64px, 9vw, 110px) / 1 var(--hm-fd);
-  color: #1fa855;
+  color: var(--color-primary-light);
 }
 
 .hm .hm-paid .hm-zero span {
   display: block;
   font: 700 18px var(--hm-fd);
-  color: #fff;
+  color: var(--color-white);
   margin: 8px 0 4px;
 }
 
@@ -1283,7 +1283,7 @@
   border-radius: 16px;
   padding: 22px;
   transition: all 0.25s;
-  background: #fff;
+  background: var(--color-white);
 }
 
 .hm .hm-svc a:hover {
@@ -1352,7 +1352,7 @@
 }
 
 .hm .hm-faq details {
-  background: #fff;
+  background: var(--color-white);
   border-radius: 14px;
   margin-bottom: 10px;
   border: 1px solid var(--hm-line);
@@ -1363,7 +1363,7 @@
   list-style: none;
   padding: 18px 22px;
   font: 700 17px var(--hm-fd);
-  color: #1a2530;
+  color: var(--color-secondary);
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -1415,7 +1415,7 @@
   display: block;
   border-radius: 16px;
   padding: 22px;
-  background: #fff;
+  background: var(--color-white);
   border: 1.5px solid var(--hm-line);
 }
 
@@ -1478,7 +1478,7 @@
 .hm .hm-endcta {
   background: var(--hm-green);
   padding: 44px 0;
-  color: #fff;
+  color: var(--color-white);
 }
 
 .hm .hm-endcta .hm-wrap {
@@ -1490,12 +1490,12 @@
 }
 
 .hm .hm-endcta h2 {
-  color: #fff;
+  color: var(--color-white);
   font-size: clamp(24px, 3.4vw, 36px);
 }
 
 .hm .hm-endcta .hm-btn {
-  background: #fff;
+  background: var(--color-white);
   color: var(--hm-green-dk);
 }
 

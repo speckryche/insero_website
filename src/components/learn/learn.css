@@ -16,7 +16,7 @@
   border-radius: 14px;
   /* Primary, not green-bright: white 18px text needs 4.5:1 (4.59 here). */
   background: var(--color-primary);
-  color: #fff;
+  color: var(--color-white);
   font-weight: 800;
   font-size: 18px;
   text-decoration: none;
@@ -143,7 +143,7 @@
 
 .lr-feat {
   padding: 10vh 5vw;
-  background: #fff;
+  background: var(--color-white);
 }
 .lr-fc {
   display: grid;
@@ -192,7 +192,7 @@
   padding: 10px 16px;
   border: 2px solid #9eabb6;
   border-radius: 99px;
-  background: #fff;
+  background: var(--color-white);
   color: var(--ink);
   font: inherit;
   font-weight: 800;
@@ -205,7 +205,7 @@
 .lr-fls button.is-on {
   border-color: var(--ink);
   background: var(--ink);
-  color: #fff;
+  color: var(--color-white);
 }
 .lr-fls button:focus-visible {
   outline: 3px solid var(--g);
@@ -225,13 +225,13 @@
 .lr-tools {
   padding: 11vh 5vw;
   background: #0f1c27;
-  color: #fff;
+  color: var(--color-white);
 }
 .lr-eb-dark {
   color: #9fe0b4;
 }
 .sp-page .lr-tools h2 {
-  color: #fff;
+  color: var(--color-white);
 }
 .lr-tools h2 em {
   color: #5cf774;
@@ -254,7 +254,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 26px;
   background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  color: var(--color-white);
   text-decoration: none;
   transition: transform 0.3s, border-color 0.3s;
 }
@@ -296,7 +296,7 @@
 .lr-est {
   padding: 16px;
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-white);
   color: var(--ink);
   font-weight: 800;
 }
@@ -335,7 +335,7 @@
   align-items: start;
   padding: 28px;
   border-radius: 24px;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 16px 36px rgba(20, 32, 44, 0.08);
 }
 .lr-dc-cover {
@@ -470,7 +470,7 @@
     padding: 12px;
     border: 1px solid #e9edf0;
     border-radius: 16px;
-    background: #fff;
+    background: var(--color-white);
     color: var(--ink);
     text-decoration: none;
   }
