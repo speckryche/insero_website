@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
   const lastUpdated = 'February 7, 2026';
 
   return (
-    <main className="min-h-screen bg-[var(--color-background)]">
+    <div className="min-h-screen bg-[var(--color-background)]">
       {/* Header */}
       {/* The dark fill is painted by the absolutely-positioned .hero-gradient
           below, not by this section, so the header has nothing to detect unless
@@ -187,6 +187,6 @@ export default function PrivacyPolicyPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
