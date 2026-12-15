@@ -271,7 +271,7 @@ export const ringCentralConfig: CarrierPageConfig = {
     },
     howWePrice: [
       `We publish RingCentral's list pricing because you should be able to see it before you talk to anyone. Those rates are RingCentral's to set. What we add is the fit: requesting pricing on your behalf, setting the contract term and plan mix around how your team works, and matching each tier to what you'll use so you're not licensing the same capability twice.`,
-      "The carriers pay us, never you, and your price is never higher than going to RingCentral yourself. We negotiate with current promotions and competing quotes in hand. We don't sell for RingCentral: if another provider we source fits you better, we say so.",
+      "The carriers pay us, never you, and your price is never higher than going to RingCentral yourself. We negotiate with current promotions and competing quotes in hand. We don't work for RingCentral: if another provider we source fits you better, we say so.",
       "After you sign, we coordinate the paperwork, ordering and number porting with RingCentral, so what gets built matches what you signed for. RingCentral handles front-line support; when a ticket stalls, we escalate it. At renewal, we check the market again so you're not stuck on old pricing.",
       "Voice is only as good as the internet connection underneath it. We source that too: internet, a backup connection and SD-WAN (software-defined wide area network), matched to what your Voice service needs. Tell us what you have and we'll price the whole setup.",
     ],

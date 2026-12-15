@@ -1,6 +1,7 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore, type CSSProperties } from 'react';
+import Link from 'next/link';
 import { GuideBooklet } from '@/components/home/LearnBooklets';
 import type { LearnCard } from '@/data/learn';
 
@@ -14,6 +15,10 @@ import type { LearnCard } from '@/data/learn';
  * `featured`: the article already shown in the "Start here" block above. It
  * stays out of the "All" view so it isn't listed twice (F-20); its topic
  * filter still includes it.
+ *
+ * Phones (<760px, WEB 71e): each guide is a compact row instead (small cover
+ * left; title, one-line summary and read time right). Both are in the HTML;
+ * learn.css shows one per side of 760px.
  */
 
 type Topic = { slug: string; label: string };
@@ -75,8 +80,23 @@ export function LibraryFilter({
       <ul className="lr-lg">
         {shown.map((c) => (
           <li key={c.slug}>
-            {/* N-21: one-line summary under each cover. */}
-            <GuideBooklet g={{ ...c, blurb: c.summary }} meta={c.readingTime} />
+            <div className="lr-lgd">
+              {/* N-21: one-line summary under each cover. */}
+              <GuideBooklet g={{ ...c, blurb: c.summary }} meta={c.readingTime} />
+            </div>
+            <Link href={c.href} className="lr-row" style={{ '--bg': c.bg } as CSSProperties}>
+              <span className="lr-row-th" aria-hidden="true">
+                {c.img && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={c.img} alt="" loading="lazy" decoding="async" />
+                )}
+              </span>
+              <span className="lr-row-tx">
+                <b>{c.title}</b>
+                <span className="lr-row-sum">{c.summary}</span>
+                <span className="lr-row-rt">{c.readingTime}</span>
+              </span>
+            </Link>
           </li>
         ))}
       </ul>
