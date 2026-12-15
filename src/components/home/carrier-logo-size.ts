@@ -20,6 +20,7 @@ const SIZES: Record<string, [number, number]> = {
   'nextiva.svg': [1450, 410],
   'ringcentral.svg': [961, 146],
   'spectrum.png': [384, 109],
+  'verizon.png': [800, 180],
   'zayo.png': [288, 92],
   'ziply.svg': [1170, 722],
   'zoom.png': [384, 87],

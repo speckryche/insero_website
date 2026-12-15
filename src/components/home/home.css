@@ -1627,24 +1627,6 @@
   }
 }
 
-/* CTA logo chips (CtaFormSection.tsx): a slow bob and sway around each chip's
-   own tilt, --r. */
-@keyframes hm-bob {
-  0%,
-  100% {
-    transform: rotate(var(--r)) translate(0, 0);
-  }
-  25% {
-    transform: rotate(calc(var(--r) + 3deg)) translate(6px, -14px);
-  }
-  50% {
-    transform: rotate(var(--r)) translate(0, -26px);
-  }
-  75% {
-    transform: rotate(calc(var(--r) - 3deg)) translate(-6px, -12px);
-  }
-}
-
 /* ═══════════════ Phones: compact pillar cards (WEB 71b) ═══════════════
    Below 760px a card shows its scene, headline and "Let's talk" button; the
    body, logos and Explore link (.pc-more) open with the card's More toggle

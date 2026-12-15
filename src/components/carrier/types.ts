@@ -1,6 +1,7 @@
 import type { Icon } from '@phosphor-icons/react';
 import type { Faq } from '@/components/service-page/FaqGrid';
 import type { LeadSource } from '@/lib/lead-source';
+import type { FormLogoKey } from '@/components/home/form-logos';
 
 /*
  * One config object per carrier drives the whole landing page
@@ -213,6 +214,8 @@ export type CarrierPageConfig = {
   /** Lead source key (src/lib/lead-source.ts), e.g. "ringcentral-page". */
   leadSource: LeadSource;
   trademark: string;
+  /** Logos in the strip under the lead form: this carrier's own family only (WEB 72). */
+  formLogos: readonly FormLogoKey[];
   seo: {
     url: string;
     webPageName: string;

@@ -499,7 +499,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
 
       <GuidesRow cover={cover} links={c.guides.links} />
 
-      <CtaFormSection formName={c.formName} source={c.leadSource} />
+      <CtaFormSection formName={c.formName} source={c.leadSource} logos={c.formLogos} />
 
       <p className="cp-tm">{c.trademark}</p>
     </div>

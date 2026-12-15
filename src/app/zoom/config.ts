@@ -388,6 +388,7 @@ export const zoomConfig: CarrierPageConfig = {
   },
   formName: 'zoom-cta',
   leadSource: 'zoom-page',
+  formLogos: ['zoom'],
   trademark:
     'Zoom, Zoom Phone, Zoom Workplace and ZoomMate are trademarks of Zoom Communications, Inc. Insero is an independent advisor and is not affiliated with, endorsed by or sponsored by Zoom Communications, Inc. RingCentral, RingEX and RingCX are trademarks of RingCentral, Inc. Other marks belong to their respective owners.',
   seo: {

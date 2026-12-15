@@ -348,6 +348,7 @@ export const nextivaConfig: CarrierPageConfig = {
   },
   formName: 'nextiva-cta',
   leadSource: 'nextiva-page',
+  formLogos: ['nextiva'],
   trademark:
     'Nextiva, XBert and NextIQ are trademarks of Nextiva, Inc. Insero is an independent advisor and is not affiliated with, endorsed by or sponsored by Nextiva, Inc. RingCentral, RingEX and RingCX are trademarks of RingCentral, Inc. Zoom and Zoom Phone are trademarks of Zoom Communications, Inc. Other marks belong to their respective owners.',
   seo: {

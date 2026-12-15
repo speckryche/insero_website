@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useId, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useState, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { submitContactForm } from '@/app/contact/actions';
 import { trackLead } from '@/lib/analytics';
 import { useFormTimer } from '@/lib/use-form-timer';
 import { logoSize } from './carrier-logo-size';
+import { DEFAULT_FORM_LOGOS, FORM_LOGOS, PHONE_LOGOS, type FormLogoKey } from './form-logos';
 import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
 
 /*
@@ -18,20 +19,11 @@ import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
  * already turns into an opportunity. Same honeypot and fill-time spam check
  * too. No service is sent, so the lead can never take the trigger's audit
  * branch.
+ *
+ * Under the card, a still strip of carrier logos (WEB 72 / F-42; replaced the
+ * floating, tilted chips). `logos` picks them: carrier pages pass their own
+ * family only.
  */
-
-// Floating carrier chips around the card. Positions, tilts and phase offsets
-// are the spec's.
-const CHIPS: { name: string; src: string; pos: CSSProperties; r: string }[] = [
-  { name: 'AT&T', src: '/home/carriers/att.svg', pos: { top: -20, left: -225 }, r: '-6deg' },
-  { name: 'RingCentral', src: '/home/carriers/ringcentral.svg', pos: { top: -28, right: -215 }, r: '5deg' },
-  { name: 'Comcast Business', src: '/home/carriers/comcast.svg', pos: { top: '45%', left: -240 }, r: '4deg' },
-  { name: 'Zoom', src: '/home/carriers/zoom.png', pos: { top: '40%', right: -236 }, r: '-4deg' },
-  { name: 'Nextiva', src: '/home/carriers/nextiva.svg', pos: { bottom: -70, left: -200 }, r: '5deg' },
-  { name: 'Lumen', src: '/home/carriers/lumen.png', pos: { bottom: -78, right: -195 }, r: '-5deg' },
-  { name: 'Ziply Fiber', src: '/home/carriers/ziply.svg', pos: { bottom: -120, left: '22%' }, r: '3deg' },
-  { name: 'Spectrum Business', src: '/home/carriers/spectrum.png', pos: { bottom: -130, left: '58%' }, r: '-3deg' },
-];
 
 /**
  * Window event another section can fire to pre-fill the message box, with the
@@ -80,6 +72,8 @@ type CtaFormProps = {
   title?: ReactNode;
   /** Lead-in under the heading. */
   sub?: ReactNode;
+  /** Logos in the strip under the card; defaults to DEFAULT_FORM_LOGOS. */
+  logos?: readonly FormLogoKey[];
 };
 
 export function CtaFormSection({
@@ -93,6 +87,7 @@ export function CtaFormSection({
     </>
   ),
   sub = 'We compare the carriers, negotiate the pricing and help you decide what fits. It costs you nothing, because the carriers pay us.',
+  logos = DEFAULT_FORM_LOGOS,
 }: CtaFormProps = {}) {
   const id = useId();
   const pathname = usePathname();
@@ -182,20 +177,7 @@ export function CtaFormSection({
         </h2>
         <p className="mx-auto mt-[14px] max-w-[35rem] text-[clamp(16px,1.25vw,19px)] leading-[1.5] text-[#33475b]">{sub}</p>
 
-        <div className="relative mt-[max(7vh,64px)] mb-[max(13vh,130px)]">
-          {CHIPS.map((c, i) => (
-            <span
-              key={c.name}
-              aria-hidden="true"
-              style={{ ...c.pos, '--r': c.r, animationDelay: `${-i * 0.75}s` } as CSSProperties}
-              className="absolute z-[1] grid h-[58px] w-[150px] [transform:rotate(var(--r))] animate-[hm-bob_4.6s_ease-in-out_infinite] place-items-center rounded-[16px] bg-white shadow-[0_12px_30px_rgba(20,32,44,.1)] max-[1181px]:hidden motion-reduce:animate-none"
-            >
-              {/* Decorative: the same carriers are named in the logo band above. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={c.src} {...logoSize(c.src)} alt="" className="h-auto w-auto max-h-[26px] max-w-[104px]" loading="lazy" decoding="async" />
-            </span>
-          ))}
-
+        <div className="relative mt-[max(7vh,64px)]">
           <div
             id="get-started"
             className="relative z-[2] w-full scroll-mt-[calc(var(--header-h)+16px)] rounded-[24px] bg-white p-[clamp(24px,2.6vw,40px)] text-left shadow-[0_30px_70px_rgba(20,32,44,.16)]"
@@ -320,9 +302,50 @@ export function CtaFormSection({
               </form>
             )}
           </div>
+
+          <LogoStrip id={`${id}-logos`} logos={logos} />
         </div>
       </div>
     </section>
+  );
+}
+
+/** Still, centred logo strip under the form card. Not a link. */
+function LogoStrip({ id, logos }: { id: string; logos: readonly FormLogoKey[] }) {
+  return (
+    <div className="mt-[28px]">
+      <p id={id} className="text-[14px] font-semibold text-[#44515d]">
+        We compare 100+ carriers and providers, including
+      </p>
+      <ul
+        aria-labelledby={id}
+        className="mx-auto mt-[12px] flex max-w-[720px] list-none flex-wrap items-center justify-center gap-[10px] p-0 max-[759px]:gap-[8px]"
+      >
+        {logos.map((k, i) => {
+          const l = FORM_LOGOS[k];
+          return (
+            <li
+              key={k}
+              className={`flex h-[44px] items-center rounded-[12px] bg-white px-[14px] shadow-[0_2px_8px_rgba(20,32,44,.06)] max-[759px]:h-[40px] max-[759px]:px-[10px]${i >= PHONE_LOGOS ? ' max-[759px]:hidden' : ''}`}
+            >
+              {/* Plain <img>: several are SVG, which next/image won't optimise. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={l.src}
+                {...logoSize(l.src)}
+                alt={l.name}
+                loading="lazy"
+                decoding="async"
+                className="block h-[22px] w-auto max-w-[96px] object-contain max-[759px]:h-[20px] max-[759px]:max-w-[84px]"
+              />
+            </li>
+          );
+        })}
+        <li className="flex h-[44px] items-center rounded-[12px] bg-white px-[14px] text-[14px] font-bold text-[#33475b] shadow-[0_2px_8px_rgba(20,32,44,.06)] max-[759px]:h-[40px] max-[759px]:px-[12px]">
+          and many more
+        </li>
+      </ul>
+    </div>
   );
 }
 
