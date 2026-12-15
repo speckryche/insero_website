@@ -5,6 +5,7 @@ import { X } from '@phosphor-icons/react/dist/ssr';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { carrierCountLabel, carrierLogoGroups } from '@/data/carrier-access';
 import { testimonials } from '@/data/testimonials';
+import { TributePhoto } from '@/components/about/TributePhoto';
 import '@/components/service-page/service-page.css';
 import '@/components/about/about.css';
 
@@ -170,6 +171,26 @@ export default function AboutPage() {
               Wondering about the robot? Meet INZO <span aria-hidden="true">→</span>
             </Link>
           </p>
+        </div>
+      </section>
+
+      {/* WEB 75: in memory of Speck's business partner. Quiet on purpose: no
+          animation, no CTA. The only place on the site that names him. */}
+      <section className="ab-mem" aria-labelledby="ab-mem-h">
+        <div className="sp-w ab-mem-in">
+          <TributePhoto />
+          <div className="ab-mem-txt">
+            <h2 id="ab-mem-h" className="sp-h2">
+              In memory of Jeff Rhoden
+            </h2>
+            <p>
+              Jeff and I met in kindergarten and stayed friends for life. We started working together in the
+              mid-1990s, bought infoStructure together in 2003, and were partners until he passed away in April 2021.
+              It wasn&apos;t a perfect partnership, and we had plenty of differences, but that&apos;s what made it work:
+              his strengths were my weaknesses, and mine were his. A lot of what Insero is today was built with him.
+            </p>
+            <p className="ab-mem-sig">— Speck</p>
+          </div>
         </div>
       </section>
 
