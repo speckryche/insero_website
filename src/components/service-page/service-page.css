@@ -1650,3 +1650,20 @@
     transform: rotate(180deg);
   }
 }
+
+/* Phones (WEB 71f): the "Try it." cards as a SwipeRow (DemoSection). */
+@media (max-width: 759px) {
+  .dm-swipe {
+    margin-top: 28px;
+  }
+  .dm-swipe .dm-st3 {
+    height: 100%;
+    padding: 20px;
+  }
+  .sp-page .dm-swipe .dm-st3 h3 {
+    font-size: 20px;
+  }
+  .dm-swipe .dm-st3 p {
+    font-size: 15px;
+  }
+}

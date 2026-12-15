@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
+import { SwipeRow } from '@/components/ui/SwipeRow';
 
 /*
  * "Try it." section: heading + sub on one row, an interactive demo (passed
  * as children), then optionally three short cards. Used by SD-WAN, Security
- * and Colocation.
+ * and Colocation. Below 760px (WEB 71f) the cards sit in a SwipeRow with a
+ * "1 / n" counter; from 760px up they render unchanged.
  */
 
 type Pillar = { k: string; t: string; d: string };
@@ -22,18 +24,34 @@ export function DemoSection({ id, title, sub, pillars, children }: Props) {
         </div>
         {children}
         {pillars && (
-          <div className="dm-steps3">
-            {pillars.map((p) => (
-              <div key={p.k} className="dm-st3">
-                <b>{p.k}</b>
-                <h3>{p.t}</h3>
-                <p>{p.d}</p>
+          <SwipeRow
+            label="How it works"
+            className="dm-swipe"
+            desktop={
+              <div className="dm-steps3">
+                {pillars.map((p) => (
+                  <PillarCard key={p.k} p={p} />
+                ))}
               </div>
+            }
+          >
+            {pillars.map((p) => (
+              <PillarCard key={p.k} p={p} />
             ))}
-          </div>
+          </SwipeRow>
         )}
       </div>
     </section>
+  );
+}
+
+function PillarCard({ p }: { p: Pillar }) {
+  return (
+    <div className="dm-st3">
+      <b>{p.k}</b>
+      <h3>{p.t}</h3>
+      <p>{p.d}</p>
+    </div>
   );
 }
 
