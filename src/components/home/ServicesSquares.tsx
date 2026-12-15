@@ -7,15 +7,18 @@ import Link from 'next/link';
  * Replacement, Colocation and SIP Trunking have no pages yet, so they point at
  * the form.
  *
+ * WEB 79: each tile is an 800px square cropped from its pillar card's scene
+ * (public/home/cards-v2), 2x its largest display (about 397px, at 760-900px).
+ *
  * Below 420px the tiles go to one column, in a wider crop so four of them
  * don't make a 1,400px stack, and the label stops short of the arrow (F-23).
  */
 
 const SQUARES = [
-  { name: 'Internet', href: '/services/internet', img: 'inet', c: 'var(--color-internet)', alt: 'A small office on a floating grass island, wired up by a glowing green cable' },
+  { name: 'Internet', href: '/services/internet', img: 'internet', c: 'var(--color-internet)', alt: 'A small office on a floating grass island, wired up by a glowing green cable' },
   { name: 'Voice', href: '/services/voice', img: 'voice', c: 'var(--color-voice)', alt: 'An orange desk telephone on a floating grass island in warm clouds' },
   { name: 'SD-WAN', href: '/services/sd-wan', img: 'sdwan', c: 'var(--color-sdwan)', alt: 'An office on a floating island with a main and a backup cable' },
-  { name: 'Security', href: '/services/security', img: 'sec', c: 'var(--color-security)', alt: 'An office on a floating island at dusk behind a glowing purple shield gate' },
+  { name: 'Security', href: '/services/security', img: 'security', c: 'var(--color-security)', alt: 'An office on a floating island at dusk behind a glowing purple shield gate' },
 ];
 
 const ALSO = ['Contact Center', 'POTS Replacement', 'Colocation', 'SIP Trunking'];
@@ -54,7 +57,7 @@ export function ServicesSquares() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`/home/cards/${s.img}-square.webp`}
+              src={`/home/squares/${s.img}.webp`}
               alt={s.alt}
               loading="lazy"
               decoding="async"
