@@ -871,6 +871,29 @@
 .dm-hd .sp-sub {
   max-width: 28em;
 }
+/* WEB 74: heading, callout, then sub, stacked (Colocation). */
+.dm-hd.dm-hd-note {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.dm-hd-note .sp-sub {
+  max-width: 40em;
+}
+.dm-pwr {
+  max-width: 40em;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-left: 3px solid #008838;
+  border-radius: 0 12px 12px 0;
+  background: #eaf7ee;
+  color: #33475b;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.dm-pwr b {
+  color: var(--ink);
+}
 
 .dm-demo {
   position: relative;

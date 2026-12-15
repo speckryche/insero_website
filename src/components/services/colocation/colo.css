@@ -131,17 +131,8 @@
   margin-top: 4px;
   color: #33475b;
 }
-.co-power {
-  margin-top: 16px;
-  color: #33475b;
-  font-size: 15px;
-  line-height: 1.5;
-}
-.co-power b {
-  color: var(--ink);
-}
 .co-fine {
-  margin-top: 10px;
+  margin-top: 16px;
   color: var(--color-gray-600); /* F-16: was #6b7884, 4.07:1 on the teal tint */
   font-size: 13px;
 }
@@ -195,10 +186,12 @@
 .co-slots {
   display: flex;
   flex-direction: column-reverse;
-  height: 560px;
+  /* WEB 74: 14px per rack unit at every width (12px slot + 2px gap), so 42
+     1U items fit now that a slot never drops below 12px. Was 560px. */
+  height: calc(42 * 14px + 8px);
   padding: 4px;
   border-radius: 10px;
-  background: repeating-linear-gradient(180deg, #24323f 0 12.3px, #1b2733 12.3px 13.33px);
+  background: repeating-linear-gradient(180deg, #24323f 0 13px, #1b2733 13px 14px);
 }
 .co-dev {
   position: relative;
@@ -294,9 +287,6 @@
   .co-mg {
     grid-template-columns: 1fr;
   }
-  .co-slots {
-    height: 420px;
-  }
   .co-meter {
     display: none;
   }
@@ -332,18 +322,6 @@
     display: none;
   }
 }
-/* N-20: on phones every rack unit gets at least 14px (1U slots were ~8px,
-   too thin to read or count). The drawing grows to fit 42 of them; the
-   grooves follow the same 14px pitch. */
-@media (max-width: 600px) {
-  .co-slots {
-    height: calc(42 * 14px + 8px);
-    background: repeating-linear-gradient(180deg, #24323f 0 13px, #1b2733 13px 14px);
-  }
-  .co-dev {
-    min-height: 12px;
-  }
-}
 @media (min-width: 601px) and (max-width: 900px) {
   .co-mg {
     grid-template-columns: 1fr 1fr;
@@ -358,4 +336,9 @@
   .co-mini em {
     transition: none;
   }
+}
+
+/* N-20 / WEB 74: a 1U slot never shrinks below 12px, at any width. */
+.co-dev {
+  min-height: 12px;
 }

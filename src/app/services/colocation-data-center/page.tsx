@@ -36,7 +36,7 @@ import '@/components/services/colocation/colo.css';
 // because the knowledge base doesn't list colocation providers yet.
 
 const description =
-  'Data center colocation: space, power and connectivity for your servers in a secure facility. We compare data centers near you and line up the quotes.';
+  'Data center colocation: power, space and connectivity for your servers in a secure facility. We compare data centers near you and line up the quotes.';
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
@@ -170,16 +170,16 @@ const LOOK = [
 
 const FAQS: Faq[] = [
   {
+    q: 'How much power do I need?',
+    a: 'It depends on your equipment, and it\'s the most important spec to get right. Data centers price around power, not just floor space, so we work it out from your real equipment list.',
+  },
+  {
     q: 'What is colocation?',
     a: 'You own the servers; the data center provides the building, power, cooling, security and connectivity. You rent the space and power your gear uses.',
   },
   {
     q: 'Why not just use the cloud?',
     a: 'Sometimes you should. Colocation can make sense for steady workloads, special hardware or data you want under your control. Many businesses do both.',
-  },
-  {
-    q: 'How much power do I need?',
-    a: 'It depends on your equipment, and it\'s the most important spec to get right. Data centers price around power, not just floor space, so we work it out from your real equipment list.',
   },
   {
     q: 'Can I visit my equipment?',
@@ -223,14 +223,14 @@ export default function ColocationPage() {
             for your <em>servers.</em>
           </>
         }
-        desc="Power, cooling, security and a choice of carriers, without building it yourself. We compare data centers near you and line up the space you need."
+        desc="Power, cooling, security and a choice of carriers, without building it yourself. We compare data centers near you and line up the power and space your gear needs."
         proof="Built by people who&apos;ve run a phone company. If a provider stalls, we step in to escalate."
       >
         <ChoiceAsk
-          legend="How much space do you need?"
-          options={['A few servers', 'Half rack', 'Full rack', 'Multiple racks / cage', 'Not sure']}
+          legend="What are you running?"
+          options={['A few servers', 'Half rack of gear', 'Full rack', 'Multiple racks / cage', 'Not sure']}
           message="Colocation / data center: {v}"
-          note="We'll compare data center options near you and send you what fits. Free to you, because the carriers pay us."
+          note="Data centers price around the power your gear draws, not just the space. Send us your equipment list and we'll work out both. Free to you, because the carriers pay us."
         />
       </ServiceHero>
 
@@ -243,7 +243,13 @@ export default function ColocationPage() {
             <em>Build your rack.</em>
           </>
         }
-        sub="Add your gear and see roughly how much rack space you'd need. We'll confirm space and power with your real specs."
+        note={
+          <>
+            <b>Power is the real spec.</b> Data centers price around how much power your gear draws and whether it
+            needs two feeds (A+B) for backup. Space comes second.
+          </>
+        }
+        sub="Add your gear to see roughly how much space it takes. We'll work out the power from your real specs."
       >
         <RackBuilder />
       </DemoSection>

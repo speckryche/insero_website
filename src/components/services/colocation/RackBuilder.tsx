@@ -11,7 +11,7 @@ import { goToForm } from '@/components/service-page/goToForm';
  *
  * The prototype also showed a "rough power" meter built from guessed kW per
  * device. The knowledge base has no power figures, so it's left out; the
- * panel says power is the spec we confirm from the real equipment list.
+ * section's callout above the demo (WEB 74) says power is the real spec.
  *
  * F-32: where the layout stacks (900px and below) the rack drawing ends up far
  * below the buttons, so a small horizontal rack right under them fills with
@@ -137,10 +137,6 @@ export function RackBuilder() {
           Ask about this rack <ArrowRight size={16} weight="bold" aria-hidden="true" />
         </button>
         <p className="sr-only">Opens the contact form below with your rack size filled in.</p>
-        <p className="co-power">
-          <b>Power is the real spec.</b> Data centers price around how much power your gear draws, not just the space
-          it takes. We confirm it from your actual equipment list.
-        </p>
         <p className="co-fine">Rough guide to space only. Real needs depend on your exact equipment.</p>
       </div>
 

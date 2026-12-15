@@ -10,16 +10,19 @@ import { SwipeRow } from '@/components/ui/SwipeRow';
 
 type Pillar = { k: string; t: string; d: string };
 
-type Props = { id: string; title: ReactNode; sub: string; pillars?: Pillar[]; children: ReactNode };
+/** `note`: optional callout between the heading and the sub (Colocation's
+ *  "Power is the real spec."); the header then stacks in one column. */
+type Props = { id: string; title: ReactNode; note?: ReactNode; sub: string; pillars?: Pillar[]; children: ReactNode };
 
-export function DemoSection({ id, title, sub, pillars, children }: Props) {
+export function DemoSection({ id, title, note, sub, pillars, children }: Props) {
   return (
     <section className="dm-try" aria-labelledby={id}>
       <div className="sp-w">
-        <div className="dm-hd">
+        <div className={note ? 'dm-hd dm-hd-note' : 'dm-hd'}>
           <h2 id={id} className="sp-h2">
             {title}
           </h2>
+          {note && <p className="dm-pwr">{note}</p>}
           <p className="sp-sub">{sub}</p>
         </div>
         {children}
