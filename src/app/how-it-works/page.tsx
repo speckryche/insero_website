@@ -138,7 +138,7 @@ export default function HowItWorksPage() {
           {STORY.map((s, i) => (
             <li key={s.t}>
               <div className="hw-panel">
-                <Image src={s.img} alt={s.alt} width={418} height={722} sizes="(min-width: 900px) 24vw, (min-width: 600px) 45vw, 90vw" />
+                <Image src={s.img} alt={s.alt} width={720} height={1244} sizes="(min-width: 900px) 24vw, (min-width: 600px) 45vw, 90vw" />
               </div>
               <span className="hw-sn" aria-hidden="true">
                 {i + 1}
