@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import { Calculator, Check, Sparkle, WarningCircle } from '@phosphor-icons/react';
 import { goToForm } from '@/components/service-page/goToForm';
+import { PhoneToggle } from '@/components/ui/PhoneToggle';
 import { formatVerifiedDate } from '@/lib/dates';
 import type { CarrierPricing as Pricing, LinesTab, PlansTab, UsageTab } from './types';
 
@@ -101,6 +102,18 @@ export function CarrierPricing({ pricing, carrier }: { pricing: Pricing; carrier
   );
 }
 
+/* Phones (<760px, WEB 71d): a plan card shows its price and first KEY
+   features; the rest (.cp-ph-x: description, other billing line, further
+   features, AI, "more") opens with "See everything included". */
+const KEY = 3;
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const hasMore = (t: PlansTab['tiers'][number]) =>
+  Boolean(
+    t.description ||
+      t.annual !== t.monthly ||
+      (t.features && (t.features.items.length > KEY || (t.features.ai?.length ?? 0) > 0 || t.features.more)),
+  );
+
 function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean; onToggle: (v: boolean) => void }) {
   return (
     <>
@@ -119,7 +132,7 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
           <li key={t.name} className={`cp-plan${t.popular ? ' is-pop' : ''}`}>
             {t.popular && <span className="cp-pop">Most popular</span>}
             <h3 className="cp-plan-name">{t.name}</h3>
-            {t.description && <p className="cp-plan-desc">{t.description}</p>}
+            {t.description && <p className="cp-plan-desc cp-ph-x">{t.description}</p>}
             <p className="cp-plan-price">
               {tab.startingAt && <small>from</small>}
               <b>{usd(annual ? t.annual : t.monthly)}</b>
@@ -128,25 +141,25 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
             {/* The other billing option as a plain second line, not struck
                 through: a strike read like a sale the carrier isn't running (F-25). */}
             {t.annual !== t.monthly && (
-              <p className="cp-plan-alt">
+              <p className="cp-plan-alt cp-ph-x">
                 {tab.startingAt && 'from '}
                 {annual ? `${usd(t.monthly)}/user/mo list price, month to month` : `${usd(t.annual)}/user/mo list price, billed annually`}
               </p>
             )}
             {t.features && (
-              <div className="cp-plan-feat">
+              <div className="cp-plan-feat" id={`${tab.id}-${slug(t.name)}-feat`}>
                 {t.features.inherits && <p className="cp-plan-inh">Everything in {t.features.inherits}, plus:</p>}
                 <ul>
-                  {t.features.items.map((f) => (
-                    <li key={f}>
+                  {t.features.items.map((f, i) => (
+                    <li key={f} className={i >= KEY ? 'cp-ph-x' : undefined}>
                       <Check weight="bold" aria-hidden="true" /> {f}
                     </li>
                   ))}
                 </ul>
                 {t.features.ai && t.features.ai.length > 0 && (
                   <>
-                    <p className="cp-plan-ai">AI</p>
-                    <ul>
+                    <p className="cp-plan-ai cp-ph-x">AI</p>
+                    <ul className="cp-ph-x">
                       {t.features.ai.map((a) => (
                         <li key={a.name}>
                           <Sparkle weight="fill" aria-hidden="true" /> {a.name}
@@ -156,28 +169,44 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
                     </ul>
                   </>
                 )}
-                {t.features.more && <p className="cp-plan-more">{t.features.more}</p>}
+                {t.features.more && <p className="cp-plan-more cp-ph-x">{t.features.more}</p>}
               </div>
+            )}
+            {hasMore(t) && (
+              <PhoneToggle
+                label="See everything included"
+                controls={`${tab.id}-${slug(t.name)}-feat`}
+                scope=".cp-plan"
+                className="cp-plan-tg"
+              />
             )}
           </li>
         ))}
         {tab.quoted.map((q) => (
           <li key={q.name} className="cp-plan is-quote">
             <h3 className="cp-plan-name">{q.name}</h3>
-            {q.description && <p className="cp-plan-desc">{q.description}</p>}
+            {q.description && <p className="cp-plan-desc cp-ph-x">{q.description}</p>}
             <p className="cp-plan-price">
               <b className="is-word">Custom</b>
             </p>
             <p className="cp-plan-unit">{q.note}</p>
-            <div className="cp-plan-feat">
+            <div className="cp-plan-feat" id={`${tab.id}-${slug(q.name)}-feat`}>
               <ul>
-                {q.features.map((f) => (
-                  <li key={f}>
+                {q.features.map((f, i) => (
+                  <li key={f} className={i >= KEY ? 'cp-ph-x' : undefined}>
                     <Check weight="bold" aria-hidden="true" /> {f}
                   </li>
                 ))}
               </ul>
             </div>
+            {(q.description || q.features.length > KEY) && (
+              <PhoneToggle
+                label="See everything included"
+                controls={`${tab.id}-${slug(q.name)}-feat`}
+                scope=".cp-plan"
+                className="cp-plan-tg"
+              />
+            )}
           </li>
         ))}
       </ul>

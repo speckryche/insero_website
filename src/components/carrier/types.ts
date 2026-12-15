@@ -124,7 +124,8 @@ export type CarrierPricing = {
   tierMath?: TierMath;
   callout?: PricingCallout;
   estimator: CarrierEstimator;
-  /** "How Insero prices this": short paragraphs under the cards. */
+  /** "How Insero prices this": short paragraphs under the cards. Since WEB
+   *  71d it also carries the points of the old "Why not go direct?" section. */
   howWePrice: string[];
   source: { label: string; url: string; checked: string };
 };
@@ -185,7 +186,6 @@ export type CarrierPageConfig = {
     trust?: { items: TrustItem[]; sourceUrl: string; sourceLabel: string };
   };
   fit: { title: [string, string]; sub: string; good: string[]; maybeNot: string[] };
-  why: { title: [string, string]; sub: string; cards: { Icon: Icon; title: string; desc: string }[] };
   vs: {
     /** In-page menu label, e.g. "vs Zoom". */
     menu: string;
@@ -205,7 +205,7 @@ export type CarrierPageConfig = {
    *  since after the sale the carrier supports the customer and we escalate
    *  (knowledge base R13). */
   proof?: string;
-  /** Optional customer quote, shown after the "go direct?" cards. Taken verbatim from src/data/testimonials.ts. */
+  /** Optional customer quote, shown after "Is it right for you?". Taken verbatim from src/data/testimonials.ts. */
   testimonial?: { quote: string; name: string; title: string; company: string; headshot?: string };
   faqs: Faq[];
   guides: { cover?: string; links: { href: string; title: string }[] };

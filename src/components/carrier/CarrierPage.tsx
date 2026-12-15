@@ -8,6 +8,7 @@ import { GUIDES } from '@/components/home/LearnBooklets';
 import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { CarrierPricing } from './CarrierPricing';
 import { CarrierSubnav } from './CarrierSubnav';
+import { PhoneToggle } from '@/components/ui/PhoneToggle';
 import type { CarrierPageConfig } from './types';
 import '@/components/service-page/service-page.css';
 import './carrier.css';
@@ -22,6 +23,7 @@ import './carrier.css';
  */
 
 const SITE = 'https://insero.cloud';
+const VS_TOP = 4;
 
 function TwoTone({ title }: { title: [string, string] }) {
   return (
@@ -257,7 +259,9 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           </div>
           <div className="cp-split">
             <div className="cp-split-panel is-in" role="group" aria-labelledby="cp-split-in-h">
-              <div className="cp-split-hd">
+              {/* Phones (WEB 71d): each panel is a closed drop-down. */}
+              <PhoneToggle label="Included in your plan" controls="cp-split-in-body" scope=".cp-split-panel" heading />
+              <div className="cp-split-hd" id="cp-split-in-body">
                 <h3 id="cp-split-in-h" className="cp-split-h">
                   <CheckCircle weight="fill" aria-hidden="true" />
                   Included in your plan
@@ -288,7 +292,8 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
               )}
             </div>
             <div className="cp-split-panel is-extra" role="group" aria-labelledby="cp-split-ex-h">
-              <div className="cp-split-hd">
+              <PhoneToggle label="Costs extra" controls="cp-split-ex-body" scope=".cp-split-panel" heading />
+              <div className="cp-split-hd" id="cp-split-ex-body">
                 <h3 id="cp-split-ex-h" className="cp-split-h">
                   <PlusCircle weight="fill" aria-hidden="true" />
                   Costs extra
@@ -387,33 +392,6 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
         </div>
       </section>
 
-      {/* ───── Why not go direct? ───── */}
-      <section className="cp-sec cp-why" aria-labelledby="cp-why-h">
-        <div className="sp-w">
-          <div className="sp-hd2">
-            <div>
-              <span className="sp-eb">THE DIFFERENCE</span>
-              <h2 id="cp-why-h" className="sp-h2 sp-mt">
-                <TwoTone title={c.why.title} />
-              </h2>
-            </div>
-            <p className="sp-sub">{c.why.sub}</p>
-          </div>
-          <ul className="cp-why-grid">
-            {/* No 01-04 numerals (F-39): these are reasons, not steps. */}
-            {c.why.cards.map(({ Icon, title, desc }) => (
-              <li key={title} className="cp-why-card">
-                <span className="cp-ic" aria-hidden="true">
-                  <Icon weight="duotone" />
-                </span>
-                <p className="cp-why-t">{title}</p>
-                <p className="cp-why-d">{desc}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* ───── Quote moment (only when the carrier has an approved testimonial) ───── */}
       {c.testimonial && (
         <section className="cp-sec cp-qm" aria-label="What a client says">
@@ -452,9 +430,11 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           {/* Phones (under 700px): one stacked card per row, the carrier's own
               column first. The table takes over from 700px. Only one of the
               two is displayed, so assistive tech meets the content once. */}
-          <ul className="cp-vs-cards">
-            {c.vs.rows.map((r) => (
-              <li key={r.label}>
+          {/* Phones (<760px, WEB 71d): the first VS_TOP rows show; the rest
+              (.cp-ph-x) open with "See the full comparison". */}
+          <ul className="cp-vs-cards" id="cp-vs-rows">
+            {c.vs.rows.map((r, i) => (
+              <li key={r.label} className={i >= VS_TOP ? 'cp-ph-x' : undefined}>
                 <h3>{r.label}</h3>
                 <dl>
                   {[r.a, r.b, r.c].slice(0, c.vs.columns.length).map((v, i) => (
@@ -469,7 +449,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           </ul>
           {/* Keyboard-reachable scroller: tabIndex lets keyboard users scroll it. */}
           <div className="cp-vs-scroll" tabIndex={0} role="region" aria-label={`${c.name} comparison`}>
-            <table className={`cp-vs-table${c.vs.columns.length === 3 ? ' is-3' : ''}`}>
+            <table id="cp-vs-table" className={`cp-vs-table${c.vs.columns.length === 3 ? ' is-3' : ''}`}>
               <thead>
                 <tr>
                   <td />
@@ -479,8 +459,8 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
                 </tr>
               </thead>
               <tbody>
-                {c.vs.rows.map((r) => (
-                  <tr key={r.label}>
+                {c.vs.rows.map((r, i) => (
+                  <tr key={r.label} className={i >= VS_TOP ? 'cp-ph-x' : undefined}>
                     <th scope="row">{r.label}</th>
                     <td>{r.a}</td>
                     <td>{r.b}</td>
@@ -490,6 +470,9 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
               </tbody>
             </table>
           </div>
+          {c.vs.rows.length > VS_TOP && (
+            <PhoneToggle label="See the full comparison" controls="cp-vs-rows cp-vs-table" className="cp-vs-tg" />
+          )}
           <p className="cp-vs-foot">{c.vs.footnote}</p>
           <Link href={c.vs.link.href} className="cp-vs-link">
             {c.vs.link.label} <span aria-hidden="true">→</span>

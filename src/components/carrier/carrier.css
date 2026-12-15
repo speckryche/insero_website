@@ -1620,53 +1620,6 @@
   }
 }
 
-/* ───────────── Why not go direct ───────────── */
-
-.cp-why {
-  background: var(--cp-grey);
-}
-.cp-why-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.cp-why-card {
-  position: relative;
-  padding: 28px 24px 24px;
-  border-radius: 22px;
-  background: #fff;
-  box-shadow: var(--cp-shadow);
-}
-.cp-why-card .cp-ic {
-  position: relative;
-  background: var(--cp-mint);
-}
-.cp-why-t {
-  margin-top: 16px;
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-.cp-why-d {
-  margin-top: 8px;
-  color: #33475b;
-  font-size: 15.5px;
-  line-height: 1.5;
-}
-@media (max-width: 1100px) {
-  .cp-why-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-@media (max-width: 620px) {
-  .cp-why-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ───────────── vs (dark navy) ───────────── */
 
 .cp-vs {
@@ -2104,5 +2057,60 @@
   }
   .cp-faq-a {
     padding: 0 18px 18px;
+  }
+}
+
+/* ───────────── Phones: shorter carrier pages (WEB 71d) ─────────────
+   PhoneToggle (service-page.css) opens each folded part: plan card extras,
+   the two "What's included" panels, and the vs rows past the first four. */
+.ph-tg-h {
+  display: none;
+}
+@media (max-width: 759px) {
+  .cp-plan:not([data-open]) .cp-ph-x {
+    display: none;
+  }
+  .cp-page .cp-plan-tg {
+    min-height: 44px;
+    margin-top: 14px;
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+
+  .ph-tg-h {
+    display: block;
+    margin: 0;
+  }
+  /* The heading wrapper would otherwise take the page's ink colour. */
+  .cp-page .cp-split-panel .ph-tg-h {
+    color: inherit;
+  }
+  .cp-split-panel .ph-tg {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 4px 0;
+    font-size: 19px;
+  }
+  .cp-split-panel[data-open] .cp-split-hd {
+    margin-top: 6px;
+  }
+  .cp-split-panel .cp-split-hd .cp-split-h {
+    display: none;
+  }
+  .cp-split-panel:not([data-open]) .cp-split-hd,
+  .cp-split-panel:not([data-open]) .cp-split-rows,
+  .cp-split-panel:not([data-open]) .cp-split-note {
+    display: none;
+  }
+
+  .cp-vs:not([data-open]) .cp-ph-x {
+    display: none;
+  }
+  .cp-page .cp-vs-tg {
+    margin-top: 16px;
+    border-color: rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: #fff;
   }
 }

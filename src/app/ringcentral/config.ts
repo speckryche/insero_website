@@ -1,9 +1,7 @@
 import {
-  ArrowsClockwise,
   Brain,
   Globe,
   ChatsCircle,
-  CheckCircle,
   ChatCircleText,
   Headset,
   Lightning,
@@ -11,7 +9,6 @@ import {
   PhoneCall,
   PuzzlePiece,
   Robot,
-  Scales,
   ShieldCheck,
   Sparkle,
   VideoCamera,
@@ -274,6 +271,8 @@ export const ringCentralConfig: CarrierPageConfig = {
     },
     howWePrice: [
       `We publish RingCentral's list pricing because you should be able to see it before you talk to anyone. Those rates are RingCentral's to set. What we add is the fit: requesting pricing on your behalf, setting the contract term and plan mix around how your team works, and matching each tier to what you'll use so you're not licensing the same capability twice.`,
+      "The carriers pay us, never you, and your price is never higher than going to RingCentral yourself. We negotiate with current promotions and competing quotes in hand. We don't sell for RingCentral: if another provider we source fits you better, we say so.",
+      "After you sign, we coordinate the paperwork, ordering and number porting with RingCentral, so what gets built matches what you signed for. RingCentral handles front-line support; when a ticket stalls, we escalate it. At renewal, we check the market again so you're not stuck on old pricing.",
       "Voice is only as good as the internet connection underneath it. We source that too: internet, a backup connection and SD-WAN (software-defined wide area network), matched to what your Voice service needs. Tell us what you have and we'll price the whole setup.",
     ],
     source: { label: "RingCentral's published pricing", url: pricingSourceUrl, checked: lastVerified },
@@ -395,32 +394,6 @@ export const ringCentralConfig: CarrierPageConfig = {
     ],
   },
 
-  why: {
-    title: ['Why not just', 'go direct?'],
-    sub: "A fair question. The provider pays us, not you: no markup, no fee. RingCentral's published rates (in the pricing section) are the same ones you'd be quoted going direct. What we add is the work around them: gathering requirements, requesting quotes and negotiating, using current promotions and competing quotes.",
-    cards: [
-      {
-        Icon: Scales,
-        title: 'Carrier-agnostic by default',
-        desc: "We're not RingCentral's sales team. We compare it against the other providers we source, and if one of them is the better fit for you, we say so.",
-      },
-      {
-        Icon: CheckCircle,
-        title: 'From contract to rollout',
-        desc: 'Paperwork, ordering and number porting: we coordinate the rollout with RingCentral, so what gets built matches what you signed for.',
-      },
-      {
-        Icon: ShieldCheck,
-        title: 'Escalation and advocacy',
-        desc: 'When a ticket stalls, we escalate it and push on your behalf, for as long as you have the service. Front-line support still comes from RingCentral. What we add is someone who knows who to call.',
-      },
-      {
-        Icon: ArrowsClockwise,
-        title: 'We shop it again at renewal',
-        desc: "When your contract comes up, we check the market again so you're not stuck on old pricing.",
-      },
-    ],
-  },
 
   proof: "Built by people who've run a phone company. If a carrier stalls, we step in to escalate.",
 
