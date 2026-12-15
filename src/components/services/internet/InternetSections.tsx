@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Check, FileText, MagnifyingGlass, MapPin } from '@phosphor-icons/react/dist/ssr';
 import { BackupDemo } from './BackupDemo';
+import { PhoneToggle } from '@/components/ui/PhoneToggle';
 import type { Way } from '@/components/service-page/WaysTrack';
 import type { Step } from '@/components/service-page/StepsRow';
 
@@ -67,7 +68,9 @@ export function CompareTable() {
           </h2>
           <p className="sp-sub">Here&apos;s how they compare up close, with wired split into fiber and cable.</p>
         </div>
-        <div className="in-spec">
+        {/* Phones (WEB 71c): the table starts folded behind this button. */}
+        <PhoneToggle label="Compare in detail" controls="in-spec" />
+        <div className="in-spec" id="in-spec">
           <table>
             <caption className="sr-only">General comparison of business internet types, rated out of 5</caption>
             <thead>

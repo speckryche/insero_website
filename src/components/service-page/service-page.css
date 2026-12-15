@@ -1519,3 +1519,134 @@
     transition: transform 0.2s;
   }
 }
+
+/* ───────────── Phones: shorter service pages (WEB 71c) ─────────────
+   Ways: WaysTrack renders a SwipeRow below 760px (no track line, smaller
+   cards). Steps: a compact numbered list, same text. */
+@media (max-width: 759px) {
+  .sp-ways {
+    padding: 56px 5vw;
+  }
+  .sp-ways .sp-hd2 {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .sp-ways-swipe .sp-way {
+    height: 100%;
+  }
+  .sp-ways-swipe .sp-wimg {
+    aspect-ratio: 16 / 10;
+    border-radius: 22px 22px 0 0;
+  }
+  .sp-ways-swipe .sp-way {
+    border-radius: 22px;
+  }
+  .sp-ways-swipe .sp-wtx {
+    padding: 16px 18px 20px;
+  }
+  .sp-page .sp-ways-swipe .sp-wtx h3 {
+    font-size: 24px;
+  }
+  .sp-ways-swipe .sp-wtx p {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  .sp-ways-swipe .sp-wtx .sp-wl {
+    font-size: 16px;
+  }
+  .sp-ways-swipe .sp-wtx .sp-inc {
+    padding-top: 12px;
+    font-size: 14px;
+  }
+
+  .sp-steps {
+    padding: 56px 5vw;
+  }
+  .sp-steps .sp-c2hd {
+    text-align: left;
+  }
+  .sp-row4 {
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .sp-row4 li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 14px;
+    padding: 0;
+    text-align: left;
+  }
+  .sp-row4 .sp-hn {
+    grid-row: 1 / span 3;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-width: 2px;
+  }
+  .sp-row4 .sp-hn svg {
+    width: 20px;
+    height: 20px;
+  }
+  .sp-row4 small {
+    margin-top: 2px;
+  }
+  .sp-row4 b {
+    margin-top: 2px;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  .sp-row4 p {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+  .sp-look {
+    gap: 10px;
+    margin-top: 28px;
+    padding: 18px 18px 20px;
+    border-radius: 20px;
+  }
+  .sp-page .sp-look h3 {
+    font-size: 19px;
+  }
+  .sp-look ul {
+    gap: 8px;
+  }
+  .sp-look li {
+    font-size: 15px;
+  }
+}
+
+/* PhoneToggle (WEB 71c): hidden from 760px up. */
+.ph-tg {
+  display: none;
+}
+@media (max-width: 759px) {
+  .ph-tg {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 18px;
+    border: 1px solid #e3e8ec;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .ph-tg svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ph-tg svg.is-open {
+    transform: rotate(180deg);
+  }
+}

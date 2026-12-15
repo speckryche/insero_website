@@ -371,3 +371,20 @@
     font-size: 14px;
   }
 }
+
+/* Phones (WEB 71c): "Compare, up close" starts folded; its PhoneToggle
+   ("Compare in detail") opens the table. */
+@media (max-width: 759px) {
+  .in-close {
+    padding: 56px 5vw;
+  }
+  .in-close .sp-w {
+    gap: 20px;
+  }
+  .in-close:not([data-open]) .in-spec {
+    display: none;
+  }
+  .in-close[data-open] .ph-tg {
+    margin-bottom: -8px;
+  }
+}
