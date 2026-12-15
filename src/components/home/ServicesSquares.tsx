@@ -28,7 +28,7 @@ export function ServicesSquares() {
   return (
     <section
       aria-labelledby="hm-svc-h"
-      className="bg-white px-[5vw] pt-[14vh] pb-[11vh] text-center font-display text-[#14202c]"
+      className="bg-white px-[5vw] pt-[14vh] pb-[11vh] text-center font-display text-[#14202c] max-[759px]:pt-[64px] max-[759px]:pb-[56px]"
     >
       <div>
         <h2
@@ -42,7 +42,9 @@ export function ServicesSquares() {
         </p>
       </div>
 
-      <div className="mx-auto mt-[7vh] grid max-w-[1240px] grid-cols-4 gap-[clamp(14px,1.6vw,24px)] max-[900px]:grid-cols-2 max-[420px]:grid-cols-1">
+      {/* Phones (WEB 71b): the squares are hidden (the same four services as the
+          pillar cards); the ALSO row and "Ask us anything" stay. */}
+      <div className="mx-auto mt-[7vh] grid max-w-[1240px] grid-cols-4 gap-[clamp(14px,1.6vw,24px)] max-[900px]:grid-cols-2 max-[420px]:grid-cols-1 max-[759px]:hidden">
         {SQUARES.map((s) => (
           <Link
             key={s.name}
@@ -71,7 +73,7 @@ export function ServicesSquares() {
         ))}
       </div>
 
-      <div className="mx-auto mt-[7vh] flex max-w-[960px] flex-wrap items-center justify-center gap-x-[28px] gap-y-[10px] border-t border-[#e9edf0] pt-[4vh]">
+      <div className="mx-auto mt-[7vh] flex max-w-[960px] max-[759px]:mt-[28px] flex-wrap items-center justify-center gap-x-[28px] gap-y-[10px] border-t border-[#e9edf0] pt-[4vh]">
         <span className="text-[13px] font-extrabold tracking-[.16em] text-[var(--color-gray-500)]">ALSO</span>
         {ALSO.map((name) => (
           <a key={name} href="#get-started" className={alsoLink}>

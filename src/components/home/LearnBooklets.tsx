@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
+import { SwipeRow } from '@/components/ui/SwipeRow';
 
 /*
  * "Learn the basics." (spec section.learn). Three guide covers as tilted
@@ -131,9 +132,12 @@ export function GuideBooklet({
 
 export function LearnBooklets() {
   return (
-    <section aria-labelledby="hm-learn-h" className="bg-[#f6f8f9] px-[4vw] pt-[13vh] pb-[14vh] font-display text-[#14202c]">
+    <section
+      aria-labelledby="hm-learn-h"
+      className="hm-bleed-4 bg-[#f6f8f9] px-[4vw] pt-[13vh] pb-[14vh] font-display text-[#14202c] max-[759px]:pt-[64px] max-[759px]:pb-[56px]"
+    >
       <div className="mx-auto max-w-[1240px]">
-        <div className="mb-[7vh] flex flex-wrap items-end justify-between gap-[20px]">
+        <div className="mb-[7vh] max-[759px]:mb-[18px] flex flex-wrap items-end justify-between gap-[20px]">
           <div>
             <h2
               id="hm-learn-h"
@@ -148,11 +152,22 @@ export function LearnBooklets() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-3 gap-[clamp(26px,3vw,48px)] max-[900px]:grid-cols-1">
+        {/* Phones (<760px, WEB 71b): compact covers in a SwipeRow. From 760px
+            up the grid renders unchanged. */}
+        <SwipeRow
+          label="Guides"
+          desktop={
+            <div className="grid grid-cols-3 gap-[clamp(26px,3vw,48px)] max-[900px]:grid-cols-1">
+              {GUIDES.map((g) => (
+                <GuideBooklet key={g.href} g={g} />
+              ))}
+            </div>
+          }
+        >
           {GUIDES.map((g) => (
-            <GuideBooklet key={g.href} g={g} />
+            <GuideBooklet key={g.href} g={g} blurb={false} compact />
           ))}
-        </div>
+        </SwipeRow>
       </div>
     </section>
   );

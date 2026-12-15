@@ -25,8 +25,13 @@ const POINTS: { icon: Icon; lead: string; rest: string }[] = [
 ];
 
 export function WhyInsero() {
+  // Hidden on phones (WEB 71b): the same points are made by the pillar cards
+  // and the proposal above it.
   return (
-    <section aria-label="Why Insero" className="bg-white px-[6vw] py-[clamp(56px,9vh,104px)] font-display text-[#14202c]">
+    <section
+      aria-label="Why Insero"
+      className="bg-white px-[6vw] py-[clamp(56px,9vh,104px)] font-display text-[#14202c] max-[759px]:hidden"
+    >
       <ul className="mx-auto grid max-w-[1180px] grid-cols-3 gap-[clamp(20px,3vw,48px)] max-[860px]:grid-cols-1 max-[860px]:gap-[28px]">
         {POINTS.map(({ icon: PointIcon, lead, rest }) => (
           <li key={lead} className="flex items-start gap-[16px]">

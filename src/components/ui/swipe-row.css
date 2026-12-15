@@ -1,7 +1,8 @@
 /* SwipeRow (WEB 71a): phones only. From 760px up the desktop layout shows
-   unchanged and the row is not rendered. --swr-bleed is the page's side
-   padding, so the row can run to the screen edge while the first card lines
-   up with the text above it. */
+   unchanged and the row is not rendered. --swr-bleed (default 5vw) is the
+   section's side padding, so the row can run to the screen edge while the
+   first card lines up with the text above it; set it on a parent when the
+   section's padding differs. */
 .swr-desk {
   display: contents;
 }
@@ -15,7 +16,6 @@
   }
   .swr {
     display: block;
-    --swr-bleed: 5vw;
     /* The row's content must not widen its parent (a grid or flex item would
        otherwise grow to the full width of every card). */
     contain: inline-size;
@@ -23,12 +23,12 @@
   .swr-track {
     display: flex;
     gap: 12px;
-    margin: 0 calc(-1 * var(--swr-bleed));
-    padding: 6px var(--swr-bleed) 10px;
+    margin: 0 calc(-1 * var(--swr-bleed, 5vw));
+    padding: 6px var(--swr-bleed, 5vw) 10px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--swr-bleed);
+    scroll-padding-inline: var(--swr-bleed, 5vw);
     scrollbar-width: none;
   }
   .swr-track::-webkit-scrollbar {
@@ -49,7 +49,7 @@
   }
   .swr-count {
     margin: 4px 0 0;
-    color: #5b6875;
+    color: #44515d; /* 4.5:1+ on white and on the grey testimonial band */
     font-size: 13px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;

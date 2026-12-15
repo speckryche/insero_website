@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { CardVideo } from './CardVideo';
 import { PillarTabs, type PillarTab } from './PillarTabs';
 import { logoSize } from './carrier-logo-size';
+import { PillarMore } from './PillarMore';
 
 /*
  * The four pillar cards, layout "A + C" (WEB 38). Every card sticks at the
@@ -137,8 +138,8 @@ const TABS: PillarTab[] = PILLARS.map((p) => ({
 
 export function PillarStack() {
   return (
-    <div className="pt-[7vh] pb-[4vh] font-display">
-      <section aria-label="Our four services" className="mx-auto w-[min(1240px,92vw)] pb-[10vh]">
+    <div className="pt-[7vh] pb-[4vh] font-display max-[759px]:pt-[24px] max-[759px]:pb-0">
+      <section aria-label="Our four services" className="mx-auto w-[min(1240px,92vw)] pb-[10vh] max-[759px]:pb-[40px]">
         {/* pt = STRIP - TUCK: card 1's top runs TUCK px under the strip. */}
         <div className="relative flow-root pt-[16px] max-[899px]:pt-0">
           {/* The strip's track ends one visible card-height (plus the cards'
@@ -180,27 +181,29 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
             '--tx': p.colors.tx ?? p.colors.ac,
           } as CSSProperties
         }
-        className="sticky mb-[8vh] overflow-hidden rounded-[28px] bg-(--bg) shadow-[0_-6px_30px_rgba(20,32,44,.08)] outline-none max-[899px]:static max-[899px]:h-auto! max-[899px]:mb-[6vh]"
+        className="pc-card sticky mb-[8vh] overflow-hidden rounded-[28px] bg-(--bg) shadow-[0_-6px_30px_rgba(20,32,44,.08)] outline-none max-[899px]:static max-[899px]:h-auto! max-[899px]:mb-[6vh] max-[759px]:mb-[16px]"
       >
         <div className="absolute inset-0 bg-[#cfe3f7] max-[899px]:relative max-[899px]:inset-auto max-[899px]:aspect-video">
           <CardVideo name={p.video} label={p.videoLabel} pos={p.pos} />
         </div>
 
-        <div className="absolute top-[56px] bottom-[28px] left-[28px] z-[2] flex w-[440px] flex-col rounded-[22px] bg-white/84 px-[24px] py-[30px] backdrop-blur-[10px] max-[899px]:static max-[899px]:w-auto max-[899px]:rounded-none max-[899px]:bg-transparent max-[899px]:px-[clamp(20px,5vw,32px)] max-[899px]:pt-[24px] max-[899px]:pb-[28px] max-[899px]:backdrop-blur-none">
+        <div className="absolute top-[56px] bottom-[28px] left-[28px] z-[2] flex w-[440px] flex-col rounded-[22px] bg-white/84 px-[24px] py-[30px] backdrop-blur-[10px] max-[899px]:static max-[899px]:w-auto max-[899px]:rounded-none max-[899px]:bg-transparent max-[899px]:px-[clamp(20px,5vw,32px)] max-[899px]:pt-[24px] max-[899px]:pb-[28px] max-[899px]:backdrop-blur-none max-[759px]:pt-[18px] max-[759px]:pb-[20px]">
           <h2
             id={`${p.id}-h`}
             className="text-[52px] font-extrabold! leading-[1]! tracking-[-.03em] text-(--tx)! max-[899px]:text-[clamp(40px,11vw,52px)]"
           >
             {p.title}
           </h2>
-          <h3 className="mt-[12px] text-[21px] font-bold! leading-[1.2]! tracking-[-.02em] text-(--c1)!">
+          <h3 className="mt-[12px] text-[21px] max-[759px]:mt-[8px] font-bold! leading-[1.2]! tracking-[-.02em] text-(--c1)!">
             {p.lead}
             <br />
             <em className="text-(--tx) not-italic">{p.leadEm}</em>
           </h3>
-          <p className="mt-[12px] text-[15px] leading-[1.55] text-[#2c3a47]">{p.body}</p>
-          <div className="mt-auto pt-[18px]">
-            <div className="flex flex-wrap items-center gap-[6px]">
+          <p id={`${p.id}-more-body`} className="pc-more mt-[12px] text-[15px] leading-[1.55] text-[#2c3a47]">
+            {p.body}
+          </p>
+          <div className="mt-auto pt-[18px] max-[759px]:pt-[14px]">
+            <div id={`${p.id}-more-logos`} className="pc-more flex flex-wrap items-center gap-[6px]">
               {p.logos.map((l) => (
                 <span
                   key={l.name}
@@ -221,16 +224,21 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
               ))}
               <span className="ml-[2px] text-[14px] font-bold text-(--c1)">and more</span>
             </div>
-            <div className="mt-[18px] flex flex-wrap items-center gap-x-[12px] gap-y-[10px]">
+            <div className="pc-btns mt-[18px] flex flex-wrap items-center gap-x-[12px] gap-y-[10px]">
               <a
                 href="#get-started"
                 className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-accent-cta px-[14px] text-[19px] font-bold text-white no-underline transition-colors hover:bg-accent-cta-hover"
               >
                 {p.talk} <span aria-hidden="true">→</span>
               </a>
+              <PillarMore
+                controls={`${p.id}-more-body ${p.id}-more-logos ${p.id}-more-explore`}
+                topic={p.tab}
+              />
               <Link
+                id={`${p.id}-more-explore`}
                 href={p.href}
-                className="inline-flex min-h-[44px] items-center gap-[6px] rounded-[4px] text-[15px] font-bold whitespace-nowrap text-(--c1) no-underline underline-offset-[4px] hover:underline focus-visible:underline"
+                className="pc-more inline-flex min-h-[44px] items-center gap-[6px] rounded-[4px] text-[15px] font-bold whitespace-nowrap text-(--c1) no-underline underline-offset-[4px] hover:underline focus-visible:underline"
               >
                 {p.explore} <span aria-hidden="true">→</span>
               </Link>

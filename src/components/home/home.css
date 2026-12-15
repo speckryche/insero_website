@@ -1644,3 +1644,25 @@
     transform: rotate(calc(var(--r) - 3deg)) translate(-6px, -12px);
   }
 }
+
+/* ═══════════════ Phones: compact pillar cards (WEB 71b) ═══════════════
+   Below 760px a card shows its scene, headline and "Let's talk" button; the
+   body, logos and Explore link (.pc-more) open with the card's More toggle
+   (PillarMore sets data-more). When they're hidden the button row sits
+   straight under the headline. */
+@media (max-width: 759px) {
+  .pc-card:not([data-more]) .pc-more {
+    display: none;
+  }
+  .pc-card:not([data-more]) .pc-btns {
+    margin-top: 0;
+  }
+  .pc-card[data-more] .pc-btns .pc-more {
+    flex-basis: 100%;
+  }
+}
+
+/* Home sections with 4vw side padding: the SwipeRow bleeds by the same. */
+.hm-bleed-4 {
+  --swr-bleed: 4vw;
+}
