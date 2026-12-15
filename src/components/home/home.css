@@ -1537,8 +1537,9 @@
   .hm-page .hm-gl-dot {
     display: none;
   }
+  /* WEB 67: 2560 poster here; below 1100px this is overridden (1920 poster). */
   .hm .hm-hero {
-    background: url('/hero/hero-poster.webp') center 40% / cover no-repeat;
+    background: url('/hero/hero-poster-1440p.webp') center 40% / cover no-repeat;
   }
   .hm .hm-hero .hm-hero-video {
     display: none;

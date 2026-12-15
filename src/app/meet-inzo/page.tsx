@@ -82,7 +82,7 @@ const SPECS: [string, string][] = [
 
 export default function MeetInzoPage() {
   // The poster is the first screen's largest paint; fetch it early.
-  preload('/meet-inzo/reborn-poster.webp', { as: 'image', fetchPriority: 'high' });
+  preload('/meet-inzo/reborn-poster-1440p.webp', { as: 'image', fetchPriority: 'high' });
   return (
     <div className="sp-page mi-page">
       {/* a. Cinema band */}
@@ -103,11 +103,14 @@ export default function MeetInzoPage() {
               controls
               playsInline
               preload="metadata"
-              poster="/meet-inzo/reborn-poster.webp"
-              width={1920}
-              height={1080}
+              poster="/meet-inzo/reborn-poster-1440p.webp"
+              width={2560}
+              height={1440}
               aria-label="INZO is reborn: a 24-second video, with voiceover"
             >
+              {/* WEB 67: 2560x1440 upscale from 1100px up, 1920x1080 below. */}
+              <source src="/meet-inzo/reborn-1440p.webm" type="video/webm" media="(min-width: 1100px)" />
+              <source src="/meet-inzo/reborn-1440p.mp4" type="video/mp4" media="(min-width: 1100px)" />
               <source src="/meet-inzo/reborn.webm" type="video/webm" />
               <source src="/meet-inzo/reborn.mp4" type="video/mp4" />
             </video>

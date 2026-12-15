@@ -31,6 +31,9 @@ export function HomeHeroVideo() {
       >
         {srcOn && (
           <>
+            {/* WEB 67: 2560x1440 upscale from 1100px up, 1920x1080 below. */}
+            <source src="/hero/hero-loop-1440p.webm" type="video/webm" media="(min-width: 1100px)" />
+            <source src="/hero/hero-loop-1440p.mp4" type="video/mp4" media="(min-width: 1100px)" />
             <source src="/hero/hero-loop.webm" type="video/webm" />
             <source src="/hero/hero-loop.mp4" type="video/mp4" />
           </>
