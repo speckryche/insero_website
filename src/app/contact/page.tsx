@@ -67,7 +67,7 @@ export default function ContactPage() {
       <section className="ct-a" id="get-started" aria-labelledby="ct-h1">
         <div className="ct-ban">
           <Image
-            src="/contact/welcome.webp"
+            src="/contact/welcome-3840.webp"
             alt="A welcoming office building with its lobby doors open and a green fiber line running in"
             fill
             priority
