@@ -351,7 +351,7 @@ export default function VoicePage() {
       <GuidesRow
         cover={ucaasGuide}
         links={[
-          { href: '/resources/pots-line-replacement-options', title: 'POTS Lines Are Going Away. Here Are Your Replacement Options.' },
+          { href: '/resources/pots-line-replacement-options', title: 'POTS Lines Are Going Away: Your Replacement Options' },
           { href: '/tools/pots-cost-estimator', title: 'POTS replacement cost estimator' },
         ]}
       />

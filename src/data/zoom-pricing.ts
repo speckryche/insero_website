@@ -69,6 +69,9 @@ export interface AddOn {
   /** Monthly. Null when Zoom publishes no rate for it. */
   price: number | null;
   note?: string;
+  /** WEB 77 (Q8): a rate the site used to show but that Zoom's own pages no
+   *  longer confirm (checked 2026-12-15). Shown as "Ask us"; price is null. */
+  askUs?: true;
 }
 
 export interface AddOnGroup {
@@ -228,9 +231,9 @@ export const addOnGroups: AddOnGroup[] = [
     // price in both billing views, so the old "saves up to 27%" was removed.
     requirement: 'All add-ons require a paid base plan.',
     items: [
-      { name: 'Zoom Phone Customer Engagement Pack', price: 25 },
+      { name: 'Zoom Phone Customer Engagement Pack', price: null, askUs: true },
       { name: 'Additional phone numbers', price: 5 },
-      { name: 'International calling', price: 10 },
+      { name: 'International calling', price: null, askUs: true },
       // Zoom Compliance Manager ($6) removed 2026-12-10: Zoom now lists it under
       // "Add-ons to Workplace", which is outside this file's scope.
       { name: 'Desk phones and headsets', price: null, note: 'Quote-based.' },
@@ -255,11 +258,11 @@ export const addOnGroups: AddOnGroup[] = [
     group: 'Zoom Contact Center\u2122 add-ons',
     unit: 'Per month',
     items: [
-      { name: 'AI Expert Assist 2.0', price: 40 },
-      { name: 'Advanced Quality Management', price: 60 },
-      { name: 'Quality Management', price: 30 },
-      { name: 'Workforce Management', price: 20 },
-      { name: 'Virtual Service Phone Number', price: 5 },
+      { name: 'AI Expert Assist 2.0', price: null, askUs: true },
+      { name: 'Advanced Quality Management', price: null, askUs: true },
+      { name: 'Quality Management', price: null, askUs: true },
+      { name: 'Workforce Management', price: null, askUs: true },
+      { name: 'Virtual Service Phone Number', price: null, askUs: true },
       { name: 'Zoom Virtual Agent', price: null, note: 'Quote-based.' },
       { name: 'CX Insights', price: null, note: 'Quote-based.' },
       { name: 'Live AI Interpreter', price: null, note: 'Quote-based.' },
@@ -318,38 +321,27 @@ export const receptionistPackaging: ReceptionistPackaging = {
     `Both list 100 minutes, but they aren't the same thing: Zoom's are a free trial, then from ${formatUsd(zoomPhone.receptionistTrial.published.withPhonePerMinute)} a minute (billed annually) on top of Zoom Phone, while RingCentral's come with each paid receptionist license, every month.`,
 };
 
-/** One comparable contact center AI capability, priced by both vendors. */
-export interface AddOnDelta {
+/** One comparable contact center AI capability. RingCentral publishes its
+ *  rate; Zoom's own pages don't confirm theirs (WEB 77, Q8), so the page
+ *  shows RingCentral's figure and "ask us" for Zoom rather than a delta. */
+export interface AddOnPair {
   capability: string;
   zoomItem: string;
-  zoomMonthly: number;
   rcItem: string;
   rcMonthly: number;
-  /** Positive means the Zoom add-on is the more expensive of the two. */
-  delta: number;
 }
 
-function buildDelta(capability: string, zoomItem: string, rcItem: string): AddOnDelta {
-  const zoomMonthly = addOnPrice(zoomItem);
-  const rcMonthly = rcAddOnPrice(rcItem);
-  return { capability, zoomItem, zoomMonthly, rcItem, rcMonthly, delta: zoomMonthly - rcMonthly };
+function pair(capability: string, zoomItem: string, rcItem: string): AddOnPair {
+  return { capability, zoomItem, rcItem, rcMonthly: rcAddOnPrice(rcItem) };
 }
 
-/**
- * Contact center AI capabilities both vendors publish a rate for. Only
- * like-for-like pairs are listed — Advanced Quality Management has no
- * RingCentral counterpart at that level, so pairing it would flatter the
- * comparison in Zoom's favour by measuring a richer product against a
- * cheaper one.
- */
-export const contactCenterAiDeltas: AddOnDelta[] = [
-  buildDelta('Agent assist', 'AI Expert Assist 2.0', 'AI Agent Assist'),
-  buildDelta('Quality management', 'Quality Management', 'AI Quality Management'),
-  buildDelta('Workforce management', 'Workforce Management', 'AI Workforce Management'),
+/** Like-for-like pairs only (Advanced Quality Management has no RingCentral
+ *  counterpart at that level). */
+export const contactCenterAiPairs: AddOnPair[] = [
+  pair('Agent assist', 'AI Expert Assist 2.0', 'AI Agent Assist'),
+  pair('Quality management', 'Quality Management', 'AI Quality Management'),
+  pair('Workforce management', 'Workforce Management', 'AI Workforce Management'),
 ];
-
-/** The pairs where the Zoom Contact Center add-on is the more expensive of the two. */
-export const contactCenterAiDeltasFavouringRc = contactCenterAiDeltas.filter((d) => d.delta > 0);
 
 // --- Formatting -----------------------------------------------------------
 

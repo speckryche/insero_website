@@ -295,7 +295,7 @@ export default function PotsReplacementPage() {
         ]}
         a={{ icon: <Phone />, t: 'Old copper lines', d: 'Alarms, fax, elevator, fire, gate' }}
         b={{ icon: <Package />, t: 'Matched replacements', d: 'Device, cloud fax, hosted voice, cellular' }}
-        result={{ icon: <Check weight="bold" />, t: 'A plan for every line.', d: 'Each one matched before the switch' }}
+        result={{ icon: <Check weight="bold" />, t: "Today's cost vs. the replacement", d: 'See both before you switch' }}
         ops={['→', '=']}
       />
 
@@ -333,7 +333,7 @@ export default function PotsReplacementPage() {
       <GuidesRow
         cover={potsGuide}
         links={[
-          { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration' },
+          { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Costs and PBX Integration' },
           { href: '/tools/pots-cost-estimator', title: 'POTS replacement cost estimator' },
         ]}
       />

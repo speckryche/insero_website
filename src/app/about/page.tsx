@@ -221,7 +221,7 @@ export default function AboutPage() {
       <section className="ab-net" aria-labelledby="ab-net-h">
         <div className="sp-w">
           <div>
-            <span className="sp-eb">WHO WORKS YOUR DEAL</span>
+            <span className="sp-eb">WHO WE COMPARE FOR YOU</span>
             <h2 id="ab-net-h" className="sp-h2 sp-mt">
               Small team.
               <br />

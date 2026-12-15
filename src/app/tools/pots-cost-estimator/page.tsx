@@ -66,14 +66,14 @@ export default function PotsCostEstimatorPage() {
               {
                 href: '/resources/pots-line-replacement-options',
                 category: 'POTS Replacement',
-                title: 'POTS Lines Are Going Away. Here Are Your Replacement Options.',
+                title: 'POTS Lines Are Going Away: Your Replacement Options',
                 description:
                   'The four real replacement paths, the fire-alarm compliance gotchas, and how to plan the migration.',
               },
               {
                 href: '/resources/ucaas-explained',
                 category: 'Voice',
-                title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration',
+                title: 'Hosted UCaaS Explained: Costs and PBX Integration',
                 description:
                   'If you\'re replacing desk-phone POTS lines, cloud Voice is often worth pricing.',
               },

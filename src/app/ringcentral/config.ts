@@ -445,7 +445,7 @@ export const ringCentralConfig: CarrierPageConfig = {
   guides: {
     cover: '/resources/how-a-telecom-broker-works',
     links: [
-      { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration' },
+      { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Costs and PBX Integration' },
       // Not the broker article again: it is already the cover (F-20). The other
       // "How We Work" guide takes its place.
       { href: '/resources/multi-location-quotes-without-the-legwork', title: 'Multi-Location Quotes Without the Legwork' },

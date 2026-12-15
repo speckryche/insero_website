@@ -18,9 +18,7 @@ import type { CarrierPageConfig, CarrierPlanTier } from '@/components/carrier/ty
 import { formatVerifiedDate } from '@/lib/dates';
 import {
   addOnGroups,
-  addOnPrice,
-  contactCenterAiDeltas,
-  contactCenterAiDeltasFavouringRc,
+  contactCenterAiPairs,
   formatUsd,
   lastVerified,
   pricingSourceUrl,
@@ -45,9 +43,6 @@ import { zoomFaq } from './faq';
  * src/data/zoom-pricing.ts (and ringcentral-pricing.ts for the comparison),
  * so this file holds copy and structure, never a typed-in rate.
  */
-
-const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-const word = (n: number) => NUMBER_WORDS[n] ?? String(n);
 
 const range = (tiers: readonly { annual: number }[]) => {
   const rates = tiers.map((t) => t.annual);
@@ -162,7 +157,7 @@ export const zoomConfig: CarrierPageConfig = {
           subtitle: [g.unit, g.annualSavingsNote, g.requirement].filter(Boolean).join(' · '),
           items: g.items.map((i) => ({
             name: i.name,
-            price: i.price === null ? 'Quote-based' : formatUsd(i.price),
+            price: i.price === null ? (i.askUs ? 'Ask us' : 'Quote-based') : formatUsd(i.price),
             note: i.price === null && i.note === 'Quote-based.' ? undefined : i.note,
           })),
         })),
@@ -188,11 +183,10 @@ export const zoomConfig: CarrierPageConfig = {
       caveat: receptionistPackaging.caveat,
       sub: {
         title: 'On the contact center side',
-        intro: `Among the contact center AI capabilities both providers publish a rate for, ${word(contactCenterAiDeltasFavouringRc.length)} of ${word(contactCenterAiDeltas.length)} cost more on the ${zoomContactCenter.name} side.`,
-        rows: contactCenterAiDeltas.map((d) => ({
+        intro: `RingCentral publishes its contact center AI add-on rates. Zoom's pricing page doesn't show ${zoomContactCenter.name} add-on rates, so ask us for current numbers.`,
+        rows: contactCenterAiPairs.map((d) => ({
           label: d.capability,
-          value: `Zoom ${formatUsd(d.zoomMonthly)} · RingCentral ${formatUsd(d.rcMonthly)}`,
-          tag: d.delta === 0 ? 'matched' : undefined,
+          value: `Zoom: ask us · RingCentral ${formatUsd(d.rcMonthly)}`,
         })),
       },
       close:
@@ -369,8 +363,8 @@ export const zoomConfig: CarrierPageConfig = {
       },
       {
         label: 'Contact center AI add-ons',
-        a: contactCenterAiDeltas.map((d) => `${d.capability.toLowerCase()} ${formatUsd(addOnPrice(d.zoomItem))}`).join(', '),
-        b: contactCenterAiDeltas.map((d) => `${d.capability.toLowerCase()} ${formatUsd(rcAddOnPrice(d.rcItem))}`).join(', '),
+        a: 'Ask us: Zoom doesn\'t publish these rates on its pricing page',
+        b: contactCenterAiPairs.map((d) => `${d.capability.toLowerCase()} ${formatUsd(rcAddOnPrice(d.rcItem))}`).join(', '),
       },
       {
         label: 'Often the better pick when',
@@ -386,7 +380,7 @@ export const zoomConfig: CarrierPageConfig = {
   guides: {
     cover: '/resources/how-a-telecom-broker-works',
     links: [
-      { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Real Costs, Pricing & PBX Integration' },
+      { href: '/resources/ucaas-explained', title: 'Hosted UCaaS Explained: Costs and PBX Integration' },
       // Not the broker article again: it is already the cover (F-20).
       { href: '/resources/multi-location-quotes-without-the-legwork', title: 'Multi-Location Quotes Without the Legwork' },
     ],

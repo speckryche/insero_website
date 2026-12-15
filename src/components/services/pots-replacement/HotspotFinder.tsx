@@ -54,7 +54,7 @@ const SPOTS: Spot[] = [
     left: '75%',
     top: '48%',
     why: 'Buzzers and gate boxes often dial a phone to let visitors in.',
-    replace: 'A POTS replacement device, or a modern cloud-based entry system.',
+    replace: 'A POTS replacement device.',
   },
 ];
 
