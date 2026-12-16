@@ -58,9 +58,24 @@ export function HomeHero() {
             Get my options<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
           </a>
         </div>
-        {/* A quiet aside to /meet-inzo, under the button and trust row. */}
+        {/* WEB 98: a divider row to /meet-inzo, under the button and trust
+            row. One link; reads as an aside, not a second button. */}
         <Link className="hm-robot" href="/meet-inzo">
-          Who&apos;s the robot?<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="hm-robot-face"
+            src="/meet-inzo/inzo-face-28.webp"
+            srcSet="/meet-inzo/inzo-face-28.webp 1x, /meet-inzo/inzo-face-56.webp 2x, /meet-inzo/inzo-face-84.webp 3x"
+            width={28}
+            height={28}
+            alt=""
+            decoding="async"
+          />
+          <span className="hm-robot-q">Curious about the robot?</span>
+          <span className="hm-robot-go">
+            <span className="hm-robot-t">Meet INZO</span>
+            <span aria-hidden="true" className="hm-robot-arr">→</span>
+          </span>
         </Link>
       </div>
     </section>

@@ -870,10 +870,7 @@ h2 br + em {
     padding-block: 10px;
     margin-block: 12px -10px; /* was 22px 0 */
   }
-  :root .hm .hm-hero .hm-robot {
-    padding-block: 12px;
-    margin-block: 4px -12px; /* was 6px padding, 10px -6px margin */
-  }
+  /* .hm-robot: removed in WEB 98, the row is 44px tall on its own. */
   :root .cp-trust-src {
     padding-block: 13px;
     margin-block: -13px;

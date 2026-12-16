@@ -546,18 +546,55 @@
   margin-top: 5vh;
   text-align: center;
 }
-.ab-inzo a {
-  display: inline-flex;
+/* WEB 98: card to /meet-inzo. One link: face, then two bold lines. */
+.ab-inzo-card {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 44px;
+  gap: 14px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 14px 18px 14px 14px;
+  text-align: left;
+  background: #f3f6f8;
+  border: 1px solid #dfe6eb;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.ab-inzo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(26, 37, 48, 0.08);
+}
+.ab-inzo-card:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+.ab-inzo-face {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+.ab-inzo-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   font-weight: 700;
   font-size: 16px;
-  color: var(--color-primary-dark);
-  text-decoration: underline;
-  text-decoration-color: rgba(0, 92, 40, 0.35);
-  text-underline-offset: 4px;
+  line-height: 1.35;
 }
-.ab-inzo a:hover {
-  text-decoration-color: currentColor;
+.ab-inzo-q {
+  color: var(--color-secondary);
+}
+.ab-inzo-go {
+  color: var(--color-primary-dark);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-inzo-card {
+    transition: none;
+  }
+  .ab-inzo-card:hover {
+    transform: none;
+  }
 }

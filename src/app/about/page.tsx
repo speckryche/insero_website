@@ -166,11 +166,28 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-          <p className="ab-inzo">
-            <Link href="/meet-inzo">
-              Wondering about the robot? Meet INZO<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
+          {/* WEB 98: a small card to /meet-inzo (was a plain link). */}
+          <div className="ab-inzo">
+            <Link className="ab-inzo-card" href="/meet-inzo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="ab-inzo-face"
+                src="/meet-inzo/inzo-face-56.webp"
+                srcSet="/meet-inzo/inzo-face-56.webp 1x, /meet-inzo/inzo-face-112.webp 2x, /meet-inzo/inzo-face-168.webp 3x"
+                width={56}
+                height={56}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="ab-inzo-txt">
+                <span className="ab-inzo-q">Wondering about the robot?</span>
+                <span className="ab-inzo-go">
+                  Meet INZO, our mascot<span aria-hidden="true" className="whitespace-nowrap"> →</span>
+                </span>
+              </span>
             </Link>
-          </p>
+          </div>
         </div>
       </section>
 

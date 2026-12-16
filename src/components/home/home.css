@@ -361,31 +361,76 @@
   }
 }
 
-/* "Who's the robot?" link to /meet-inzo (WEB 43): small and quiet, so it
-   reads as an aside, not a second CTA. The padding makes a 32px tap target;
-   the negative bottom margin gives most of it back to the panel. */
+/* WEB 98: "Curious about the robot? Meet INZO →", a divider row under the
+   button and trust row (replaces WEB 43's underlined link). A hairline, then
+   one 44px link: INZO's face, a grey question, a bold green "Meet INZO".
+   No fill, no border, not orange, so it never reads as a second button. */
 .hm .hm-hero .hm-robot {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 5px;
-  margin: 10px 0 -6px;
-  padding: 6px 0;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  min-height: 44px;
+  margin-top: 10px;
+  padding-top: 2px;
+  border-top: 1px solid rgba(26, 37, 48, 0.18);
+  border-radius: 2px;
   font-family: var(--hm-fd);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
   line-height: 20px;
   color: var(--color-secondary);
-  text-decoration: underline;
-  text-decoration-color: rgba(26, 37, 48, 0.35);
-  text-underline-offset: 3px;
-  text-shadow: none;
+  text-decoration: none;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
 }
-.hm .hm-hero .hm-robot:hover {
+.hm .hm-hero .hm-robot-face {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.hm .hm-hero .hm-robot-q {
+  font-weight: 500;
+}
+.hm .hm-hero .hm-robot-go {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+.hm .hm-hero .hm-robot-t {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+.hm .hm-hero .hm-robot-arr {
+  display: inline-block;
+  margin-left: 0.3em;
+  transition: transform 0.18s ease;
+}
+.hm .hm-hero .hm-robot:hover .hm-robot-t {
   text-decoration-color: currentColor;
+}
+.hm .hm-hero .hm-robot:hover .hm-robot-arr {
+  transform: translateX(3px);
+}
+.hm .hm-hero .hm-robot:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm .hm-hero .hm-robot-arr,
+  .hm .hm-hero .hm-robot-t {
+    transition: none;
+  }
+  .hm .hm-hero .hm-robot:hover .hm-robot-arr {
+    transform: none;
+  }
 }
 @media (min-width: 1100px) {
   .hm .hm-hero .hm-robot {
-    margin: 4px 0 -12px;
+    margin: clamp(8px, 1.4vh, 12px) 0 calc(-0.5 * var(--pad) + 4px);
+    text-shadow: none;
   }
 }
 
