@@ -60,7 +60,9 @@ export async function GET(
 
   let pdf: Buffer;
   try {
-    pdf = await fs.readFile(path.join(process.cwd(), guide.file));
+    // turbopackIgnore: the PDFs ship through outputFileTracingIncludes in
+    // next.config.ts; without the hint Next 16.5 traces the whole project.
+    pdf = await fs.readFile(path.join(/* turbopackIgnore: true */ process.cwd(), guide.file));
   } catch (err) {
     // A missing file here means the asset did not make it into the deployment,
     // not that the visitor did anything wrong — surface it as a server error.

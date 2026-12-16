@@ -98,6 +98,7 @@ export function TrafficDemo() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let raf = 0;
     let visible = false;
+    // eslint-disable-next-line react-hooks/purity -- runs in an effect or event handler, not during render
     let last = performance.now();
     let alt = 0;
     const acc: Record<Kind, number> = { voice: 0, video: 0, web: 0, music: 0 };

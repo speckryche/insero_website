@@ -118,6 +118,7 @@ export function LayerDemo() {
     c.setAttribute('stroke', threat ? '#ffd0d0' : '#2bd45a');
     c.setAttribute('stroke-width', '2');
     const u = document.createElementNS(NS, 'use');
+    // eslint-disable-next-line react-hooks/purity -- runs in an effect or event handler, not during render
     u.setAttribute('href', threat ? `#ld-ic-${threat}` : Math.random() < 0.5 ? '#ld-ic-mail' : '#ld-ic-call');
     u.setAttribute('x', '-7');
     u.setAttribute('y', '-7');
@@ -125,6 +126,7 @@ export function LayerDemo() {
     u.setAttribute('height', '14');
     g.append(c, u);
     layer.appendChild(g);
+    // eslint-disable-next-line react-hooks/purity -- runs in an effect or event handler, not during render
     const p = Math.random() < 0.5 ? p1.current : p2.current;
     const L = p.getTotalLength();
     packets.current.push({
@@ -159,6 +161,7 @@ export function LayerDemo() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let raf = 0;
     let visible = false;
+    // eslint-disable-next-line react-hooks/purity -- runs in an effect or event handler, not during render
     let last = performance.now();
     let acc = 0;
 
