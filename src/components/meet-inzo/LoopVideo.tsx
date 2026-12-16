@@ -24,7 +24,7 @@ export function LoopVideo({
   className,
   boxClassName,
 }: {
-  /** File stem in /public/meet-inzo: {name}.webm, {name}.mp4, {name}-poster.webp. */
+  /** File stem in /public/meet-inzo: {name}.mp4, {name}-960.mp4, {name}.webm, {name}-poster.webp. */
   name: string;
   /** Names the pause button: "INZO idle video" gives "Pause INZO idle video". */
   label: string;
@@ -54,8 +54,10 @@ export function LoopVideo({
       >
         {srcOn && (
           <>
-            <source src={`/meet-inzo/${name}.webm`} type="video/webm" />
+            {/* WEB 84a: H.264 first; 960px on phones. */}
+            <source src={`/meet-inzo/${name}-960.mp4`} type="video/mp4" media="(max-width: 600px)" />
             <source src={`/meet-inzo/${name}.mp4`} type="video/mp4" />
+            <source src={`/meet-inzo/${name}.webm`} type="video/webm" />
           </>
         )}
       </video>

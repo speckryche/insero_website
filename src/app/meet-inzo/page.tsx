@@ -109,10 +109,12 @@ export default function MeetInzoPage() {
               aria-label="INZO is reborn: a 24-second video, with voiceover"
             >
               {/* WEB 67: 2560x1440 upscale from 1100px up, 1920x1080 below. */}
-              <source src="/meet-inzo/reborn-1440p.webm" type="video/webm" media="(min-width: 1100px)" />
+              {/* WEB 84a: 960px H.264 on phones, then H.264 before VP9. */}
+              <source src="/meet-inzo/reborn-960.mp4" type="video/mp4" media="(max-width: 600px)" />
               <source src="/meet-inzo/reborn-1440p.mp4" type="video/mp4" media="(min-width: 1100px)" />
-              <source src="/meet-inzo/reborn.webm" type="video/webm" />
+              <source src="/meet-inzo/reborn-1440p.webm" type="video/webm" media="(min-width: 1100px)" />
               <source src="/meet-inzo/reborn.mp4" type="video/mp4" />
+              <source src="/meet-inzo/reborn.webm" type="video/webm" />
             </video>
           </div>
           <figcaption>The 24-second version. Keep scrolling for the full story.</figcaption>

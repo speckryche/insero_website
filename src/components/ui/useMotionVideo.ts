@@ -14,36 +14,29 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
  *   prefers-reduced-motion (including when that setting changes mid-visit).
  * - The visitor's pause (`toggle`, wired to MotionToggle) wins over all of
  *   the above (F-26).
+ * - `gate` (WEB 84a): the caller's own "not yet". While it is false the
+ *   sources still attach on screen, so the clip is buffered, but it does not
+ *   play. The final scene holds its loop this way until the main clip hands
+ *   over. Callers that leave it out get the behaviour above.
  *
  * The caller renders `{srcOn && <source … />}` inside its <video>. Playback
  * is started here; a caller may also set autoPlay (WEB 81: the hero loops
  * do, for iOS), since a play nobody wanted is paused again below.
  */
-/**
- * WEB 82: report a restart or a play() rejection to the ?videodebug=1 readout
- * (VideoDebug). It marks the video with data-videodebug only when the param is
- * on, so without it this is one attribute check and nothing else.
- */
-function debugNote(v: HTMLVideoElement, msg: string) {
-  if (v.dataset.videodebug !== '1') return;
-  v.dispatchEvent(new CustomEvent('videodebug', { detail: msg }));
+
+/** play(), with any rejection caught and ignored. */
+function tryPlay(v: HTMLVideoElement) {
+  v.play().catch(() => {});
 }
 
-/** play(), with any rejection caught (and shown in the debug readout). */
-function tryPlay(v: HTMLVideoElement, why: string) {
-  debugNote(v, `play() ← ${why}`);
-  v.play().catch((e: unknown) => {
-    debugNote(v, `play() rejected: ${e instanceof Error ? `${e.name}: ${e.message}` : String(e)}`);
-  });
-}
-
-export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshold = 0) {
+export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshold = 0, gate = true) {
   const [srcOn, setSrcOn] = useState(false);
   const [paused, setPaused] = useState(false);
   const srcOnRef = useRef(false);
   const pausedRef = useRef(false);
   const onScreen = useRef(false);
   const reduced = useRef(true);
+  const gateRef = useRef(gate);
 
   const sync = useCallback(() => {
     const v = ref.current;
@@ -54,12 +47,25 @@ export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshol
       setSrcOn(true); // the effect below loads and starts it once <source> is in the DOM
       return;
     }
-    if (canMove && srcOnRef.current && !pausedRef.current) {
-      if (v.paused) tryPlay(v, 'on screen');
+    if (canMove && gateRef.current && srcOnRef.current && !pausedRef.current) {
+      if (v.paused) tryPlay(v);
     } else if (!v.paused) {
       v.pause();
     }
   }, [ref]);
+
+  // The caller's gate opened or closed: play or hold accordingly. Sources are
+  // the IntersectionObserver's job, so this only plays or pauses.
+  useEffect(() => {
+    gateRef.current = gate;
+    const v = ref.current;
+    if (!v || !srcOnRef.current) return;
+    if (gate && onScreen.current && !reduced.current && !pausedRef.current) {
+      if (v.paused) tryPlay(v);
+    } else if (!v.paused) {
+      v.pause();
+    }
+  }, [gate, ref]);
 
   useEffect(() => {
     const v = ref.current;
@@ -91,34 +97,31 @@ export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshol
   // nothing else would call play() again until the visitor scrolled.
   // - ended (loop not honoured): rewind and play.
   // - pause we did not ask for (not the visitor's button, not off screen,
-  //   not reduced motion): resume.
-  // - play we did not want (autoPlay after the visitor paused, or off
-  //   screen): pause again, so F-26 and N-13 still win.
+  //   not reduced motion, not the caller's gate): resume.
+  // - play we did not want (autoPlay after the visitor paused, off screen,
+  //   or gate closed): pause again, so F-26 and N-13 still win.
   // - watchdog: playing but currentTime frozen for 2 s: nudge play().
   useEffect(() => {
     const v = ref.current;
     if (!v || !srcOn) return;
-    const wanted = () => onScreen.current && !reduced.current && !pausedRef.current;
+    const wanted = () => onScreen.current && !reduced.current && !pausedRef.current && gateRef.current;
     let lastResume = 0;
-    const resume = (why: string) => {
+    const resume = () => {
       const now = Date.now();
       if (now - lastResume < 400) return; // never spin if play() keeps failing
       lastResume = now;
-      tryPlay(v, `restart: ${why}`);
+      tryPlay(v);
     };
     const onEnded = () => {
       if (!wanted()) return;
       v.currentTime = 0;
-      resume('ended');
+      resume();
     };
     const onPause = () => {
-      if (wanted() && !v.ended) resume('unwanted pause');
+      if (wanted() && !v.ended) resume();
     };
     const onPlay = () => {
-      if (!wanted()) {
-        debugNote(v, 'unwanted play → pause()');
-        v.pause();
-      }
+      if (!wanted()) v.pause();
     };
     let lastT = -1;
     const watchdog = window.setInterval(() => {
@@ -126,7 +129,7 @@ export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshol
         lastT = -1;
         return;
       }
-      if (v.paused || v.currentTime === lastT) resume(v.paused ? 'watchdog: paused' : 'watchdog: frozen');
+      if (v.paused || v.currentTime === lastT) resume();
       lastT = v.currentTime;
     }, 2000);
     v.addEventListener('ended', onEnded);
@@ -145,7 +148,7 @@ export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshol
     const v = ref.current;
     if (!srcOn || !v) return;
     v.load();
-    if (onScreen.current && !reduced.current && !pausedRef.current) tryPlay(v, 'sources attached');
+    if (onScreen.current && !reduced.current && !pausedRef.current && gateRef.current) tryPlay(v);
   }, [srcOn, ref]);
 
   const toggle = useCallback(() => {

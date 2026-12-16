@@ -1,28 +1,46 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Phone } from '@phosphor-icons/react';
 import { company } from '@/config/company';
 import { trackContactClick } from '@/lib/analytics';
+import { MotionToggle } from '@/components/ui/MotionToggle';
+import { useMotionVideo } from '@/components/ui/useMotionVideo';
 
 /** Screens that get the 2560x1440 media (WEB 65). */
 const BIG = '(min-width: 1100px)';
+/** Phones (WEB 84a): loop clip only, 960px files, headline stacked under the clip. */
+const PHONE = '(max-width: 600px)';
 
 /*
- * Final scene (spec section.final). The main clip plays once when the scene
- * is half way up the screen and holds its last frame; when it ends the living
- * loop crossfades in over it and light packets start running down the cable.
+ * WEB 84a: where the main clip hands over to the loop. The main clip's last
+ * frame is framed differently from the loop's first frame (SSIM 0.94 at
+ * thumbnail size, a visible jump), so the crossfade starts at the closest
+ * pair instead: main at 11.1 s against loop at 3.25 s (SSIM 0.98).
+ */
+const HANDOVER_AT = 11.1;
+const LOOP_FROM = 3.25;
+
+/*
+ * Final scene (spec section.final).
  *
- * Replayable without a refresh: once the scene has fully left the viewport,
- * coming back to 50% visible plays the main clip again from the start, and a
- * small Replay button appears whenever the main clip has finished.
+ * Above 600px: the main clip plays once when the scene is half way up the
+ * screen. At HANDOVER_AT the living loop crossfades in over it, starting
+ * from LOOP_FROM, and light packets start running down the cable. Once the
+ * scene has fully left the viewport, coming back to 50% visible plays the
+ * main clip again, and a small Replay button appears after each handover.
  *
- * Under prefers-reduced-motion nothing plays by itself: the poster stays up,
- * and the Replay button (shown from the start) plays it on request.
+ * Phones (≤600px, WEB 84a): no main clip and no crossfade. Only the loop
+ * plays, from the start, with its own still as the poster. The headline and
+ * the CTA stack under the clip instead of covering it (P-01).
  *
- * Both clips start with preload="none" so they cost nothing on first load.
- * They start loading about one viewport before the scene arrives, or when
- * play is first asked for, whichever comes first; play waits for canplay.
+ * The loop runs on useMotionVideo (WEB 81 safety net, N-13 lazy sources,
+ * F-26 pause button). On larger screens it is held with the hook's `gate`
+ * until the main clip hands over. The pause button also holds the main clip.
+ *
+ * Under prefers-reduced-motion nothing plays by itself: the poster stays up.
+ * Above 600px the Replay button (shown from the start) plays the main clip
+ * on request, and it holds its last frame. Phones show the still only.
  */
 
 // The cable from the top edge of the clip down to the building, in the
@@ -35,67 +53,66 @@ const SPEED = 260; // page px per second, as in the spec
 
 export function FinalScene() {
   const sceneRef = useRef<HTMLElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const mainRef = useRef<HTMLVideoElement>(null);
   const loopRef = useRef<HTMLVideoElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const dotsRef = useRef<SVGGElement>(null);
   const playRef = useRef<() => void>(() => {});
-  // Replay shows once the main clip has finished (or, under reduced motion,
-  // from the start, since nothing plays until it is asked to).
+  // null until mounted: the server cannot know the screen width. CSS already
+  // hides the main clip and shows the loop on phones before this resolves.
+  const [phone, setPhone] = useState<boolean | null>(null);
+  // Above 600px: the main clip has handed over and the loop is up.
+  const [looping, setLooping] = useState(false);
+  // Replay shows once the main clip has handed over (or, under reduced
+  // motion, from the start, since nothing plays until it is asked to).
   const [canReplay, setCanReplay] = useState(false);
-  // F-30: the poster is set only once the scene is within a viewport of the
-  // screen (reduced motion included, where the poster is all there is).
-  // WEB 65: 2560x1440 on screens 1100px and wider, 1920x1080 below.
-  const [poster, setPoster] = useState<string>();
+  // F-30: posters are set only once the scene is within a viewport of the
+  // screen. WEB 65: 2560x1440 on screens 1100px and wider, 1920x1080 below.
+  const [mainPoster, setMainPoster] = useState<string>();
+  const [loopPoster, setLoopPoster] = useState<string>();
+
+  const { srcOn, paused, toggle } = useMotionVideo(loopRef, 0, phone === true || looping);
+  const pausedRef = useRef(false);
   useEffect(() => {
-    // IntersectionObserver is in every browser this site supports.
+    pausedRef.current = paused;
+  }, [paused]);
+
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE);
+    const set = () => setPhone(mq.matches);
+    set();
+    mq.addEventListener('change', set);
+    return () => mq.removeEventListener('change', set);
+  }, []);
+
+  // Posters, lazily (F-30).
+  useEffect(() => {
     const scene = sceneRef.current;
-    if (!scene) return;
+    if (!scene || phone === null) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          setPoster(window.matchMedia(BIG).matches ? '/home/final/poster-1440p.webp' : '/home/final/poster.jpg');
-          io.disconnect();
-        }
+        if (!e.isIntersecting) return;
+        if (phone) setLoopPoster('/home/final/loop-poster-960.webp');
+        else setMainPoster(window.matchMedia(BIG).matches ? '/home/final/poster-1440p.webp' : '/home/final/poster.jpg');
+        io.disconnect();
       },
       { rootMargin: '100% 0px' },
     );
     io.observe(scene);
     return () => io.disconnect();
-  }, []);
+  }, [phone]);
 
+  // Light packets run down the cable while the loop is playing.
   useEffect(() => {
-    const scene = sceneRef.current;
-    const main = mainRef.current;
     const loop = loopRef.current;
+    const frame = frameRef.current;
     const path = pathRef.current;
     const dots = dotsRef.current;
-    if (!scene || !main || !loop || !path || !dots) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Reduced motion: offering Replay from the start is the only way in. Set
-    // from a frame callback rather than inline, so the effect itself never
-    // sets state.
-    const showReplay = reduce ? requestAnimationFrame(() => setCanReplay(true)) : 0;
-
-    let played = false;
-    let left = false;
+    if (!loop || !frame || !path || !dots) return;
     let raf = 0;
-    let loaded = false;
-    let waiting: (() => void) | null = null;
-
-    // Lazy load: switch both clips to preload="auto" and call load() once
-    // (Safari will not fetch after preload="none" without the explicit load).
-    const ensureLoaded = () => {
-      if (loaded) return;
-      loaded = true;
-      for (const v of [main, loop]) {
-        v.preload = 'auto';
-        v.load();
-      }
-    };
-
     const tick = (t0: number) => (now: number) => {
-      const scale = main.clientWidth / 854; // clip px -> page px
+      const scale = frame.clientWidth / 854; // clip px -> page px
       const len = path.getTotalLength();
       const total = len * scale;
       [...dots.children].forEach((c, i) => {
@@ -107,20 +124,77 @@ export function FinalScene() {
       });
       raf = requestAnimationFrame(tick(t0));
     };
-
-    const stopPackets = () => {
+    const start = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame((now) => tick(now)(now));
+    };
+    const stop = () => {
       cancelAnimationFrame(raf);
       [...dots.children].forEach((c) => ((c as SVGElement).style.opacity = '0'));
     };
+    loop.addEventListener('playing', start);
+    loop.addEventListener('pause', stop);
+    loop.addEventListener('emptied', stop);
+    return () => {
+      loop.removeEventListener('playing', start);
+      loop.removeEventListener('pause', stop);
+      loop.removeEventListener('emptied', stop);
+      stop();
+    };
+  }, []);
 
-    // From the top: hide the loop and the packets, rewind, play.
+  // Above 600px: the main clip, then the handover to the loop.
+  useEffect(() => {
+    const scene = sceneRef.current;
+    const main = mainRef.current;
+    const loop = loopRef.current;
+    if (phone !== false || !scene || !main || !loop) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Reduced motion: offering Replay from the start is the only way in. Set
+    // from a frame callback rather than inline, so the effect never sets state.
+    const showReplay = reduce ? requestAnimationFrame(() => setCanReplay(true)) : 0;
+
+    let played = false;
+    let left = false;
+    let handed = false;
+    let loaded = false;
+    let waiting: (() => void) | null = null;
+    let settle = 0;
+
+    // Lazy load: switch the main clip to preload="auto" and call load() once
+    // (Safari will not fetch after preload="none" without the explicit load).
+    // The loop loads through useMotionVideo once it is on screen.
+    const ensureLoaded = () => {
+      if (loaded) return;
+      loaded = true;
+      main.preload = 'auto';
+      main.load();
+    };
+
+    const handover = () => {
+      if (handed) return;
+      handed = true;
+      setCanReplay(true);
+      if (reduce) return; // hold the main clip's last frame; no loop under reduced motion
+      const seek = () => {
+        loop.currentTime = LOOP_FROM;
+      };
+      if (loop.readyState >= HTMLMediaElement.HAVE_METADATA) seek();
+      else loop.addEventListener('loadedmetadata', seek, { once: true });
+      setLooping(true); // opens the hook's gate: the loop plays and fades in
+      // Stop decoding the main clip once the loop has faded in over it.
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => main.pause(), 700);
+    };
+
+    // From the top: hide the loop, rewind, play.
     const play = () => {
       played = true;
       left = false;
+      handed = false;
+      window.clearTimeout(settle);
       setCanReplay(false);
-      stopPackets();
-      loop.style.opacity = '0';
-      loop.pause();
+      setLooping(false); // closes the gate: the hook pauses the loop
       ensureLoaded();
       const start = () => {
         waiting = null;
@@ -141,14 +215,11 @@ export function FinalScene() {
     };
     playRef.current = play;
 
-    const onEnded = () => {
-      loop.currentTime = 0;
-      loop.play().catch(() => {});
-      loop.style.opacity = '1';
-      raf = requestAnimationFrame((now) => tick(now)(now));
-      setCanReplay(true);
+    const onTime = () => {
+      if (!reduce && main.currentTime >= HANDOVER_AT) handover();
     };
-    main.addEventListener('ended', onEnded);
+    main.addEventListener('timeupdate', onTime);
+    main.addEventListener('ended', handover);
 
     const dropWaiting = () => {
       if (waiting) main.removeEventListener('canplay', waiting);
@@ -158,34 +229,29 @@ export function FinalScene() {
     if (reduce) {
       return () => {
         cancelAnimationFrame(showReplay);
-        main.removeEventListener('ended', onEnded);
+        main.removeEventListener('timeupdate', onTime);
+        main.removeEventListener('ended', handover);
         dropWaiting();
-        stopPackets();
       };
     }
 
-    // Start loading about one viewport before the scene arrives. Without
-    // IntersectionObserver, load right away.
-    let near: IntersectionObserver | null = null;
-    if (typeof IntersectionObserver === 'undefined') {
-      ensureLoaded();
-    } else {
-      near = new IntersectionObserver(
-        ([e]) => {
-          if (e.isIntersecting) {
-            ensureLoaded();
-            near?.disconnect();
-          }
-        },
-        { rootMargin: '100% 0px' },
-      );
-      near.observe(scene);
-    }
+    // Start loading about one viewport before the scene arrives.
+    const near = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          ensureLoaded();
+          near.disconnect();
+        }
+      },
+      { rootMargin: '100% 0px' },
+    );
+    near.observe(scene);
 
-    // First play: when the scene's top passes the middle of the screen.
+    // First play: when the scene's top passes the middle of the screen, unless
+    // the visitor has paused it.
     const check = () => {
       const r = main.getBoundingClientRect();
-      if (!played && r.top < innerHeight * 0.5 && r.bottom > 0) play();
+      if (!played && !pausedRef.current && r.top < innerHeight * 0.5 && r.bottom > 0) play();
     };
     window.addEventListener('scroll', check, { passive: true });
     check();
@@ -196,7 +262,7 @@ export function FinalScene() {
       ([e]) => {
         if (!e.isIntersecting) {
           if (played) left = true;
-        } else if (left && e.intersectionRatio >= 0.5) {
+        } else if (left && e.intersectionRatio >= 0.5 && !pausedRef.current) {
           play();
         }
       },
@@ -205,71 +271,111 @@ export function FinalScene() {
     io.observe(scene);
 
     return () => {
-      main.removeEventListener('ended', onEnded);
+      main.removeEventListener('timeupdate', onTime);
+      main.removeEventListener('ended', handover);
       window.removeEventListener('scroll', check);
+      window.clearTimeout(settle);
       io.disconnect();
-      near?.disconnect();
+      near.disconnect();
       dropWaiting();
-      stopPackets();
     };
-  }, []);
+  }, [phone]);
+
+  // F-26: the pause button holds the loop (through the hook) and, above
+  // 600px, the main clip too while it is still playing.
+  const mainHeld = useRef(false);
+  const onToggle = useCallback(() => {
+    const next = !pausedRef.current;
+    toggle();
+    const main = mainRef.current;
+    if (!main || phone !== false) return;
+    if (next && !main.paused) {
+      main.pause();
+      mainHeld.current = true;
+    } else if (!next && mainHeld.current) {
+      mainHeld.current = false;
+      main.play().catch(() => {});
+    }
+  }, [phone, toggle]);
 
   return (
     <section ref={sceneRef} aria-labelledby="hm-final-h" className="relative font-display">
-      <video
-        ref={mainRef}
-        muted
-        playsInline
-        preload="none"
-        poster={poster}
-        aria-hidden="true"
-        className="block aspect-[1920/1080] w-full bg-[#7cb6ee] object-fill"
-      >
-        {/* WEB 65: 2560x1440 from 1100px up, 1920x1080 below. */}
-        <source src="/home/final/main-1440p.webm" type="video/webm" media={BIG} />
-        <source src="/home/final/main-1440p.mp4" type="video/mp4" media={BIG} />
-        <source src="/home/final/main.webm" type="video/webm" />
-        <source src="/home/final/main.mp4" type="video/mp4" />
-      </video>
-      <video
-        ref={loopRef}
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-hidden="true"
-        className="absolute top-0 left-0 z-[1] block aspect-[1920/1080] w-full object-fill opacity-0 transition-opacity duration-[900ms] ease-in-out"
-      >
-        <source src="/home/final/loop-1440p.webm" type="video/webm" media={BIG} />
-        <source src="/home/final/loop-1440p.mp4" type="video/mp4" media={BIG} />
-        <source src="/home/final/loop.webm" type="video/webm" />
-        <source src="/home/final/loop.mp4" type="video/mp4" />
-      </video>
-      <svg
-        viewBox="0 0 854 480"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[3] h-full w-full overflow-visible"
-      >
-        <defs>
-          <filter id="hm-final-glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="4" result="b" />
-            <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-        <path ref={pathRef} d={CABLE} fill="none" stroke="none" />
-        <g ref={dotsRef} filter="url(#hm-final-glow)">
-          {Array.from({ length: PACKETS }, (_, i) => (
-            <circle key={i} r="2.6" fill="#e8ffd9" style={{ opacity: 0 }} />
-          ))}
-        </g>
-      </svg>
+      {/* The clip's own box: the videos, the packets and the pause button
+          sit on it. On phones the headline and CTA follow it in the flow. */}
+      <div ref={frameRef} className="relative">
+        <video
+          ref={mainRef}
+          muted
+          playsInline
+          preload="none"
+          poster={mainPoster}
+          aria-hidden="true"
+          className="block aspect-[1920/1080] w-full bg-[#7cb6ee] object-fill max-[600px]:hidden"
+        >
+          {/* WEB 65: 2560x1440 from 1100px up, 1920x1080 below. WEB 84a:
+              H.264 first. Phones never load this clip. */}
+          <source src="/home/final/main-1440p.mp4" type="video/mp4" media={BIG} />
+          <source src="/home/final/main-1440p.webm" type="video/webm" media={BIG} />
+          <source src="/home/final/main.mp4" type="video/mp4" />
+          <source src="/home/final/main.webm" type="video/webm" />
+        </video>
+        <video
+          ref={loopRef}
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster={loopPoster}
+          aria-hidden="true"
+          className={`absolute top-0 left-0 z-[1] block aspect-[1920/1080] w-full object-fill transition-opacity duration-[600ms] ease-in-out max-[600px]:static max-[600px]:bg-[#7cb6ee] max-[600px]:opacity-100 ${
+            looping ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          {srcOn && (
+            <>
+              {/* WEB 84a: 960px H.264 on phones, then H.264 before VP9. */}
+              <source src="/home/final/loop-960.mp4" type="video/mp4" media={PHONE} />
+              <source src="/home/final/loop-1440p.mp4" type="video/mp4" media={BIG} />
+              <source src="/home/final/loop-1440p.webm" type="video/webm" media={BIG} />
+              <source src="/home/final/loop.mp4" type="video/mp4" />
+              <source src="/home/final/loop.webm" type="video/webm" />
+            </>
+          )}
+        </video>
+        <svg
+          viewBox="0 0 854 480"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[3] h-full w-full overflow-visible"
+        >
+          <defs>
+            <filter id="hm-final-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path ref={pathRef} d={CABLE} fill="none" stroke="none" />
+          <g ref={dotsRef} filter="url(#hm-final-glow)">
+            {Array.from({ length: PACKETS }, (_, i) => (
+              <circle key={i} r="2.6" fill="#e8ffd9" style={{ opacity: 0 }} />
+            ))}
+          </g>
+        </svg>
+        <MotionToggle
+          paused={paused}
+          onToggle={onToggle}
+          label="closing video"
+          className="absolute bottom-3 left-3 z-[4]"
+        />
+      </div>
       {/* F-27: the home pillar cards' frosted panel (white 84%, 10px blur,
-          22px radius) instead of a white glow on the saturated sky. */}
-      <div className="absolute top-[28%] left-[6vw] z-[2] -ml-[clamp(14px,1.6vw,26px)] rounded-[22px] bg-white/84 px-[clamp(14px,1.6vw,26px)] py-[clamp(10px,1.2vw,20px)] backdrop-blur-[10px] max-[600px]:top-[22%] max-[600px]:rounded-[16px]">
+          22px radius) instead of a white glow on the saturated sky. WEB 84a
+          (P-01): on phones it no longer covers the clip; it stacks under it
+          as a light sky-tinted box. */}
+      <div className="absolute top-[28%] left-[6vw] z-[2] -ml-[clamp(14px,1.6vw,26px)] rounded-[22px] bg-white/84 px-[clamp(14px,1.6vw,26px)] py-[clamp(10px,1.2vw,20px)] backdrop-blur-[10px] max-[600px]:static max-[600px]:mx-[6vw] max-[600px]:mt-[22px] max-[600px]:rounded-[16px] max-[600px]:bg-[#eaf3fc] max-[600px]:backdrop-blur-none">
         <h2
           id="hm-final-h"
           className="text-[min(clamp(28px,3.6vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.05]! tracking-[-.02em] text-[#14202c]!"
@@ -279,11 +385,11 @@ export function FinalScene() {
           Let&apos;s find yours.
         </h2>
       </div>
-      {/* Under the headline on the footage; below the clip on phones, where the
-          16:9 frame is too short to hold both. The top is the panel's top
-          (28%) plus its two padding bands, the two lines (2 x 1.05 x font
-          size) and a gap. */}
-      <div className="absolute top-[calc(28%+2*clamp(10px,1.2vw,20px)+2.1*clamp(28px,3.6vw,60px)+clamp(18px,2vw,30px))] left-[6vw] z-[2] flex flex-wrap items-center gap-x-[22px] gap-y-[12px] max-[600px]:static max-[600px]:px-[6vw] max-[600px]:pt-[22px] max-[600px]:pb-[30px]">
+      {/* Under the headline on the footage; below the headline on phones,
+          where the 16:9 frame is too short to hold either. The top is the
+          panel's top (28%) plus its two padding bands, the two lines
+          (2 x 1.05 x font size) and a gap. */}
+      <div className="absolute top-[calc(28%+2*clamp(10px,1.2vw,20px)+2.1*clamp(28px,3.6vw,60px)+clamp(18px,2vw,30px))] left-[6vw] z-[2] flex flex-wrap items-center gap-x-[22px] gap-y-[12px] max-[600px]:static max-[600px]:px-[6vw] max-[600px]:pt-[18px] max-[600px]:pb-[30px]">
         <a
           href="#get-started"
           className="inline-flex min-h-[48px] items-center gap-[8px] rounded-[12px] bg-[var(--color-accent-cta)] px-[22px] text-[18px] font-bold text-white no-underline shadow-[0_10px_15px_-3px_rgba(201,80,0,0.25)] transition-colors hover:bg-[var(--color-accent-cta-hover)]"
@@ -300,7 +406,7 @@ export function FinalScene() {
           {company.phoneFormatted}
         </a>
       </div>
-      {canReplay && (
+      {canReplay && phone === false && (
         <button
           type="button"
           aria-label="Replay video"

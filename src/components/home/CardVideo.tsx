@@ -111,8 +111,10 @@ export function CardVideo({
         style={{ objectPosition: pos }}
         className="absolute inset-0 h-full w-full object-cover"
       >
-        <source src={`/home/cards-v2/${name}.webm`} type="video/webm" />
+        {/* WEB 84a: H.264 first (iPhones have no VP9 hardware decode); 960px on phones. */}
+        <source src={`/home/cards-v2/${name}-960.mp4`} type="video/mp4" media="(max-width: 600px)" />
         <source src={`/home/cards-v2/${name}.mp4`} type="video/mp4" />
+        <source src={`/home/cards-v2/${name}.webm`} type="video/webm" />
       </video>
     </div>
   );
