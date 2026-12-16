@@ -193,9 +193,10 @@
   background: #f7f4ef;
 }
 .ab-mem-in {
-  /* WEB 91c: photo + text centred as a pair, tops aligned. */
+  /* WEB 91c: photo + text centred as a pair. WEB 91d: text centred
+     vertically against the photo. */
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
   gap: clamp(32px, 4vw, 56px);
   max-width: 1000px;
@@ -248,10 +249,12 @@
     width: 260px;
   }
 }
-/* Phones: the photo stacks above the text, full content width up to 360px. */
-@media (max-width: 599px) {
+/* Phones (WEB 91d: below 680px, was 600): the photo stacks above the text,
+   full content width up to 360px. */
+@media (max-width: 679px) {
   .ab-mem-in {
     flex-direction: column;
+    align-items: flex-start;
     gap: 24px;
   }
   .ab-mem-ph {
