@@ -7,6 +7,7 @@ import { X, CheckCircle, ArrowRight, DownloadSimple } from '@phosphor-icons/reac
 import { submitLeadMagnetDownload } from '@/app/api/lead-magnets/download/actions';
 import { SAVE_FAILED_MESSAGE } from '@/lib/lead-magnets/messages';
 import { trackDownload } from '@/lib/analytics';
+import { dialogOpener } from './last-pressed';
 
 export interface DownloadModalProps {
   isOpen: boolean;
@@ -104,7 +105,8 @@ export function DownloadModal({
   const onEscape = useEffectEvent(() => handleClose());
   useEffect(() => {
     if (!isOpen) return;
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    // WEB 94: see last-pressed.ts (Safari does not focus clicked buttons).
+    const opener = dialogOpener();
     const focusables = () =>
       Array.from(
         dialogRef.current?.querySelectorAll<HTMLElement>(
@@ -123,23 +125,20 @@ export function DownloadModal({
         return;
       }
       if (e.key !== 'Tab' || !dialogRef.current) return;
+      // WEB 94: move focus ourselves on every Tab. Safari's default Tab skips
+      // buttons and links, so letting the browser move it (and only catching
+      // the wrap) let focus walk out of the dialog from the checkbox.
+      e.preventDefault();
       const items = focusables();
       if (items.length === 0) {
-        e.preventDefault();
         dialogRef.current.focus();
         return;
       }
-      const first = items[0];
-      const last = items[items.length - 1];
-      const active = document.activeElement;
-      const inside = dialogRef.current.contains(active);
-      if (e.shiftKey && (active === first || !inside)) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (active === last || !inside)) {
-        e.preventDefault();
-        first.focus();
-      }
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey
+        ? i <= 0 ? items.length - 1 : i - 1
+        : i === -1 || i === items.length - 1 ? 0 : i + 1;
+      items[next].focus();
     };
     document.addEventListener('keydown', onKey);
     return () => {
@@ -187,11 +186,12 @@ export function DownloadModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-          onClick={handleClose}
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 overscroll-contain"
         >
-          {/* Backdrop */}
-          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
+          {/* Backdrop. WEB 94: inert on purpose. A click, tap or scroll outside
+              never closes the form (a stray tap lost what visitors had typed);
+              only Cancel, the × button or Escape do. */}
+          <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" aria-hidden="true" />
 
           {/* Modal */}
           <motion.div
@@ -204,11 +204,10 @@ export function DownloadModal({
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            onClick={e => e.stopPropagation()}
-            className="relative focus:outline-none bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto"
+            className="relative focus:outline-none bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto overscroll-contain"
           >
-            {/* Close button */}
-            <button type="button" aria-label="Close" onClick={handleClose} className="absolute top-4 right-4 p-1 text-[var(--color-gray-500)] hover:text-[#1e293b] transition-colors">
+            {/* Close button. WEB 94: a 44px target (was 28px), same icon spot. */}
+            <button type="button" aria-label="Close" onClick={handleClose} className="absolute top-1 right-1 flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-gray-500)] hover:text-[#1e293b] transition-colors">
               <X weight="bold" className="w-5 h-5" aria-hidden="true" />
             </button>
 
@@ -325,10 +324,15 @@ export function DownloadModal({
                       <p role="alert" className="text-sm text-red-700 bg-red-50 p-3 rounded-xl">{error}</p>
                     )}
 
+                    {/* WEB 94: Cancel next to the submit, in the secondary style
+                        (white, dark border, as the phone bar's Call). Submit
+                        first in the DOM and on screen: stacked on phones, side
+                        by side from 480px. */}
+                    <div className="flex flex-col gap-3 min-[480px]:flex-row">
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-accent-cta text-white font-semibold rounded-xl hover:bg-accent-cta-hover transition-colors disabled:opacity-50"
+                      className="flex-1 min-w-0 flex items-center justify-center gap-2 px-6 py-3 min-h-11 bg-accent-cta text-white font-semibold rounded-xl hover:bg-accent-cta-hover transition-colors disabled:opacity-50"
                     >
                       {submitting ? 'Sending…' : (
                         <>
@@ -337,6 +341,14 @@ export function DownloadModal({
                         </>
                       )}
                     </button>
+                    <button
+                      type="button"
+                      onClick={handleClose}
+                      className="shrink-0 flex items-center justify-center px-6 py-3 min-h-11 bg-white text-[#1a2530] border-2 border-[#1a2530] font-semibold rounded-xl hover:bg-[#f1f5f9] transition-colors"
+                    >
+                      Cancel
+                    </button>
+                    </div>
                   </form>
                 </>
               )}
