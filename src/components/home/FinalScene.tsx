@@ -9,7 +9,8 @@ import { useMotionVideo } from '@/components/ui/useMotionVideo';
 
 /** Screens that get the 2560x1440 media (WEB 65). */
 const BIG = '(min-width: 1100px)';
-/** Phones (WEB 84a): loop clip only, 960px files, headline stacked under the clip. */
+/** Phones: 960px files, headline stacked under the clip (WEB 84a). Since WEB 89
+ * they play the full story too: main clip, then the loop. */
 const PHONE = '(max-width: 600px)';
 
 /*
@@ -24,23 +25,24 @@ const LOOP_FROM = 3.25;
 /*
  * Final scene (spec section.final).
  *
- * Above 600px: the main clip plays once when the scene is half way up the
- * screen. At HANDOVER_AT the living loop crossfades in over it, starting
+ * Every screen size (phones too, since WEB 89): the main clip plays once when
+ * the scene is half way up the screen. At HANDOVER_AT the living loop crossfades in over it, starting
  * from LOOP_FROM, and light packets start running down the cable. Once the
  * scene has fully left the viewport, coming back to 50% visible plays the
  * main clip again, and a small Replay button appears after each handover.
  *
- * Phones (≤600px, WEB 84a): no main clip and no crossfade. Only the loop
- * plays, from the start, with its own still as the poster. The headline and
- * the CTA stack under the clip instead of covering it (P-01).
+ * Phones (≤600px): 960px files (main-960 and loop-960, constant 24 fps, a
+ * keyframe every second). WEB 89 undid the WEB 84a "loop only" choice, which
+ * opened the scene mid-story on the loop. The headline and the CTA stack
+ * under the clip instead of covering it (P-01).
  *
  * The loop runs on useMotionVideo (WEB 81 safety net, N-13 lazy sources,
- * F-26 pause button). On larger screens it is held with the hook's `gate`
- * until the main clip hands over. The pause button also holds the main clip.
+ * F-26 pause button). It is held with the hook's `gate` until the main clip
+ * hands over. The pause button also holds the main clip.
  *
  * Under prefers-reduced-motion nothing plays by itself: the poster stays up.
- * Above 600px the Replay button (shown from the start) plays the main clip
- * on request, and it holds its last frame. Phones show the still only.
+ * The Replay button (shown from the start) plays the main clip on request,
+ * and it holds its last frame.
  */
 
 // The cable from the top edge of the clip down to the building, in the
@@ -59,20 +61,19 @@ export function FinalScene() {
   const pathRef = useRef<SVGPathElement>(null);
   const dotsRef = useRef<SVGGElement>(null);
   const playRef = useRef<() => void>(() => {});
-  // null until mounted: the server cannot know the screen width. CSS already
-  // hides the main clip and shows the loop on phones before this resolves.
+  // null until mounted: the server cannot know the screen width.
   const [phone, setPhone] = useState<boolean | null>(null);
-  // Above 600px: the main clip has handed over and the loop is up.
+  // The main clip has handed over and the loop is up.
   const [looping, setLooping] = useState(false);
   // Replay shows once the main clip has handed over (or, under reduced
   // motion, from the start, since nothing plays until it is asked to).
   const [canReplay, setCanReplay] = useState(false);
   // F-30: posters are set only once the scene is within a viewport of the
-  // screen. WEB 65: 2560x1440 on screens 1100px and wider, 1920x1080 below.
+  // screen. WEB 65: 2560x1440 on screens 1100px and wider, 1920x1080 below,
+  // 960x540 on phones (WEB 89).
   const [mainPoster, setMainPoster] = useState<string>();
-  const [loopPoster, setLoopPoster] = useState<string>();
 
-  const { srcOn, paused, toggle } = useMotionVideo(loopRef, 0, phone === true || looping);
+  const { srcOn, paused, toggle } = useMotionVideo(loopRef, 0, looping);
   const pausedRef = useRef(false);
   useEffect(() => {
     pausedRef.current = paused;
@@ -93,8 +94,13 @@ export function FinalScene() {
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
-        if (phone) setLoopPoster('/home/final/loop-poster-960.webp');
-        else setMainPoster(window.matchMedia(BIG).matches ? '/home/final/poster-1440p.webp' : '/home/final/poster.jpg');
+        setMainPoster(
+          phone
+            ? '/home/final/poster-960.webp'
+            : window.matchMedia(BIG).matches
+              ? '/home/final/poster-1440p.webp'
+              : '/home/final/poster.jpg',
+        );
         io.disconnect();
       },
       { rootMargin: '100% 0px' },
@@ -143,12 +149,13 @@ export function FinalScene() {
     };
   }, []);
 
-  // Above 600px: the main clip, then the handover to the loop.
+  // The main clip, then the handover to the loop (every screen size; on
+  // phones `phone` only picks the 960px files, through <source media>).
   useEffect(() => {
     const scene = sceneRef.current;
     const main = mainRef.current;
     const loop = loopRef.current;
-    if (phone !== false || !scene || !main || !loop) return;
+    if (phone === null || !scene || !main || !loop) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Reduced motion: offering Replay from the start is the only way in. Set
     // from a frame callback rather than inline, so the effect never sets state.
@@ -281,14 +288,14 @@ export function FinalScene() {
     };
   }, [phone]);
 
-  // F-26: the pause button holds the loop (through the hook) and, above
-  // 600px, the main clip too while it is still playing.
+  // F-26: the pause button holds the loop (through the hook) and the main
+  // clip too while it is still playing.
   const mainHeld = useRef(false);
   const onToggle = useCallback(() => {
     const next = !pausedRef.current;
     toggle();
     const main = mainRef.current;
-    if (!main || phone !== false) return;
+    if (!main || phone === null) return;
     if (next && !main.paused) {
       main.pause();
       mainHeld.current = true;
@@ -310,10 +317,11 @@ export function FinalScene() {
           preload="none"
           poster={mainPoster}
           aria-hidden="true"
-          className="block aspect-[1920/1080] w-full bg-[#7cb6ee] object-fill max-[600px]:hidden"
+          className="block aspect-[1920/1080] w-full bg-[#7cb6ee] object-fill"
         >
           {/* WEB 65: 2560x1440 from 1100px up, 1920x1080 below. WEB 84a:
-              H.264 first. Phones never load this clip. */}
+              H.264 first. WEB 89: 960x540 on phones. */}
+          <source src="/home/final/main-960.mp4" type="video/mp4" media={PHONE} />
           <source src="/home/final/main-1440p.mp4" type="video/mp4" media={BIG} />
           <source src="/home/final/main-1440p.webm" type="video/webm" media={BIG} />
           <source src="/home/final/main.mp4" type="video/mp4" />
@@ -325,9 +333,8 @@ export function FinalScene() {
           loop
           playsInline
           preload="none"
-          poster={loopPoster}
           aria-hidden="true"
-          className={`absolute top-0 left-0 z-[1] block aspect-[1920/1080] w-full object-fill transition-opacity duration-[600ms] ease-in-out max-[600px]:static max-[600px]:bg-[#7cb6ee] max-[600px]:opacity-100 ${
+          className={`absolute top-0 left-0 z-[1] block aspect-[1920/1080] w-full object-fill transition-opacity duration-[600ms] ease-in-out ${
             looping ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -370,6 +377,18 @@ export function FinalScene() {
           label="closing video"
           className="absolute bottom-3 left-3 z-[4]"
         />
+        {/* Inside the clip box (WEB 89), so on phones it sits on the clip and
+            not under the CTA; on wider screens the box is the whole scene. */}
+        {canReplay && phone !== null && (
+          <button
+            type="button"
+            aria-label="Replay video"
+            onClick={() => playRef.current()}
+            className="absolute right-[clamp(12px,2vw,28px)] bottom-[clamp(12px,2vw,28px)] z-[4] cursor-pointer rounded-full border-0 bg-white/70 px-[14px] py-[7px] max-[600px]:min-h-[44px] pointer-coarse:min-h-[44px] font-[inherit] text-[14px] font-bold text-[#14202c] shadow-[0_4px_14px_rgba(20,32,44,.12)] backdrop-blur-[6px] transition-colors hover:bg-white/90 focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
+          >
+            <span aria-hidden="true">↺</span> Replay
+          </button>
+        )}
       </div>
       {/* F-27: the home pillar cards' frosted panel (white 84%, 10px blur,
           22px radius) instead of a white glow on the saturated sky. WEB 84a
@@ -406,16 +425,6 @@ export function FinalScene() {
           {company.phoneFormatted}
         </a>
       </div>
-      {canReplay && phone === false && (
-        <button
-          type="button"
-          aria-label="Replay video"
-          onClick={() => playRef.current()}
-          className="absolute right-[clamp(12px,2vw,28px)] bottom-[clamp(12px,2vw,28px)] z-[4] cursor-pointer rounded-full border-0 bg-white/70 px-[14px] py-[7px] font-[inherit] text-[14px] font-bold text-[#14202c] shadow-[0_4px_14px_rgba(20,32,44,.12)] backdrop-blur-[6px] transition-colors hover:bg-white/90 focus-visible:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-bright"
-        >
-          <span aria-hidden="true">↺</span> Replay
-        </button>
-      )}
     </section>
   );
 }
