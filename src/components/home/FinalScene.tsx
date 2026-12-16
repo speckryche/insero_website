@@ -18,8 +18,10 @@ const PHONE = '(max-width: 600px)';
  * frame is framed differently from the loop's first frame (SSIM 0.94 at
  * thumbnail size, a visible jump), so the crossfade starts at the closest
  * pair instead: main at 11.1 s against loop at 3.25 s (SSIM 0.98).
+ * WEB 90: the main clip lost its repeated frames and now runs at an even
+ * 18 fps; the same picture (old frame 266, new frame 199) starts at 11.06 s.
  */
-const HANDOVER_AT = 11.1;
+const HANDOVER_AT = 11.06;
 const LOOP_FROM = 3.25;
 
 /*
@@ -31,7 +33,7 @@ const LOOP_FROM = 3.25;
  * scene has fully left the viewport, coming back to 50% visible plays the
  * main clip again, and a small Replay button appears after each handover.
  *
- * Phones (≤600px): 960px files (main-960 and loop-960, constant 24 fps, a
+ * Phones (≤600px): 960px files (main-960 at a constant 18 fps, loop-960 at 24 fps, a
  * keyframe every second). WEB 89 undid the WEB 84a "loop only" choice, which
  * opened the scene mid-story on the loop. The headline and the CTA stack
  * under the clip instead of covering it (P-01).
