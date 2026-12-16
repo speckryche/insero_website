@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { SIGNATURE_HTML, SIGNATURE_TEXT } from './email-signature';
 
 // Only create client if API key is available
 const resend = process.env.RESEND_API_KEY
@@ -227,5 +228,36 @@ This lead has been automatically added to the CRM.
     throw error;
   }
 
+  return emailData;
+}
+
+// WEB 97: confirmation to the visitor after a lead saves. Callers send it after
+// the sales@ notification and catch any error, so it never fails the form.
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+export async function sendVisitorConfirmation({ firstName, email }: { firstName: string; email: string }) {
+  const to = leadReplyTo(email).replyTo;
+  if (!to) return null; // no plain, valid address: nothing to send
+  if (!resend) {
+    console.warn('Resend not configured - skipping visitor confirmation');
+    return null;
+  }
+  const first = firstName.trim();
+  const body = "thanks for reaching out. We've got your message and will be in touch. If you'd like to talk sooner, just give me a call.";
+
+  const { data: emailData, error } = await resend.emails.send({
+    from: 'Speck Hansen <noreply@insero.cloud>',
+    replyTo: 'sales@insero.cloud',
+    to,
+    subject: 'We got your message — Insero',
+    text: `Hi ${first}, ${body}\n\n${SIGNATURE_TEXT}`,
+    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; color: #1a2530;">
+  <p>Hi ${escapeHtml(first)}, ${escapeHtml(body)}</p>
+  <div style="margin-top: 24px;">${SIGNATURE_HTML}</div>
+</div>`,
+  });
+
+  if (error) throw error;
   return emailData;
 }

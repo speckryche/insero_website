@@ -2,7 +2,7 @@
 
 import { supabaseServer } from '@/lib/supabase-server';
 import { WebsiteLead } from '@/lib/supabase';
-import { sendLeadNotification } from '@/lib/email';
+import { sendLeadNotification, sendVisitorConfirmation } from '@/lib/email';
 import { checkForSpam, logSpamSubmission } from '@/lib/spam';
 import { newLeadRef } from '@/lib/lead-ref';
 import { HOME_INTAKE_SERVICES } from '@/data/home-intake';
@@ -137,6 +137,13 @@ export async function submitHomeIntake(data: HomeIntakeFormData): Promise<Submit
     } catch (emailError) {
       // Log but don't fail the submission if email fails
       console.error('Email notification failed:', emailError);
+    }
+
+    // WEB 97: confirmation to the visitor; never fails the form.
+    try {
+      await sendVisitorConfirmation({ firstName, email });
+    } catch (confirmError) {
+      console.error('Visitor confirmation email failed:', confirmError);
     }
 
     return { success: true, ref };

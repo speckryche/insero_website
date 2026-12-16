@@ -2,7 +2,7 @@
 
 import { supabaseServer } from '@/lib/supabase-server';
 import { WebsiteLead } from '@/lib/supabase';
-import { sendLeadNotification } from '@/lib/email';
+import { sendLeadNotification, sendVisitorConfirmation } from '@/lib/email';
 import { checkForSpam, logSpamSubmission } from '@/lib/spam';
 import { newLeadRef } from '@/lib/lead-ref';
 import { servicesWithSource } from '@/lib/lead-source';
@@ -107,6 +107,16 @@ export async function submitContactForm(input: ContactFormData): Promise<SubmitR
     } catch (emailError) {
       // Log but don't fail the submission if email fails
       console.error('Email notification failed:', emailError);
+    }
+
+    // WEB 97: confirmation to the visitor, only when the lead was saved.
+    // Never fails the form: an error is logged and success is still returned.
+    if (ref) {
+      try {
+        await sendVisitorConfirmation({ firstName: data.firstName, email: data.email });
+      } catch (confirmError) {
+        console.error('Visitor confirmation email failed:', confirmError);
+      }
     }
 
     return ref ? { success: true, ref } : { success: true };
