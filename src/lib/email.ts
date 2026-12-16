@@ -14,6 +14,19 @@ function leadReplyTo(email?: string): { replyTo?: string } {
   return e && e.length <= 254 && /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(e) ? { replyTo: e } : {};
 }
 
+// WEB 97d: every value a visitor typed is escaped before it goes into an
+// email's HTML, so markup or links in a form field show as plain text.
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+/** Escaped, with line breaks kept (escape first, then newlines become <br>). */
+const escapeMultiline = (s: string) => escapeHtml(s).replace(/\r\n|\r|\n/g, '<br>');
+/** Escaped email; a mailto link only when it is a plain, valid address. */
+const emailHtml = (email: string) => {
+  const safe = escapeHtml(email);
+  return leadReplyTo(email).replyTo ? `<a href="mailto:${safe}">${safe}</a>` : safe;
+};
+const h = (v: unknown) => escapeHtml(String(v ?? ''));
+
 type LeadNotificationData = {
   firstName: string;
   lastName: string;
@@ -72,19 +85,19 @@ This lead has been automatically added to the CRM.
       <div class="section">
         <div class="label">Contact Information</div>
         <div class="value">
-          <strong>Name:</strong> ${firstName} ${lastName}<br>
-          <strong>Email:</strong> <a href="mailto:${email}">${email}</a><br>
-          <strong>Phone:</strong> ${phone || 'Not provided'}<br>
-          <strong>Company:</strong> ${company || 'Not provided'}
+          <strong>Name:</strong> ${h(firstName)} ${h(lastName)}<br>
+          <strong>Email:</strong> ${emailHtml(email)}<br>
+          <strong>Phone:</strong> ${phone ? h(phone) : 'Not provided'}<br>
+          <strong>Company:</strong> ${company ? h(company) : 'Not provided'}
         </div>
       </div>
       <div class="section">
         <div class="label">Services Interested In</div>
-        <div class="value">${servicesDisplay}</div>
+        <div class="value">${h(servicesDisplay)}</div>
       </div>
       <div class="section">
         <div class="label">Message</div>
-        <div class="value">${message || 'No message provided'}</div>
+        <div class="value">${message ? escapeMultiline(message) : 'No message provided'}</div>
       </div>
     </div>
     <div class="footer">
@@ -184,22 +197,22 @@ This lead has been automatically added to the CRM.
       <div class="section">
         <div class="label">Contact Information</div>
         <div class="value">
-          <strong>Name:</strong> ${fullName}<br>
-          <strong>Center Name:</strong> ${centerName}<br>
-          <strong>Email:</strong> <a href="mailto:${email}">${email}</a><br>
-          <strong>Phone:</strong> ${phone}
+          <strong>Name:</strong> ${h(fullName)}<br>
+          <strong>Center Name:</strong> ${h(centerName)}<br>
+          <strong>Email:</strong> ${emailHtml(email)}<br>
+          <strong>Phone:</strong> ${h(phone)}
         </div>
       </div>
       <div class="section">
         <div class="label">Center Details</div>
         <div class="value">
-          <strong>Locations:</strong> ${locationCount}<br>
-          <strong>Staff:</strong> ${staffCount}
+          <strong>Locations:</strong> ${h(locationCount)}<br>
+          <strong>Staff:</strong> ${h(staffCount)}
         </div>
       </div>
       <div class="section">
         <div class="label">Biggest Phone Challenge</div>
-        <div class="value">${challenge || 'Not provided'}</div>
+        <div class="value">${challenge ? escapeMultiline(challenge) : 'Not provided'}</div>
       </div>
     </div>
     <div class="footer">
@@ -235,8 +248,6 @@ This lead has been automatically added to the CRM.
 
 // WEB 97: confirmation to the visitor after a lead saves. Callers send it after
 // the sales@ notification and catch any error, so it never fails the form.
-const escapeHtml = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 export async function sendVisitorConfirmation({ firstName, email }: { firstName: string; email: string }) {
   const to = leadReplyTo(email).replyTo;
