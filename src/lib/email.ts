@@ -52,14 +52,15 @@ This lead has been automatically added to the CRM.
 <html>
 <head>
   <style>
+    /* WEB 97c: left-aligned like a normal email, no background panels. */
     body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-    .header { background: #0f2b46; color: white; padding: 20px; border-radius: 8px 8px 0 0; }
-    .content { background: #f9fafb; padding: 20px; border: 1px solid #e5e7eb; }
+    .container { max-width: 600px; margin: 0; padding: 0; text-align: left; }
+    .header { color: #0f2b46; padding: 0 0 12px; border-bottom: 1px solid #e5e7eb; }
+    .content { padding: 16px 0; }
     .section { margin-bottom: 20px; }
     .label { font-weight: bold; color: #0f2b46; }
     .value { margin-top: 4px; }
-    .footer { background: #f3f4f6; padding: 15px; border-radius: 0 0 8px 8px; font-size: 12px; color: #6b7280; }
+    .footer { padding: 12px 0 0; border-top: 1px solid #e5e7eb; font-size: 12px; color: #6b7280; }
   </style>
 </head>
 <body>
@@ -158,16 +159,17 @@ This lead has been automatically added to the CRM.
 <html>
 <head>
   <style>
+    /* WEB 97c: left-aligned like a normal email, no background panels. */
     body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
-    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
-    .header { background: #1E293B; color: white; padding: 20px; border-radius: 8px 8px 0 0; }
-    .content { background: #f9fafb; padding: 20px; border: 1px solid #e5e7eb; }
+    .container { max-width: 600px; margin: 0; padding: 0; text-align: left; }
+    .header { color: #1E293B; padding: 0 0 12px; border-bottom: 1px solid #e5e7eb; }
+    .content { padding: 16px 0; }
     .section { margin-bottom: 20px; }
     .label { font-weight: bold; color: #1E293B; }
     .value { margin-top: 4px; }
-    .footer { background: #f3f4f6; padding: 15px; border-radius: 0 0 8px 8px; font-size: 12px; color: #6b7280; }
+    .footer { padding: 12px 0 0; border-top: 1px solid #e5e7eb; font-size: 12px; color: #6b7280; }
     .badge { display: inline-block; background: #4A9FD9; color: white; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: bold; }
-    .source-note { background: #EBF5FC; border: 1px solid #D1E9F7; border-radius: 6px; padding: 12px; margin-bottom: 20px; font-size: 13px; color: #1E293B; }
+    .source-note { border: 1px solid #D1E9F7; border-radius: 6px; padding: 12px; margin-bottom: 20px; font-size: 13px; color: #1E293B; }
   </style>
 </head>
 <body>
@@ -247,7 +249,7 @@ export async function sendVisitorConfirmation({ firstName, email }: { firstName:
   const body = "thanks for reaching out. We've got your message and will be in touch. If you'd like to talk sooner, just give me a call.";
 
   const { data: emailData, error } = await resend.emails.send({
-    from: 'Speck Hansen <noreply@insero.cloud>',
+    from: 'Speck Hansen <sales@insero.cloud>',
     replyTo: 'sales@insero.cloud',
     to,
     subject: 'We got your message — Insero',
