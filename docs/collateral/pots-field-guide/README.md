@@ -18,9 +18,9 @@ Three US Letter pages, real text (searchable, screen-reader friendly).
   than shrinking them below 1800 px wide.
 - The numbered pins on page 2 are positioned in % over `inzo-cutaway.jpg`
   (`left`/`top` on each `.pin`). If that image changes, re-check every pin.
-- The "Get your POTS quote →" button links to https://insero.cloud/contact
-  until /services/pots-replacement is live; switch it back at launch and
-  re-render.
+- The "Get your POTS quote →" button links to
+  https://insero.cloud/services/pots-replacement (since WEB 95, after launch;
+  it pointed at /contact before the page went live).
 - Open `index.html` in Chrome to preview; File → Print shows the page breaks.
 
 ## Re-render
