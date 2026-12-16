@@ -709,3 +709,17 @@
 .ar-cmp-side.is-hi .ar-cmp-dot {
   background: var(--g);
 }
+
+/* WEB 87e (R-05): on phones and touch screens the topic chip's tap area
+   reaches 44px (the pill stays 34px; a transparent area adds 5px above and
+   below). */
+@media (max-width: 760px), (pointer: coarse) {
+  .ar-chip {
+    position: relative;
+  }
+  .ar-chip::after {
+    content: '';
+    position: absolute;
+    inset: -5px 0;
+  }
+}
