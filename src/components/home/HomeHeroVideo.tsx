@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { MotionToggle } from '@/components/ui/MotionToggle';
 import { useMotionVideo } from '@/components/ui/useMotionVideo';
+import { VideoDebug } from '@/components/ui/VideoDebug';
 
 /**
  * The homepage hero's looping video plus its pause control (F-26).
@@ -39,10 +40,10 @@ export function HomeHeroVideo() {
         {srcOn && (
           <>
             {/* WEB 67: 2560x1440 upscale from 1100px up, 1920x1080 below. */}
-            <source src="/hero/hero-loop-1440p.webm" type="video/webm" media="(min-width: 1100px)" />
             <source src="/hero/hero-loop-1440p.mp4" type="video/mp4" media="(min-width: 1100px)" />
-            <source src="/hero/hero-loop.webm" type="video/webm" />
+            <source src="/hero/hero-loop-1440p.webm" type="video/webm" media="(min-width: 1100px)" />
             <source src="/hero/hero-loop.mp4" type="video/mp4" />
+            <source src="/hero/hero-loop.webm" type="video/webm" />
           </>
         )}
       </video>
@@ -52,6 +53,8 @@ export function HomeHeroVideo() {
         label="hero video"
         className="hm-hero-pause absolute right-3 bottom-3 z-[5]"
       />
+      {/* WEB 82 (temporary): ?videodebug=1 readout; nothing without the param. */}
+      <VideoDebug video={ref} label="home hero" />
     </>
   );
 }

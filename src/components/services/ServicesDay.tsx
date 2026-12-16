@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { usePinProgress } from '@/components/home/usePinProgress';
 import { MotionToggle } from '@/components/ui/MotionToggle';
 import { useMotionVideo } from '@/components/ui/useMotionVideo';
+import { VideoDebug } from '@/components/ui/VideoDebug';
 import { SERVICES, prefetchFor } from './services-data';
 
 /*
@@ -150,10 +151,10 @@ export function ServicesDay() {
             {srcOn && (
               <>
                 {/* WEB 65: 2560x1440 from 1100px up, 1920x1080 below. */}
-                <source src="/services/hero-loop-1440p.webm" type="video/webm" media="(min-width: 1100px)" />
                 <source src="/services/hero-loop-1440p.mp4" type="video/mp4" media="(min-width: 1100px)" />
-                <source src="/services/hero-loop.webm" type="video/webm" />
+                <source src="/services/hero-loop-1440p.webm" type="video/webm" media="(min-width: 1100px)" />
                 <source src="/services/hero-loop.mp4" type="video/mp4" />
+                <source src="/services/hero-loop.webm" type="video/webm" />
               </>
             )}
           </video>
@@ -163,6 +164,8 @@ export function ServicesDay() {
             label="hero video"
             className="sv-hero-pause absolute right-3 bottom-3 z-[3]"
           />
+          {/* WEB 82 (temporary): ?videodebug=1 readout; nothing without the param. */}
+          <VideoDebug video={videoRef} label="services hero" />
           <div className="sv-hero-copy">
             <small>OUR SERVICES</small>
             <h1 id="sv-h1">

@@ -19,6 +19,24 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
  * is started here; a caller may also set autoPlay (WEB 81: the hero loops
  * do, for iOS), since a play nobody wanted is paused again below.
  */
+/**
+ * WEB 82: report a restart or a play() rejection to the ?videodebug=1 readout
+ * (VideoDebug). It marks the video with data-videodebug only when the param is
+ * on, so without it this is one attribute check and nothing else.
+ */
+function debugNote(v: HTMLVideoElement, msg: string) {
+  if (v.dataset.videodebug !== '1') return;
+  v.dispatchEvent(new CustomEvent('videodebug', { detail: msg }));
+}
+
+/** play(), with any rejection caught (and shown in the debug readout). */
+function tryPlay(v: HTMLVideoElement, why: string) {
+  debugNote(v, `play() ← ${why}`);
+  v.play().catch((e: unknown) => {
+    debugNote(v, `play() rejected: ${e instanceof Error ? `${e.name}: ${e.message}` : String(e)}`);
+  });
+}
+
 export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshold = 0) {
   const [srcOn, setSrcOn] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -37,7 +55,7 @@ export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshol
       return;
     }
     if (canMove && srcOnRef.current && !pausedRef.current) {
-      if (v.paused) v.play().catch(() => {});
+      if (v.paused) tryPlay(v, 'on screen');
     } else if (!v.paused) {
       v.pause();
     }
@@ -82,22 +100,25 @@ export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshol
     if (!v || !srcOn) return;
     const wanted = () => onScreen.current && !reduced.current && !pausedRef.current;
     let lastResume = 0;
-    const resume = () => {
+    const resume = (why: string) => {
       const now = Date.now();
       if (now - lastResume < 400) return; // never spin if play() keeps failing
       lastResume = now;
-      v.play().catch(() => {});
+      tryPlay(v, `restart: ${why}`);
     };
     const onEnded = () => {
       if (!wanted()) return;
       v.currentTime = 0;
-      resume();
+      resume('ended');
     };
     const onPause = () => {
-      if (wanted() && !v.ended) resume();
+      if (wanted() && !v.ended) resume('unwanted pause');
     };
     const onPlay = () => {
-      if (!wanted()) v.pause();
+      if (!wanted()) {
+        debugNote(v, 'unwanted play → pause()');
+        v.pause();
+      }
     };
     let lastT = -1;
     const watchdog = window.setInterval(() => {
@@ -105,7 +126,7 @@ export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshol
         lastT = -1;
         return;
       }
-      if (v.paused || v.currentTime === lastT) resume();
+      if (v.paused || v.currentTime === lastT) resume(v.paused ? 'watchdog: paused' : 'watchdog: frozen');
       lastT = v.currentTime;
     }, 2000);
     v.addEventListener('ended', onEnded);
@@ -124,7 +145,7 @@ export function useMotionVideo(ref: RefObject<HTMLVideoElement | null>, threshol
     const v = ref.current;
     if (!srcOn || !v) return;
     v.load();
-    if (onScreen.current && !reduced.current && !pausedRef.current) v.play().catch(() => {});
+    if (onScreen.current && !reduced.current && !pausedRef.current) tryPlay(v, 'sources attached');
   }, [srcOn, ref]);
 
   const toggle = useCallback(() => {
