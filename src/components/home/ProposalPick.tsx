@@ -53,10 +53,28 @@ const subscribeRM = (cb: () => void) => {
 const readRM = () => window.matchMedia(RM).matches;
 const serverRM = () => false;
 
+/*
+ * WEB 84b (P-04, P-08): on short screens below 1100px (landscape phones,
+ * small phones such as 375x667) the card can't fit a pinned screen, so the
+ * scene is not pinned: it scrolls as a normal section, flat and already
+ * picked, as under reduced motion. Must match SHORT_MQ in the class names.
+ */
+const SHORT = '(max-width: 1099px) and (max-height: 700px)';
+const subscribeShort = (cb: () => void) => {
+  const mq = window.matchMedia(SHORT);
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+};
+const readShort = () => window.matchMedia(SHORT).matches;
+
 export function ProposalPick() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useSyncExternalStore(subscribeRM, readRM, serverRM);
-  const [pick, setPick] = useState(false);
+  const reduceMotion = useSyncExternalStore(subscribeRM, readRM, serverRM);
+  const short = useSyncExternalStore(subscribeShort, readShort, serverRM);
+  // Not pinned (short screens) reads like reduced motion: flat and picked.
+  const reduce = reduceMotion || short;
+  const [picked, setPick] = useState(false);
+  const pick = picked || short;
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const e = useTransform(scrollYProgress, (p) => easeOutCubic(Math.min(1, p / 0.45)));
@@ -78,9 +96,13 @@ export function ProposalPick() {
       ref={ref}
       id="how-it-works"
       aria-label="Sample proposal"
-      className="relative h-[300vh] scroll-mt-(--header-h) bg-[#f6f8f9] font-display text-[#14202c]">
-      <div className="sticky top-0 flex h-screen flex-col items-center justify-center overflow-hidden px-[4vw] [perspective:1400px]">
-        <div className="relative mb-[3vh] h-[clamp(56px,6vw,96px)] w-full text-center max-[640px]:h-[84px]">
+      className="relative h-[300vh] scroll-mt-(--header-h) bg-[#f6f8f9] font-display text-[#14202c] [@media(max-width:1099px)_and_(max-height:700px)]:h-auto">
+      {/* WEB 84b (P-04): the stage is one small viewport (100svh, so the iOS
+          toolbar never covers its bottom; 100vh where svh isn't supported).
+          On phones it starts below the fixed header. Short screens: not
+          pinned (see SHORT). */}
+      <div className="sticky top-0 flex h-screen supports-[height:100svh]:h-svh flex-col items-center justify-center overflow-hidden px-[4vw] [perspective:1400px] max-[759px]:pt-(--header-h) [@media(max-width:1099px)_and_(max-height:700px)]:static [@media(max-width:1099px)_and_(max-height:700px)]:h-auto! [@media(max-width:1099px)_and_(max-height:700px)]:py-[48px]">
+        <div className="relative mb-[3vh] h-[clamp(56px,6vw,96px)] w-full text-center max-[640px]:mb-[14px] max-[640px]:h-[76px]">
           <h2
             aria-hidden={pick}
             className={`absolute inset-0 text-[min(clamp(34px,4.4vw,38px),var(--h1-cap,38px))] font-extrabold! leading-[1.1]! tracking-[-.025em] text-[#14202c]! ${fade} ${pick ? '-translate-y-[14px] opacity-0' : ''}`}
@@ -107,7 +129,7 @@ export function ProposalPick() {
             <b className="text-[20px] font-extrabold text-[#14202c]">
               Insero <span className="text-green-text">×</span> Your Business
             </b>
-            <span>Example proposal</span>
+            <span className="max-[640px]:hidden">Example proposal</span>
           </div>
           <div className="mt-[16px] text-[12px] font-extrabold tracking-[.08em] text-green-text">
             INTERNET · 5 QUOTES · SAMPLE DATA
@@ -136,13 +158,13 @@ export function ProposalPick() {
               {ROWS.map((r) => {
                 const won = pick && r.win;
                 const base = `px-[14px] max-[640px]:px-[8px] ${won ? 'bg-white' : r.low ? 'bg-[#eaf7ee]' : 'bg-[#f6f8f9]'} ${reduce ? '' : 'transition-[opacity,background-color] duration-[400ms]'}`;
-                const cell = `${base} py-[13px] font-semibold`;
+                const cell = `${base} py-[13px] font-semibold max-[640px]:py-[9px] max-[640px]:whitespace-nowrap`;
                 return (
                   <tr
                     key={r.name}
                     className={`${rowFx} ${pick && !r.win ? 'text-[#5b6875] [&_img]:opacity-45 [&_img]:grayscale' : ''} ${won ? 'scale-[1.03] rounded-[10px] shadow-[0_10px_24px_rgba(31,166,74,.18)] outline-2 -outline-offset-1 outline-green-bright' : ''}`}
                   >
-                    <td className={`${base} rounded-l-[10px] py-[10px] font-extrabold`}>
+                    <td className={`${base} rounded-l-[10px] py-[10px] font-extrabold max-[640px]:py-[8px]`}>
                       {/* Plain <img>: several of these are SVG, which next/image won't optimise. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img

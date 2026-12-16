@@ -137,8 +137,9 @@
 .hm .hm-hero {
   position: relative;
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
   min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
 }
 
@@ -284,7 +285,7 @@
   .hm .hm-hero {
     height: auto;
     min-height: 100vh;
-    min-height: 100dvh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     padding: calc(var(--header-h) + 3vh) 0 3vh 6%;
@@ -1670,4 +1671,40 @@
 /* Home sections with 4vw side padding: the SwipeRow bleeds by the same. */
 .hm-bleed-4 {
   --swr-bleed: 4vw;
+}
+
+/* ═══════════════ WEB 84b (P-08): landscape phones ═══════════════
+   Under 500px tall (844x390, 932x430) the stacked hero is tightened so
+   "Get my options" is on the first screen: less padding, a smaller H1, and
+   the button beside the trust list instead of under it. */
+@media (max-width: 1099px) and (max-height: 500px) {
+  .hm .hm-hero .hm-hero-copy {
+    padding: 14px 6% 22px;
+  }
+  .hm .hm-hero h1 {
+    max-width: none;
+    font-size: 34px;
+    line-height: 1.06;
+  }
+  .hm .hm-hero .hm-lead {
+    max-width: 52em;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .hm .hm-hero .hm-hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+    margin-top: 12px;
+  }
+  .hm .hm-hero .hm-hero-copy .hm-btn {
+    order: -1;
+    margin-top: 0;
+    flex: none;
+  }
+  .hm .hm-hero .hm-trust {
+    margin: 0;
+  }
 }

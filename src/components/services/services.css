@@ -280,31 +280,38 @@
   outline-offset: -4px;
 }
 
-/* Phones: a sideways-scrolling row of small frosted chips. */
+/* Phones: one bar right under the header, sideways-scrolling.
+   WEB 84b (P-05): the bar is 95% white (headings no longer show through
+   between the chips) and 56px tall; each chip is a 44px target. */
 @media (max-width: 759px) {
   .sv-nav-in {
+    top: 0;
     left: 0;
     right: 0;
     gap: 6px;
     width: auto;
     max-width: none;
-    padding: 0 6vw;
+    height: 56px;
+    box-sizing: border-box;
+    padding: 6px 6vw;
     border: 0;
+    border-bottom: 1px solid rgba(15, 45, 61, 0.08);
     border-radius: 0;
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    box-shadow: none;
+    background: rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(15, 45, 61, 0.06);
   }
   .sv-nav-in button,
   .sv-nav-skip {
-    padding: 7px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.75);
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--color-gray-200);
     border-radius: 99px;
-    background: rgba(255, 255, 255, 0.62);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 2px 8px rgba(15, 45, 61, 0.1);
+    background: var(--color-white);
     font-size: 13px;
   }
   .sv-nav-in button.is-on {
@@ -321,9 +328,9 @@
   .sv-nav-in button.is-on:focus-visible {
     outline-color: var(--color-white);
   }
-  /* Room for the chips above the hero eyebrow. */
+  /* Room for the 56px bar above the hero eyebrow. */
   .sv-hero {
-    padding-top: 64px;
+    padding-top: 72px;
   }
 }
 
@@ -338,6 +345,7 @@
     position: sticky;
     top: var(--header-h);
     height: calc(100vh - var(--header-h));
+    height: calc(100svh - var(--header-h));
     overflow: hidden;
   }
 

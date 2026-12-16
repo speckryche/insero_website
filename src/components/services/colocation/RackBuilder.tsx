@@ -76,15 +76,9 @@ export function RackBuilder() {
     <div className="co-rk">
       <div className="co-rkc">
         <h3>Add equipment</h3>
-        <div className="co-adds">
-          {KINDS.map((k) => (
-            <button key={k.n} type="button" onClick={() => add(k)}>
-              <Plus size={14} weight="bold" aria-hidden="true" />
-              {k.label}
-              <span className="sr-only"> ({k.u}U)</span>
-            </button>
-          ))}
-        </div>
+        {/* WEB 84b (P-12): stacked layouts only. Above the buttons and sticky
+            under the header, so each tap shows its result without scrolling;
+            the fit name is repeated here (aria-hidden: .co-fit announces it). */}
         <div className="co-mini" aria-live="polite">
           <b>
             {used}U of {RACK_U}U
@@ -94,6 +88,18 @@ export function RackBuilder() {
               <em key={n} style={{ width: `${(k.u * 100) / RACK_U}%`, background: k.c }} />
             ))}
           </i>
+          <span className="co-mini-fit" aria-hidden="true">
+            {fit.t}
+          </span>
+        </div>
+        <div className="co-adds">
+          {KINDS.map((k) => (
+            <button key={k.n} type="button" onClick={() => add(k)}>
+              <Plus size={14} weight="bold" aria-hidden="true" />
+              {k.label}
+              <span className="sr-only"> ({k.u}U)</span>
+            </button>
+          ))}
         </div>
         <div className="co-rst">
           <button

@@ -362,6 +362,7 @@
      they are positioned on the section (so the pause button can sit in
      the section's corner). */
   --stage-w: max(300px, min(510px, 46.5vw, calc((100vh - 120px) * 0.75)));
+  --stage-w: max(300px, min(510px, 46.5vw, calc((100svh - 120px) * 0.75)));
   --pb: clamp(48px, 7vh, 72px);
   position: relative;
   overflow: hidden;

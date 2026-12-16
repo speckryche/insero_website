@@ -278,7 +278,7 @@
   line-height: 1.5;
 }
 
-/* Mini rack under the buttons (F-32): stacked layouts only. */
+/* Mini rack (F-32), above the buttons since WEB 84b: stacked layouts only. */
 .co-mini {
   display: none;
 }
@@ -291,10 +291,24 @@
     display: none;
   }
   .co-mini {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 3;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    margin-top: 14px;
+    gap: 6px 12px;
+    margin: 12px -12px 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--tint);
+  }
+  .co-mini-fit {
+    flex-basis: 100%;
+    color: var(--at);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
   }
   .co-mini b {
     flex: none;
@@ -341,4 +355,21 @@
 /* N-20 / WEB 74: a 1U slot never shrinks below 12px, at any width. */
 .co-dev {
   min-height: 12px;
+}
+
+/* WEB 84b (P-12): phones get compact 44px chips (three rows instead of
+   five), so the sticky mini rack and its result stay on one screen with
+   the buttons. */
+@media (max-width: 600px) {
+  .co-adds {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .co-adds button {
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 6px 12px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
 }

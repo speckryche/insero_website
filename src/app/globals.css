@@ -168,6 +168,15 @@
     --header-h: 84px;
   }
 }
+/* WEB 84b (P-08): landscape phones keep the compact 68px header. */
+@media (min-width: 761px) and (max-height: 500px) {
+  :root {
+    --header-h: 68px;
+  }
+  .hdr-logo {
+    height: 40px;
+  }
+}
 
 /* Tailwind theme integration */
 @theme inline {

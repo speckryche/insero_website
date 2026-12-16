@@ -284,7 +284,7 @@ export function Header() {
                 variant="light"
                 alt="Insero home"
                 priority
-                className="h-[40px] min-[761px]:h-[56px] w-auto max-w-none"
+                className="hdr-logo h-[40px] min-[761px]:h-[56px] w-auto max-w-none"
               />
             </div>
           </Link>
