@@ -1,0 +1,15 @@
+/* /services/sd-wan. Ported from docs/prototype/sd-wan.html. Layout, including
+   the demo frame, lives in service-page.css; this page sets its blue accent. */
+
+.sp-sdwan {
+  --a: var(--color-sdwan);
+  --at: var(--color-sdwan-text);
+  --tint: #edf3ff;
+  --ring: #c9d8fb;
+  --soft: #f4f7fd;
+  --wash: 255, 255, 255;
+  --a-light: #9fb8ff;
+  --line2: #dbe4f5;
+  --shadow-rgb: 16, 34, 84;
+  --demo-bg: linear-gradient(180deg, #081c4e, #0c1832);
+}

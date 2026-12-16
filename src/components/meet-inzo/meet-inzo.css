@@ -1,0 +1,616 @@
+/*
+ * /meet-inzo (WEB 43). Sits inside .sp-page (service-page.css) for the shared
+ * tokens and type; the slider styles come from how-it-works.css.
+ *
+ * Contrast: the green accents use --gt (#008838) rather than --g, and on the
+ * grey shelf the eyebrow goes one step darker (primary-dark), because the
+ * brighter greens fall under the minimums on #dde4e8.
+ */
+
+.mi-page {
+  --navy: #141e27;
+  --lgreen: #5fd38a;
+  --body: var(--color-gray-600);
+  --a: var(--gt);
+}
+
+.mi-w {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.mi-sec {
+  padding: clamp(64px, 11vh, 110px) 5vw;
+}
+.mi-shelf {
+  background: var(--color-gray-200);
+  border-top: 3px solid var(--color-gray-300);
+}
+.mi-shelf .sp-eb {
+  color: var(--color-primary-dark);
+}
+.mi-center {
+  text-align: center;
+}
+.mi-lede {
+  max-width: 36em;
+  margin-top: 16px;
+  font-family: var(--font-body);
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: var(--body);
+}
+.mi-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+/* ───────────── a. Cinema band ───────────── */
+
+.mi-band {
+  background: var(--navy);
+  padding: clamp(24px, 4.5vh, 48px) 3vw clamp(28px, 5vh, 56px);
+  color: var(--color-white);
+}
+.mi-band-top {
+  text-align: center;
+}
+.mi-eb {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--lgreen);
+}
+.sp-page .mi-band h1 {
+  margin-top: 10px;
+  color: var(--color-white);
+  font-size: clamp(36px, 4.4vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+.mi-band h1 em {
+  color: var(--lgreen);
+}
+.mi-band-sub {
+  max-width: 34em;
+  margin: 12px auto 0;
+  font-family: var(--font-body);
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.55;
+  color: #c9d4db;
+}
+/* As big as the first screen allows: 16:9, at most 1400px wide, and short
+   enough that the title above and the caption below stay on screen. */
+.mi-screen {
+  margin: clamp(18px, 3vh, 28px) auto 0;
+  max-width: min(1400px, calc((100svh - var(--header-h) - 280px) * 16 / 9));
+  min-width: min(100%, 560px);
+}
+.mi-screen-frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #000;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+.mi-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mi-screen figcaption {
+  margin-top: 12px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #c9d4db;
+}
+
+/* ───────────── Speech bubble (InzoQuip) ───────────── */
+
+.mi-quip {
+  position: relative;
+  display: inline-block;
+  max-width: 30em;
+  margin-top: 26px;
+  padding: 14px 18px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--color-white);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  text-align: left;
+}
+.mi-quip-tag {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: var(--gt);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+
+/* ───────────── Loops ───────────── */
+
+/* Positions the loop's pause button (N-12) in its corner; the box is the
+   grid item, the video fills it. */
+.mi-loop-box {
+  position: relative;
+  min-width: 0;
+}
+
+.mi-loop {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  background: var(--color-gray-100);
+  box-shadow: 0 14px 34px rgba(26, 37, 48, 0.15);
+}
+.mi-loop-idle {
+  aspect-ratio: 4 / 3;
+}
+
+/* ───────────── c. Timeline ───────────── */
+
+.mi-tl {
+  position: relative;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* The green line runs through the centre of the dot column. */
+.mi-tl::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(80px + 24px + 15px - 2px);
+  width: 4px;
+  border-radius: 4px;
+  background: var(--g);
+}
+.mi-tl li {
+  display: grid;
+  grid-template-columns: 80px 30px minmax(0, 1fr) minmax(0, 440px);
+  gap: 24px;
+  align-items: center;
+}
+.mi-tl li + li {
+  margin-top: 40px;
+}
+.mi-yr {
+  text-align: right;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+.mi-dot {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 22px;
+  height: 22px;
+  border: 5px solid var(--g);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+.sp-page .mi-tl h3 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.mi-tl-txt p {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4a5662; /* F-16: 5.6:1 on the #dde4e8 timeline band (was 4.44:1) */
+}
+.mi-tl-txt .mi-quip {
+  margin-top: 22px;
+}
+.mi-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(26, 37, 48, 0.18);
+}
+
+/* ───────────── d. Then and now (BeforeAfter) ───────────── */
+
+/* "Drag me" pill: the darker green, so white text clears 4.5:1 (4.59).
+   /how-it-works keeps its own. */
+.mi-cmp .hw-drag {
+  background: var(--gt);
+}
+.hw-scrub {
+  max-width: 880px;
+  margin: 40px auto 0;
+}
+/* Time scale under the scrubber: 2003 at the left end, 2026 at the right,
+   on a thin line with end ticks. */
+.hw-scale {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid rgba(26, 37, 48, 0.18);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.hw-scale::before,
+.hw-scale::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  width: 2px;
+  height: 12px;
+  background: rgba(26, 37, 48, 0.35);
+}
+.hw-scale::before {
+  left: 0;
+}
+.hw-scale::after {
+  right: 0;
+}
+.hw-scale span:first-child {
+  color: var(--mut);
+}
+.hw-scale span:last-child {
+  color: #0f6b33;
+}
+.hw-cmp.mi-cmp {
+  max-width: 880px;
+  margin-top: 0;
+  aspect-ratio: 3 / 2;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(20, 32, 44, 0.16);
+}
+
+/* ───────────── e. Spec card ───────────── */
+
+.mi-card {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 14px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, var(--g), var(--color-primary-dark));
+  box-shadow: 0 24px 50px rgba(0, 92, 40, 0.35);
+  transform: rotate(-2deg);
+}
+.mi-card-in {
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--color-white);
+}
+.mi-card-img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.mi-card-nm {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 18px 6px;
+}
+.mi-card-nm b {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.mi-card-nm span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--gt);
+}
+.mi-card dl {
+  margin: 4px 0 12px;
+}
+.mi-card dl > div {
+  display: grid;
+  grid-template-columns: 44% 1fr;
+  gap: 8px;
+  padding: 7px 18px;
+  border-top: 1px solid var(--color-gray-100);
+  align-items: baseline;
+}
+.mi-card dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gray-500);
+}
+.mi-card dd {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* ───────────── f. Say hi ───────────── */
+
+/* WEB 63, option C. The wave loop's backdrop samples #d9e7dd at the top to
+   #e0eae3 at the bottom (mint, flat); the section uses the same colours so
+   the video's edges disappear into it. */
+.mi-say {
+  /* INZO's width (3:4, so about 680px tall on desktop) and the bottom
+     padding; the bubble and floor shadow are placed from these, because
+     they are positioned on the section (so the pause button can sit in
+     the section's corner). */
+  --stage-w: max(300px, min(510px, 46.5vw, calc((100vh - 120px) * 0.75)));
+  --stage-w: max(300px, min(510px, 46.5vw, calc((100svh - 120px) * 0.75)));
+  --pb: clamp(48px, 7vh, 72px);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 9vh, 88px) 5vw var(--pb);
+  background:
+    radial-gradient(70% 60% at 50% 68%, #e0eae3 0%, #dce9e2 55%, rgba(220, 233, 226, 0) 100%),
+    linear-gradient(#d9e7dd, #dfeae3);
+  text-align: center;
+}
+.mi-say-head {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.mi-say-head .mi-lede {
+  margin-right: auto;
+  margin-left: auto;
+}
+/* On mint, the eyebrow takes the darker green (as on the grey shelf). */
+.mi-say .sp-eb {
+  color: var(--color-primary-dark);
+}
+.mi-say-stage {
+  width: var(--stage-w);
+  margin: clamp(16px, 3vh, 32px) auto 0;
+}
+.mi-say-box {
+  /* Not positioned, so the pause button lands in the section's corner. */
+  position: static;
+}
+.mi-say-box > button {
+  right: clamp(12px, 2vw, 28px);
+  bottom: clamp(12px, 2vw, 28px);
+}
+.mi-say-video {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  background: #dce9e2;
+  /* Soft radial fade so no rectangle shows; solid well past INZO's wrenches
+     and halo. */
+  -webkit-mask-image: radial-gradient(54% 54% at 50% 52%, #000 84%, transparent 100%);
+  mask-image: radial-gradient(54% 54% at 50% 52%, #000 84%, transparent 100%);
+}
+/* Floor shadow under the treads (which end ~95% down the frame). It sits
+   above the video, multiplied, so it darkens the floor like a real one. */
+.mi-say-floor {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(var(--pb) + var(--stage-w) * 0.02);
+  width: calc(var(--stage-w) * 0.62);
+  height: calc(var(--stage-w) * 0.09);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(26, 37, 48, 0.2), rgba(26, 37, 48, 0));
+  filter: blur(4px);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+/* Speech bubble to the right of his head, tail pointing at him. */
+.mi-say .mi-quip {
+  position: absolute;
+  z-index: 3;
+  /* Level with his eyes, just right of the dome. */
+  bottom: calc(var(--pb) + var(--stage-w) * 0.72);
+  left: calc(50% + var(--stage-w) * 0.36);
+  width: max-content;
+  max-width: 240px;
+  margin: 0;
+}
+.mi-say .mi-quip::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: -11px;
+  width: 18px;
+  height: 18px;
+  border-bottom: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  background: var(--color-white);
+  transform: rotate(45deg);
+}
+@media (max-width: 899px) {
+  .mi-say .mi-quip {
+    left: calc(50% + var(--stage-w) * 0.3);
+    max-width: 200px;
+  }
+}
+/* Phones: INZO large, the bubble under him, tail pointing up. */
+@media (max-width: 759px) {
+  .mi-say {
+    --stage-w: min(88vw, 420px);
+    /* Clear room under the bubble for the pause button. */
+    --pb: 76px;
+  }
+  .mi-say .mi-quip {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    display: block;
+    width: auto;
+    max-width: 300px;
+    margin: 18px auto 0;
+  }
+  .mi-say .mi-quip::after {
+    top: -11px;
+    left: 50%;
+    margin-left: -9px;
+    border-bottom: 0;
+    border-left: 2px solid var(--ink);
+    border-top: 2px solid var(--ink);
+  }
+  .mi-say .mi-quip-tag {
+    z-index: 1;
+  }
+  .mi-say-floor {
+    display: none;
+  }
+}
+
+/* ───────────── g. CTA ───────────── */
+
+.mi-cta {
+  padding: clamp(64px, 11vh, 110px) 6vw;
+  background: var(--navy);
+  text-align: center;
+  /* F-40: a band of white between this dark band and the dark footer. */
+  margin-bottom: clamp(48px, 8vh, 88px);
+}
+.sp-page .mi-cta h2 {
+  color: var(--color-white);
+  font-size: clamp(32px, 3.8vw, 38px); /* WEB 73 */
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+.mi-cta h2 em {
+  color: var(--lgreen);
+}
+.mi-cta p {
+  max-width: 34em;
+  margin: 16px auto 0;
+  font-family: var(--font-body);
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.6;
+  color: #c9d4db;
+}
+.mi-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 30px;
+}
+.mi-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 14px 26px;
+  border-radius: 12px;
+  background: var(--color-accent-cta);
+  color: var(--color-white);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.mi-btn:hover {
+  background: var(--color-accent-cta-hover);
+}
+.mi-tel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-white);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-underline-offset: 4px;
+}
+.mi-tel:hover {
+  text-decoration-color: var(--color-white);
+}
+.mi-page a:focus-visible {
+  outline: 3px solid var(--lgreen);
+  outline-offset: 3px;
+}
+
+/* ───────────── Responsive ───────────── */
+
+@media (max-width: 900px) {
+  .mi-two {
+    grid-template-columns: 1fr;
+  }
+  .mi-card {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 860px) {
+  /* Image under the text on narrow screens. */
+  .mi-tl::before {
+    left: calc(56px + 16px + 12px - 2px);
+  }
+  .mi-tl li {
+    grid-template-columns: 56px 24px minmax(0, 1fr);
+    gap: 12px 16px;
+    align-items: start;
+  }
+  .mi-yr {
+    font-size: 20px;
+    padding-top: 1px;
+  }
+  .mi-dot {
+    width: 20px;
+    height: 20px;
+    border-width: 4px;
+    margin-top: 4px;
+  }
+  .mi-shot {
+    grid-column: 3;
+  }
+}
+@media (max-width: 600px) {
+  .mi-band {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+  .mi-screen {
+    min-width: 0;
+  }
+  .mi-screen-frame {
+    border-radius: 14px;
+  }
+  .hw-cmp.mi-cmp {
+    border-radius: 18px;
+  }
+  .sp-page .mi-tl h3 {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mi-btn {
+    transition: none;
+  }
+}

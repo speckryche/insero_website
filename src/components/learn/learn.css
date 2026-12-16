@@ -1,0 +1,554 @@
+/* /resources (Learn hub). Ported from docs/prototype/learn.html. Sits inside
+   .sp-page for shared tokens and type; brand-green accent. Booklet covers are
+   the homepage's GuideBooklet. */
+
+.lr-lead {
+  max-width: 30em;
+  margin-top: 16px;
+  color: #33475b;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.5;
+}
+.lr-btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  /* Primary, not green-bright: white 18px text needs 4.5:1 (4.59 here). */
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+}
+.lr-btn:hover {
+  background: var(--color-primary-dark);
+}
+
+/* ───────────── Hero ───────────── */
+
+.lr-hero {
+  padding: 9vh 5vw 8vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 85% 30%, #d8f1e0, transparent 55%), #fbfaf6;
+}
+.lr-hero .sp-w {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4vw;
+  align-items: center;
+}
+.lr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+.lr-badge .sp-si {
+  background: var(--g);
+  box-shadow: 0 10px 22px rgba(31, 166, 74, 0.25);
+}
+.lr-badge b {
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--g);
+}
+.sp-page .lr-hero h1 {
+  margin-top: 18px;
+  font-size: clamp(42px, 5.4vw, 88px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.lr-hero h1 em {
+  color: var(--g);
+}
+/* N-21: jump links under the hero (Guides · Tools · Downloads). Text links,
+   44px tall for touch. */
+.lr-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.lr-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.lr-jump a:hover {
+  text-decoration-color: transparent;
+}
+.lr-jump span {
+  color: var(--mut);
+}
+.lr-stats {
+  display: flex;
+  gap: 28px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 800;
+}
+.lr-stats span {
+  display: block;
+  font-size: 30px;
+  color: var(--gt);
+}
+.lr-stats small {
+  color: var(--mut);
+  font-weight: 700;
+  font-size: 14px;
+}
+.lr-fanw {
+  position: relative;
+  height: 460px;
+}
+.lr-fan {
+  position: absolute;
+  top: 30px;
+  width: 260px;
+  transition: transform 0.4s;
+}
+.lr-fan.f0 {
+  left: 0;
+  transform: rotate(-10deg);
+}
+.lr-fan.f1 {
+  top: 0;
+  left: 22%;
+  z-index: 2;
+  transform: rotate(-2deg);
+}
+.lr-fan.f2 {
+  left: 44%;
+  z-index: 3;
+  transform: rotate(7deg);
+}
+.lr-fanw:hover .f0 {
+  transform: rotate(-14deg) translateX(-20px);
+}
+.lr-fanw:hover .f2 {
+  transform: rotate(11deg) translateX(20px);
+}
+
+/* ───────────── Featured ───────────── */
+
+.lr-feat {
+  padding: 10vh 5vw;
+  background: var(--color-white);
+}
+.lr-fc {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 5vw;
+  align-items: center;
+  padding: 44px 52px;
+  border-radius: 32px;
+  background: #f6f8f9;
+}
+.sp-page .lr-fc h2 {
+  margin-top: 10px;
+  font-size: clamp(28px, 2.8vw, 38px); /* WEB 73 */
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.lr-fc p {
+  max-width: 34em;
+  margin-top: 12px;
+  color: #33475b;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+/* ───────────── Library ───────────── */
+
+.lr-lib {
+  padding: 10vh 5vw;
+  background: #fbfaf6;
+}
+.lr-ltop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+}
+.lr-fls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.lr-fls button {
+  padding: 10px 16px;
+  border: 2px solid #9eabb6;
+  border-radius: 99px;
+  background: var(--color-white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+.lr-fls button:hover {
+  border-color: var(--ink);
+}
+.lr-fls button.is-on {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--color-white);
+}
+.lr-fls button:focus-visible {
+  outline: 3px solid var(--g);
+  outline-offset: 2px;
+}
+.lr-lg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 40px;
+  margin: 6vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ───────────── Tools ───────────── */
+
+.lr-tools {
+  padding: 11vh 5vw;
+  background: #0f1c27;
+  color: var(--color-white);
+}
+.lr-eb-dark {
+  color: #9fe0b4;
+}
+.sp-page .lr-tools h2 {
+  color: var(--color-white);
+}
+.lr-tools h2 em {
+  color: #5cf774;
+}
+.lr-tg2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 6vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lr-tc {
+  display: grid;
+  grid-template-columns: 1fr 170px;
+  gap: 20px;
+  align-items: center;
+  height: 100%;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-white);
+  text-decoration: none;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.lr-tc:hover {
+  border-color: #5cf774;
+  transform: translateY(-4px);
+}
+.lr-tc:focus-visible {
+  outline: 3px solid #5cf774;
+  outline-offset: 3px;
+}
+.lr-tc small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #9fe0b4;
+}
+.lr-tc b {
+  display: block;
+  margin-top: 6px;
+  font-size: 26px;
+  font-weight: 800;
+}
+.lr-tc p {
+  margin-top: 8px;
+  color: #b8c4ce;
+  line-height: 1.5;
+}
+.lr-go {
+  display: inline-block;
+  margin-top: 16px;
+  color: #5cf774;
+  font-weight: 800;
+}
+.lr-gauge {
+  width: 170px;
+  height: 100px;
+}
+.lr-est {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--color-white);
+  color: var(--ink);
+  font-weight: 800;
+}
+.lr-est div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--mut);
+  font-size: 13px;
+}
+
+/* ───────────── Downloads ───────────── */
+
+/* Downloads (#downloads): both gated PDFs, each opening the email gate. */
+.lr-dls {
+  padding: 11vh 5vw;
+  background: linear-gradient(180deg, #ecf8ef, #d8f1e0);
+  scroll-margin-top: var(--header-h);
+}
+.lr-tools,
+.lr-lib {
+  scroll-margin-top: var(--header-h);
+}
+.lr-dg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 5vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lr-dc {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--color-white);
+  box-shadow: 0 16px 36px rgba(20, 32, 44, 0.08);
+}
+.lr-dc-cover {
+  width: 100%;
+  height: auto;
+  border: 1px solid #e3e8ec;
+  border-radius: 8px;
+  box-shadow: 0 8px 18px rgba(20, 32, 44, 0.12);
+}
+.lr-dc small {
+  color: var(--gt);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sp-page .lr-dc h3 {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.lr-dc p {
+  margin-top: 8px;
+  color: #33475b;
+  font-size: 16px;
+  line-height: 1.55;
+}
+/* One Orange Rule: it opens a lead form. */
+.lr-dc-btn {
+  margin-top: 18px;
+  border: 0;
+  background: var(--color-accent-cta);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lr-dc-btn:hover {
+  background: var(--color-accent-cta-hover);
+}
+.lr-dc-btn:focus-visible {
+  outline: 3px solid var(--gt);
+  outline-offset: 3px;
+}
+.lr-dc-note {
+  display: block;
+  margin-top: 10px;
+  color: #4a5866;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .lr-lg {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .lr-hero .sp-w,
+  .lr-fc,
+  .lr-dg,
+  .lr-tg2,
+  .lr-tc {
+    grid-template-columns: 1fr;
+  }
+  .lr-fanw {
+    height: 380px;
+    max-width: 520px;
+  }
+  .lr-fc {
+    padding: 30px;
+  }
+  .lr-fc-cover {
+    max-width: 300px;
+  }
+}
+@media (max-width: 600px) {
+  .lr-dc {
+    grid-template-columns: 84px 1fr;
+    gap: 16px;
+    padding: 20px;
+  }
+  .lr-lg {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+  }
+  /* Decorative only, and too cramped to read at phone width. */
+  .lr-fanw {
+    display: none;
+  }
+  .lr-tc {
+    padding: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lr-fan,
+  .lr-tc {
+    transition: none;
+  }
+  .lr-fanw:hover .f0,
+  .lr-fanw:hover .f2,
+  .lr-tc:hover {
+    transform: none;
+  }
+}
+
+/* ───────────── Phones: compact library rows (WEB 71e) ─────────────
+   LibraryFilter renders the cover (.lr-lgd) and a compact row (.lr-row) for
+   each guide; below 760px the row shows instead. */
+.lr-lgd {
+  display: contents;
+}
+.lr-row {
+  display: none;
+}
+@media (max-width: 759px) {
+  .lr-lib {
+    padding: 56px 5vw;
+  }
+  .lr-lg {
+    max-width: none;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .lr-lgd {
+    display: none;
+  }
+  .lr-row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 12px;
+    border: 1px solid #e9edf0;
+    border-radius: 16px;
+    background: var(--color-white);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .lr-row:focus-visible {
+    outline: 3px solid var(--g);
+    outline-offset: 2px;
+  }
+  .lr-row-th {
+    position: relative;
+    display: block;
+    width: 64px;
+    height: 80px;
+    overflow: hidden;
+    border-radius: 5px 10px 10px 5px;
+    background: var(--bg);
+    box-shadow: inset 6px 0 0 rgba(0, 0, 0, 0.18);
+  }
+  .lr-row-th img {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 78%;
+    object-fit: cover;
+    object-position: 50% 70%;
+  }
+  .lr-row-tx {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .lr-row-tx b {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .lr-row-sum {
+    overflow: hidden;
+    margin-top: 4px;
+    color: #44515d;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .lr-row-rt {
+    margin-top: 4px;
+    color: #5b6875;
+    font-size: 14px; /* WEB 84c (P-10): was 13px */
+    font-weight: 700;
+  }
+}
+
+/* WEB 87c (M-24): phones. Download cards stack: a small cover on top, then
+   the text and a full-width button (side by side left ~200px for text, so
+   the button wrapped). Library summaries get two lines before the "…"
+   instead of one. */
+@media (max-width: 560px) {
+  .lr-dc {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 22px;
+  }
+  .lr-dc-cover {
+    width: 104px;
+  }
+  .lr-dc-btn {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+}
+@media (max-width: 759px) {
+  .lr-row-sum {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+  }
+}

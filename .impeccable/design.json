@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T05:30:55.244968+00:00",
+  "title": "Design System: Insero",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Forest Green",
+        "canonical": "#008838",
+        "tonalRamp": [
+          "#001003",
+          "#01300f",
+          "#065421",
+          "#0f7b35",
+          "#449f59",
+          "#7cc188",
+          "#aae1b3",
+          "#d0fcd6"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Deep Forest",
+        "canonical": "#005C28",
+        "tonalRamp": [
+          "#001003",
+          "#013012",
+          "#055425",
+          "#377548",
+          "#669771",
+          "#94b99b",
+          "#bddac2",
+          "#e0f5e4"
+        ]
+      },
+      "primary-light": {
+        "role": "primary",
+        "displayName": "Leaf",
+        "canonical": "#1FA855",
+        "tonalRamp": [
+          "#001003",
+          "#023013",
+          "#035425",
+          "#127a3c",
+          "#1ea352",
+          "#65c67f",
+          "#99e6ab",
+          "#c9fed4"
+        ]
+      },
+      "primary-50": {
+        "role": "primary",
+        "displayName": "Mint Wash",
+        "canonical": "#E6F5EC",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252726",
+          "#434644",
+          "#636764",
+          "#848b87",
+          "#a7b1ab",
+          "#c8d5cd",
+          "#e4f3ea"
+        ]
+      },
+      "primary-100": {
+        "role": "primary",
+        "displayName": "Mint",
+        "canonical": "#C6E8D3",
+        "tonalRamp": [
+          "#0a0c0b",
+          "#232825",
+          "#3f4742",
+          "#5d6a62",
+          "#7c8f83",
+          "#9cb5a6",
+          "#bbdac7",
+          "#d8f8e4"
+        ]
+      },
+      "primary-900": {
+        "role": "primary",
+        "displayName": "Forest Night",
+        "canonical": "#001A0A",
+        "tonalRamp": [
+          "#001005",
+          "#142c1d",
+          "#374b3d",
+          "#5b6b60",
+          "#818d84",
+          "#a8b0aa",
+          "#cdd2cf",
+          "#edefed"
+        ]
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Charcoal",
+        "canonical": "#1a2530",
+        "tonalRamp": [
+          "#050c14",
+          "#1d2833",
+          "#3d4650",
+          "#5f676f",
+          "#848a90",
+          "#aaaeb3",
+          "#ced1d4",
+          "#edeff1"
+        ]
+      },
+      "secondary-light": {
+        "role": "secondary",
+        "displayName": "Charcoal Light",
+        "canonical": "#2D3B47",
+        "tonalRamp": [
+          "#050c13",
+          "#1c2832",
+          "#394752",
+          "#5c6872",
+          "#818a93",
+          "#a8afb5",
+          "#ccd2d6",
+          "#ebeff2"
+        ]
+      },
+      "secondary-dark": {
+        "role": "secondary",
+        "displayName": "Charcoal Dark",
+        "canonical": "#0D1419",
+        "tonalRamp": [
+          "#060c10",
+          "#21272c",
+          "#40464a",
+          "#62676a",
+          "#868a8c",
+          "#acaeb0",
+          "#d0d1d2",
+          "#eeeeef"
+        ]
+      },
+      "accent": {
+        "role": "decorative",
+        "displayName": "Tangerine",
+        "canonical": "#F97316",
+        "tonalRamp": [
+          "#190500",
+          "#421800",
+          "#6f3006",
+          "#a1490f",
+          "#d66315",
+          "#fc8b4d",
+          "#fec1a3",
+          "#ffeadf"
+        ]
+      },
+      "accent-light": {
+        "role": "decorative",
+        "displayName": "Amber",
+        "canonical": "#FFB02C",
+        "tonalRamp": [
+          "#110902",
+          "#33230b",
+          "#5a3f18",
+          "#855d22",
+          "#b37d29",
+          "#e49e2d",
+          "#fec677",
+          "#ffebd2"
+        ]
+      },
+      "accent-cta": {
+        "role": "tertiary",
+        "displayName": "Burnt Orange",
+        "canonical": "#C95000",
+        "tonalRamp": [
+          "#1a0400",
+          "#431701",
+          "#722c05",
+          "#a6430b",
+          "#d4632c",
+          "#f09269",
+          "#fec1a7",
+          "#ffe9e0"
+        ]
+      },
+      "accent-cta-hover": {
+        "role": "tertiary",
+        "displayName": "Rust",
+        "canonical": "#9A3412",
+        "tonalRamp": [
+          "#1c0300",
+          "#471102",
+          "#7a2304",
+          "#a44427",
+          "#c17058",
+          "#de9b88",
+          "#f8c3b3",
+          "#ffe9e3"
+        ]
+      },
+      "green-bright": {
+        "role": "primary",
+        "displayName": "Bright Green",
+        "canonical": "#1fa64a",
+        "tonalRamp": [
+          "#001003",
+          "#02300f",
+          "#035420",
+          "#127b34",
+          "#1ea449",
+          "#67c67a",
+          "#9be6a7",
+          "#cafed1"
+        ]
+      },
+      "green-text": {
+        "role": "primary",
+        "displayName": "Green Text",
+        "canonical": "#008838",
+        "tonalRamp": [
+          "#001003",
+          "#01300f",
+          "#065421",
+          "#0f7b35",
+          "#449f59",
+          "#7cc188",
+          "#aae1b3",
+          "#d0fcd6"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "off-white": {
+        "role": "neutral",
+        "displayName": "Off-White",
+        "canonical": "#fafcfc",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#656666",
+          "#888989",
+          "#adaeae",
+          "#d0d1d1",
+          "#edefef"
+        ]
+      },
+      "gray-50": {
+        "role": "neutral",
+        "displayName": "Gray 50",
+        "canonical": "#e2e8ec",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262627",
+          "#444546",
+          "#646668",
+          "#868a8c",
+          "#aaafb1",
+          "#ccd2d5",
+          "#eaeff3"
+        ]
+      },
+      "gray-100": {
+        "role": "neutral",
+        "displayName": "Gray 100",
+        "canonical": "#eef2f4",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262627",
+          "#444545",
+          "#656667",
+          "#87898a",
+          "#acaeb0",
+          "#ced1d3",
+          "#ebeff1"
+        ]
+      },
+      "gray-200": {
+        "role": "neutral",
+        "displayName": "Gray 200",
+        "canonical": "#dde4e8",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262727",
+          "#444546",
+          "#646668",
+          "#868a8c",
+          "#aaafb2",
+          "#ccd2d6",
+          "#e9f0f3"
+        ]
+      },
+      "gray-300": {
+        "role": "neutral",
+        "displayName": "Gray 300",
+        "canonical": "#b8c4cc",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242728",
+          "#424648",
+          "#61676b",
+          "#828a90",
+          "#a5b0b7",
+          "#c8d3da",
+          "#e6f0f7"
+        ]
+      },
+      "gray-400": {
+        "role": "neutral",
+        "displayName": "Gray 400",
+        "canonical": "#8a9aa6",
+        "tonalRamp": [
+          "#080c0e",
+          "#22272b",
+          "#3e464c",
+          "#5d6870",
+          "#7d8b96",
+          "#a2b0bb",
+          "#c7d3dc",
+          "#e6f0f8"
+        ]
+      },
+      "gray-500": {
+        "role": "neutral",
+        "displayName": "Gray 500",
+        "canonical": "#5f7282",
+        "tonalRamp": [
+          "#060c11",
+          "#1e2830",
+          "#394752",
+          "#576977",
+          "#7b8c9a",
+          "#a2b0bc",
+          "#c7d3dc",
+          "#e7f0f8"
+        ]
+      },
+      "gray-600": {
+        "role": "neutral",
+        "displayName": "Gray 600",
+        "canonical": "#455563",
+        "tonalRamp": [
+          "#050c12",
+          "#1d2831",
+          "#394753",
+          "#596875",
+          "#7f8b96",
+          "#a5afb8",
+          "#cad2d9",
+          "#e9eff5"
+        ]
+      },
+      "gray-700": {
+        "role": "neutral",
+        "displayName": "Gray 700",
+        "canonical": "#2d3b47",
+        "tonalRamp": [
+          "#050c13",
+          "#1c2832",
+          "#394752",
+          "#5c6872",
+          "#818a93",
+          "#a8afb5",
+          "#ccd2d6",
+          "#ebeff2"
+        ]
+      },
+      "gray-800": {
+        "role": "neutral",
+        "displayName": "Gray 800",
+        "canonical": "#1a252e",
+        "tonalRamp": [
+          "#050c13",
+          "#1d2831",
+          "#3d464e",
+          "#5f676e",
+          "#848a8f",
+          "#aaafb2",
+          "#ced1d4",
+          "#edeff0"
+        ]
+      },
+      "gray-900": {
+        "role": "neutral",
+        "displayName": "Gray 900",
+        "canonical": "#0d1419",
+        "tonalRamp": [
+          "#060c10",
+          "#21272c",
+          "#40464a",
+          "#62676a",
+          "#868a8c",
+          "#acaeb0",
+          "#d0d1d2",
+          "#eeeeef"
+        ]
+      },
+      "internet": {
+        "role": "service",
+        "displayName": "Internet",
+        "canonical": "#1fa64a",
+        "tonalRamp": [
+          "#001003",
+          "#02300f",
+          "#035420",
+          "#127b34",
+          "#1ea449",
+          "#67c67a",
+          "#9be6a7",
+          "#cafed1"
+        ]
+      },
+      "internet-text": {
+        "role": "service",
+        "displayName": "Internet Text",
+        "canonical": "#008838",
+        "tonalRamp": [
+          "#001003",
+          "#01300f",
+          "#065421",
+          "#0f7b35",
+          "#449f59",
+          "#7cc188",
+          "#aae1b3",
+          "#d0fcd6"
+        ]
+      },
+      "voice": {
+        "role": "service",
+        "displayName": "Voice",
+        "canonical": "#d4601a",
+        "tonalRamp": [
+          "#190500",
+          "#421801",
+          "#722d02",
+          "#a2470e",
+          "#d66320",
+          "#f29162",
+          "#fec2a6",
+          "#ffe9e0"
+        ]
+      },
+      "voice-text": {
+        "role": "service",
+        "displayName": "Voice Text",
+        "canonical": "#b4520a",
+        "tonalRamp": [
+          "#190500",
+          "#411902",
+          "#702f01",
+          "#a24804",
+          "#c76e3c",
+          "#e49a73",
+          "#fec2a2",
+          "#ffeadf"
+        ]
+      },
+      "pots": {
+        "role": "service",
+        "displayName": "POTS",
+        "canonical": "#b8692e",
+        "tonalRamp": [
+          "#170600",
+          "#3e1c01",
+          "#673610",
+          "#945321",
+          "#c0743d",
+          "#de9d73",
+          "#fac4a2",
+          "#ffeadd"
+        ]
+      },
+      "pots-text": {
+        "role": "service",
+        "displayName": "POTS Text",
+        "canonical": "#8f4c1c",
+        "tonalRamp": [
+          "#170600",
+          "#401a00",
+          "#6a340b",
+          "#945326",
+          "#b27a58",
+          "#d1a387",
+          "#edc8b3",
+          "#ffeade"
+        ]
+      },
+      "sdwan": {
+        "role": "service",
+        "displayName": "SD-WAN",
+        "canonical": "#2f5fe0",
+        "tonalRamp": [
+          "#000232",
+          "#061d62",
+          "#183a99",
+          "#2b59d4",
+          "#5482f1",
+          "#87acfd",
+          "#bbd1ff",
+          "#e7efff"
+        ]
+      },
+      "sdwan-text": {
+        "role": "service",
+        "displayName": "SD-WAN Text",
+        "canonical": "#1d3f9e",
+        "tonalRamp": [
+          "#000134",
+          "#071c63",
+          "#1a3b96",
+          "#3f61b2",
+          "#6987ca",
+          "#95aee2",
+          "#bed1f9",
+          "#e7efff"
+        ]
+      },
+      "colocation": {
+        "role": "service",
+        "displayName": "Colocation",
+        "canonical": "#0e8f86",
+        "tonalRamp": [
+          "#000f0d",
+          "#002e2a",
+          "#02504b",
+          "#03766e",
+          "#359b92",
+          "#73beb6",
+          "#a4ded7",
+          "#cbfaf4"
+        ]
+      },
+      "colocation-text": {
+        "role": "service",
+        "displayName": "Colocation Text",
+        "canonical": "#0b6b65",
+        "tonalRamp": [
+          "#000f0d",
+          "#022d2a",
+          "#05504b",
+          "#24746e",
+          "#5b9690",
+          "#8bb8b3",
+          "#b7d9d5",
+          "#daf5f2"
+        ]
+      },
+      "security": {
+        "role": "service",
+        "displayName": "Security",
+        "canonical": "#7a3fe0",
+        "tonalRamp": [
+          "#0f0029",
+          "#2e0662",
+          "#4f2198",
+          "#733ad4",
+          "#936af1",
+          "#b39bfd",
+          "#d3c8ff",
+          "#efecfe"
+        ]
+      },
+      "security-text": {
+        "role": "service",
+        "displayName": "Security Text",
+        "canonical": "#5b2bb0",
+        "tonalRamp": [
+          "#0f002a",
+          "#2e0365",
+          "#4e209a",
+          "#6d4bbe",
+          "#8d77d5",
+          "#b0a1ec",
+          "#d2c9fd",
+          "#efecfe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The homepage hero H1 only, held to four lines."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s on the homepage."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Article H3/H2 (.article-body)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Site default for paragraphs and long-form content."
+      },
+      "label": {
+        "displayName": "Label / Eyebrow",
+        "purpose": "Uppercase eyebrows (.hm-eyebrow)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px rgba(15, 45, 61, 0.04)",
+        "purpose": "Hairline lift."
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 4px 12px rgba(15, 45, 61, 0.08)",
+        "purpose": "Buttons, cards at rest."
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 8px 24px rgba(15, 45, 61, 0.12)",
+        "purpose": "Button hover."
+      },
+      {
+        "name": "shadow-xl",
+        "value": "0 16px 48px rgba(15, 45, 61, 0.16)",
+        "purpose": ".hover-lift card hover (with -4px translate)."
+      },
+      {
+        "name": "shadow-glow",
+        "value": "0 0 40px rgba(0, 136, 56, 0.3)",
+        "purpose": ".glow-primary."
+      },
+      {
+        "name": "shadow-glow-accent",
+        "value": "0 0 40px rgba(249, 115, 22, 0.3)",
+        "purpose": ".glow-accent."
+      },
+      {
+        "name": "header",
+        "value": "0 4px 20px rgba(0,0,0,0.10)",
+        "purpose": "Fixed header (local)."
+      },
+      {
+        "name": "header-cta",
+        "value": "0 10px 15px -3px rgba(201,80,0,0.25)",
+        "purpose": "Header CTA (local)."
+      },
+      {
+        "name": "scene-low",
+        "value": "0 8px 20px rgba(20, 32, 44, 0.08)",
+        "purpose": "Homepage scenes (local)."
+      },
+      {
+        "name": "scene-high",
+        "value": "0 30px 70px rgba(20, 32, 44, 0.14)",
+        "purpose": "Homepage scenes (local)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-fast",
+        "value": "150ms ease",
+        "purpose": "Small state changes."
+      },
+      {
+        "name": "transition-base",
+        "value": "250ms ease",
+        "purpose": "Default."
+      },
+      {
+        "name": "transition-slow",
+        "value": "400ms ease",
+        "purpose": "Larger moves."
+      },
+      {
+        "name": "transition-spring",
+        "value": "500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Springy entrances (header slide-in)."
+      },
+      {
+        "name": "reveal",
+        "value": "700ms, 24px rise",
+        "purpose": "Homepage scroll reveal; off under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "420px"
+      },
+      {
+        "name": "phone-sm",
+        "value": "560px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      },
+      {
+        "name": "tablet-sm",
+        "value": "700px"
+      },
+      {
+        "name": "tablet",
+        "value": "760px"
+      },
+      {
+        "name": "header",
+        "value": "761px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "mid",
+        "value": "1000px"
+      },
+      {
+        "name": "wide",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "CTA Button",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "Every primary conversion button: burnt orange, white bold Jakarta, 10px radius (One Orange Rule).",
+      "html": "<a class=\"ds-btn-cta\" href=\"#\">Let's Connect <svg viewBox=\"0 0 256 256\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z\"/></svg></a>",
+      "css": ".ds-btn-cta{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-jakarta,system-ui,sans-serif);font-weight:700;font-size:16px;line-height:1.2;background:#C95000;color:#fff;border:0;border-radius:10px;padding:14px 22px;text-decoration:none;box-shadow:0 10px 15px -3px rgba(201,80,0,.25);transition:background-color .2s}.ds-btn-cta:hover{background:#9A3412}.ds-btn-cta:focus-visible{outline:3px solid #1FA855;outline-offset:2px}.ds-btn-cta:active{background:#9A3412;transform:translateY(1px)}"
+    },
+    {
+      "name": "Hero Button",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "The homepage hero CTA: the same accent-cta as every primary conversion button, at 19px.",
+      "html": "<a class=\"ds-btn-hero\" href=\"#\">Let's Connect <svg viewBox=\"0 0 256 256\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z\"/></svg></a>",
+      "css": ".ds-btn-hero{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-jakarta,system-ui,sans-serif);font-weight:700;font-size:19px;background:#C95000;color:#fff;border-radius:10px;padding:14px 22px;text-decoration:none;transition:background-color .2s}.ds-btn-hero:hover,.ds-btn-hero:active{background:#9A3412}.ds-btn-hero:focus-visible{outline:3px solid #1FA855;outline-offset:2px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Green secondary action; never a lead-form submit.",
+      "html": "<button class=\"ds-btn-primary\">Explore services</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-jakarta,system-ui,sans-serif);font-weight:700;font-size:1rem;border-radius:.5rem;padding:12px 24px;background:#008838;color:#fff;border:0;box-shadow:0 4px 12px rgba(15,45,61,.08);transition:background-color .2s,box-shadow .2s}.ds-btn-primary:hover{background:#005C28;box-shadow:0 8px 24px rgba(15,45,61,.12)}.ds-btn-primary:focus-visible{outline:2px solid #008838;outline-offset:2px}.ds-btn-primary:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Service Outline Button",
+      "kind": "button",
+      "refersTo": null,
+      "description": "Service buttons (.sv-go) are outline only: white fill, 1.5px border and text in the service -text colour (SD-WAN shown).",
+      "html": "<a class=\"ds-btn-svc\" href=\"#\">See SD-WAN options</a>",
+      "css": ".ds-btn-svc{display:inline-block;font-family:var(--font-jakarta,system-ui,sans-serif);font-weight:800;font-size:18px;color:#1d3f9e;background:#fff;border:1.5px solid #1d3f9e;border-radius:14px;padding:14px 22px;text-decoration:none;transition:background-color .2s}.ds-btn-svc:hover{background:color-mix(in srgb,#1d3f9e 8%,#fff)}.ds-btn-svc:focus-visible{outline:2px solid #008838;outline-offset:2px}.ds-btn-svc:active{background:color-mix(in srgb,#1d3f9e 14%,#fff)}"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": null,
+      "description": "The shared .form-field: gray-500 border on white; primary border plus 2px outline on focus; red when invalid.",
+      "html": "<label class=\"ds-field\"><span>Business address</span><input class=\"ds-input\" placeholder=\"123 Main St, Medford, OR\"></label>",
+      "css": ".ds-field{display:grid;gap:6px;font-family:var(--font-jakarta,system-ui,sans-serif);font-weight:700;font-size:14px;color:#1a2530;max-width:360px}.ds-input{font:400 16px/1.4 var(--font-open-sans,system-ui,sans-serif);color:#1a2530;background:#fff;border:1px solid #5f7282;border-radius:10px;padding:12px 14px}.ds-input:hover{border-color:#455563}.ds-input:focus{outline:none}.ds-input:focus-visible{border-color:#008838;outline:2px solid #008838;outline-offset:2px}.ds-input[aria-invalid=\"true\"]{border-color:#c0362c}.ds-input:active{border-color:#008838}"
+    },
+    {
+      "name": "Icon Tile Point",
+      "kind": "custom",
+      "refersTo": "icon-tile",
+      "description": "48px mint tile, 14px radius, green-text Phosphor bold icon, beside a short point.",
+      "html": "<div class=\"ds-point\"><span class=\"ds-tile\"><svg viewBox=\"0 0 256 256\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M229.66 77.66l-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32z\"/></svg></span><p><strong>Independent.</strong> Many carriers pay us; none of them own us.</p></div>",
+      "css": ".ds-point{display:flex;align-items:flex-start;gap:16px;font-family:var(--font-jakarta,system-ui,sans-serif)}.ds-tile{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:#e8f6ec;color:#008838}.ds-point p{margin:0;font-size:17px;line-height:1.55;color:#2c3a47}.ds-point strong{font-weight:800;color:#14202c}"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Header link: Jakarta 600 19px charcoal, turns green with a growing underline.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Services</a>",
+      "css": ".ds-nav{position:relative;font-family:var(--font-jakarta,system-ui,sans-serif);font-weight:600;font-size:19px;color:#1A2530;text-decoration:none;transition:color .3s}.ds-nav::after{content:\"\";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:currentColor;transition:width .3s}.ds-nav:hover{color:#008838}.ds-nav:hover::after{width:100%}.ds-nav:focus-visible{outline:2px solid #008838;outline-offset:2px}.ds-nav:active{color:#005C28}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": null,
+      "description": "White card, gray-200 border, soft shadow; .hover-lift raises 4px to shadow-xl.",
+      "html": "<a class=\"ds-card\" href=\"#\"><h3>Business Internet</h3><p>What's available at your address?</p></a>",
+      "css": ".ds-card{display:block;max-width:320px;background:#fff;border:1px solid #dde4e8;border-radius:1rem;padding:24px;box-shadow:0 4px 12px rgba(15,45,61,.08);text-decoration:none;transition:transform 250ms ease,box-shadow 250ms ease}.ds-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(15,45,61,.16)}.ds-card:focus-visible{outline:2px solid #008838;outline-offset:2px}.ds-card:active{transform:translateY(-2px)}.ds-card h3{margin:0 0 8px;font-family:var(--font-jakarta,system-ui,sans-serif);font-weight:700;color:#1a2530}.ds-card p{margin:0;color:#2d3b47;line-height:1.7;font-family:var(--font-open-sans,system-ui,sans-serif)}@media (prefers-reduced-motion:reduce){.ds-card,.ds-card:hover{transition:none;transform:none}}"
+    },
+    {
+      "name": "Receipt",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Homepage signature (ReceiptSection): a paper receipt, each service at $0.00, total $0.00, stamped PAID BY THE CARRIER.",
+      "html": "<div class=\"ds-rcpt\" role=\"img\" aria-label=\"Receipt: each service $0.00, total $0.00, paid by the carrier\"><div class=\"h\">INSERO<small>YOUR BILL · TECHNOLOGY. SIMPLIFIED.</small></div><hr><p><span>Research carrier options</span><span>$0.00</span></p><p><span>Quotes side by side</span><span>$0.00</span></p><p><span>Recommendation</span><span>$0.00</span></p><hr><p class=\"t\"><span>TOTAL</span><span>$0.00</span></p><i>PAID BY<br>THE CARRIER</i></div>",
+      "css": ".ds-rcpt{position:relative;width:min(440px,100%);padding:34px 30px 40px;background:#fff;color:#14202c;font-family:\"JetBrains Mono\",ui-monospace,monospace;transform:rotate(2.5deg);box-shadow:0 30px 70px rgba(0,0,0,.45)}.ds-rcpt .h{text-align:center;font-size:15px;font-weight:700;letter-spacing:.12em}.ds-rcpt small{display:block;margin-top:4px;font-size:11px;font-weight:500;letter-spacing:.06em;color:#5b6875}.ds-rcpt hr{margin:18px 0;border:0;border-top:2px dashed #cfd6dc}.ds-rcpt p{display:flex;justify-content:space-between;margin:0;padding:6px 0;font-size:14px}.ds-rcpt p.t{font-size:22px;font-weight:700}.ds-rcpt i{position:absolute;right:22px;bottom:70px;padding:8px 12px;border:4px solid #1fa64a;border-radius:8px;background:rgba(255,255,255,.85);color:#008838;font-style:normal;font-size:15px;font-weight:700;line-height:1.2;letter-spacing:.1em;text-align:center;transform:rotate(-12deg)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tech Clarity",
+    "overview": "The name comes from the header of `globals.css`: *\"Theme: Tech Clarity - Modern, Innovative, Dynamic. A design system that embodies simplification of complexity. Bold typography, clean grids, dynamic animations.\"* The site takes a confusing purchase (carriers, contracts, copper lines) and lays it out as a few clear pieces on bright white, in forest green with a burnt-orange call to action.\n\nThe homepage is the signature surface (Homepage v3, ported from an approved prototype). It opens on a full-bleed hero video with INZO the robot, has pinned scroll scenes (a green line that runs through the page, pillar stack, proposal reveal, a $0.00 receipt), and uses heavy Plus Jakarta Sans headlines where the key phrase in each one turns green (`<em>`, never italic). Inner pages (services, carrier pages, about, learn) use the same tokens with calmer, card-based layouts.\n\nAccessibility is built into the palette. Every reading color has a measured AA-passing partner, and decorative colors are marked \"DECORATIVE USE ONLY\" in the source.",
+    "keyCharacteristics": [
+      "Bright white and off-white surfaces, dark charcoal-navy ink, forest green as the brand color.",
+      "Burnt orange (`accent-cta`) for the main call to action; the brand tangerine (`accent`) is decoration only.",
+      "Extra-bold geometric display type (Plus Jakarta Sans 700–800) over humanist body text (Open Sans).",
+      "Soft, generous corner rounding (10–28px on cards and buttons).",
+      "Motion on scroll (reveals, pinned scenes, a green line) that switches off under `prefers-reduced-motion`.",
+      "INZO, the green robot mascot, appears in hero footage and illustrations."
+    ],
+    "rules": [
+      {
+        "name": "The Readable Partner Rule",
+        "body": "Every decorative color has a darker partner for text: accent → `accent-cta`, green-bright → `green-text`, each service color → its `-text` variant. If a visitor reads it or clicks it, it takes the partner.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Orange Rule",
+        "body": "Every primary conversion button (anything that submits a lead form or takes the visitor to one) is `accent-cta` with `accent-cta-hover`, with no exceptions: not green, not a service colour. Green is for secondary actions only (text links, outline buttons). Brand tangerine never carries text or a control.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Phrase Rule",
+        "body": "In H1/H2, the key phrase is wrapped in `<em>` and turns green with `font-style: normal`: \"Your tech, in *four simple pieces.*\" Use `green-text` (#008838) wherever bright green would fall under 3:1, which includes every mint, grey, cream or blue tint. Small green text on a tint (eyebrows, labels, inline links, breadcrumbs) takes `primary-dark` (#005C28), because #008838 only reaches about 4.1–4.4:1 there. The shared overrides are in the \"Green Phrase Rule on tints\" block of `globals.css`.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** take every color from the `globals.css` tokens; it's the source of truth.",
+      "**Do** use `accent-cta` (#C95000) for CTA fills and `accent-cta-hover` (#9A3412) for their hover.",
+      "**Do** use `green-text` (#008838) for green text under 24px, and `green-bright` (#1fa64a) only for 24px+ display text, fills, icons and outlines.",
+      "**Do** put white text on `green-bright` only at 19px+ bold; otherwise fill with `primary` (#008838).",
+      "**Do** use the service `-text` variants for any service-colored text.",
+      "**Do** set headings in Plus Jakarta Sans 700–800 in charcoal/ink, with the key phrase in a non-italic green `<em>`.",
+      "**Do** keep a visible focus outline (2px `primary`, or 3px `primary-light` on the homepage) with a 2px offset.",
+      "**Do** honor `prefers-reduced-motion` in every new animation."
+    ],
+    "donts": [
+      "**Don't** use `accent` (#F97316) or `accent-light` (#FFB02C) for text, buttons or anything clickable.",
+      "**Don't** use the base service colors as text, or any service colour as a button fill.",
+      "**Don't** recolor, outline, shadow or flatten the Insero glass logo icon.",
+      "**Don't** bring back `--color-accent-dark` (#C4590C); it was removed because it failed AA.",
+      "**Don't** follow `docs/insero-style-guide_2026.html` where it differs from `globals.css` (it lists Internet as #0891B2, Accent Light #FB923C and Accent Dark #C2410C; the code has moved on)."
+    ]
+  }
+}

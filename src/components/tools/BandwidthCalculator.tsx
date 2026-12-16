@@ -1,17 +1,19 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useId, useRef, useState, useMemo, type CSSProperties } from 'react';
+import { EstimateBar } from './EstimateBar';
+import './tools.css';
 import Link from 'next/link';
-import { ArrowRight, WifiHigh, Monitor, Cloud, VideoCamera, Headset, FilmStrip, HardDrives, Users } from '@phosphor-icons/react';
+import { ArrowRight, WifiHigh, Monitor, Cloud, VideoCamera, Headset, FilmStrip, HardDrives } from '@phosphor-icons/react';
 
 const ACTIVITIES = [
   { id: 'baseline' as const, label: 'Email, browsing, basic office work', icon: Monitor, always: true },
   { id: 'video' as const, label: 'Video calls (Zoom, Teams, Meet)', icon: VideoCamera, always: false },
-  { id: 'cloud' as const, label: 'Cloud-hosted apps (Salesforce, Google Workspace, M365)', icon: Cloud, always: false },
-  { id: 'largeFiles' as const, label: 'Large file uploads/downloads (CAD, video, design, dev)', icon: FilmStrip, always: false },
-  { id: 'voip' as const, label: 'VoIP business phone system', icon: Headset, always: false },
+  { id: 'cloud' as const, label: 'Cloud-hosted apps (Salesforce, Google Workspace, Microsoft 365)', icon: Cloud, always: false },
+  { id: 'largeFiles' as const, label: 'Large file uploads/downloads (CAD drawings, video, design, dev)', icon: FilmStrip, always: false },
+  { id: 'voip' as const, label: 'Voice over the internet (VoIP)', icon: Headset, always: false },
   { id: 'streaming' as const, label: 'Streaming for break rooms or lobbies', icon: FilmStrip, always: false },
-  { id: 'hosted' as const, label: 'Hosted services (servers, cameras, VPN, remote desktop)', icon: HardDrives, always: false },
+  { id: 'hosted' as const, label: 'Hosted services: servers, cameras, VPN (virtual private network), remote desktop', icon: HardDrives, always: false },
 ];
 
 type ActivityId = typeof ACTIVITIES[number]['id'];
@@ -30,6 +32,63 @@ function roundToTier(value: number, tiers: number[]): number {
     if (value <= tier) return tier;
   }
   return tiers[tiers.length - 1];
+}
+
+// N-07: the shared .form-field border and focus ring (globals.css), plus a
+// visible ring on the whole choice card when its checkbox or radio has focus.
+const NUM = 'form-field w-20 px-3 py-2 rounded-xl text-center font-semibold';
+const CARD_FOCUS = 'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--color-primary)]';
+
+/** A slider and a number box for one value, both labelled (N-07). The
+ *  visible question labels the number box; the slider gets its own label. */
+function NumberPair({
+  label,
+  big = false,
+  min,
+  max,
+  value,
+  onChange,
+}: {
+  label: string;
+  big?: boolean;
+  min: number;
+  max: number;
+  value: number;
+  onChange: (n: number) => void;
+}) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={`${id}-n`} className={`block font-display font-bold text-[#1e293b] mb-2${big ? ' text-lg' : ''}`}>
+        {label}
+      </label>
+      <div className="flex items-center gap-4">
+        <label htmlFor={`${id}-r`} className="sr-only">
+          {label} (slider)
+        </label>
+        <input
+          id={`${id}-r`}
+          type="range"
+          min={min}
+          max={max}
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="flex-grow accent-[#008838] h-2 rng-touch"
+          style={{ '--p': `${((value - min) / (max - min)) * 100}%` } as CSSProperties}
+        />
+        <input
+          id={`${id}-n`}
+          type="number"
+          inputMode="numeric"
+          min={min}
+          max={max}
+          value={value}
+          onChange={(e) => onChange(Math.min(max, Math.max(min, Number(e.target.value) || min)))}
+          className={NUM}
+        />
+      </div>
+    </div>
+  );
 }
 
 function formatSpeed(mbps: number): string {
@@ -52,6 +111,8 @@ export function BandwidthCalculator() {
     setActivities(next);
   };
 
+  const toolRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const result = useMemo(() => {
     let downRaw = users * 2;
     let upRaw = users * 1;
@@ -60,7 +121,7 @@ export function BandwidthCalculator() {
     if (activities.has('video') && videoCalls > 0) {
       downRaw += videoCalls * 3;
       upRaw += videoCalls * 3;
-      contributors.push(`${videoCalls} concurrent video calls driving upload need`);
+      contributors.push(`${videoCalls} concurrent video ${videoCalls === 1 ? 'call' : 'calls'} driving upload need`);
     }
 
     if (activities.has('cloud')) {
@@ -117,21 +178,21 @@ export function BandwidthCalculator() {
       connectionDetail = 'Your upload needs are modest enough that cable\'s asymmetric speeds work fine at this scale.';
     } else if (upTier <= 250) {
       connectionType = 'Fiber recommended';
-      connectionDetail = 'Your upload demands exceed what cable can reliably deliver. Fiber\'s symmetric speeds will prevent upstream bottlenecks.';
+      connectionDetail = 'Your upload needs are higher than many cable plans offer. Fiber\'s symmetric speeds will prevent upstream bottlenecks.';
     } else {
-      connectionType = 'Dedicated fiber required';
-      connectionDetail = 'Cable cannot deliver this level of upstream bandwidth. You need dedicated fiber with symmetric speeds and an SLA.';
+      connectionType = 'Dedicated fiber is worth pricing';
+      connectionDetail = 'At this upload level, most cable plans fall short. Dedicated internet access (DIA) gives matching upload and download speeds and an SLA (service level agreement). It\'s priced per address; we\'ll quote yours.';
     }
 
     // Build commentary from top contributors
     let commentary = '';
     if (contributors.length > 0) {
       const top = contributors.slice(0, 2).join(' and ');
-      commentary = `The biggest factors in your estimate: ${top}. `;
+      commentary = `${contributors.length === 1 ? 'The biggest factor' : 'The biggest factors'} in your estimate: ${top}. `;
     }
     if (factor > 1) {
       commentary += factor === 2.0
-        ? 'Your zero-tolerance requirement doubles the headroom — worth it when downtime costs real money.'
+        ? "We've doubled the headroom, since slowdowns cost you money."
         : 'We\'ve added 50% headroom for consistent performance during peak hours.';
     }
 
@@ -139,36 +200,19 @@ export function BandwidthCalculator() {
   }, [users, activities, guestUsers, videoCalls, tolerance]);
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-3xl mx-auto" ref={toolRef}>
+      <EstimateBar text={`Your estimate: ${formatSpeed(result.downTier)} down`} tool={toolRef} result={resultRef} />
       {/* Inputs */}
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-8 space-y-8">
 
         {/* Users */}
-        <div>
-          <label className="block font-display font-bold text-[#1e293b] mb-2 text-lg">
-            How many people in your office?
-          </label>
-          <div className="flex items-center gap-4">
-            <input
-              type="range"
-              min={1} max={500} value={users}
-              onChange={e => setUsers(Number(e.target.value))}
-              className="flex-grow accent-[#008838] h-2"
-            />
-            <input
-              type="number" inputMode="numeric"
-              min={1} max={500} value={users}
-              onChange={e => setUsers(Math.min(500, Math.max(1, Number(e.target.value) || 1)))}
-              className="w-20 px-3 py-2 border-2 border-gray-200 rounded-xl text-center font-semibold focus:border-[#008838] focus:outline-none"
-            />
-          </div>
-        </div>
+        <NumberPair label="How many people in your office?" big min={1} max={500} value={users} onChange={setUsers} />
 
         {/* Activities */}
-        <div>
-          <label className="block font-display font-bold text-[#1e293b] mb-3 text-lg">
+        <fieldset>
+          <legend className="block font-display font-bold text-[#1e293b] mb-3 text-lg">
             What does your team do online?
-          </label>
+          </legend>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {ACTIVITIES.map(act => {
               const Icon = act.icon;
@@ -180,7 +224,7 @@ export function BandwidthCalculator() {
                     checked
                       ? 'border-[#008838] bg-[#E6F5EC]'
                       : 'border-gray-200 hover:border-[#008838]/50'
-                  } ${act.always ? 'opacity-70 cursor-default' : ''}`}
+                  } ${act.always ? 'opacity-70 cursor-default' : ''} ${CARD_FOCUS}`}
                 >
                   <input
                     type="checkbox"
@@ -195,57 +239,33 @@ export function BandwidthCalculator() {
               );
             })}
           </div>
-        </div>
+        </fieldset>
 
         {/* Video calls conditional */}
         {activities.has('video') && (
-          <div>
-            <label className="block font-display font-bold text-[#1e293b] mb-2">
-              How many simultaneous video calls during peak times?
-            </label>
-            <div className="flex items-center gap-4">
-              <input
-                type="range"
-                min={0} max={50} value={videoCalls}
-                onChange={e => setVideoCalls(Number(e.target.value))}
-                className="flex-grow accent-[#008838] h-2"
-              />
-              <input
-                type="number" inputMode="numeric"
-                min={0} max={50} value={videoCalls}
-                onChange={e => setVideoCalls(Math.min(50, Math.max(0, Number(e.target.value) || 0)))}
-                className="w-20 px-3 py-2 border-2 border-gray-200 rounded-xl text-center font-semibold focus:border-[#008838] focus:outline-none"
-              />
-            </div>
-          </div>
+          <NumberPair
+            label="How many simultaneous video calls during peak times?"
+            min={0}
+            max={50}
+            value={videoCalls}
+            onChange={setVideoCalls}
+          />
         )}
 
         {/* Guest Wi-Fi */}
-        <div>
-          <label className="block font-display font-bold text-[#1e293b] mb-2">
-            Guest Wi-Fi users typically connected
-          </label>
-          <div className="flex items-center gap-4">
-            <input
-              type="range"
-              min={0} max={200} value={guestUsers}
-              onChange={e => setGuestUsers(Number(e.target.value))}
-              className="flex-grow accent-[#008838] h-2"
-            />
-            <input
-              type="number" inputMode="numeric"
-              min={0} max={200} value={guestUsers}
-              onChange={e => setGuestUsers(Math.min(200, Math.max(0, Number(e.target.value) || 0)))}
-              className="w-20 px-3 py-2 border-2 border-gray-200 rounded-xl text-center font-semibold focus:border-[#008838] focus:outline-none"
-            />
-          </div>
-        </div>
+        <NumberPair
+          label="Guest Wi-Fi users typically connected"
+          min={0}
+          max={200}
+          value={guestUsers}
+          onChange={setGuestUsers}
+        />
 
         {/* Tolerance */}
-        <div>
-          <label className="block font-display font-bold text-[#1e293b] mb-3 text-lg">
+        <fieldset>
+          <legend className="block font-display font-bold text-[#1e293b] mb-3 text-lg">
             Tolerance for slowness during peak times
-          </label>
+          </legend>
           <div className="space-y-2">
             {TOLERANCE_OPTIONS.map(opt => (
               <label
@@ -254,7 +274,7 @@ export function BandwidthCalculator() {
                   tolerance === opt.id
                     ? 'border-[#008838] bg-[#E6F5EC]'
                     : 'border-gray-200 hover:border-[#008838]/50'
-                }`}
+                } ${CARD_FOCUS}`}
               >
                 <input
                   type="radio"
@@ -267,16 +287,16 @@ export function BandwidthCalculator() {
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
       </div>
 
       {/* Results */}
-      <div className="mt-8 rounded-2xl overflow-hidden border border-[#008838]/20 shadow-md">
+      <div className="tl-result mt-8 rounded-2xl overflow-hidden border border-[#008838]/20 shadow-md" ref={resultRef}>
         {/* Header */}
         <div className="bg-[#008838] px-6 lg:px-8 py-5">
           <div className="flex items-center gap-3">
             <WifiHigh weight="fill" className="w-6 h-6 text-white" />
-            <h3 className="font-display font-bold text-white text-xl">Your Recommendation</h3>
+            <h2 className="font-display font-bold text-white! text-xl">Your Recommendation</h2>
           </div>
         </div>
 
@@ -320,23 +340,26 @@ export function BandwidthCalculator() {
 
       {/* CTA */}
       <div className="mt-8 bg-[#E6F5EC] rounded-2xl p-6 lg:p-8 text-center">
-        <h3 className="font-display font-bold text-xl text-[#1e293b] mb-2">
+        <h2 className="font-display font-bold text-xl text-[#1e293b] mb-2">
           Want to know what&apos;s actually available at your address — and what it costs?
-        </h3>
+        </h2>
         <p className="text-[#475569] mb-6 text-sm max-w-xl mx-auto">
-          We&apos;ll pull real serviceability and quotes from every carrier in your area. Same pricing as going direct.
+          We&apos;ll check serviceability and pull quotes from the carriers available at your address. You never pay more than going direct, and we often find better pricing and promotions.
         </p>
-        <Link href="/contact">
-          <button className="group inline-flex items-center gap-3 px-8 py-4 bg-[#008838] text-white font-semibold text-lg rounded-xl hover:bg-[#005C28] transition-colors shadow-lg shadow-[#008838]/20">
-            <span>Get Started</span>
-            <ArrowRight weight="bold" className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </button>
+        {/* N-07: one link, not a <button> inside a <Link>; orange because it
+            is the page's main action (One Orange Rule). */}
+        <Link
+          href="/contact"
+          className="group inline-flex min-h-[48px] items-center gap-3 px-8 py-4 bg-[var(--color-accent-cta)] text-white font-semibold text-lg rounded-xl no-underline hover:bg-[var(--color-accent-cta-hover)] transition-colors shadow-[0_10px_15px_-3px_rgba(201,80,0,0.25)]"
+        >
+          <span>Check my address</span>
+          <ArrowRight weight="bold" aria-hidden="true" className="w-5 h-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
         </Link>
       </div>
 
       {/* Disclaimer */}
-      <p className="mt-6 text-xs text-[var(--color-gray-500)] text-center max-w-xl mx-auto">
-        This is a starting estimate. Actual needs vary based on real-world usage patterns. We can refine this with a quick conversation about your business.
+      <p className="mt-6 text-xs max-[761px]:text-[13px] text-[var(--color-gray-500)] text-center max-w-xl mx-auto">
+        This is a starting estimate, based on common rules of thumb, not a measurement. Actual needs vary based on real-world usage patterns. We can refine this with a quick conversation about your business.
       </p>
     </div>
   );

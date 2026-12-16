@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "ux-mobile-responsiveness-audit": {
+      "commit": "5007cd0241ccaa51ae2e4681f9618912dc10e239",
+      "computedHash": "9d65f867e03ce490abae2dfb2f6edf306cb4db7fdd333f849f72ce87f767cbe3",
+      "skillPath": "ux/audits/mobile-responsiveness/SKILL.md",
+      "source": "Uxcel-Lab/product-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

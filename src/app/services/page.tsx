@@ -1,28 +1,36 @@
 import type { Metadata } from 'next';
-import { carrierAccessPhrase } from '@/data/carrier-access';
-import { ServicesPageClient } from './ServicesPageClient';
+import { ServicesDay } from '@/components/services/ServicesDay';
+import { ProblemChecklist } from '@/components/services/ProblemChecklist';
+import { FreeToYouBand } from '@/components/services/FreeToYouBand';
+import { CtaFormSection } from '@/components/home/CtaFormSection';
+import '@/components/services/services.css';
+
+// Built from docs/prototype/services-hub.html. Header and footer come from the
+// root layout; the form is the homepage's shared CtaFormSection (#get-started).
+
+const description =
+  'Internet, Voice, POTS replacement, SD-WAN, colocation and security. We shop the providers for each one. Free to you, because the carriers pay us.';
 
 export const metadata: Metadata = {
-  title: 'Telecom Brokerage Services | Voice, Internet, SD-WAN & Security',
-  description:
-    `Vendor-agnostic telecom brokerage: compare Voice/VoIP, internet, SD-WAN, and cybersecurity from ${carrierAccessPhrase}. Free consultation.`,
+  // The layout template appends "| Insero".
+  title: 'Business Internet, Voice, SD-WAN & Security',
+  description,
   keywords: [
-    'telecom brokerage services',
-    'vendor agnostic telecom consulting',
-    'voice solutions',
-    'VoIP services',
     'business internet',
+    'business voice',
+    'POTS line replacement',
     'SD-WAN',
-    'managed cybersecurity',
-    'telecom services',
+    'colocation',
+    'data center',
+    'business cybersecurity',
+    'telecom brokerage services',
     'carrier comparison',
   ],
   openGraph: {
-    title: 'Telecom Brokerage Services | Insero',
-    description:
-      `Vendor-agnostic telecom brokerage: compare Voice, Internet, SD-WAN, and Security providers. Free carrier comparison from ${carrierAccessPhrase}.`,
+    title: 'Business Internet, Voice, SD-WAN & Security | Insero',
+    description,
     url: 'https://insero.cloud/services',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/services',
@@ -30,5 +38,14 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  return <ServicesPageClient />;
+  return (
+    <div className="sv-page">
+      {/* WEB 92: phones get the checklist right after the hero (in the DOM,
+          not just visually); wider screens keep it after the six scenes. */}
+      <ServicesDay afterHero={<ProblemChecklist slot="early" />} />
+      <ProblemChecklist />
+      <FreeToYouBand />
+      <CtaFormSection formName="services-cta" />
+    </div>
+  );
 }

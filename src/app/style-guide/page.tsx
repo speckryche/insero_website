@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 
 // Section wrapper component
 function Section({
@@ -67,7 +68,6 @@ function ColorSwatch({
 // Typography sample
 function TypeSample({
   name,
-  variable,
   size,
   sample
 }: {
@@ -120,7 +120,7 @@ function ShadowSample({ name, variable, value }: { name: string; variable: strin
 }
 
 // Radius sample
-function RadiusSample({ name, variable, value }: { name: string; variable: string; value: string }) {
+function RadiusSample({ name, value }: { name: string; variable: string; value: string }) {
   return (
     <div className="text-center">
       <div
@@ -189,7 +189,7 @@ export default function StyleGuidePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen supports-[height:100svh]:min-h-svh bg-gray-50">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-6 py-4">
@@ -202,12 +202,13 @@ export default function StyleGuidePage() {
                 Design system documentation &amp; component reference
               </p>
             </div>
-            <a
+            <Link
               href="/"
+              prefetch={false}
               className="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm font-medium text-gray-700 transition-colors"
             >
               Back to Home
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -659,20 +660,6 @@ export default function StyleGuidePage() {
             {/* Utility Classes */}
             <Section id="utilities" title="Utility Classes" description="Custom CSS classes defined in globals.css">
               <div className="space-y-6">
-                {/* Text Gradient */}
-                <div className="bg-white rounded-xl p-6 border border-gray-200">
-                  <h3 className="text-lg font-semibold text-gray-800 mb-3">Text Gradients</h3>
-                  <div className="space-y-4">
-                    <div>
-                      <p className="text-3xl font-bold text-gradient">Primary Gradient Text</p>
-                      <code className="text-xs bg-gray-100 px-2 py-1 rounded text-gray-600">.text-gradient</code>
-                    </div>
-                    <div>
-                      <p className="text-3xl font-bold text-gradient-warm">Accent Gradient Text</p>
-                      <code className="text-xs bg-gray-100 px-2 py-1 rounded text-gray-600">.text-gradient-warm</code>
-                    </div>
-                  </div>
-                </div>
 
                 {/* Background Classes */}
                 <div className="bg-white rounded-xl p-6 border border-gray-200">

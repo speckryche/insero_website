@@ -1,0 +1,30 @@
+/* /services/voice. Ported from docs/prototype/voice.html. Layout lives in
+   service-page.css; this page only sets its warm orange accent. */
+
+.sp-voice {
+  --a: var(--color-voice);
+  --at: var(--color-voice-text);
+  --tint: #fff3ea;
+  --ring: #f3d2bd;
+  --soft: #fbf6f1;
+  --wash: 255, 250, 244;
+  --a-light: #ffb27a;
+  --line2: #f1e3d6;
+  --shadow-rgb: 74, 30, 7;
+}
+
+/* F-40: the art's sun sits at about a third of the width, right behind the
+   orange "your way." The wash holds further across on this page so the sun
+   fades out behind the text; the art itself is untouched. Desktop only: on
+   phones the art sits under the copy. */
+@media (min-width: 761px) {
+  .sp-voice .sp-hero::before {
+    background: linear-gradient(
+      90deg,
+      rgba(var(--wash), 0.94),
+      rgba(var(--wash), 0.88) 40%,
+      rgba(var(--wash), 0.5) 50%,
+      rgba(var(--wash), 0) 64%
+    );
+  }
+}

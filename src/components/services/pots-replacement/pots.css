@@ -1,0 +1,262 @@
+/* /services/pots-replacement. Ported from docs/prototype/pots-replacement.html.
+   Shared layout lives in service-page.css; this page sets its copper accent
+   (the hub's POTS colour) and styles the hotspot finder and case card. */
+
+.sp-pots {
+  --a: var(--color-pots);
+  --at: var(--color-pots-text);
+  --tint: #fbf1e8;
+  --ring: #f0d6c0;
+  --soft: #fcf7f2;
+  --wash: 255, 250, 244;
+  --a-light: #f0b98a;
+  --line2: #f0e2d4;
+  --shadow-rgb: 74, 40, 10;
+}
+
+/* ───────────── Find the copper ───────────── */
+
+.pr-find {
+  padding: 13vh 5vw 12vh;
+  background: var(--color-white);
+}
+.pr-hsw {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.pr-hsi {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 24px 60px rgba(var(--shadow-rgb), 0.16);
+}
+.pr-hsi img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pr-hs {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--color-white);
+  border-radius: 50%;
+  /* The darker POTS tone: white numbers on --a were 4.12:1. */
+  background: var(--at);
+  color: var(--color-white);
+  font: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  animation: pr-ping 2s infinite;
+}
+.pr-hs.is-on {
+  border-color: var(--a);
+  background: var(--color-white);
+  color: var(--a);
+  animation: none;
+}
+.pr-hs:focus-visible {
+  outline: 3px solid var(--color-white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--at);
+}
+@keyframes pr-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(184, 105, 46, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(184, 105, 46, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(184, 105, 46, 0);
+  }
+}
+.pr-hsp {
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  border-radius: 26px;
+  background: var(--tint);
+}
+.pr-hsp-in {
+  animation: pr-pop 0.35s ease;
+}
+.sp-page .pr-hsp h3 {
+  margin-top: 8px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.pr-hb {
+  margin-top: 20px;
+}
+.pr-hb span {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--at);
+}
+.pr-hb p {
+  margin-top: 6px;
+  color: #33475b;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.pr-fine {
+  margin-top: 16px;
+  color: #6b7884;
+  font-size: 14px;
+}
+@keyframes pr-pop {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ───────────── Case card ───────────── */
+
+.pr-case {
+  padding: 11vh 5vw;
+  background: var(--soft);
+}
+.pr-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(26px, 3vw, 44px);
+  border: 1px solid var(--line2);
+  border-radius: 28px;
+  background: var(--color-white);
+  box-shadow: 0 20px 50px rgba(var(--shadow-rgb), 0.08);
+}
+.pr-big {
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: clamp(120px, 12vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background: var(--tint);
+  color: var(--at);
+  text-align: center;
+}
+.pr-big img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.pr-card blockquote {
+  margin: 0;
+}
+.pr-card figcaption {
+  margin-top: 12px;
+  color: #33475b;
+  font-size: 15px;
+}
+.sp-page .pr-card h2 {
+  margin-top: 8px;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.pr-card p {
+  margin-top: 12px;
+  color: #33475b;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.pr-card small {
+  display: block;
+  margin-top: 12px;
+  color: #6b7884;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .pr-hsw {
+    grid-template-columns: 1fr;
+  }
+}
+/* Phone list of the spots (F-23). */
+.pr-hsl {
+  display: none;
+}
+@media (max-width: 700px) {
+  .pr-hs {
+    display: none;
+  }
+  .pr-hsl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pr-hsl button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 14px 6px 8px;
+    border: 2px solid #ead8c8;
+    border-radius: 14px;
+    background: var(--color-white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  .pr-hsl b {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--at);
+    color: var(--color-white);
+    font-weight: 800;
+  }
+  .pr-hsl button.is-on {
+    border-color: var(--at);
+    background: #fbf1e8;
+  }
+  .pr-hsl button:focus-visible {
+    outline: 3px solid var(--at);
+    outline-offset: 2px;
+  }
+}
+@media (max-width: 600px) {
+  .pr-card {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-hs {
+    animation: none;
+  }
+  .pr-hsp-in {
+    animation: none;
+  }
+}

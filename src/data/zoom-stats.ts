@@ -10,14 +10,15 @@
 //    source. Update it in the same edit as any value change.
 //  - Never edit a number without also updating where it came from.
 
-import type { Stat } from '@/components/sections/StatsBand';
+import type { Stat } from '@/components/carrier/types';
 
 /**
- * The seat-count and launch-year figures were recorded from Zoom's newsroom
- * post below, published 2025-10-09. Recorded, not independently re-fetched —
- * re-check the source before relying on it in new material.
+ * The seat-count and launch-year figures come from Zoom's newsroom post below,
+ * published 2025-10-09. Re-fetched 2026-12-14: "recently surpassed 10 million
+ * seats globally" and "Since its launch in 2019". No newer seat count was found
+ * on news.zoom.com, so the label carries the date of the figure.
  */
-export const lastVerified = '2026-08-07';
+export const lastVerified = '2026-12-14';
 
 const SEATS_RELEASE = 'https://news.zoom.com/zoom-phone-hits-10-million-seats/';
 /** June 2026 rebrand: AI Companion retired, features native under Zoom AI. */
@@ -26,7 +27,7 @@ const REBRAND_POST = 'https://www.zoom.com/en/blog/zoom-ai-companion-zoommate/';
 export const zoomStats: Stat[] = [
   {
     value: '10M+',
-    label: 'Zoom Phone seats worldwide',
+    label: 'Zoom Phone seats worldwide (Oct 2025)',
     sourceUrl: SEATS_RELEASE,
   },
   {
@@ -41,7 +42,7 @@ export const zoomStats: Stat[] = [
     // at no extra charge — which the post below confirms. The separate paid
     // agentic product, ZoomMate, is priced in zoom-pricing.ts.
     value: '$0',
-    label: 'Extra cost for Zoom AI features on paid Workplace plans',
+    label: 'Extra cost for Zoom AI features on eligible paid Workplace plans',
     sourceUrl: REBRAND_POST,
   },
 ];

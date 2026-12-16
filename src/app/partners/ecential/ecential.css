@@ -20,6 +20,12 @@ body:has(.ecential-landing) > footer { display: none !important; }
   /* Primary - Ecential Blue (from logo's blue circle mark) */
   --ec-blue: #4A9FD9;
   --ec-blue-dark: #3A8BC4;
+  /* Ink: the brand blue darkened for anything that carries text (N-06).
+     White on it is 5.18:1, and it reads 4.69:1 as text on --ec-blue-50.
+     --ec-blue (2.90:1) and --ec-blue-dark (3.70:1) stay for icons, dots and
+     the large accent headings only. */
+  --ec-blue-ink: #2672A8;
+  --ec-blue-ink-hover: #1D5E8C;
   --ec-blue-light: #6BB5E3;
   --ec-blue-50: #EBF5FC;
   --ec-blue-100: #D1E9F7;
@@ -30,7 +36,7 @@ body:has(.ecential-landing) > footer { display: none !important; }
   --ec-navy-dark: #0F172A;
 
   /* Neutrals */
-  --ec-white: #FFFFFF;
+  --ec-white: var(--color-white);
   --ec-off-white: #F8FAFC;
   --ec-gray-50: #F1F5F9;
   --ec-gray-100: #E2E8F0;
@@ -45,8 +51,8 @@ body:has(.ecential-landing) > footer { display: none !important; }
   --ec-error: #EF4444;
 
   /* Typography - uses same fonts already loaded */
-  --ec-font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --ec-font-body: 'Open Sans', system-ui, sans-serif;
+  --ec-font-display: var(--font-jakarta), system-ui, sans-serif;
+  --ec-font-body: var(--font-open-sans), system-ui, sans-serif;
 
   /* Effects */
   --ec-shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.06);
@@ -78,11 +84,10 @@ body:has(.ecential-landing) > footer { display: none !important; }
    ECENTIAL UTILITY CLASSES
    ═══════════════════════════════════════════════════════════ */
 
-.ec-text-gradient {
-  background: linear-gradient(135deg, var(--ec-blue) 0%, var(--ec-blue-light) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.ec-text-accent {
+  /* Solid, not clipped-gradient text (F-44; was .ec-text-gradient).
+     --ec-blue-dark: 3.70:1 on white, above 3:1 for large text (--ec-blue was 2.90). */
+  color: var(--ec-blue-dark);
 }
 
 .ec-container {
@@ -134,7 +139,7 @@ body:has(.ecential-landing) > footer { display: none !important; }
 }
 
 .ec-input::placeholder {
-  color: var(--ec-gray-300);
+  color: var(--ec-gray-400);
 }
 
 .ec-input.error {

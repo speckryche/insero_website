@@ -11,9 +11,11 @@
 //  - All USD, paid annually unless the field says otherwise.
 //  - When you re-check the source pages, update `lastVerified` in the same edit.
 
-export const lastVerified = '2026-08-05';
+export const lastVerified = '2026-12-10';
 
-export const pricingSourceUrl = 'https://www.ringcentral.com/office/plansandpricing.html';
+// Moved by 2026-12-10: the old /office/plansandpricing.html and /pricing/*.html
+// URLs redirect to these extensionless paths.
+export const pricingSourceUrl = 'https://www.ringcentral.com/pricing/business-phone';
 
 /**
  * The separate pricing pages this file consolidates.
@@ -25,9 +27,9 @@ export const pricingSourceUrl = 'https://www.ringcentral.com/office/plansandpric
  *
  * Enumerated 2026-08-15. Note this is the set of pages we consolidate, which
  * is the claim the page actually makes — not a census of every pricing page on
- * RingCentral's site. Two gaps worth knowing about: RingCentral publishes no
- * standalone Rooms pricing page (the $39/room rate in `otherLineItems` still
- * needs its own source), and `international-rates.html` is a further rate card
+ * RingCentral's site. Two gaps worth knowing about: the $39/room Rooms rate
+ * in `otherLineItems` is sourced separately (pricing/video, verified
+ * 2026-12-14), and `international-rates.html` is a further rate card
  * this file does not currently draw from.
  */
 export interface PricingPage {
@@ -37,10 +39,10 @@ export interface PricingPage {
 
 export const pricingPages: PricingPage[] = [
   { product: 'RingEX', url: pricingSourceUrl },
-  { product: 'RingCX', url: 'https://www.ringcentral.com/pricing/contact-center.html' },
-  { product: 'AI Receptionist', url: 'https://www.ringcentral.com/pricing/ai-receptionist.html' },
-  { product: 'Events', url: 'https://www.ringcentral.com/pricing/events.html' },
-  { product: 'AI Meetings', url: 'https://www.ringcentral.com/pricing/video.html' },
+  { product: 'RingCX', url: 'https://www.ringcentral.com/pricing/contact-center' },
+  { product: 'AI Receptionist', url: 'https://www.ringcentral.com/pricing/ai-receptionist' },
+  { product: 'Events', url: 'https://www.ringcentral.com/pricing/events' },
+  { product: 'AI Meetings', url: 'https://www.ringcentral.com/pricing/video' },
   { product: 'SMS rates', url: 'https://www.ringcentral.com/support/new-sms-rates.html' },
 ];
 
@@ -120,7 +122,7 @@ export const ringEx = {
   ] satisfies PlanTier[],
   quoted: [
     {
-      name: 'Customer Engagement Bundle',
+      name: 'AI Customer Engagement Bundle',
       note: 'Quote-based pricing.',
     },
   ] satisfies QuotedPlan[],
@@ -146,11 +148,12 @@ export const ringExTierFeatures: Record<string, TierFeatures> = {
       'On-demand call recording',
       '100 toll-free minutes',
       '25 SMS user/month',
-      'HD meetings (200 participants)',
+      'HD meetings (300 participants)',
+      'LLM plugins & MCP connectors',
     ],
     ai: [
       { name: 'AI Receptionist (AIR)', addOn: true },
-      { name: 'AI Virtual Assistant — captions & transcriptions, notes & summaries' },
+      { name: 'AI Virtual Assistant (AVA)' },
     ],
     sourceNote: publishedTierNote,
   },
@@ -170,7 +173,7 @@ export const ringExTierFeatures: Record<string, TierFeatures> = {
     // the tiers look cumulative; this add-on genuinely spans all of them.
     ai: [
       { name: 'AI Receptionist (AIR)', addOn: true },
-      { name: 'AI Virtual Assistant — adds AI Writer' },
+      { name: 'AI Virtual Assistant (AVA)' },
     ],
     sourceNote: publishedTierNote,
   },
@@ -186,17 +189,28 @@ export const ringExTierFeatures: Record<string, TierFeatures> = {
     ],
     ai: [
       { name: 'AI Receptionist (AIR)', addOn: true },
-      { name: 'All AI Virtual Assistant features' },
+      { name: 'AI Virtual Assistant (AVA)' },
     ],
     sourceNote: publishedTierNote,
   },
-  'Customer Engagement Bundle': {
+  // Renamed from "Customer Engagement Bundle" by 2026-12-10, when RingCentral
+  // also moved AIR and ACE into it as included.
+  'AI Customer Engagement Bundle': {
     inheritsFrom: 'Ultra',
     base: [
-      'Business SMS Booster — shared SMS inbox, company reply templates, SMS compliance management',
-      'Call Queues Booster — call back from queue, wait time and place alerts, live reports',
+      'Multi-level insights and reporting',
+      'Coaching and performance analysis',
+      'Explainable deal and call scoring',
+      'Automated summary and highlights',
+      'CRM and productivity integrations',
+      'Call Queues Booster',
+      'Business SMS Booster',
     ],
-    ai: [],
+    ai: [
+      { name: 'AI Receptionist (AIR)' },
+      { name: 'AI Virtual Assistant (AVA)' },
+      { name: 'AI Conversation Expert (ACE)' },
+    ],
     sourceNote: publishedTierNote,
   },
 };
@@ -205,9 +219,10 @@ export const ringExTierFeatures: Record<string, TierFeatures> = {
 
 export const ringCx = {
   name: 'RingCX',
-  /** RingCentral's own wording, verified on their RingCX pricing page. It does
-   *  NOT follow from the rates below — see maxAnnualSavingPercent. */
-  publishedAnnualSavingsClaim: 'Save up to 15% by paying annually',
+  /** RingCentral's own wording, verified on their RingCX pricing page. Until
+   *  2026 it read "up to 15%", which did not follow from the rates; it now
+   *  matches the computed figure — see maxAnnualSavingPercent. */
+  publishedAnnualSavingsClaim: 'Save up to 13% by paying annually',
   tiers: [
     { name: 'Standard', annual: 65, monthly: 75 },
     {
@@ -263,7 +278,7 @@ export const aiReceptionist: UsagePricedProduct = {
   includedMinutes: 100,
   overagePerMinute: 0.5,
   overageNote: 'Billed in 30-second increments, rounded up.',
-  bundleNote: 'Additional minute bundles available for purchase.',
+  bundleNote: 'You can add extra minute bundles.',
 };
 
 // --- Add-ons --------------------------------------------------------------
@@ -343,27 +358,55 @@ export interface LineItem {
    *  to share one numeric shape (per room, per organizer, per message, one-time). */
   price: string;
   note?: string;
+  /** Where the price was read, when it isn't on the main plans page. */
+  sourceUrl?: string;
 }
 
 export const otherLineItems: LineItem[] = [
-  { name: 'Video Meetings', price: 'Included', note: 'Included free with RingEX.' },
-  { name: 'RingCentral Rooms', price: '$39', note: 'Per room / month.' },
-  { name: 'RingCentral Webinar', price: 'From $30', note: 'Per organizer / month.' },
+  { name: 'Video Meetings', price: 'Included', note: 'Included with RingEX.' },
+  {
+    name: 'RingCentral Rooms',
+    price: '$39',
+    note: 'Per room / month, paid annually ($49 paid monthly).',
+    // Verified 2026-12-14 on https://www.ringcentral.com/pricing/video (Rooms card:
+    // "$39" / "Price when paid monthly: $49" / "/room/month paid annually").
+    // https://www.ringcentral.com/rooms.html shows "$49 month/room" (the monthly rate).
+    sourceUrl: 'https://www.ringcentral.com/pricing/video',
+  },
+  {
+    name: 'RingCentral Webinar',
+    price: 'From $30',
+    note: 'Per organizer / month, paid annually (500-attendee license).',
+    // Verified 2026-12-14: "Starts at $30 ... /organizer/month paid annually
+    // (for 500 attendee license)", under "Town Halls (RingCentral Webinar)".
+    sourceUrl: 'https://www.ringcentral.com/pricing/video',
+  },
   {
     name: 'RingCentral Events',
     price: '$99 / $199 / $299',
-    note: 'Pro / Pro+ / Enterprise, per organizer / month, annual.',
+    note: 'Pro / Pro+ / Enterprise, per organizer / month, paid annually.',
+    // Verified 2026-12-14: $99 / $199 / $299 paid annually ($119 / $239 / $359
+    // paid monthly).
+    sourceUrl: 'https://www.ringcentral.com/pricing/events',
   },
-  { name: 'Push to Talk', price: '$5', note: 'Per user / month.' },
-  { name: 'Additional toll-free or local numbers', price: '$4.99', note: 'Per month.' },
-  { name: 'Vanity numbers', price: '$30 one-time', note: 'Plus $4.99 setup.' },
   {
-    name: 'Additional international toll-free',
-    price: '$14.99',
-    note: 'Per user / month, plus $25 one-time.',
+    name: 'Push to Talk',
+    price: 'Add-on',
+    note: "RingCentral lists it as an add-on but doesn't publish the rate. We'll quote it.",
+    // Verified 2026-12-14: plan table row "Push-to-talk / walkie talkie" reads
+    // "Add-on option" on every plan, with no price. The old $5 had no source.
+    sourceUrl: 'https://www.ringcentral.com/office/plansandpricing.html',
   },
-  { name: 'Additional international numbers', price: 'From $5.99', note: 'Per user / month.' },
-  { name: 'High Volume SMS', price: 'From $0.0119', note: 'Per message.' },
+  {
+    // WEB 60c: the old per-item prices (numbers $4.99, vanity $30 + $4.99,
+    // international toll-free $14.99 + $25, international numbers from $5.99,
+    // High Volume SMS from $0.0119) were not found on any RingCentral pricing
+    // page on 2026-12-14 (the High Volume SMS page returns 404). No figure
+    // without a source, so they're grouped here as quote-only.
+    name: 'Extra numbers and high-volume texting',
+    price: 'Ask us',
+    note: "Extra local, toll-free, vanity and international numbers, and high-volume SMS. RingCentral doesn't list these rates on its pricing pages; we'll quote yours.",
+  },
 ];
 
 // --- Worked tier-vs-add-on math ------------------------------------------

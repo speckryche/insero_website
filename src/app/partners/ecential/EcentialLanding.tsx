@@ -11,7 +11,6 @@ import {
   WarningCircle,
   ArrowRight,
   ArrowDown,
-  Phone,
   PhoneCall,
   DeviceMobile,
   Envelope,
@@ -22,11 +21,10 @@ import {
   MoonStars,
   SmileyNervous,
   CaretDown,
-  ShieldCheck,
-  WifiHigh,
 } from '@phosphor-icons/react';
 import { submitEcentialForm, EcentialFormData } from './actions';
 import { useFormTimer } from '@/lib/use-form-timer';
+import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
 
 // ── Data ──────────────────────────────────────────────
 
@@ -104,7 +102,7 @@ const steps = [
 
 const faqItems = [
   {
-    question: 'Is this really free?',
+    question: 'Is this really no cost to me?',
     answer:
       'Yes, 100%. We\'re a telecom broker — similar to how an insurance broker works. We compare dozens of providers on your behalf, and the provider we recommend compensates us directly. You never pay us a penny.',
   },
@@ -131,12 +129,12 @@ const faqItems = [
   {
     question: 'What other services can you help with?',
     answer:
-      'Beyond phone systems, Insero also helps childcare centers with business internet and network redundancy — making sure you\'re never without connectivity. Same free, unbiased approach.',
+      'Beyond Voice, Insero also helps childcare centers with business internet and backup connections — making sure you\'re never without connectivity. Same no-cost, unbiased approach.',
   },
   {
     question: 'How is Ecential involved?',
     answer:
-      'Ecential has partnered with Insero to bring this exclusive telecom consulting service to the childcare community. Ecential identified the need; Insero provides the expertise and carrier relationships to deliver solutions.',
+      'Ecential has partnered with Insero to bring this telecom consulting service to the childcare community. Ecential identified the need; Insero provides the expertise and carrier relationships to deliver solutions.',
   },
 ];
 
@@ -251,7 +249,7 @@ export function EcentialLanding() {
       }
       setIsSubmitted(true);
     } else {
-      setSubmitError(result.error || 'An unexpected error occurred. Please try again.');
+      setSubmitError(result.error || SAVE_FAILED_MESSAGE);
     }
   };
 
@@ -276,7 +274,7 @@ export function EcentialLanding() {
             onClick={scrollToForm}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
-            className="px-6 py-3 bg-[var(--ec-blue)] text-white text-base font-semibold rounded-lg hover:bg-[var(--ec-blue-dark)] transition-colors shadow-sm"
+            className="px-6 py-3 bg-[var(--ec-blue-ink)] text-white text-base font-semibold rounded-lg hover:bg-[var(--ec-blue-ink-hover)] transition-colors shadow-sm"
           >
             Get Started
           </motion.button>
@@ -302,10 +300,10 @@ export function EcentialLanding() {
           >
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight mb-8">
               Stop Losing Enrollment Calls.{' '}
-              <span className="ec-text-gradient">Start Growing Your Center.</span>
+              <span className="ec-text-accent">Start Growing Your Center.</span>
             </h1>
             <p className="text-xl md:text-2xl text-[var(--ec-gray-400)] max-w-2xl mx-auto mb-10 leading-relaxed">
-              A modern phone system built for childcare centers &mdash; so every parent inquiry gets answered, even when your hands are full.
+              Modern business Voice for childcare centers &mdash; so every parent inquiry gets answered, even when your hands are full.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
@@ -313,7 +311,7 @@ export function EcentialLanding() {
                 onClick={scrollToForm}
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="group inline-flex items-center gap-3 px-10 py-4.5 bg-[var(--ec-blue)] text-white font-semibold text-lg md:text-xl rounded-xl shadow-lg shadow-[var(--ec-blue)]/25 hover:shadow-xl hover:shadow-[var(--ec-blue)]/35 transition-all duration-300"
+                className="group inline-flex items-center gap-3 px-10 py-4.5 bg-[var(--ec-blue-ink)] text-white font-semibold text-lg md:text-xl rounded-xl shadow-lg shadow-[var(--ec-blue-ink)]/25 hover:shadow-xl hover:shadow-[var(--ec-blue-ink)]/35 transition-all duration-300"
               >
                 <span>Get Started</span>
                 <ArrowRight weight="bold" className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -322,7 +320,7 @@ export function EcentialLanding() {
                 onClick={scrollToHowItWorks}
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center gap-2 px-10 py-4.5 border-2 border-[var(--ec-gray-200)] text-[var(--ec-navy)] font-semibold text-lg md:text-xl rounded-xl hover:border-[var(--ec-blue)] hover:text-[var(--ec-blue)] transition-colors"
+                className="inline-flex items-center gap-2 px-10 py-4.5 border-2 border-[var(--ec-gray-200)] text-[var(--ec-navy)] font-semibold text-lg md:text-xl rounded-xl hover:border-[var(--ec-blue)] hover:text-[var(--ec-blue-ink)] transition-colors"
               >
                 <span>See How It Works</span>
                 <ArrowDown weight="bold" className="w-5 h-5" />
@@ -334,7 +332,7 @@ export function EcentialLanding() {
               initial={{ opacity: 0, y: 15 }}
               animate={heroInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-base text-[var(--ec-gray-300)]"
+              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-base text-[var(--ec-gray-500)]"
             >
               {['Trusted by 25,000+ childcare professionals', 'Zero cost to you', 'No contracts'].map(
                 (badge) => (
@@ -358,10 +356,10 @@ export function EcentialLanding() {
             transition={{ duration: 0.6 }}
             className="text-center mb-14"
           >
-            <p className="text-base font-semibold text-[var(--ec-blue)] uppercase tracking-wider mb-3">Sound familiar?</p>
+            <p className="text-base font-semibold text-[var(--ec-blue-ink)] uppercase tracking-wider mb-3">Sound familiar?</p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
               These Phone Problems Are{' '}
-              <span className="ec-text-gradient">Costing You Families</span>
+              <span className="ec-text-accent">Costing You Families</span>
             </h2>
           </motion.div>
 
@@ -399,10 +397,10 @@ export function EcentialLanding() {
             transition={{ duration: 0.6 }}
             className="text-center mb-14"
           >
-            <p className="text-base font-semibold text-[var(--ec-blue)] uppercase tracking-wider mb-3">What you get</p>
+            <p className="text-base font-semibold text-[var(--ec-blue-ink)] uppercase tracking-wider mb-3">What you get</p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4">
               A Phone System That Works{' '}
-              <span className="ec-text-gradient">as Hard as You Do</span>
+              <span className="ec-text-accent">as Hard as You Do</span>
             </h2>
             <p className="text-lg md:text-xl text-[var(--ec-gray-400)] max-w-2xl mx-auto">
               Modern cloud-based voice solutions designed for childcare centers
@@ -441,7 +439,7 @@ export function EcentialLanding() {
           >
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
               Get Set Up in{' '}
-              <span className="ec-text-gradient">3 Simple Steps</span>
+              <span className="ec-text-accent">3 Simple Steps</span>
             </h2>
           </motion.div>
 
@@ -454,7 +452,7 @@ export function EcentialLanding() {
                 transition={{ duration: 0.5, delay: index * 0.15 }}
                 className="relative text-center"
               >
-                <div className="inline-flex items-center justify-center w-14 h-14 bg-[var(--ec-blue)] text-white text-lg font-bold rounded-2xl mb-5 shadow-lg shadow-[var(--ec-blue)]/20">
+                <div className="inline-flex items-center justify-center w-14 h-14 bg-[var(--ec-blue-ink)] text-white text-lg font-bold rounded-2xl mb-5 shadow-lg shadow-[var(--ec-blue-ink)]/20">
                   {step.number}
                 </div>
                 <h3 className="text-xl lg:text-2xl font-bold mb-3">{step.title}</h3>
@@ -475,7 +473,7 @@ export function EcentialLanding() {
             transition={{ duration: 0.5, delay: 0.5 }}
             className="text-center mt-10 text-[var(--ec-gray-400)] text-lg md:text-xl"
           >
-            Our service is <span className="font-semibold text-[var(--ec-navy)]">completely free</span>. Providers pay us, not you.
+            Our service is <span className="font-semibold text-[var(--ec-navy)]">free to you</span>, because providers pay us, not you.
           </motion.p>
         </div>
       </section>
@@ -491,11 +489,11 @@ export function EcentialLanding() {
               className="text-center mb-10"
             >
               <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                Yes, It&apos;s Really Free.{' '}
-                <span className="ec-text-gradient">Here&apos;s Why.</span>
+                Yes, It&apos;s Really No Cost to You.{' '}
+                <span className="ec-text-accent">Here&apos;s Why.</span>
               </h2>
               <p className="text-lg md:text-xl text-[var(--ec-gray-400)] leading-relaxed">
-                Insero is a telecom broker &mdash; think of us like an insurance broker for your phone and internet. We compare dozens of providers on your behalf and recommend the best fit. The provider we match you with compensates us directly. You never pay anything.
+                Insero is a telecom broker &mdash; think of us like an insurance broker for your Voice and internet. We compare dozens of providers on your behalf and recommend the best fit. The provider we match you with compensates us directly. You never pay anything.
               </p>
             </motion.div>
 
@@ -531,17 +529,19 @@ export function EcentialLanding() {
                   height={36}
                   className="h-9 w-auto"
                 />
-                <span className="text-[var(--ec-gray-300)] text-lg">+</span>
+                <span className="text-[var(--ec-gray-400)] text-lg">+</span>
+                {/* /insero-logo-dark.png no longer exists (404); this is the
+                    light-background logo the site header uses. */}
                 <Image
-                  src="/insero-logo-dark.png"
+                  src="/insero-logo-light-with-tagline-retina.webp"
                   alt="Insero"
-                  width={100}
-                  height={28}
+                  width={583}
+                  height={240}
                   className="h-7 w-auto"
                 />
               </div>
               <p className="text-[var(--ec-gray-400)] text-base leading-relaxed">
-                Ecential has partnered with Insero, a telecom consultancy trusted by 500+ businesses with 25+ years of experience, to bring this exclusive service to childcare center owners.
+                Ecential has partnered with Insero, a telecom consultancy with 25+ years of experience, to bring this service to childcare center owners.
               </p>
             </motion.div>
           </div>
@@ -562,11 +562,11 @@ export function EcentialLanding() {
             className="text-center mb-10"
           >
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4">
-              Get Your Free{' '}
-              <span className="ec-text-gradient">Phone System Assessment</span>
+              Get Your No-Cost{' '}
+              <span className="ec-text-accent">Phone System Assessment</span>
             </h2>
             <p className="text-lg md:text-xl text-[var(--ec-gray-400)] max-w-xl mx-auto">
-              Tell us about your center and we&apos;ll have a recommendation within 24 hours.
+              Tell us about your center and we&apos;ll get back to you with a recommendation.
             </p>
           </motion.div>
 
@@ -588,7 +588,7 @@ export function EcentialLanding() {
                   </div>
                   <h3 className="text-2xl font-bold mb-3">Thank You!</h3>
                   <p className="text-[var(--ec-gray-400)] max-w-md mx-auto">
-                    We&apos;ll be in touch within 1 business day to get started on your assessment.
+                    We&apos;ll get back to you to get started on your assessment.
                   </p>
                 </motion.div>
               ) : (
@@ -727,7 +727,7 @@ export function EcentialLanding() {
                   <div>
                     <label htmlFor="challenge" className="block text-base font-semibold text-[var(--ec-navy)] mb-2">
                       Biggest Phone Challenge{' '}
-                      <span className="font-normal text-[var(--ec-gray-300)]">(optional)</span>
+                      <span className="font-normal text-[var(--ec-gray-400)]">(optional)</span>
                     </label>
                     <textarea
                       id="challenge"
@@ -756,13 +756,13 @@ export function EcentialLanding() {
                     disabled={isSubmitting}
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.99 }}
-                    className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-[var(--ec-blue)] text-white font-semibold text-lg rounded-xl shadow-lg shadow-[var(--ec-blue)]/25 hover:bg-[var(--ec-blue-dark)] hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-[var(--ec-blue-ink)] text-white font-semibold text-lg rounded-xl shadow-lg shadow-[var(--ec-blue-ink)]/25 hover:bg-[var(--ec-blue-ink-hover)] hover:shadow-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {isSubmitting ? <span>Submitting...</span> : <span>Get My Free Assessment</span>}
+                    {isSubmitting ? <span>Submitting...</span> : <span>Let&apos;s Connect</span>}
                   </motion.button>
 
-                  <p className="text-xs text-[var(--ec-gray-300)] text-center">
-                    By submitting, you agree to be contacted about phone system solutions. We respect your privacy and will never share your information.
+                  <p className="text-xs text-[var(--ec-gray-400)] text-center">
+                    By submitting, you agree to be contacted about Voice solutions. We respect your privacy and will never share your information.
                   </p>
                 </form>
               )}
@@ -800,7 +800,7 @@ export function EcentialLanding() {
                   <span className="font-semibold text-[var(--ec-navy)] pr-4 text-base lg:text-lg">{item.question}</span>
                   <CaretDown
                     weight="bold"
-                    className={`w-5 h-5 text-[var(--ec-gray-300)] flex-shrink-0 transition-transform duration-200 ${
+                    className={`w-5 h-5 text-[var(--ec-gray-400)] flex-shrink-0 transition-transform duration-200 ${
                       openFaq === index ? 'rotate-180' : ''
                     }`}
                   />
@@ -827,18 +827,18 @@ export function EcentialLanding() {
           >
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
               Every Missed Call Is a Family{' '}
-              <span className="ec-text-gradient">You Didn&apos;t Enroll</span>
+              <span className="ec-text-accent">You Didn&apos;t Enroll</span>
             </h2>
             <p className="text-lg md:text-xl text-[var(--ec-gray-400)] mb-10 max-w-xl mx-auto">
-              Get your free phone system assessment today. It takes 2 minutes and could transform how families experience your center.
+              Get your no-cost Voice assessment today. It takes 2 minutes and could transform how families experience your center.
             </p>
             <motion.button
               onClick={scrollToForm}
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="group inline-flex items-center gap-3 px-10 py-5 bg-[var(--ec-blue)] text-white font-semibold text-lg rounded-xl shadow-lg shadow-[var(--ec-blue)]/25 hover:shadow-xl hover:shadow-[var(--ec-blue)]/35 transition-all duration-300"
+              className="group inline-flex items-center gap-3 px-10 py-5 bg-[var(--ec-blue-ink)] text-white font-semibold text-lg rounded-xl shadow-lg shadow-[var(--ec-blue-ink)]/25 hover:shadow-xl hover:shadow-[var(--ec-blue-ink)]/35 transition-all duration-300"
             >
-              <span>Get My Free Assessment</span>
+              <span>Let&apos;s Connect</span>
               <ArrowRight weight="bold" className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </motion.button>
           </motion.div>
@@ -849,7 +849,8 @@ export function EcentialLanding() {
       <footer className="py-8 bg-white border-t border-[var(--ec-gray-100)]">
         <div className="ec-container">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+            {/* Wraps below ~340px instead of pushing the page sideways (N-27). */}
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
               <Image
                 src="/ecential_logo.jpg"
                 alt="Ecential"
@@ -857,16 +858,16 @@ export function EcentialLanding() {
                 height={32}
                 className="h-8 w-auto"
               />
-              <span className="text-base text-[var(--ec-gray-300)]">In partnership with</span>
+              <span className="text-base text-[var(--ec-gray-400)]">In partnership with</span>
               <Image
-                src="/insero-logo-dark.png"
+                src="/insero-logo-light-with-tagline-retina.webp"
                 alt="Insero"
-                width={90}
-                height={24}
+                width={583}
+                height={240}
                 className="h-6 w-auto"
               />
             </div>
-            <div className="flex items-center gap-4 text-sm text-[var(--ec-gray-300)]">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-[var(--ec-gray-400)]">
               <a href="/privacy" className="hover:text-[var(--ec-navy)] transition-colors">
                 Privacy Policy
               </a>

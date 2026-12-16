@@ -25,11 +25,16 @@ Insero is a telecom brokerage that helps businesses find the best connectivity a
 
 - Homepage: https://insero.cloud
 - Services Overview: https://insero.cloud/services
+- How It Works: https://insero.cloud/how-it-works
+- About: https://insero.cloud/about
+- Learn (guides and tools): https://insero.cloud/resources
+- Tools: https://insero.cloud/tools
 - Voice Solutions: https://insero.cloud/services/voice
+- POTS Replacement: https://insero.cloud/services/pots-replacement
 - Internet Solutions: https://insero.cloud/services/internet
-- SD-WAN Solutions: https://insero.cloud/services/sdwan
+- SD-WAN Solutions: https://insero.cloud/services/sd-wan
 - Security Solutions: https://insero.cloud/services/security
-- Free Assessment: https://insero.cloud/audit
+- Colocation & Data Center: https://insero.cloud/services/colocation-data-center
 - Contact: https://insero.cloud/contact
 
 ## Contact

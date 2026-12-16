@@ -31,6 +31,13 @@ const GUIDES: Record<string, { title: string; file: string; downloadName: string
   // slug — same file, same Content-Disposition filename. Removing this makes
   // those requests 404.
   'pots-replacement-playbook': FIELD_GUIDE,
+  // Also sent by hand as a LinkedIn attachment; source and re-render steps:
+  // docs/collateral/pots-inventory-checklist/README.md.
+  'pots-line-inventory-checklist': {
+    title: 'POTS Line Inventory Checklist',
+    file: path.join('src', 'assets', 'collateral', 'pots-line-inventory-checklist.pdf'),
+    downloadName: 'insero-pots-line-inventory-checklist.pdf',
+  },
 };
 
 export async function GET(
@@ -53,7 +60,9 @@ export async function GET(
 
   let pdf: Buffer;
   try {
-    pdf = await fs.readFile(path.join(process.cwd(), guide.file));
+    // turbopackIgnore: the PDFs ship through outputFileTracingIncludes in
+    // next.config.ts; without the hint Next 16.5 traces the whole project.
+    pdf = await fs.readFile(path.join(/* turbopackIgnore: true */ process.cwd(), guide.file));
   } catch (err) {
     // A missing file here means the asset did not make it into the deployment,
     // not that the visitor did anything wrong — surface it as a server error.

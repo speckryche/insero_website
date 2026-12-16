@@ -1,85 +1,53 @@
 import type { Metadata } from 'next';
-import { Hero } from '@/components/sections/Hero';
 import { carrierAccessPhrase } from '@/data/carrier-access';
-import { PainPoints } from '@/components/sections/PainPoints';
-import { Services } from '@/components/sections/Services';
-import { HowItWorks } from '@/components/sections/HowItWorks';
-import { WhyInsero } from '@/components/sections/WhyInsero';
-import { CarrierLogosContinuous } from '@/components/sections/CarrierLogosContinuousServer';
-import { ResourcesHighlight } from '@/components/sections/ResourcesHighlight';
-import { Testimonials } from '@/components/sections/Testimonials';
-import { FinalCTA } from '@/components/sections/FinalCTA';
-import { FAQ } from '@/components/sections/FAQ';
+import { HomeHero } from '@/components/home/HomeHero';
+import { CarrierBand } from '@/components/home/CarrierBand';
+import { HomeIntro } from '@/components/home/HomeIntro';
+import { PillarStack } from '@/components/home/PillarStack';
+import { ProposalPick } from '@/components/home/ProposalPick';
+import { WhyInsero } from '@/components/home/WhyInsero';
+import { ReceiptSection } from '@/components/home/ReceiptSection';
+import { ServicesSquares } from '@/components/home/ServicesSquares';
+import { TestimonialCards } from '@/components/home/TestimonialCards';
+import { FaqAccordion } from '@/components/home/FaqAccordion';
+import { LearnBooklets } from '@/components/home/LearnBooklets';
+import { CtaFormSection } from '@/components/home/CtaFormSection';
+import { FinalScene } from '@/components/home/FinalScene';
+import '@/components/home/home.css';
+
+// Positioning line, shared by the title, Open Graph and Twitter cards. The
+// footer tagline says the same thing.
+const title = 'Insero — Independent Technology Sourcing for Businesses';
+const description =
+  'Insero compares internet, voice, SD-WAN and security options from the carriers at your address, for businesses nationwide. The carriers pay us, never you.';
+const ogImage = {
+  url: '/og-image.png',
+  width: 1200,
+  height: 630,
+  alt: 'Insero — independent technology sourcing for businesses nationwide',
+};
 
 export const metadata: Metadata = {
-  title: 'Insero — Independent Telecom & Technology Advisors | Zero Cost',
-  description:
-    `Insero, LLC helps businesses source voice, internet, SD-WAN, and cybersecurity — at zero cost. Independent advisors, ${carrierAccessPhrase}, honest guidance. Based in Oregon, serving the US.`,
-  keywords: [
-    'telecom broker',
-    'telecom consultant',
-    'vendor agnostic telecom consulting',
-    'compare telecom providers for business',
-    'telecom cost reduction consultant',
-    'cloud consulting',
-    'connectivity consulting',
-    'telecom brokerage services',
-    'carrier comparison',
-    'free telecom consultation',
-  ],
+  // absolute: the root layout's "%s | Insero" template would repeat the name.
+  title: { absolute: title },
+  description,
+  // The root layout sets keywords for every page; null drops the tag here.
+  keywords: null,
   openGraph: {
-    title: 'Insero — Independent Telecom & Technology Advisors',
-    description:
-      `Insero, LLC helps businesses source voice, internet, SD-WAN, and cybersecurity — at zero cost. Independent advisors, ${carrierAccessPhrase}, honest guidance. Based in Oregon, serving the US.`,
+    title,
+    description,
     url: 'https://insero.cloud',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [ogImage],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [ogImage.url],
   },
   alternates: {
     canonical: 'https://insero.cloud',
   },
-};
-
-// FAQ data
-const faqItems = [
-  {
-    question: 'What does Insero cost?',
-    answer:
-      'Our consulting services are completely free to you. Carriers pay us directly when we help you find the right solution, so you get expert guidance at zero cost.',
-  },
-  {
-    question: 'How do you help my business save money?',
-    answer:
-      'We compare solutions from multiple carriers to find the best fit for your needs. Our carrier-agnostic approach means we recommend based on your requirements, not commission rates, often uncovering savings on voice, internet, and network services.',
-  },
-  {
-    question: 'What types of businesses do you work with?',
-    answer:
-      'We work with businesses of all sizes, from small businesses with a single location to large enterprises with multiple sites across the country. Our solutions scale to match your needs.',
-  },
-  {
-    question: 'How long does implementation take?',
-    answer:
-      'Implementation timelines vary by service. Simple voice solutions can be up and running in days, while complex SD-WAN deployments may take a few weeks. We provide realistic timelines upfront and manage the entire process for you.',
-  },
-  {
-    question: 'Do I have to switch all my services at once?',
-    answer:
-      "Not at all. We work at your pace. Many clients start with one service to experience our process, then expand to other solutions over time. There's no pressure to change everything at once.",
-  },
-];
-
-// FAQ Schema for Google featured snippets
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqItems.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
-  })),
 };
 
 // JSON-LD for homepage
@@ -88,28 +56,33 @@ const homepageSchema = {
   '@type': 'ProfessionalService',
   name: 'Insero',
   description:
-    'Expert cloud and connectivity consulting at zero cost. We help businesses find the best voice, internet, SD-WAN, and security solutions.',
+    `Independent technology sourcing for businesses nationwide, at no cost to you because the carriers pay us. We compare voice, internet, SD-WAN and security options from ${carrierAccessPhrase}.`,
   url: 'https://insero.cloud',
-  priceRange: 'Free',
-  areaServed: 'US',
+  areaServed: { '@type': 'Country', name: 'United States' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Medford',
+    addressRegion: 'OR',
+    addressCountry: 'US',
+  },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Cloud & Connectivity Services',
+    name: 'Technology Sourcing Services',
     itemListElement: [
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Voice Connectivity',
-          description: 'VoIP, Cloud PBX, and unified communications solutions',
+          name: 'Business Voice',
+          description: 'Hosted PBX (UCaaS), contact center, SIP trunking and POTS replacement',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Internet Connectivity',
-          description: 'Fiber, dedicated internet, and broadband solutions',
+          name: 'Business Internet',
+          description: 'Fiber, dedicated internet and broadband',
         },
       },
       {
@@ -117,15 +90,15 @@ const homepageSchema = {
         itemOffered: {
           '@type': 'Service',
           name: 'SD-WAN & Redundancy',
-          description: 'Software-defined networking and failover solutions',
+          description: 'SD-WAN (software-defined wide area network) and backup internet connections',
         },
       },
       {
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
-          name: 'Network Security',
-          description: 'Firewall, threat protection, and VPN services',
+          name: 'Business Security',
+          description: 'Firewall, threat protection and VPN services',
         },
       },
     ],
@@ -141,28 +114,31 @@ export default function HomePage() {
           __html: JSON.stringify(homepageSchema),
         }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema),
-        }}
-      />
-      <Hero />
-      <CarrierLogosContinuous />
-      <PainPoints />
-      <Services />
-      <HowItWorks />
-      <WhyInsero />
-
-      <div className="[&>section]:!bg-[#f8fafb] [&>section]:!pt-12 [&>section]:lg:!pt-16">
-        <FAQ items={faqItems} />
+      {/* Homepage v3. The green line
+          (GreenLine.tsx) is parked and not rendered. The new sections sit
+          outside .hm on purpose: home.css styles bare h2/h3 under .hm, and
+          unlayered rules there would override their Tailwind utilities.
+          overflow-x: clip, not hidden, so the sticky cards and the pinned
+          proposal still stick. */}
+      <div className="overflow-x-clip">
+        <div className="hm">
+          <HomeHero />
+        </div>
+        <CarrierBand />
+        <HomeIntro />
+        <PillarStack />
+        <ProposalPick />
+        <WhyInsero />
+        <ReceiptSection />
+        <ServicesSquares />
+        <TestimonialCards />
+        <FaqAccordion />
+        <LearnBooklets />
+        {/* Holds #get-started, the target of every Let's Connect / Let's talk
+            / Ask us anything link on the page. */}
+        <CtaFormSection />
+        <FinalScene />
       </div>
-
-      <ResourcesHighlight />
-
-      <Testimonials />
-
-      <FinalCTA />
     </>
   );
 }

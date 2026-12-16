@@ -1,18 +1,13 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { jakarta, openSans } from './fonts';
 import Script from 'next/script';
 import { PageViewTracker } from '@/components/analytics/PageViewTracker';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { PhoneBar } from '@/components/layout/PhoneBar';
 import { company } from '@/config/company';
 import { carrierAccessPhrase } from '@/data/carrier-access';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
 
 const baseUrl = 'https://insero.cloud';
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -20,18 +15,17 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Telecom Broker & Connectivity Consultant | Insero',
+    default: 'Independent Technology Sourcing & Telecom Broker | Insero',
     template: '%s | Insero',
   },
   description:
-    `Vendor-agnostic telecom broker comparing ${carrierAccessPhrase} for voice, internet, SD-WAN, and security. Zero cost to you.`,
+    `Insero is an independent telecom broker. We compare ${carrierAccessPhrase} for internet, voice, SD-WAN and security. The carriers pay us, never you.`,
   keywords: [
     'telecom broker',
     'telecom consultant',
     'telecom brokerage services',
     'vendor agnostic telecom consulting',
     'compare telecom providers for business',
-    'telecom cost reduction consultant',
     'cloud consulting',
     'VoIP',
     'business internet',
@@ -57,9 +51,9 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: baseUrl,
     siteName: 'Insero',
-    title: 'Telecom Broker & Connectivity Consultant | Insero',
+    title: 'Independent Technology Sourcing & Telecom Broker | Insero',
     description:
-      `Vendor-agnostic telecom broker that compares ${carrierAccessPhrase}. Zero cost to you — we're paid by carriers, not clients.`,
+      `Insero is an independent telecom broker. We compare ${carrierAccessPhrase} for internet, voice, SD-WAN and security. The carriers pay us, never you.`,
     images: [
       {
         url: '/og-default.png',
@@ -71,9 +65,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Telecom Broker & Connectivity Consultant | Insero',
+    title: 'Independent Technology Sourcing & Telecom Broker | Insero',
     description:
-      `Vendor-agnostic telecom broker that compares ${carrierAccessPhrase}. Voice, internet, SD-WAN, and security solutions at zero cost to you.`,
+      `Insero is an independent telecom broker. We compare ${carrierAccessPhrase} for internet, voice, SD-WAN and security. The carriers pay us, never you.`,
     images: ['/og-default.png'],
   },
 };
@@ -113,7 +107,7 @@ const organizationSchema = {
   },
   image: `${baseUrl}/og-image.png`,
   description:
-    `Vendor-agnostic telecom broker comparing ${carrierAccessPhrase} to find the best voice, internet, SD-WAN, and security solutions for businesses at zero cost.`,
+    `Insero is an independent telecom broker. We compare ${carrierAccessPhrase} for internet, voice, SD-WAN and security. The carriers pay us, never you.`,
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: '+1-844-252-3185',
@@ -151,17 +145,13 @@ const organizationSchema = {
   ],
 };
 
-// JSON-LD WebSite Schema for sitelinks search
+// JSON-LD WebSite Schema. No SearchAction: the site has no /search page, and
+// advertising one points Google's sitelinks search box at a 404.
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Insero',
   url: baseUrl,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${baseUrl}/search?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
 };
 
 export default function RootLayout({
@@ -170,7 +160,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${jakarta.variable} ${openSans.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -206,9 +196,15 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased">
         {GA_ID && <PageViewTracker />}
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
+        <PhoneBar />
       </body>
     </html>
   );

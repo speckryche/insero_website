@@ -1,0 +1,390 @@
+/* /services/internet sections. Ported from docs/prototype/internet.html. */
+
+/* ───────────── Hero address box ───────────── */
+
+.in-addr {
+  display: flex;
+  align-items: center;
+  margin-top: 28px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--color-white);
+  box-shadow: 0 22px 54px rgba(20, 32, 44, 0.2);
+}
+.in-pin {
+  flex: 0 0 auto;
+  margin: 0 6px 0 12px;
+  color: #e0452b;
+}
+.in-addr input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 4px;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+}
+.in-addr:focus-within {
+  box-shadow: 0 0 0 3px var(--g), 0 22px 54px rgba(20, 32, 44, 0.2);
+}
+.in-addr button {
+  padding: 15px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-accent-cta);
+  color: var(--color-white);
+  font: inherit;
+  font-weight: 800;
+  font-size: 19px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.in-addr button:hover {
+  background: var(--color-accent-cta-hover);
+}
+/* Empty-address hint (AddressCheck, F-19). The live region stays in the DOM
+   and takes no space until it has text. #c0362c is the form error red. */
+.in-addr-hint {
+  margin: 0;
+  color: #c0362c;
+  font-weight: 700;
+  font-size: 15px;
+}
+.in-addr-hint:not(:empty) {
+  margin-top: 10px;
+}
+.in-addr-note {
+  display: block;
+  margin-top: 12px;
+  color: #2c3a47;
+  font-weight: 600;
+  font-size: 15px;
+}
+@media (max-width: 520px) {
+  .in-addr {
+    flex-wrap: wrap;
+  }
+  .in-addr input {
+    flex-basis: calc(100% - 50px);
+  }
+  .in-addr button {
+    width: 100%;
+    margin-top: 6px;
+  }
+}
+
+/* ───────────── Compare table ───────────── */
+
+.in-close {
+  padding: 12vh 5vw;
+  background: #f6f8f9;
+}
+.in-close .sp-w {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(30px, 5vw, 80px);
+  align-items: center;
+}
+.in-spec {
+  padding: 26px 28px;
+  border-radius: 24px;
+  background: var(--color-white);
+  box-shadow: 0 18px 44px rgba(20, 32, 44, 0.07);
+}
+.in-spec table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.in-spec thead th {
+  padding: 0 4px 12px;
+  border-bottom: 1px solid #edf1f3;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #6b7884;
+}
+.in-spec tbody th,
+.in-spec tbody td {
+  padding: 18px 4px;
+  border-bottom: 1px solid #edf1f3;
+}
+.in-spec tbody tr:last-child th,
+.in-spec tbody tr:last-child td {
+  border-bottom: 0;
+}
+.in-spec tbody th {
+  width: 28%;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.in-dt {
+  display: flex;
+  gap: 4px;
+}
+.in-dt i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e3e8ec;
+}
+.in-dt i.on {
+  background: var(--g);
+}
+.in-k {
+  margin-top: 12px;
+  color: var(--mut);
+  font-size: 13px;
+  line-height: 1.5;
+}
+/* Phones (F-21): four rating columns don't fit at a readable size, so each
+   connection type becomes a small block with one labelled line per rating
+   (the label comes from data-label). The column headings stay in the DOM
+   for screen readers but are visually hidden. */
+@media (max-width: 560px) {
+  .in-spec {
+    padding: 18px 16px;
+  }
+  .in-spec table,
+  .in-spec tbody,
+  .in-spec tbody tr,
+  .in-spec tbody th,
+  .in-spec tbody td {
+    display: block;
+    width: auto;
+  }
+  .in-spec thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .in-spec tbody tr {
+    padding: 14px 0;
+    border-bottom: 1px solid #edf1f3;
+  }
+  .in-spec tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .in-spec tbody th,
+  .in-spec tbody td {
+    padding: 0;
+    border-bottom: 0;
+  }
+  .in-spec tbody th {
+    margin-bottom: 8px;
+    font-size: 17px;
+  }
+  .in-spec tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+  .in-spec tbody td::before {
+    content: attr(data-label);
+    color: var(--color-gray-600);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .in-dt {
+    gap: 6px;
+  }
+  .in-dt i {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* ───────────── Backup band ───────────── */
+
+.in-bk {
+  padding: 12vh 5vw;
+  background: #0f1c27;
+  color: var(--color-white);
+}
+.in-bk .sp-w {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(30px, 5vw, 80px);
+  align-items: center;
+}
+.in-eb-dark {
+  color: #9fe0b4;
+}
+.sp-page .in-bk h2 {
+  color: var(--color-white);
+}
+.in-bk h2 em {
+  color: #5cf774;
+}
+.in-bk .sp-w > div > p {
+  max-width: 28em;
+  margin-top: 16px;
+  color: #b8c4ce;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.in-bk .sp-w > div > a {
+  display: inline-block;
+  margin-top: 24px;
+  color: #5cf774;
+  font-weight: 800;
+  font-size: 18px;
+  text-decoration: none;
+}
+.in-bk .sp-w > div > a:hover {
+  text-decoration: underline;
+}
+.in-sbd {
+  margin: 0;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: #0b1520;
+}
+.in-sbh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #8a97a3;
+}
+.in-sbh-r {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.in-on1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5cf774;
+}
+.in-on1 i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #5cf774;
+  box-shadow: 0 0 10px #5cf774;
+}
+.in-ln {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: all 0.5s;
+}
+.in-ic {
+  display: grid;
+  place-items: center;
+  color: #cfd9e3;
+}
+.in-ln b {
+  font-size: 18px;
+  color: var(--color-white);
+}
+.in-ln span {
+  display: block;
+  color: #8a97a3;
+  font-size: 14px;
+}
+.in-ln .in-st {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(92, 247, 116, 0.15);
+  color: #5cf774;
+  font-weight: 800;
+  font-size: 13px;
+}
+.in-ln.is-down {
+  border-color: rgba(255, 107, 74, 0.5);
+  background: rgba(255, 107, 74, 0.08);
+}
+.in-ln.is-down .in-st {
+  background: rgba(255, 107, 74, 0.2);
+  color: #ff8a6b;
+}
+.in-bar {
+  margin-top: 16px;
+  color: #b8c4ce;
+  font-size: 15px;
+  text-align: center;
+}
+.in-bar b {
+  color: #5cf774;
+}
+
+/* ───────────── Responsive ───────────── */
+
+@media (max-width: 900px) {
+  .in-close .sp-w,
+  .in-bk .sp-w {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* N-12: the two-state version is only for reduced motion. */
+.in-sbd-pair {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in-ln {
+    transition: none;
+  }
+  .in-sbd-live {
+    display: none;
+  }
+  .in-sbd-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 22px;
+  }
+  /* Half the width each: drop the line icons so the names fit on fewer lines. */
+  .in-sbd-pair .in-ln {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .in-sbd-pair .in-ic {
+    display: none;
+  }
+  .in-sbd-pair .in-ln b {
+    font-size: 16px;
+  }
+  .in-sbd-pair .in-bar {
+    font-size: 14px;
+  }
+}
+
+/* Phones (WEB 71c): "Compare, up close" starts folded; its PhoneToggle
+   ("Compare in detail") opens the table. */
+@media (max-width: 759px) {
+  .in-close {
+    padding: 56px 5vw;
+  }
+  .in-close .sp-w {
+    gap: 20px;
+  }
+  .in-close:not([data-open]) .in-spec {
+    display: none;
+  }
+  .in-close[data-open] .ph-tg {
+    margin-bottom: -8px;
+  }
+}

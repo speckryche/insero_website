@@ -4,12 +4,12 @@ import { company } from '@/config/company';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms of Service for Insero - Read our terms and conditions for using our website and services.',
+  description: 'The terms for using insero.cloud and Insero\'s technology sourcing services: what we provide, what we don\'t, and the rules for using this website.',
   openGraph: {
     title: 'Terms of Service | Insero',
-    description: 'Terms of Service for Insero - Read our terms and conditions for using our website and services.',
+    description: 'The terms for using insero.cloud and Insero\'s technology sourcing services: what we provide, what we don\'t, and the rules for using this website.',
     url: 'https://insero.cloud/terms',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Cloud & Connectivity Consulting' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
   },
   alternates: {
     canonical: 'https://insero.cloud/terms',
@@ -20,7 +20,7 @@ export default function TermsOfServicePage() {
   const lastUpdated = 'February 7, 2026';
 
   return (
-    <main className="min-h-screen bg-[var(--color-background)]">
+    <div className="legal-doc min-h-screen supports-[height:100svh]:min-h-svh bg-[var(--color-background)]">
       {/* Header */}
       {/* The dark fill is painted by the absolutely-positioned .hero-gradient
           below, not by this section, so the header has nothing to detect unless
@@ -70,7 +70,7 @@ export default function TermsOfServicePage() {
                 <li>Internet connectivity consulting and carrier sourcing</li>
                 <li>SD-WAN and network redundancy solutions</li>
                 <li>Security consulting and solutions</li>
-                <li>Technology audits and assessments</li>
+                <li>Technology reviews and assessments</li>
               </ul>
               <p className="mb-8 text-[var(--color-secondary)]/80">
                 Our consulting services are provided at no cost to the client. We are compensated by our
@@ -184,7 +184,8 @@ export default function TermsOfServicePage() {
               <div className="mt-12 pt-8 border-t border-[var(--color-secondary)]/10">
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-2 text-[var(--color-primary)] hover:underline font-medium"
+                  prefetch={false}
+                  className="legal-back inline-flex items-center gap-2 text-[var(--color-primary)] hover:underline font-medium"
                 >
                   &larr; Back to Home
                 </Link>
@@ -193,6 +194,6 @@ export default function TermsOfServicePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

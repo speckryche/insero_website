@@ -1,7 +1,8 @@
 // Zoom published US list pricing — voice only.
 //
 // Zoom publishes phone and contact center pricing on separate pages, with the
-// add-ons tucked into horizontally-scrolling carousels. This file consolidates
+// add-ons tucked into horizontally-scrolling carousels. Both pages default to
+// annual billing; the monthly rates sit behind the "Annually" switch. This file consolidates
 // them so the /zoom page can render one all-in voice reference, and so every
 // number on that page has exactly one source.
 //
@@ -26,18 +27,22 @@ import {
   addOnPrice as rcAddOnPrice,
 } from './ringcentral-pricing';
 
-export const lastVerified = '2026-08-06';
+export const lastVerified = '2026-12-10';
 
-export const pricingSourceUrl = 'https://www.zoom.com/en/products/voip-phone/pricing/';
+// Moved by 2026-12-10: the old www.zoom.com/en/products/voip-phone/pricing/
+// URL now returns 404.
+export const pricingSourceUrl = 'https://zoom.us/pricing/zoom-phone';
+export const contactCenterPricingSourceUrl = 'https://zoom.us/pricing/zoom-contact-center';
 
 /**
- * June 2026: Zoom sunset Custom AI Companion on 1 June and ZoomMate succeeds
- * it — confirmed by Zoom to No Jitter. ZoomMate is a separate paid product and
- * is explicitly NOT a replacement for the AI features that remain included on
- * paid Workplace plans.
+ * ZoomMate is a separate paid product and is explicitly NOT a replacement for
+ * the AI features that remain included on paid Workplace plans (Zoom's own
+ * blog, zoom-stats.ts REBRAND_POST). Price from Zoom's product page:
+ * "ZoomMate plans starting at $20 /month/user", with a recurring monthly AI
+ * credit allocation. Previously sourced to a trade-press article; replaced
+ * with Zoom's own page on 2026-12-10.
  */
-export const zoomMateSourceUrl =
-  'https://www.nojitter.com/digital-workplace/how-zoommate-succeeds-zoom-s-custom-ai-companion';
+export const zoomMateSourceUrl = 'https://www.zoom.com/en/products/ai-assistant/';
 
 // --- Shared shapes --------------------------------------------------------
 
@@ -64,6 +69,9 @@ export interface AddOn {
   /** Monthly. Null when Zoom publishes no rate for it. */
   price: number | null;
   note?: string;
+  /** WEB 77 (Q8): a rate the site used to show but that Zoom's own pages no
+   *  longer confirm (checked 2026-12-15). Shown as "Ask us"; price is null. */
+  askUs?: true;
 }
 
 export interface AddOnGroup {
@@ -78,21 +86,46 @@ export interface AddOnGroup {
 }
 
 /**
- * A capability bundled into the seat rather than licensed separately.
+ * A capability Zoom Phone plans come with as a free trial.
  *
- * Modelled as its own type rather than an AddOn with price 0: the fact that it
- * is included is the point of the page, and an entry in the add-on table would
- * bury exactly the thing that distinguishes Zoom Phone plans.
+ * Until 2026-12-10 this was modelled as permanently included. Zoom's plan
+ * cards now read "Free trial with 100 minutes - included with Phone plans",
+ * so the page treats it as a trial only. Do not describe it as included at
+ * no charge.
+ *
+ * WEB 60c follow-up: Zoom now publishes a rate on the product page (see
+ * `published` below), so the page shows that rate after the trial instead of
+ * saying there is none.
  */
-export interface IncludedFeature {
+export interface TrialFeature {
   name: string;
-  /** What comes with the seat at no additional charge. */
+  /** The trial allowance. */
   allowance: string;
+  /** Zoom's own wording, verbatim from the plan cards. */
+  publishedWording: string;
   note: string;
-  trialNote: string;
+  /** Zoom's published rate after the trial, with where and when it was read. */
+  published?: {
+    /** USD per minute, "Starting at", billed annually, on top of Zoom Phone. */
+    withPhonePerMinute: number;
+    /** USD per month, "starts at", billed annually, standalone product. */
+    standaloneMonthly: number;
+    standaloneMinutes: number;
+    sourceUrl: string;
+    verified: string;
+  };
 }
 
 // --- Zoom Phone -----------------------------------------------------------
+
+/** Zoom Virtual Agent Receptionist rate after the trial (see receptionistTrial). */
+const RECEPTIONIST_PUBLISHED = {
+  withPhonePerMinute: 0.25,
+  standaloneMonthly: 25,
+  standaloneMinutes: 100,
+  sourceUrl: 'https://www.zoom.com/en/products/voip-phone/features/ai-receptionist/',
+  verified: '2026-12-14',
+};
 
 export const zoomPhone = {
   name: 'Zoom Phone',
@@ -103,24 +136,40 @@ export const zoomPhone = {
     { name: 'Business Plus', annual: 24.5, monthly: 29 },
   ] satisfies PlanTier[],
   quoted: [] satisfies QuotedPlan[],
+  // Metered calling removed 2026-12-13: Zoom's pricing page no longer shows
+  // it. `lastVerified` deliberately left unchanged.
   /**
-   * Metered calling is a checkout choice on the plans above, not a fourth tier,
-   * so it renders as a note rather than a card. Presenting it as a tier would
-   * imply you can buy it on its own.
+   * Domestic texting. Zoom publishes no per-user text allowance: every plan
+   * lists "Domestic SMS & MMS", "Available in United States & Canada", and
+   * the US per-message rates sit on Zoom's separate rate card (SMS/MMS tab,
+   * United States row). Nextiva and RingCentral publish allowances instead.
    */
-  metered: {
-    name: 'Metered calling',
-    annual: 10.5,
-    monthly: 12,
-    note: 'Selected at checkout rather than sold as a separate tier.',
+  texting: {
+    planFeature: 'Domestic SMS & MMS',
+    availability: 'Available in United States & Canada',
+    allowance: null,
+    /** USD. SMS is per message segment, MMS per message (Zoom's wording). */
+    usRates: { smsPerSegment: 0.0085, mmsPerMessage: 0.013 },
+    sourceUrl: 'https://zoom.us/pricing/zoom-phone',
+    ratesSourceUrl: 'https://zoom.us/billing/pbx/rates',
   },
-  /** The reason this page exists. See IncludedFeature. */
-  includedFeature: {
+  /** See TrialFeature. */
+  receptionistTrial: {
     name: 'Virtual Agent Receptionist',
     allowance: '100 minutes',
-    note: 'Included with Zoom Phone plans at no additional charge.',
-    trialNote: 'A free trial is available.',
-  } satisfies IncludedFeature,
+    publishedWording: 'Free trial with 100 minutes - included with Phone plans.',
+    // WEB 87a (M-01): this was a placeholder ("see `published`") that
+    // rendered on /zoom. Built from RECEPTIONIST_PUBLISHED so they never drift.
+    note: `After the trial, Zoom publishes a rate: from $${RECEPTIONIST_PUBLISHED.withPhonePerMinute.toFixed(2)} a minute (billed annually) on top of Zoom Phone.`,
+    // Read 2026-12-14 on the AI Receptionist product page (its footer says
+    // "Pricing accurate as of October 2026"):
+    //  - bundle tile "Zoom Phone + Zoom Virtual Agent Receptionist":
+    //    "Starting at $0.25 /minute billed annually + the cost of Zoom Phone"
+    //  - FAQ: "Zoom Virtual Agent Receptionist starts at $25 per month
+    //    (billed annually) for 100 minutes of call handling."
+    // No monthly-billed rate was readable on the page; don't add one.
+    published: RECEPTIONIST_PUBLISHED,
+  } satisfies TrialFeature,
 } as const;
 
 // --- Zoom Contact Center --------------------------------------------------
@@ -139,6 +188,43 @@ export const zoomContactCenter = {
   quoted: [] satisfies QuotedPlan[],
 } as const;
 
+/**
+ * What each Zoom Phone plan adds over the one below it (N-08). Every line is
+ * from the plan cards and the Comparison table on Zoom's own pricing page,
+ * `pricingSourceUrl`, read 2026-12-13 (WEB 58c). Core phone features
+ * (texting, call recording, integrations) are the same on all three plans, so
+ * they're listed once, on the first. International calling is metered on all
+ * three. Re-check with `lastVerified`.
+ */
+export const zoomPhoneTierFeatures: Record<string, { inherits?: string; items: string[] }> = {
+  'US & CA Unlimited': {
+    items: [
+      'Unlimited calling in the US and Canada',
+      'Business texting (SMS and MMS)',
+      'Online fax, 50 pages a month',
+      'Call recording and AI call summaries',
+    ],
+  },
+  'Pro Plus': {
+    inherits: 'US & CA Unlimited',
+    items: [
+      'Zoom Workplace Pro included',
+      'Meetings up to 30 hours',
+      '10 GB of cloud recording per user',
+      'Unlimited AI meeting summaries',
+    ],
+  },
+  'Business Plus': {
+    inherits: 'Pro Plus',
+    items: [
+      'Zoom Workplace Business included',
+      'Meetings for up to 300 people',
+      'Unlimited online fax',
+      'Single sign-on and managed domains',
+    ],
+  },
+};
+
 // --- Add-ons --------------------------------------------------------------
 
 export const addOnGroups: AddOnGroup[] = [
@@ -146,13 +232,15 @@ export const addOnGroups: AddOnGroup[] = [
     group: 'Zoom Phone add-ons',
     unit: 'Per month',
     // No trailing period: this one is joined mid-list with ' \u00b7 '.
-    annualSavingsNote: 'Annual billing saves up to 27%',
+    // No annual savings note: on 2026-12-10 every Phone add-on showed the same
+    // price in both billing views, so the old "saves up to 27%" was removed.
     requirement: 'All add-ons require a paid base plan.',
     items: [
-      { name: 'Zoom Phone Customer Engagement', price: 25 },
+      { name: 'Zoom Phone Customer Engagement Pack', price: null, askUs: true },
       { name: 'Additional phone numbers', price: 5 },
-      { name: 'International calling', price: 10 },
-      { name: 'Zoom Compliance Manager', price: 6 },
+      { name: 'International calling', price: null, askUs: true },
+      // Zoom Compliance Manager ($6) removed 2026-12-10: Zoom now lists it under
+      // "Add-ons to Workplace", which is outside this file's scope.
       { name: 'Desk phones and headsets', price: null, note: 'Quote-based.' },
     ],
   },
@@ -167,7 +255,7 @@ export const addOnGroups: AddOnGroup[] = [
       {
         name: 'ZoomMate\u2122',
         price: 20,
-        note: 'Starting at. Launched 1 June 2026. Includes a monthly AI credit allocation; advanced capabilities meter against those credits, so the effective cost depends on usage.',
+        note: 'Starting at. Includes a monthly AI credit allocation; advanced capabilities meter against those credits, so the effective cost depends on usage.',
       },
     ],
   },
@@ -175,11 +263,11 @@ export const addOnGroups: AddOnGroup[] = [
     group: 'Zoom Contact Center\u2122 add-ons',
     unit: 'Per month',
     items: [
-      { name: 'AI Expert Assist 2.0', price: 40 },
-      { name: 'Advanced Quality Management', price: 60 },
-      { name: 'Quality Management', price: 30 },
-      { name: 'Workforce Management', price: 20 },
-      { name: 'Virtual Service Phone Number', price: 5 },
+      { name: 'AI Expert Assist 2.0', price: null, askUs: true },
+      { name: 'Advanced Quality Management', price: null, askUs: true },
+      { name: 'Quality Management', price: null, askUs: true },
+      { name: 'Workforce Management', price: null, askUs: true },
+      { name: 'Virtual Service Phone Number', price: null, askUs: true },
       { name: 'Zoom Virtual Agent', price: null, note: 'Quote-based.' },
       { name: 'CX Insights', price: null, note: 'Quote-based.' },
       { name: 'Live AI Interpreter', price: null, note: 'Quote-based.' },
@@ -213,73 +301,52 @@ export function addOnPrice(name: string): number {
 //
 // This is a packaging difference, not a verdict on either platform.
 
-/** How each vendor bills its always-on receptionist capability. */
+/** How each vendor packages its AI receptionist. */
 export interface ReceptionistPackaging {
   zoomFeature: string;
-  zoomAllowance: string;
-  /** Zoom bundles it, so there is no separate line to price. */
-  zoomIncluded: true;
+  /** Zoom's free-trial allowance, not an ongoing inclusion. */
+  zoomTrialAllowance: string;
   rcFeature: string;
   /** RingCentral's published rate when attached to its own phone service. */
   rcMonthly: number;
   rcAllowance: string;
   /** RingCentral's billing unit, which is NOT per user — see the caveat. */
   rcBillingUnit: string;
-  /** Twelve months of the RingCentral line item. */
-  rcAnnualized: number;
-  /**
-   * The allowances match, the billing units do not. Zoom bundles the
-   * capability into the plan; RingCentral licenses a receptionist instance.
-   * Stating the gap without this caveat would overstate how like-for-like it is.
-   */
   caveat: string;
 }
 
 export const receptionistPackaging: ReceptionistPackaging = {
-  zoomFeature: zoomPhone.includedFeature.name,
-  zoomAllowance: zoomPhone.includedFeature.allowance,
-  zoomIncluded: true,
+  zoomFeature: zoomPhone.receptionistTrial.name,
+  zoomTrialAllowance: zoomPhone.receptionistTrial.allowance,
   rcFeature: rcAiReceptionist.name,
   rcMonthly: rcAiReceptionist.withRingEx,
   rcAllowance: `${rcAiReceptionist.includedMinutes} minutes`,
   rcBillingUnit: rcAiReceptionist.billingUnit,
-  rcAnnualized: rcAiReceptionist.withRingEx * 12,
   caveat:
-    'The included allowances match, but the billing units differ: a Zoom Phone plan bundles the capability, while RingCentral licenses a receptionist instance separately.',
+    `Both list 100 minutes, but they aren't the same thing: Zoom's are a free trial, then from ${formatUsd(zoomPhone.receptionistTrial.published.withPhonePerMinute)} a minute (billed annually) on top of Zoom Phone, while RingCentral's come with each paid receptionist license, every month.`,
 };
 
-/** One comparable contact center AI capability, priced by both vendors. */
-export interface AddOnDelta {
+/** One comparable contact center AI capability. RingCentral publishes its
+ *  rate; Zoom's own pages don't confirm theirs (WEB 77, Q8), so the page
+ *  shows RingCentral's figure and "ask us" for Zoom rather than a delta. */
+export interface AddOnPair {
   capability: string;
   zoomItem: string;
-  zoomMonthly: number;
   rcItem: string;
   rcMonthly: number;
-  /** Positive means the Zoom add-on is the more expensive of the two. */
-  delta: number;
 }
 
-function buildDelta(capability: string, zoomItem: string, rcItem: string): AddOnDelta {
-  const zoomMonthly = addOnPrice(zoomItem);
-  const rcMonthly = rcAddOnPrice(rcItem);
-  return { capability, zoomItem, zoomMonthly, rcItem, rcMonthly, delta: zoomMonthly - rcMonthly };
+function pair(capability: string, zoomItem: string, rcItem: string): AddOnPair {
+  return { capability, zoomItem, rcItem, rcMonthly: rcAddOnPrice(rcItem) };
 }
 
-/**
- * Contact center AI capabilities both vendors publish a rate for. Only
- * like-for-like pairs are listed — Advanced Quality Management has no
- * RingCentral counterpart at that level, so pairing it would flatter the
- * comparison in Zoom's favour by measuring a richer product against a
- * cheaper one.
- */
-export const contactCenterAiDeltas: AddOnDelta[] = [
-  buildDelta('Agent assist', 'AI Expert Assist 2.0', 'AI Agent Assist'),
-  buildDelta('Quality management', 'Quality Management', 'AI Quality Management'),
-  buildDelta('Workforce management', 'Workforce Management', 'AI Workforce Management'),
+/** Like-for-like pairs only (Advanced Quality Management has no RingCentral
+ *  counterpart at that level). */
+export const contactCenterAiPairs: AddOnPair[] = [
+  pair('Agent assist', 'AI Expert Assist 2.0', 'AI Agent Assist'),
+  pair('Quality management', 'Quality Management', 'AI Quality Management'),
+  pair('Workforce management', 'Workforce Management', 'AI Workforce Management'),
 ];
-
-/** The pairs where the Zoom Contact Center add-on is the more expensive of the two. */
-export const contactCenterAiDeltasFavouringRc = contactCenterAiDeltas.filter((d) => d.delta > 0);
 
 // --- Formatting -----------------------------------------------------------
 

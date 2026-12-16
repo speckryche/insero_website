@@ -74,9 +74,9 @@ export interface Testimonial {
    * A relationship between the customer's company and Insero, stated in the
    * attribution rather than in small print. Unset renders nothing.
    *
-   * Deliberately self-contained — "Kelley Create — an Insero partner company"
-   * rather than "an Insero partner company" — so it reads correctly on its own
-   * and does not depend on the line above it to make sense.
+   * It sits directly under "Title, Company", so it doesn't repeat the company
+   * name (F-41): "An Insero partner company", not "Kelley Create — an Insero
+   * partner company".
    */
   relationshipNote?: string;
   /** False until written approval is on file. Gates production rendering. */
@@ -101,7 +101,7 @@ export const testimonials = [
     logoWidth: 569,
     logoHeight: 160,
     logoDisplayHeight: 46,
-    relationshipNote: 'Kelley Create — an Insero partner company',
+    relationshipNote: 'An Insero partner company',
     approved: true,
     approvedOn: '2026-08-22',
   },
@@ -120,15 +120,6 @@ export const testimonials = [
     approved: true,
     approvedOn: '2026-08-23',
   },
-  // One placeholder left, sized to the length a real testimonial runs to rather
-  // than a one-liner, so the card height and the divider position in review
-  // match what the finished section will do. A two-line stub made the row look
-  // shorter than it will ever actually be.
-  //
-  // approved stays false, so it exists for layout review and cannot reach
-  // production. Anything real replaces the whole entry, name and title
-  // included; do not edit the quote and leave "Placeholder Four" attached to
-  // it.
   {
     id: 'james-sandberg',
     quote:
@@ -144,6 +135,15 @@ export const testimonials = [
     approved: true,
     approvedOn: '2026-08-28',
   },
+  // One placeholder left, sized to the length a real testimonial runs to rather
+  // than a one-liner, so the card height and the divider position in review
+  // match what the finished section will do. A two-line stub made the row look
+  // shorter than it will ever actually be.
+  //
+  // approved stays false, so it exists for layout review and cannot reach
+  // production. Anything real replaces the whole entry, name and title
+  // included; do not edit the quote and leave "Placeholder Four" attached to
+  // it.
   {
     id: 'placeholder-4',
     quote:

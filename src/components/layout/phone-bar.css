@@ -1,0 +1,101 @@
+/*
+ * WEB 87b (M-03): phone call-and-connect bar (PhoneBar.tsx).
+ * Shows only on phones held upright (≤600px wide). WEB 88a (R-03): not in
+ * landscape any more: there the header already carries Call and Let's
+ * Connect, and header plus bar took a third of a 390px-tall screen.
+ * Everywhere else it is display:none, so desktop is unchanged.
+ */
+.pb-bar {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .pb-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30; /* under the header (50) and the menu backdrop (40) */
+    display: flex;
+    gap: 10px;
+    padding: 10px max(16px, env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-right));
+    background: var(--color-white);
+    box-shadow: 0 -6px 20px rgba(17, 28, 38, 0.12);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition:
+      transform 0.25s ease,
+      visibility 0s linear 0.25s;
+  }
+  .pb-bar[data-show] {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.25s ease;
+  }
+  .pb-call,
+  .pb-go {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    border-radius: 10px;
+    font-family: var(--font-display, inherit);
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .pb-call {
+    flex: 0 0 auto;
+    gap: 8px;
+    padding: 0 16px;
+    border: 2px solid #1a2530;
+    color: #1a2530;
+    background: var(--color-white);
+  }
+  .pb-call svg {
+    width: 20px;
+    height: 20px;
+  }
+  .pb-go {
+    flex: 1 1 auto;
+    padding: 0 16px;
+    color: var(--color-white);
+    background: var(--color-accent-cta);
+  }
+  .pb-go:active {
+    background: var(--color-accent-cta-hover);
+  }
+  .pb-call:focus-visible,
+  .pb-go:focus-visible {
+    outline: 3px solid #1a2530;
+    outline-offset: 2px;
+  }
+  /* The page always ends with room for the bar, so it never covers the
+     last of the content. The footer's own dark background fills it. */
+  :root body:has(> .pb-bar) > footer {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  /* Never on the 404 (it shares the layout). */
+  :root body:has(.nf-hero) > .pb-bar {
+    display: none;
+  }
+  :root body:has(.nf-hero) > footer {
+    padding-bottom: 0;
+  }
+  /* WEB 88a (R-01): one Let's Connect at a time. While the bar is up, the
+     header's phone CTA steps aside (call icon and menu stay). */
+  :root[data-pbar] .hdr-m-cta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-bar,
+  .pb-bar[data-show] {
+    transform: none;
+    transition: none;
+  }
+}

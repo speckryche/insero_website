@@ -120,7 +120,7 @@ export default function IconPreviewPage() {
   const [hoveredIcon, setHoveredIcon] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen bg-[#0a1214] text-white overflow-hidden">
+    <div className="min-h-screen supports-[height:100svh]:min-h-svh bg-[#0a1214] text-white overflow-hidden">
       {/* Decorative background */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#33baab]/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2" />
@@ -150,7 +150,7 @@ export default function IconPreviewPage() {
             </div>
             <h1 className="text-5xl md:text-7xl font-bold text-center mb-6 tracking-tight">
               Choose Your
-              <span className="block bg-gradient-to-r from-[#33baab] to-[#5fcec1] bg-clip-text text-transparent">
+              <span className="block text-[#33baab]">
                 Visual Language
               </span>
             </h1>

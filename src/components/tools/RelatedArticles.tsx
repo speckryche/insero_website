@@ -30,8 +30,8 @@ export function RelatedArticles({ heading = 'Related reading', articles }: Relat
             <h3 className="font-display font-bold text-[#1e293b] mt-2 mb-2 group-hover:text-[#008838] transition-colors text-sm leading-snug">
               {article.title}
             </h3>
-            <p className="text-xs text-[#64748b] leading-relaxed">{article.description}</p>
-            <span className="inline-flex items-center gap-1.5 mt-3 text-xs font-semibold text-[#005C28]">
+            <p className="text-xs max-[761px]:text-[14px] text-[#64748b] leading-relaxed">{article.description}</p>
+            <span className="inline-flex items-center gap-1.5 mt-3 text-xs max-[761px]:text-[14px] font-semibold text-[#005C28]">
               Read the guide
               <ArrowRight weight="bold" className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
             </span>

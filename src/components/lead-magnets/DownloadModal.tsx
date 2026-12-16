@@ -1,21 +1,31 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle, ArrowRight, DownloadSimple } from '@phosphor-icons/react';
 import { submitLeadMagnetDownload } from '@/app/api/lead-magnets/download/actions';
+import { SAVE_FAILED_MESSAGE } from '@/lib/lead-magnets/messages';
 import { trackDownload } from '@/lib/analytics';
 
-interface DownloadModalProps {
+export interface DownloadModalProps {
   isOpen: boolean;
   onClose: () => void;
   guideSlug: string;
   guideTitle: string;
   guideDescription: string;
+  /** Submit button label; defaults to the field guide's. */
+  submitLabel?: string;
 }
 
-export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDescription }: DownloadModalProps) {
+export function DownloadModal({
+  isOpen,
+  onClose,
+  guideSlug,
+  guideTitle,
+  guideDescription,
+  submitLabel = 'Get the Field Guide',
+}: DownloadModalProps) {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [company, setCompany] = useState('');
@@ -26,38 +36,48 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const [emailSent, setEmailSent] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const uid = useId();
+  const titleId = `${uid}-title`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!consent) { setError('Please agree to receive the guide.'); return; }
+    if (!consent) { setError('Please tick the box so we can email you the guide.'); return; }
     setError(null);
     setSubmitting(true);
 
     const sourceUrl = typeof window !== 'undefined' ? window.location.href : undefined;
 
-    const result = await submitLeadMagnetDownload({
-      firstName,
-      lastName,
-      company,
-      email,
-      phone: phone || undefined,
-      guideSlug,
-      sourceUrl,
-    });
+    // A thrown action (network drop, server crash) is a failed save too:
+    // never fall through to the success view without the server saying so.
+    let result: Awaited<ReturnType<typeof submitLeadMagnetDownload>>;
+    try {
+      result = await submitLeadMagnetDownload({
+        firstName,
+        lastName,
+        company,
+        email,
+        phone: phone || undefined,
+        guideSlug,
+        sourceUrl,
+      });
+    } catch {
+      result = { success: false, error: SAVE_FAILED_MESSAGE };
+    }
 
     setSubmitting(false);
     if (result.success) {
-      // `ref`, not `success`: the download row is written non-fatally, so a
-      // visitor still gets the guide when the insert fails — that is not a
-      // captured lead. Fired from the handler, not the success view, which
-      // re-renders whenever the modal reopens.
+      // Fired from the handler, not the success view, which re-renders
+      // whenever the modal reopens.
       if (result.ref) {
         trackDownload({ file_name: guideSlug, page_path: sourceUrl });
       }
       setSuccess(true);
       setDownloadUrl(result.downloadUrl || null);
+      setEmailSent(result.emailSent === true);
     } else {
-      setError(result.error || 'Something went wrong. Please try again.');
+      setError(result.error || SAVE_FAILED_MESSAGE);
     }
   };
 
@@ -67,6 +87,7 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
     setTimeout(() => {
       setSuccess(false);
       setDownloadUrl(null);
+      setEmailSent(false);
       setError(null);
       setFirstName('');
       setLastName('');
@@ -76,6 +97,65 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
       setConsent(false);
     }, 300);
   };
+
+  // Keyboard support while open: focus moves into the dialog, Tab and
+  // Shift+Tab stay inside it, Escape closes it, and focus returns to whatever
+  // opened it (the download button) on close.
+  const onEscape = useEffectEvent(() => handleClose());
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const focusables = () =>
+      Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      );
+    // After the enter animation's first frame, so the node exists.
+    const raf = requestAnimationFrame(() => {
+      const first = dialogRef.current?.querySelector<HTMLElement>('input, a[href]');
+      (first ?? dialogRef.current)?.focus();
+    });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onEscape();
+        return;
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const items = focusables();
+      if (items.length === 0) {
+        e.preventDefault();
+        dialogRef.current.focus();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      const inside = dialogRef.current.contains(active);
+      if (e.shiftKey && (active === first || !inside)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !inside)) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      cancelAnimationFrame(raf);
+      document.removeEventListener('keydown', onKey);
+      opener?.focus();
+    };
+  }, [isOpen]);
+
+  // The submit button unmounts when the success view replaces the form, which
+  // would drop focus to <body>. Move it to the download link (or the dialog).
+  useEffect(() => {
+    if (!isOpen || !success) return;
+    const link = dialogRef.current?.querySelector<HTMLElement>('a[href]');
+    (link ?? dialogRef.current)?.focus();
+  }, [isOpen, success]);
 
   // Rendered into document.body rather than where it is mounted.
   //
@@ -119,12 +199,17 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.2 }}
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            tabIndex={-1}
             onClick={e => e.stopPropagation()}
-            className="relative bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto"
+            className="relative focus:outline-none bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto"
           >
             {/* Close button */}
-            <button onClick={handleClose} className="absolute top-4 right-4 p-1 text-[var(--color-gray-500)] hover:text-[#1e293b] transition-colors">
-              <X weight="bold" className="w-5 h-5" />
+            <button type="button" aria-label="Close" onClick={handleClose} className="absolute top-4 right-4 p-1 text-[var(--color-gray-500)] hover:text-[#1e293b] transition-colors">
+              <X weight="bold" className="w-5 h-5" aria-hidden="true" />
             </button>
 
             <div className="p-6 lg:p-8">
@@ -134,10 +219,20 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
                   <div className="w-16 h-16 bg-[#E6F5EC] rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle weight="fill" className="w-8 h-8 text-[#008838]" />
                   </div>
-                  <h3 className="font-display font-bold text-xl text-[#1e293b] mb-2">Check your email!</h3>
-                  <p className="text-sm text-[#64748b] mb-6">
-                    We&apos;ve sent <strong>{guideTitle}</strong> to <strong>{email}</strong>. It may take a minute.
-                  </p>
+                  {/* Only claim the email went out when Resend accepted it. */}
+                  {emailSent ? (
+                    <>
+                      <h3 id={titleId} className="font-display font-bold text-xl text-[#1e293b] mb-2">Check your email!</h3>
+                      <p className="text-sm text-[#64748b] mb-6">
+                        We&apos;ve sent <strong>{guideTitle}</strong> to <strong>{email}</strong>. If you don&apos;t see it, check your spam folder.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <h3 id={titleId} className="font-display font-bold text-xl text-[#1e293b] mb-2">You&apos;re all set.</h3>
+                      <p className="text-sm text-[#64748b] mb-6">Use the button below to download the guide.</p>
+                    </>
+                  )}
                   {/* Always rendered with its label. It used to be wrapped in
                       `downloadUrl && (...)`, which hid the whole control rather
                       than explaining itself on the one path where the action
@@ -145,7 +240,7 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
                   {downloadUrl ? (
                     <a
                       href={downloadUrl}
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#008838] text-white font-semibold rounded-xl hover:bg-[#005C28] transition-colors"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-accent-cta text-white font-semibold rounded-xl hover:bg-accent-cta-hover transition-colors"
                     >
                       <DownloadSimple weight="bold" className="w-5 h-5" />
                       <span>Download now</span>
@@ -159,54 +254,56 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
                       <span>Download now</span>
                     </span>
                   )}
-                  <p className="text-xs text-[var(--color-gray-500)] mt-4">Or download from the link in your email within 7 days.</p>
+                  {emailSent && (
+                    <p className="text-xs text-[var(--color-gray-500)] mt-4">Or download from the link in your email within 7 days.</p>
+                  )}
                 </div>
               ) : (
                 /* Form */
                 <>
-                  <h3 className="font-display font-bold text-xl text-[#1e293b] mb-1">{guideTitle}</h3>
+                  <h3 id={titleId} className="font-display font-bold text-xl text-[#1e293b] mb-1">{guideTitle}</h3>
                   <p className="text-sm text-[#64748b] mb-6">{guideDescription}</p>
 
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-[#1e293b] mb-1">First Name *</label>
+                        <label htmlFor={`${uid}-first`} className="block text-xs font-semibold text-[#1e293b] mb-1">First name *</label>
                         <input
-                          type="text" autoComplete="given-name" required value={firstName} onChange={e => setFirstName(e.target.value)}
-                          className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
+                          id={`${uid}-first`} type="text" autoComplete="given-name" required value={firstName} onChange={e => setFirstName(e.target.value)}
+                          className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
                           placeholder="John"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#1e293b] mb-1">Last Name *</label>
+                        <label htmlFor={`${uid}-last`} className="block text-xs font-semibold text-[#1e293b] mb-1">Last name *</label>
                         <input
-                          type="text" autoComplete="family-name" required value={lastName} onChange={e => setLastName(e.target.value)}
-                          className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
+                          id={`${uid}-last`} type="text" autoComplete="family-name" required value={lastName} onChange={e => setLastName(e.target.value)}
+                          className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
                           placeholder="Doe"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1e293b] mb-1">Company *</label>
+                      <label htmlFor={`${uid}-company`} className="block text-xs font-semibold text-[#1e293b] mb-1">Company *</label>
                       <input
-                        type="text" autoComplete="organization" required value={company} onChange={e => setCompany(e.target.value)}
-                        className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
+                        id={`${uid}-company`} type="text" autoComplete="organization" required value={company} onChange={e => setCompany(e.target.value)}
+                        className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
                         placeholder="Your Company"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1e293b] mb-1">Email *</label>
+                      <label htmlFor={`${uid}-email`} className="block text-xs font-semibold text-[#1e293b] mb-1">Email *</label>
                       <input
-                        type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)}
-                        className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
+                        id={`${uid}-email`} type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)}
+                        className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
                         placeholder="john@company.com"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1e293b] mb-1">Phone <span className="text-[var(--color-gray-500)] font-normal">(optional)</span></label>
+                      <label htmlFor={`${uid}-phone`} className="block text-xs font-semibold text-[#1e293b] mb-1">Phone <span className="text-[var(--color-gray-500)] font-normal">(optional)</span></label>
                       <input
-                        type="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)}
-                        className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-[#008838] focus:outline-none"
+                        id={`${uid}-phone`} type="tel" autoComplete="tel" value={phone} onChange={e => setPhone(e.target.value)}
+                        className="form-field w-full px-3 py-2.5 rounded-xl text-sm"
                         placeholder="(123) 456-7890"
                       />
                     </div>
@@ -225,17 +322,17 @@ export function DownloadModal({ isOpen, onClose, guideSlug, guideTitle, guideDes
                         red-50 is 4.36:1, which misses AA for 14px text. red-700
                         is 5.87:1 on the same fill. */}
                     {error && (
-                      <p className="text-sm text-red-700 bg-red-50 p-3 rounded-xl">{error}</p>
+                      <p role="alert" className="text-sm text-red-700 bg-red-50 p-3 rounded-xl">{error}</p>
                     )}
 
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-[#008838] text-white font-semibold rounded-xl hover:bg-[#005C28] transition-colors disabled:opacity-50"
+                      className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-accent-cta text-white font-semibold rounded-xl hover:bg-accent-cta-hover transition-colors disabled:opacity-50"
                     >
-                      {submitting ? 'Sending...' : (
+                      {submitting ? 'Sending…' : (
                         <>
-                          <span>Get the Field Guide</span>
+                          <span>{submitLabel}</span>
                           <ArrowRight weight="bold" className="w-4 h-4" />
                         </>
                       )}

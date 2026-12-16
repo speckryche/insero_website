@@ -5,6 +5,7 @@ import { WebsiteLead } from '@/lib/supabase';
 import { sendEcentialLeadNotification } from '@/lib/email';
 import { checkForSpam, logSpamSubmission } from '@/lib/spam';
 import { newLeadRef } from '@/lib/lead-ref';
+import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
 
 export type EcentialFormData = {
   fullName: string;
@@ -86,7 +87,7 @@ export async function submitEcentialForm(data: EcentialFormData): Promise<Submit
         console.error('Database error:', dbError);
         return {
           success: false,
-          error: 'Failed to save your information. Please try again.',
+          error: SAVE_FAILED_MESSAGE,
         };
       }
 
@@ -109,7 +110,7 @@ export async function submitEcentialForm(data: EcentialFormData): Promise<Submit
     console.error('Ecential form submission error:', error);
     return {
       success: false,
-      error: 'An unexpected error occurred. Please try again.',
+      error: SAVE_FAILED_MESSAGE,
     };
   }
 }

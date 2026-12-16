@@ -5,6 +5,8 @@ import { WebsiteLead } from '@/lib/supabase';
 import { sendLeadNotification } from '@/lib/email';
 import { checkForSpam, logSpamSubmission } from '@/lib/spam';
 import { newLeadRef } from '@/lib/lead-ref';
+import { servicesWithSource } from '@/lib/lead-source';
+import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
 
 export type ContactFormData = {
   firstName: string;
@@ -13,6 +15,8 @@ export type ContactFormData = {
   phone?: string;
   company?: string;
   services?: string[];
+  /** Page source key. Only allowlisted keys (src/lib/lead-source.ts) are used; anything else is ignored. */
+  source?: string;
   message?: string;
   /** Hidden honeypot field — should be empty for real users */
   _hp?: string;
@@ -34,8 +38,11 @@ export type SubmitResult = {
   ref?: string;
 };
 
-export async function submitContactForm(data: ContactFormData): Promise<SubmitResult> {
+export async function submitContactForm(input: ContactFormData): Promise<SubmitResult> {
   let ref: string | undefined;
+  // Allowlisted page source becomes the first service tag; unknown or missing
+  // sources leave the services exactly as the form sent them.
+  const data: ContactFormData = { ...input, services: servicesWithSource(input.source, input.services) };
 
   try {
     // Spam detection
@@ -84,7 +91,7 @@ export async function submitContactForm(data: ContactFormData): Promise<SubmitRe
         console.error('Database error:', dbError);
         return {
           success: false,
-          error: 'Failed to save your information. Please try again.',
+          error: SAVE_FAILED_MESSAGE,
         };
       }
 
@@ -107,7 +114,7 @@ export async function submitContactForm(data: ContactFormData): Promise<SubmitRe
     console.error('Form submission error:', error);
     return {
       success: false,
-      error: 'An unexpected error occurred. Please try again.',
+      error: SAVE_FAILED_MESSAGE,
     };
   }
 }

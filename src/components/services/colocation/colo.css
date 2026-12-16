@@ -1,0 +1,451 @@
+/* /services/colocation-data-center. Ported from
+   docs/prototype/colocation-data-center.html. Shared layout lives in
+   service-page.css; this page sets its teal accent (the hub's colour) and
+   styles the rack builder and the "what to look for" grid. */
+
+.sp-colo {
+  --a: var(--color-colocation);
+  --at: var(--color-colocation-text);
+  --tint: #e8f6f5;
+  --ring: #c4e8e4;
+  --soft: #f3faf9;
+  --wash: 255, 255, 255;
+  --a-light: #7fe0d6;
+  --line2: #dcefec;
+  --shadow-rgb: 10, 60, 56;
+}
+
+/* ───────────── Rack builder ───────────── */
+
+.co-rk {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: start;
+}
+.co-rkc {
+  padding: 30px;
+  border-radius: 26px;
+  background: var(--tint);
+}
+.sp-page .co-rkc h3 {
+  font-size: 20px;
+  font-weight: 800;
+}
+.co-adds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.co-adds button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  border: 2px solid var(--ring);
+  border-radius: 12px;
+  background: var(--color-white);
+  color: var(--at);
+  font: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+.co-adds button:hover {
+  border-color: var(--a);
+}
+.co-adds button:focus-visible,
+.co-rst button:focus-visible {
+  outline: 3px solid var(--at);
+  outline-offset: 2px;
+}
+.co-rst {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.co-rst button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--mut);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+/* WEB 87a (M-08): on phones and touch screens both buttons are 44px tall,
+   and Clear sits apart from Remove last so a slip doesn't wipe the rack. */
+@media (max-width: 760px), (pointer: coarse) {
+  .co-rst {
+    gap: 16px;
+  }
+  .co-rst button {
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  .co-rst button + button {
+    margin-left: auto;
+  }
+}
+.co-rst button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.co-meter {
+  margin-top: 22px;
+}
+.co-meter span,
+.co-fit span {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--at);
+}
+.co-meter b {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 800;
+}
+.co-meter i {
+  display: block;
+  height: 10px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--ring);
+}
+.co-meter em {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--a);
+  transition: width 0.4s;
+}
+.co-fit {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--color-white);
+}
+.co-fit b {
+  display: block;
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--a);
+}
+.co-fit p {
+  margin-top: 4px;
+  color: #33475b;
+}
+.co-fine {
+  margin-top: 16px;
+  color: var(--color-gray-600); /* F-16: was #6b7884, 4.07:1 on the teal tint */
+  font-size: 13px;
+}
+
+/* N-20: hands the rack result to the form message. Same look as the other
+   widget hand-offs (.sp-go): One Orange Rule. */
+.co-ask {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-accent-cta);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.co-ask:hover:not(:disabled) {
+  background: var(--color-accent-cta-hover);
+}
+.co-ask:focus-visible {
+  outline: 3px solid var(--at);
+  outline-offset: 2px;
+}
+.co-ask:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.co-rack {
+  padding: 14px;
+  border-radius: 18px;
+  background: #1b2733;
+  box-shadow: 0 24px 60px rgba(var(--shadow-rgb), 0.25);
+}
+.co-rtop {
+  margin-bottom: 10px;
+  color: #7fe0d6;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-align: center;
+}
+.co-slots {
+  display: flex;
+  flex-direction: column-reverse;
+  /* WEB 74: 14px per rack unit at every width (12px slot + 2px gap), so 42
+     1U items fit now that a slot never drops below 12px. Was 560px. */
+  height: calc(42 * 14px + 8px);
+  padding: 4px;
+  border-radius: 10px;
+  background: repeating-linear-gradient(180deg, #24323f 0 13px, #1b2733 13px 14px);
+}
+.co-dev {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 1px 2px;
+  padding: 0 10px;
+  border-radius: 5px;
+  color: #06302c;
+  font-weight: 800;
+  font-size: 12px;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+  animation: co-drop 0.35s ease;
+}
+.co-dev i {
+  position: absolute;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #eafff9;
+  box-shadow: 0 0 6px #eafff9;
+  animation: co-blink 1.4s infinite;
+}
+.co-dev i + i {
+  right: 22px;
+  animation-delay: -0.7s;
+}
+@keyframes co-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes co-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ───────────── What to look for ───────────── */
+
+.co-must {
+  padding: 12vh 5vw;
+  background: var(--soft);
+}
+.co-mg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 6vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+.co-mc {
+  padding: 26px;
+  border: 1px solid var(--line2);
+  border-radius: 22px;
+  background: var(--color-white);
+}
+.co-mc-ic {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--a);
+  font-size: 26px;
+}
+.co-mc b {
+  display: block;
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.co-mc p {
+  margin-top: 6px;
+  color: var(--mut);
+  line-height: 1.5;
+}
+
+/* Mini rack (F-32), above the buttons since WEB 84b: stacked layouts only. */
+.co-mini {
+  display: none;
+}
+@media (max-width: 900px) {
+  .co-rk,
+  .co-mg {
+    grid-template-columns: 1fr;
+  }
+  .co-meter {
+    display: none;
+  }
+  .co-mini {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin: 12px -12px 0;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--tint);
+  }
+  .co-mini-fit {
+    flex-basis: 100%;
+    color: var(--at);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .co-mini b {
+    flex: none;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .co-mini i {
+    display: flex;
+    flex: 1;
+    gap: 1px;
+    height: 22px;
+    padding: 3px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: repeating-linear-gradient(90deg, #24323f 0 calc(100% / 42 - 1px), #1b2733 0 calc(100% / 42));
+  }
+  .co-mini em {
+    flex: none;
+    border-radius: 3px;
+    box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.15);
+    transition: width 0.3s;
+  }
+  /* 1U slots are ~10px tall here: no room for a label. */
+  .co-dev.is-1u span {
+    display: none;
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .co-mg {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .co-dev,
+  .co-dev i {
+    animation: none;
+  }
+  .co-meter em,
+  .co-mini em {
+    transition: none;
+  }
+}
+
+/* N-20 / WEB 74: a 1U slot never shrinks below 12px, at any width. */
+.co-dev {
+  min-height: 12px;
+}
+
+/* WEB 84b (P-12): phones get compact 44px chips (three rows instead of
+   five), so the sticky mini rack and its result stay on one screen with
+   the buttons. */
+@media (max-width: 600px) {
+  .co-adds {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .co-adds button {
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 6px 12px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+}
+
+/* WEB 88a (Q1): after Clear, a 5-second "Rack cleared · Undo" note under
+   the buttons. Empty, it is out of the flow (it stays a live region). */
+.co-toast:empty {
+  position: absolute;
+}
+.co-toast:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 0 6px 0 14px;
+  border-radius: 12px;
+  background: #1b2733;
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 14px;
+}
+.co-toast button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: #7fe0d6;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.co-toast button:focus-visible {
+  outline: 3px solid #7fe0d6;
+  outline-offset: 2px;
+}
+.co-free {
+  display: none;
+}
+
+/* WEB 88a (Q9): phones draw only the filled units (14px per U, as before)
+   plus an "nU free" bar, instead of a ~650px mostly empty 42U rack. */
+@media (max-width: 600px) {
+  .co-slots {
+    height: auto;
+    background: none;
+    padding: 0;
+  }
+  .co-slots .co-dev {
+    height: calc(var(--u) * 14px - 2px) !important;
+  }
+  .co-free {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 1px 2px;
+    border: 1px dashed #3a4b5b;
+    border-radius: 5px;
+    color: #b8c4ce;
+    font-weight: 700;
+    font-size: 14px;
+  }
+}
