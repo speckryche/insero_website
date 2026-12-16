@@ -380,6 +380,12 @@ textarea.ct-inp {
   font-weight: 800;
   overflow-wrap: anywhere;
 }
+/* WEB 85c: second line of "Based in", in the secondary text colour used on
+   this navy elsewhere (local #b8c4ce, 9.7:1 on #0f1c27). */
+.ct-black .ct-sub {
+  display: block;
+  color: #b8c4ce;
+}
 .ct-black a:hover b {
   color: #5cf774;
 }
