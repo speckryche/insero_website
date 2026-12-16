@@ -22,7 +22,10 @@ export function ContactLinks() {
       </a>
       <div>
         <small>BASED IN</small>
-        <b>Medford, OR</b>
+        <b>
+          {/* WEB 85b: one phrase, so a wrap breaks after the dot, never before "US". */}
+          Oregon · <span className="whitespace-nowrap">serving the entire US</span>
+        </b>
       </div>
     </div>
   );
