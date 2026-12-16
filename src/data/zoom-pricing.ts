@@ -118,6 +118,15 @@ export interface TrialFeature {
 
 // --- Zoom Phone -----------------------------------------------------------
 
+/** Zoom Virtual Agent Receptionist rate after the trial (see receptionistTrial). */
+const RECEPTIONIST_PUBLISHED = {
+  withPhonePerMinute: 0.25,
+  standaloneMonthly: 25,
+  standaloneMinutes: 100,
+  sourceUrl: 'https://www.zoom.com/en/products/voip-phone/features/ai-receptionist/',
+  verified: '2026-12-14',
+};
+
 export const zoomPhone = {
   name: 'Zoom Phone',
   annualSavingsNote: 'Annual billing saves up to 15%.',
@@ -149,7 +158,9 @@ export const zoomPhone = {
     name: 'Virtual Agent Receptionist',
     allowance: '100 minutes',
     publishedWording: 'Free trial with 100 minutes - included with Phone plans.',
-    note: 'After the trial, Zoom publishes a rate: see `published`.',
+    // WEB 87a (M-01): this was a placeholder ("see `published`") that
+    // rendered on /zoom. Built from RECEPTIONIST_PUBLISHED so they never drift.
+    note: `After the trial, Zoom publishes a rate: from $${RECEPTIONIST_PUBLISHED.withPhonePerMinute.toFixed(2)} a minute (billed annually) on top of Zoom Phone.`,
     // Read 2026-12-14 on the AI Receptionist product page (its footer says
     // "Pricing accurate as of October 2026"):
     //  - bundle tile "Zoom Phone + Zoom Virtual Agent Receptionist":
@@ -157,13 +168,7 @@ export const zoomPhone = {
     //  - FAQ: "Zoom Virtual Agent Receptionist starts at $25 per month
     //    (billed annually) for 100 minutes of call handling."
     // No monthly-billed rate was readable on the page; don't add one.
-    published: {
-      withPhonePerMinute: 0.25,
-      standaloneMonthly: 25,
-      standaloneMinutes: 100,
-      sourceUrl: 'https://www.zoom.com/en/products/voip-phone/features/ai-receptionist/',
-      verified: '2026-12-14',
-    },
+    published: RECEPTIONIST_PUBLISHED,
   } satisfies TrialFeature,
 } as const;
 

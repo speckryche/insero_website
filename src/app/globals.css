@@ -810,6 +810,12 @@ h2 br + em {
   :root :is(.ct-lb small, .sv-mc span, .dm-leg b, .cp-trust, .cp-trust-isrc, .sp-crumb, .ab-lg-more, .cp-est-plans label small) {
     font-size: 14px;
   }
+}
+
+/* WEB 87a (M-04): the touch rules below also apply wherever the main
+   pointer is a finger (pointer: coarse), so landscape phones (wider than
+   760px) get them too. A mouse never matches, so desktop is unchanged. */
+@media (max-width: 760px), (pointer: coarse) {
   :root
     :is(
       .sp-crumb a,
@@ -855,9 +861,6 @@ h2 br + em {
   :root .sp-page .sp-all {
     padding-block: 10px;
     margin-block: 10px -10px; /* was 20px 0 */
-  }
-  :root .sp-page .sp-lr .sp-all {
-    margin-block: 0 -10px; /* was 10px 0 (the guides row) */
   }
   :root .in-bk .sp-w > div > a {
     padding-block: 10px;
@@ -917,5 +920,45 @@ h2 br + em {
     border-radius: 50%;
     background: var(--rng-on, var(--color-primary));
     box-shadow: 0 2px 8px rgba(20, 32, 44, 0.3);
+  }
+}
+
+/* The guides-row link has a 10px top margin only in the phone layout
+   (≤759px, service-page.css); wider touch layouts keep the 20px one above. */
+@media (max-width: 759px) {
+  :root .sp-page .sp-lr .sp-all {
+    margin-block: 0 -10px; /* was 10px 0 */
+  }
+}
+/* Wider touch layouts render these source links at 12px, so 14px of padding
+   gives 43px; 15px clears 44. Inline, so nothing moves. */
+@media (min-width: 761px) and (pointer: coarse) {
+  :root .cp-trust-isrc {
+    padding-block: 15px;
+  }
+}
+
+/* WEB 87a (M-07): on short touch screens (landscape phones, ≤500px tall),
+   while a text field has focus the keyboard leaves very little room, so the
+   fixed header (and a pinned carrier menu) slide up out of the way, and the
+   field keeps a little space above it when the browser scrolls it into view.
+   They come back as soon as focus leaves. A mouse never matches. */
+@media (pointer: coarse) and (max-height: 500px) {
+  :root body:has(:is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='submit'], [type='button']), textarea, select):focus)
+    :is(header.hdr-in, .cp-sub.is-stuck) {
+    transform: translateY(-100%);
+    transition: transform 0.2s ease;
+  }
+  :root body:has(:is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='submit'], [type='button']), textarea, select):focus)
+    .cp-sub.is-stuck {
+    transform: translateY(calc(-100% - var(--header-h)));
+  }
+  :root :is(input, textarea, select) {
+    scroll-margin-top: 16px;
+  }
+}
+@media (pointer: coarse) and (max-height: 500px) and (prefers-reduced-motion: reduce) {
+  :root body :is(header.hdr-in, .cp-sub.is-stuck) {
+    transition: none;
   }
 }

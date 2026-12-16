@@ -75,7 +75,7 @@ const heading = 'mb-[16px] text-[13px] font-extrabold! uppercase tracking-[.14em
 // N-32: on phones every footer link is a 44px-tall row (it was 32px). On
 // wider screens, where a mouse is likely, the tighter 6px padding stays.
 const link =
-  'flex items-center gap-[10px] py-[6px] leading-[1.35] text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774] max-[760px]:min-h-[44px] max-[760px]:py-0';
+  'flex items-center gap-[10px] py-[6px] leading-[1.35] text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774] max-[760px]:min-h-[44px] max-[760px]:py-0 pointer-coarse:min-h-[44px] pointer-coarse:py-0';
 // Grows the box to 44px tall; the negative margin keeps the visual spacing.
 // On phones every link is already 44px (above), so the margin is dropped
 // there, or neighbouring rows would overlap.
@@ -116,7 +116,7 @@ export function Footer() {
             href={companyInfo.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-[20px] inline-flex items-center gap-[10px] font-semibold max-[759px]:mt-[12px] text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774] max-[760px]:min-h-[44px]"
+            className="mt-[20px] inline-flex items-center gap-[10px] font-semibold max-[759px]:mt-[12px] text-[#b8c4ce] no-underline transition-colors duration-200 hover:text-[#5cf774] max-[760px]:min-h-[44px] pointer-coarse:min-h-[44px]"
           >
             <span
               aria-hidden="true"

@@ -78,6 +78,20 @@
   font-size: 14px;
   cursor: pointer;
 }
+/* WEB 87a (M-08): on phones and touch screens both buttons are 44px tall,
+   and Clear sits apart from Remove last so a slip doesn't wipe the rack. */
+@media (max-width: 760px), (pointer: coarse) {
+  .co-rst {
+    gap: 16px;
+  }
+  .co-rst button {
+    min-height: 44px;
+    padding: 0 8px;
+  }
+  .co-rst button + button {
+    margin-left: auto;
+  }
+}
 .co-rst button:disabled {
   opacity: 0.45;
   cursor: default;

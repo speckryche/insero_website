@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, useMemo, type CSSProperties } from 'react';
+import { useId, useState, useMemo, useSyncExternalStore, type CSSProperties } from 'react';
 import { trackContactClick } from '@/lib/analytics';
 import Link from 'next/link';
 import { Phone, ArrowRight, CurrencyDollar, Info } from '@phosphor-icons/react';
@@ -17,6 +17,23 @@ type UrgencyId = typeof URGENCY_OPTIONS[number]['id'];
 
 const COST_PER_LINE = 55;
 
+const SHORT_Q = '(pointer: coarse), (max-width: 760px)';
+function subscribeShort(cb: () => void) {
+  const mq = window.matchMedia(SHORT_Q);
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+}
+function isShort() {
+  return window.matchMedia(SHORT_Q).matches;
+}
+
+/** The per-line cost box: "", or a number from 0 to 500 with up to 2 decimals. */
+function parseCost(raw: string): number | null {
+  const s = raw.replace(/[$\s]/g, '').replace(',', '.');
+  if (s === '' || !/^\d*\.?\d*$/.test(s) || s === '.') return null;
+  return Math.min(500, Math.max(0, Number(s)));
+}
+
 function fmt(n: number): string {
   return '$' + Math.round(n).toLocaleString();
 }
@@ -31,8 +48,16 @@ export function PotsCostEstimator() {
   // Starts empty (WEB 60c): the old $150 default had no source and read as a
   // typical POTS price. Until a cost is entered, "what you pay now" and the
   // difference show a dash instead of a number.
-  const [costPerLine, setCostPerLine] = useState<number | null>(null);
+  // WEB 87a (M-02): the box keeps the typed text and is parsed here, so
+  // "42.50" (and "$42.50" or "42,50") works; a controlled type="number" box
+  // fought the decimal point and its step of 1 marked cents invalid.
+  const [costText, setCostText] = useState('');
+  const costPerLine = parseCost(costText);
   const hasCost = costPerLine !== null;
+  // The full placeholder is cut off in the 112px box; touch and phone screens
+  // get a short one. Set after mount so the server HTML (and desktop) is unchanged.
+  const short = useSyncExternalStore(subscribeShort, isShort, () => false);
+  const costHint = short ? 'e.g. 65' : 'From your bill';
   const [urgency, setUrgency] = useState<UrgencyId>('researching');
 
   const result = useMemo(() => {
@@ -80,7 +105,7 @@ export function PotsCostEstimator() {
           <p id={`${id}-cost-hint`} className="text-sm text-[#64748b] mb-3">Use the per-line amount from a recent bill.</p>
           <div className="flex items-center gap-3">
             <span className="text-lg font-semibold text-[#1e293b]" aria-hidden="true">$</span>
-            <input id={`${id}-cost`} aria-describedby={`${id}-cost-hint`} type="number" inputMode="numeric" min={0} max={500} value={costPerLine ?? ''} placeholder="From your bill" onChange={e => setCostPerLine(e.target.value === '' ? null : Math.min(500, Math.max(0, Number(e.target.value) || 0)))} className="form-field w-28 px-4 py-2 rounded-xl font-semibold" />
+            <input id={`${id}-cost`} aria-describedby={`${id}-cost-hint`} type="text" inputMode="decimal" autoComplete="off" value={costText} placeholder={costHint} onChange={e => setCostText(e.target.value.slice(0, 8))} className="form-field w-28 px-4 py-2 rounded-xl font-semibold" />
             <span className="text-sm text-[#64748b]">/ line / month</span>
           </div>
         </div>

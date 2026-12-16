@@ -334,6 +334,22 @@
   }
 }
 
+/* WEB 87a (M-05): touch screens wider than the phone layout (landscape
+   phones, tablets) keep the floating pill, but near-solid so headings and
+   the hero art don't show through, with 44px chips. A mouse never matches. */
+@media (min-width: 760px) and (pointer: coarse) {
+  .sv-nav-in {
+    background: rgba(255, 255, 255, 0.95);
+  }
+  .sv-nav-in button,
+  .sv-nav-skip {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+  }
+}
+
 /* ───────────── Pinned stage (desktop, motion OK) ───────────── */
 
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {

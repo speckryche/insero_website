@@ -16,7 +16,9 @@ import { useEffect, useRef, useState } from 'react';
 
 type Item = { id: string; label: string };
 
-const SMALL = '(max-width: 760px) and (max-height: 700px)';
+// WEB 87a (M-06): any touch screen up to 700px tall, so landscape phones
+// (wider than 760px) hide it too. The width rule stays as the fallback.
+const SMALL = '(max-width: 760px) and (max-height: 700px), (pointer: coarse) and (max-height: 700px)';
 
 export function CarrierSubnav({ items }: { items: Item[] }) {
   const [active, setActive] = useState<string | null>(null);

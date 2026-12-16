@@ -520,6 +520,32 @@
   font-size: 15px;
 }
 
+/* WEB 87a (M-10): on phones the hero choices sit in an even two-column
+   grid, so no chip wraps alone (voice "51+") and long lists (security) take
+   half the height. */
+@media (max-width: 760px) {
+  .sp-ch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sp-ch label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 10px;
+    text-align: center;
+    line-height: 1.25;
+  }
+  /* Four choices are short number ranges (voice, SD-WAN): one even row. */
+  .sp-ch:has(> label:nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sp-ch:has(> label:nth-child(4):last-child) label {
+    padding-inline: 4px;
+  }
+}
+
 /* ───────────── Type tabs (TypeTabs) ───────────── */
 
 .sp-tt {
@@ -789,6 +815,20 @@
   font-weight: 800;
   font-size: 26px;
   line-height: 1;
+}
+/* WEB 87a (M-17): the tile is a <span>, so `.sp-pc span` (the caption grey)
+   outranked `.sp-pc-ic`: the icons came out grey and 15px on dark, nearly
+   lost on a phone outdoors. Phones and touch screens get the intended light
+   accent at 24px. (Desktop has the same bug; left as is so desktop stays
+   pixel-identical: logged for Speck.) */
+@media (max-width: 760px), (pointer: coarse) {
+  .sp-pc .sp-pc-ic {
+    color: var(--a-light);
+    font-size: 24px;
+  }
+  .sp-pc.is-res .sp-pc-ic {
+    color: #5cf774;
+  }
 }
 .sp-pc.is-res {
   border-color: rgba(92, 247, 116, 0.35);
