@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Buildings, Check, Handshake } from '@phosphor-icons/react/dist/ssr';
@@ -42,24 +43,28 @@ export const metadata: Metadata = {
 const STORY = [
   {
     img: '/how-it-works/step1.webp',
+    pos: '35%', // phones: vertical focus of the 4:5 crop (WEB 84c)
     alt: 'A shop owner with his head in his hands, buried in brochures, bills and tangled cables',
     t: "You're stuck",
     d: 'Too many carriers, confusing bills, a contract ending soon.',
   },
   {
     img: '/how-it-works/step2.webp',
+    pos: '50%', // phones: vertical focus of the 4:5 crop (WEB 84c)
     alt: 'INZO the robot sorting glowing option cards on a desk',
     t: 'We shop the market',
     d: 'We research the providers that serve you and line up real quotes, side by side.',
   },
   {
     img: '/how-it-works/step3.webp',
+    pos: '30%', // phones: vertical focus of the 4:5 crop (WEB 84c)
     alt: 'The shop owner smiling and pointing at an option on a tablet INZO is holding',
     t: 'You pick, with our help',
     d: 'Clear options, honest advice, no pressure.',
   },
   {
     img: '/how-it-works/step4.webp',
+    pos: '85%', // phones: vertical focus of the 4:5 crop (WEB 84c)
     alt: 'The shop owner waving from the door of his storefront, a green line running in',
     t: "You're up and running",
     d: "The provider's team installs. We coordinate the rollout, then step in to escalate if you need us.",
@@ -138,7 +143,14 @@ export default function HowItWorksPage() {
           {STORY.map((s, i) => (
             <li key={s.t}>
               <div className="hw-panel">
-                <Image src={s.img} alt={s.alt} width={720} height={1244} sizes="(min-width: 900px) 24vw, (min-width: 600px) 45vw, 90vw" />
+                <Image
+                  src={s.img}
+                  alt={s.alt}
+                  width={720}
+                  height={1244}
+                  sizes="(min-width: 900px) 24vw, (min-width: 600px) 45vw, 90vw"
+                  style={{ '--pos': s.pos } as CSSProperties}
+                />
               </div>
               <span className="hw-sn" aria-hidden="true">
                 {i + 1}

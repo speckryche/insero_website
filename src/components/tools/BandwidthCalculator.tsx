@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, useMemo } from 'react';
+import { useId, useState, useMemo, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { ArrowRight, WifiHigh, Monitor, Cloud, VideoCamera, Headset, FilmStrip, HardDrives } from '@phosphor-icons/react';
 
@@ -71,7 +71,8 @@ function NumberPair({
           max={max}
           value={value}
           onChange={(e) => onChange(Number(e.target.value))}
-          className="flex-grow accent-[#008838] h-2"
+          className="flex-grow accent-[#008838] h-2 rng-touch"
+          style={{ '--p': `${((value - min) / (max - min)) * 100}%` } as CSSProperties}
         />
         <input
           id={`${id}-n`}
@@ -352,7 +353,7 @@ export function BandwidthCalculator() {
       </div>
 
       {/* Disclaimer */}
-      <p className="mt-6 text-xs text-[var(--color-gray-500)] text-center max-w-xl mx-auto">
+      <p className="mt-6 text-xs max-[761px]:text-[13px] text-[var(--color-gray-500)] text-center max-w-xl mx-auto">
         This is a starting estimate, based on common rules of thumb, not a measurement. Actual needs vary based on real-world usage patterns. We can refine this with a quick conversation about your business.
       </p>
     </div>

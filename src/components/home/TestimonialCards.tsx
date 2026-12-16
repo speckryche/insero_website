@@ -50,7 +50,7 @@ function CardBody({ item: { tag, logoH, t } }: { item: Item }) {
         </div>
       )}
 
-      <span className="mt-[18px] self-start justify-self-start rounded-full bg-[#E6F5EC] px-[11px] py-[5px] text-[11px] font-bold tracking-[.08em] text-[#005c28]">
+      <span className="mt-[18px] self-start justify-self-start rounded-full bg-[#E6F5EC] px-[11px] py-[5px] text-[11px] max-[761px]:text-[12px] font-bold tracking-[.08em] text-[#005c28]">
         {tag}
       </span>
 

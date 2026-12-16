@@ -195,6 +195,26 @@
 .cp-sub.is-stuck {
   box-shadow: 0 8px 20px rgba(20, 32, 44, 0.08);
 }
+/* WEB 84c (P-16): small phones only (CarrierSubnav sets .is-away there).
+   Slides up behind the header (z-index 50 > 40); keyboard focus brings it
+   back. */
+.cp-sub.is-away:not(:focus-within) {
+  transform: translateY(-100%);
+  box-shadow: none;
+  transition: transform 0.25s ease;
+}
+.cp-sub.is-stuck:not(.is-away) {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-sub,
+  .cp-sub.is-away:not(:focus-within),
+  .cp-sub.is-stuck:not(.is-away) {
+    transition: none;
+  }
+}
 .cp-sub-in {
   display: flex;
   align-items: center;
@@ -1093,6 +1113,8 @@
   text-align: center;
 }
 .cp-range {
+  --rng-on: var(--g);
+  --rng-off: var(--line2);
   width: 100%;
   height: 8px;
   margin-top: 12px;

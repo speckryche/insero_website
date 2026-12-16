@@ -293,7 +293,7 @@ export function CtaFormSection({
                 >
                   {sending ? 'Sending…' : "Let's Connect →"}
                 </button>
-                <p className="mx-auto mt-[10px] max-w-[27rem] text-center text-[14px] leading-[1.5] text-[#5b6875]">
+                <p className="cta-legal mx-auto mt-[10px] max-w-[27rem] text-center text-[14px] leading-[1.5] text-[#5b6875]">
                   By submitting, you agree we can contact you about your request. We only share your details with
                   carriers as needed to get your quotes.{' '}
                   <Link href="/privacy" className="font-bold text-green-text">

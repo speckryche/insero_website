@@ -519,7 +519,7 @@
   .lr-row-rt {
     margin-top: 4px;
     color: #5b6875;
-    font-size: 13px;
+    font-size: 14px; /* WEB 84c (P-10): was 13px */
     font-weight: 700;
   }
 }

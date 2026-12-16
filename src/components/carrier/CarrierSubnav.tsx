@@ -7,13 +7,21 @@ import { useEffect, useRef, useState } from 'react';
  * header once the hero scrolls away. Highlights the section in view. On
  * narrow screens the links become one horizontal scroll row, and the active
  * link is kept scrolled into view.
+ *
+ * WEB 84c (P-16): on small phones (≤760px wide and ≤700px tall) the pinned
+ * bar slides away under the header while you scroll down and comes back as
+ * soon as you scroll up, so it doesn't eat a short screen. Keyboard focus
+ * inside it always shows it (CSS :focus-within). The header doesn't change.
  */
 
 type Item = { id: string; label: string };
 
+const SMALL = '(max-width: 760px) and (max-height: 700px)';
+
 export function CarrierSubnav({ items }: { items: Item[] }) {
   const [active, setActive] = useState<string | null>(null);
   const [stuck, setStuck] = useState(false);
+  const [away, setAway] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
@@ -29,6 +37,35 @@ export function CarrierSubnav({ items }: { items: Item[] }) {
     });
     io.observe(el);
     return () => io.disconnect();
+  }, []);
+
+  // P-16: hide on scroll down, show on scroll up (small phones only). A few
+  // pixels of slack so a jittery finger doesn't flicker it.
+  useEffect(() => {
+    const mq = window.matchMedia(SMALL);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (!mq.matches) {
+        setAway(false);
+      } else if (y > lastY + 8) {
+        setAway(true);
+      } else if (y < lastY - 8) {
+        setAway(false);
+      } else {
+        return;
+      }
+      lastY = y;
+    };
+    const onChange = () => {
+      if (!mq.matches) setAway(false);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    mq.addEventListener('change', onChange);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      mq.removeEventListener('change', onChange);
+    };
   }, []);
 
   // Current section: the last one whose top has passed a line a little below
@@ -74,7 +111,7 @@ export function CarrierSubnav({ items }: { items: Item[] }) {
   return (
     <>
       <div ref={sentinelRef} aria-hidden="true" className="cp-sub-sentinel" />
-      <nav ref={navRef} aria-label="On this page" className={`cp-sub${stuck ? ' is-stuck' : ''}`}>
+      <nav ref={navRef} aria-label="On this page" className={`cp-sub${stuck ? ' is-stuck' : ''}${stuck && away ? ' is-away' : ''}`}>
         <div className="cp-sub-in">
           <ul className="cp-sub-links">
             {items.map((i) => (

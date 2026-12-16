@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { getImageProps } from 'next/image';
 import { ContactTabs } from '@/components/contact/ContactTabs';
 import { ContactLinks } from '@/components/contact/ContactLinks';
 import '@/components/service-page/service-page.css';
@@ -59,6 +59,19 @@ const NEXT = [
   { t: 'We do the legwork', d: 'Research, quotes, and our honest pick.' },
 ];
 
+const BAN_ALT = 'A welcoming office building with its lobby doors open and a green fiber line running in';
+const { props: banDesk } = getImageProps({
+  src: '/contact/welcome-3840.webp',
+  alt: BAN_ALT,
+  fill: true,
+  priority: true,
+  sizes: '100vw',
+});
+const {
+  props: { srcSet: banPhoneSet },
+} = getImageProps({ src: '/contact/welcome-phone.webp', alt: BAN_ALT, width: 1200, height: 900, sizes: '100vw' });
+const banPhone = { srcSet: banPhoneSet, sizes: '100vw' };
+
 export default function ContactPage() {
   return (
     <div className="sp-page ct-page">
@@ -66,14 +79,15 @@ export default function ContactPage() {
 
       <section className="ct-a" id="get-started" aria-labelledby="ct-h1">
         <div className="ct-ban">
-          <Image
-            src="/contact/welcome-3840.webp"
-            alt="A welcoming office building with its lobby doors open and a green fiber line running in"
-            fill
-            priority
-            sizes="100vw"
-            className="ct-ban-img"
-          />
+          {/* WEB 84c (P-06): phones (≤600px) get a 4:3 crop of the same
+              upscaled banner, centred on the open door, shown under the
+              heading instead of behind it. */}
+          <div className="ct-ban-pic">
+            <picture>
+              <source media="(max-width: 600px)" srcSet={banPhone.srcSet} sizes={banPhone.sizes} />
+              <img {...banDesk} alt={BAN_ALT} className="ct-ban-img" />
+            </picture>
+          </div>
           <div className="ct-ban-t">
             <h1 id="ct-h1">
               Come on in.

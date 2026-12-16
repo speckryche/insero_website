@@ -400,13 +400,13 @@
   }
   .hw-drag {
     top: calc(50% + 38px);
-    font-size: 13px;
+    font-size: 14px; /* WEB 84c (P-10): was 13px */
     padding: 6px 12px;
   }
   .hw-tag {
     top: 10px;
     padding: 6px 10px;
-    font-size: 12px;
+    font-size: 14px; /* WEB 84c (P-10): was 12px */
   }
   .hw-tag-l {
     left: 10px;
@@ -417,10 +417,13 @@
   .hw-caps {
     grid-template-columns: 1fr;
   }
-  /* Stacked full-height portraits make a long scroll; crop to 4:3 on phones. */
+  /* Stacked full-height portraits make a long scroll, so phones crop them,
+     but to a portrait 4:5 (WEB 84c, P-07; was a wide 4:3 that lost INZO or
+     the owner). The full width always shows; --pos (set per step) picks the
+     height band that keeps the people in frame. */
   .hw-panel img {
-    aspect-ratio: 4 / 3;
-    object-position: 50% 30%;
+    aspect-ratio: 4 / 5;
+    object-position: 50% var(--pos, 30%);
   }
 }
 @media (prefers-reduced-motion: reduce) {

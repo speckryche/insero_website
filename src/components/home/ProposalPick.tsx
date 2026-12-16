@@ -184,7 +184,7 @@ export function ProposalPick() {
                       {r.monthly}
                       {/* N-18: say it in words, not just the green tint. */}
                       {r.low && (
-                        <span className="ml-[8px] inline-block rounded-full bg-white px-[8px] py-[2px] text-[12px] font-extrabold whitespace-nowrap text-green-text max-[640px]:mt-[4px] max-[640px]:ml-0 max-[640px]:block max-[640px]:w-fit">
+                        <span className="ml-[8px] inline-block rounded-full bg-white px-[8px] py-[2px] text-[12px] max-[761px]:text-[14px] font-extrabold whitespace-nowrap text-green-text max-[640px]:mt-[4px] max-[640px]:ml-0 max-[640px]:block max-[640px]:w-fit">
                           Lowest price
                         </span>
                       )}
@@ -207,12 +207,12 @@ export function ProposalPick() {
           {/* N-18: why the pick isn't the cheapest row. */}
           <p
             aria-hidden={!pick}
-            className={`mt-[10px] text-[clamp(13px,1vw,15px)] font-semibold text-[#14202c] ${reduce ? '' : 'transition-opacity duration-[400ms]'} ${pick ? 'opacity-100' : 'opacity-0'}`}
+            className={`mt-[10px] text-[clamp(13px,1vw,15px)] max-[761px]:text-[14px] font-semibold text-[#14202c] ${reduce ? '' : 'transition-opacity duration-[400ms]'} ${pick ? 'opacity-100' : 'opacity-0'}`}
           >
             <span className="text-green-text">Why AT&amp;T:</span> fiber at twice the speed, with the same price locked for 36
             months. The lowest price was cable on a 12-month term.
           </p>
-          <div className="mt-[8px] text-[11px] text-[#5b6875]">
+          <div className="mt-[8px] text-[11px] max-[761px]:text-[13px] text-[#5b6875]">
             Example only. Prices and terms are for illustration, not actual carrier quotes.
           </div>
         </motion.div>

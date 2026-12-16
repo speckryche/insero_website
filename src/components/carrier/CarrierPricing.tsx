@@ -466,7 +466,7 @@ function Estimator({ pricing, carrier, annual }: { pricing: Pricing; carrier: st
             max={e.maxUsers}
             value={users}
             onChange={(ev) => setSeats(Number(ev.target.value))}
-            className="cp-range"
+            className="cp-range rng-touch"
             style={{ '--p': `${((users - 1) / (e.maxUsers - 1)) * 100}%` } as CSSProperties}
           />
           <button

@@ -50,7 +50,7 @@
   .swr-count {
     margin: 4px 0 0;
     color: #44515d; /* 4.5:1+ on white and on the grey testimonial band */
-    font-size: 13px;
+    font-size: 14px; /* WEB 84c (P-10): was 13px */
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.04em;

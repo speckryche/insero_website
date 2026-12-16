@@ -110,7 +110,7 @@ export function GuideBooklet({
             label reads at 5.5:1 or better on every cover, whatever the art
             behind it (the 92% pill let the image through: 4.14-4.45:1). */}
         <span
-          className={`absolute ${compact ? 'bottom-[14px] left-[34px]' : 'bottom-[18px] left-[40px]'} z-[3] rounded-full bg-white px-[12px] py-[6px] text-[13px] font-extrabold text-[color-mix(in_srgb,var(--bg)_80%,#000)]`}
+          className={`absolute ${compact ? 'bottom-[14px] left-[34px]' : 'bottom-[18px] left-[40px]'} z-[3] rounded-full bg-white px-[12px] py-[6px] text-[13px] max-[761px]:text-[14px] font-extrabold text-[color-mix(in_srgb,var(--bg)_80%,#000)]`}
         >
           {g.pill ?? 'Insero · guide'}
         </span>
@@ -147,7 +147,7 @@ export function LearnBooklets() {
             </h2>
             <p className="mt-[10px] text-[18px] text-[#5b6875]">Plain-English guides. No sales pitch.</p>
           </div>
-          <Link href="/resources" className="text-[17px] font-extrabold text-[var(--color-primary-dark)] no-underline">
+          <Link href="/resources" className="hm-learn-all text-[17px] font-extrabold text-[var(--color-primary-dark)] no-underline">
             Browse all guides →
           </Link>
         </div>

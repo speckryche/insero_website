@@ -312,7 +312,7 @@
     border: 1px solid var(--color-gray-200);
     border-radius: 99px;
     background: var(--color-white);
-    font-size: 13px;
+    font-size: 14px; /* WEB 84c (P-10): was 13px */
   }
   .sv-nav-in button.is-on {
     border-color: var(--color-primary);

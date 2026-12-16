@@ -495,3 +495,40 @@ textarea.ct-inp {
     transition: none;
   }
 }
+
+/* WEB 84c (P-06): phones stack the heading on a sky band, then the 4:3
+   door crop (served from <picture> at ≤600px), with a short card overlap
+   so the door stays in view. The desktop banner is unchanged: the wrapper
+   is an empty static box there and the image still fills .ct-ban. */
+@media (max-width: 600px) {
+  .ct-ban {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    background: linear-gradient(180deg, #dcebfb 0%, #e4eefa 100%);
+  }
+  .ct-ban-t {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    order: -1;
+    max-width: none;
+    padding: 32px 5vw 4px;
+  }
+  .ct-ban-t::before {
+    content: none;
+  }
+  .ct-ban-pic {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 16%);
+  }
+  .ct-ban-pic .ct-ban-img {
+    object-position: 50% 50%;
+  }
+  .ct-wrap {
+    margin-top: -36px;
+  }
+}

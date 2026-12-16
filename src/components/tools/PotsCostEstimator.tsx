@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, useMemo } from 'react';
+import { useId, useState, useMemo, type CSSProperties } from 'react';
 import { trackContactClick } from '@/lib/analytics';
 import Link from 'next/link';
 import { Phone, ArrowRight, CurrencyDollar, Info } from '@phosphor-icons/react';
@@ -69,7 +69,7 @@ export function PotsCostEstimator() {
           <label htmlFor={`${id}-lines`} className="block font-display font-bold text-[#1e293b] mb-2 text-lg">How many POTS lines do you currently have?</label>
           <div className="flex items-center gap-4">
             <label htmlFor={`${id}-lines-r`} className="sr-only">How many POTS lines do you currently have? (slider)</label>
-            <input id={`${id}-lines-r`} type="range" min={1} max={50} value={lines} onChange={e => setLines(Number(e.target.value))} className="flex-grow accent-[#008838] h-2" />
+            <input id={`${id}-lines-r`} type="range" min={1} max={50} value={lines} onChange={e => setLines(Number(e.target.value))} className="flex-grow accent-[#008838] h-2 rng-touch" style={{ '--p': `${((lines - 1) / 49) * 100}%` } as CSSProperties} />
             <input id={`${id}-lines`} type="number" inputMode="numeric" min={1} max={50} value={lines} onChange={e => setLines(Math.min(50, Math.max(1, Number(e.target.value) || 1)))} className="form-field w-20 px-3 py-2 rounded-xl text-center font-semibold" />
           </div>
         </div>
@@ -225,7 +225,7 @@ export function PotsCostEstimator() {
         </div>
 
         {/* Disclaimer */}
-        <p className="text-xs text-[var(--color-gray-500)] text-center max-w-xl mx-auto">
+        <p className="text-xs max-[761px]:text-[13px] text-[var(--color-gray-500)] text-center max-w-xl mx-auto">
           All figures are a rough estimate, not a quote. Replacement pricing uses a typical $55 per line per month (POTS replacement devices usually run $45–$75 per line per month, plus the device), and the 3-year figures assume today&apos;s prices. Actual quotes vary with your address, the provider, line count, hardware and what your alarm or elevator contractor requires. We&apos;ll line up real quotes on request.
         </p>
       </div>
