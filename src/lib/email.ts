@@ -5,6 +5,14 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
 
+// WEB 96: Reply on a lead notification goes to the lead. Only a plain, valid
+// address is used (one @, no spaces, commas or angle brackets, so it cannot
+// add recipients); anything else leaves replyTo unset, as before.
+function leadReplyTo(email?: string): { replyTo?: string } {
+  const e = email?.trim();
+  return e && e.length <= 254 && /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(e) ? { replyTo: e } : {};
+}
+
 type LeadNotificationData = {
   firstName: string;
   lastName: string;
@@ -95,6 +103,7 @@ This lead has been automatically added to the CRM.
     from: 'Insero Website <noreply@insero.cloud>',
     to: ['sales@insero.cloud'],
     subject: `New Lead: ${firstName} ${lastName}${company ? ` from ${company}` : ''}`,
+    ...leadReplyTo(email),
     text: emailContent,
     html: htmlContent,
   });
@@ -208,6 +217,7 @@ This lead has been automatically added to the CRM.
     from: 'Insero Website <noreply@insero.cloud>',
     to: ['sales@insero.cloud'],
     subject: `New Ecential Partner Lead: ${fullName} from ${centerName}`,
+    ...leadReplyTo(email),
     text: emailContent,
     html: htmlContent,
   });
