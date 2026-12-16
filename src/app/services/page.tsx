@@ -40,7 +40,9 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="sv-page">
-      <ServicesDay />
+      {/* WEB 92: phones get the checklist right after the hero (in the DOM,
+          not just visually); wider screens keep it after the six scenes. */}
+      <ServicesDay afterHero={<ProblemChecklist slot="early" />} />
       <ProblemChecklist />
       <FreeToYouBand />
       <CtaFormSection formName="services-cta" />

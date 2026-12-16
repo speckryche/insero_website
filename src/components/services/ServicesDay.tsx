@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePinProgress } from '@/components/home/usePinProgress';
@@ -40,7 +40,8 @@ const stripH = () => document.querySelector<HTMLElement>('.sv-nav-in')?.offsetHe
 const sceneEls = (root: HTMLElement | null) =>
   root ? Array.from(root.querySelectorAll<HTMLElement>('.sv-hero, .sv-scene')) : [];
 
-export function ServicesDay() {
+/** `afterHero` (WEB 92): rendered right after the hero, inside the tour. */
+export function ServicesDay({ afterHero }: { afterHero?: ReactNode } = {}) {
   const ref = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(0);
@@ -112,7 +113,17 @@ export function ServicesDay() {
             <span className="sv-nav-div" aria-hidden="true" />
             {/* Short label under 1100px (WEB 61 follow-up); the full text
                 stays the accessible name at every width. */}
-            <a className="sv-nav-skip" href="#not-sure" aria-label="Not sure where to start?">
+            {/* WEB 92: one link per checklist copy; CSS shows the one for this width. */}
+            <a className="sv-nav-skip sv-skip-early" href="#not-sure-top" aria-label="Not sure where to start?">
+              <span className="sv-nav-long" aria-hidden="true">
+                Not sure where to start?
+              </span>
+              <span className="sv-nav-short" aria-hidden="true">
+                Not sure?
+              </span>{' '}
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a className="sv-nav-skip sv-skip-late" href="#not-sure" aria-label="Not sure where to start?">
               <span className="sv-nav-long" aria-hidden="true">
                 Not sure where to start?
               </span>
@@ -182,6 +193,8 @@ export function ServicesDay() {
             </div>
           </div>
         </div>
+
+        {afterHero}
 
         <div className={`sv-lbl${active > 0 ? ' is-on' : ''}`} aria-hidden="true">
           <small>A DAY ON OUR STREET</small>

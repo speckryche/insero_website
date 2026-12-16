@@ -32,7 +32,15 @@ const ALSO = [
   { name: 'Nextiva', href: '/nextiva' },
 ];
 
-export function ProblemChecklist() {
+/**
+ * WEB 92: rendered twice on /services so reading order matches what you see.
+ * `slot="early"` sits inside the tour right after the hero and shows only on
+ * phones (<760px); the default `slot="late"` sits after the six scenes and
+ * shows from 760px up. The hidden copy is display: none, so it is out of the
+ * tab order and the accessibility tree. Each copy has its own ids.
+ */
+export function ProblemChecklist({ slot = 'late' }: { slot?: 'early' | 'late' }) {
+  const sfx = slot === 'early' ? '-top' : '';
   const [checked, setChecked] = useState<Set<number>>(new Set());
 
   const hits = new Set<ServiceKey>();
@@ -56,10 +64,10 @@ export function ProblemChecklist() {
   };
 
   return (
-    <section id="not-sure" className="sv-fit" aria-labelledby="sv-fit-h">
+    <section id={`not-sure${sfx}`} className={`sv-fit sv-fit-${slot}`} aria-labelledby={`sv-fit-h${sfx}`}>
       <div className="sv-fw">
         <div className="sv-fhd">
-          <h2 id="sv-fit-h">
+          <h2 id={`sv-fit-h${sfx}`}>
             Not sure where to start?
             <br />
             <em>Tell us what&apos;s bugging you.</em>

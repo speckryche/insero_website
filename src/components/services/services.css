@@ -1002,38 +1002,25 @@
 
 /* WEB 88a (Q12, M-16): on phones the "Not sure where to start?" checklist
    comes straight after the hero, before the six service scenes (which its
-   "Or browse all six" grid repeats), so the quickest triage is first. The
-   scenes and the rest of the page follow in their usual order. Desktop and
-   tablet are unchanged. */
+   "Or browse all six" grid repeats), so the quickest triage is first.
+   WEB 92: done in the DOM, not with CSS order, so keyboard and screen-reader
+   order match what you see. The page renders the checklist twice: an early
+   copy inside the tour (phones) and the usual one after the scenes (760px
+   up). The copy not in use is display: none, and so is its skip link. */
+@media (min-width: 760px) {
+  .sv-fit-early,
+  .sv-skip-early {
+    display: none;
+  }
+}
 @media (max-width: 759px) {
-  .sv-page {
-    display: flex;
-    flex-direction: column;
-    position: relative;
+  .sv-fit-late,
+  .sv-skip-late {
+    display: none;
   }
-  .sv-page > .sv-day,
-  .sv-page .sv-stk {
-    display: contents;
-  }
-  .sv-page .sv-stk > * {
-    order: 1;
-  }
-  .sv-page .sv-stk > :is(.sv-nav, .sv-hero),
-  .sv-page > .sv-fit {
-    order: 0;
-  }
-  .sv-page > :not(.sv-day, .sv-fit) {
-    order: 2;
-  }
-  /* The stage's dark backdrop, which display: contents drops. */
-  .sv-page {
-    background: rgb(11, 20, 32);
-  }
-  /* The tour strip (sticky, z-index 20) now has the whole page as its
-     scroll box; the checklist and the sections after the scenes pass over
-     it, so it only shows over the hero and the six scenes, as before. */
-  .sv-page > .sv-fit,
-  .sv-page > :not(.sv-day, .sv-fit) {
+  /* The tour strip is sticky (z-index 20) inside the tour; the checklist
+     passes over it, so the strip only shows over the hero and the scenes. */
+  .sv-fit-early {
     position: relative;
     z-index: 21;
   }
