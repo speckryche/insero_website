@@ -2,6 +2,8 @@
 
 import { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
+import { Eye, EyeSlash } from '@phosphor-icons/react';
+import { company } from '@/config/company';
 
 const CORRECT_PASSWORD = 'Ecential2026';
 const STORAGE_KEY = 'ec-access';
@@ -14,6 +16,8 @@ export function PasswordGate({ children }: { children: React.ReactNode }) {
   const [granted, setAuthorized] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState(false);
+  // WEB 88a (Q16): show-password toggle.
+  const [visible, setVisible] = useState(false);
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
   const stored = useSyncExternalStore(
     noSubscribe,
@@ -59,18 +63,33 @@ export function PasswordGate({ children }: { children: React.ReactNode }) {
           Enter the password to view this page.
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              setError(false);
-            }}
-            placeholder="Enter password"
-            className={`ec-input text-center ${error ? 'error' : ''}`}
-            autoFocus
-          />
+          <div className="relative">
+            <input
+              type={visible ? 'text' : 'password'}
+              autoComplete="current-password"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              aria-label="Password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setError(false);
+              }}
+              placeholder="Enter password"
+              className={`ec-input text-center px-[52px]! ${error ? 'error' : ''}`}
+              autoFocus
+            />
+            <button
+              type="button"
+              onClick={() => setVisible((v) => !v)}
+              aria-label={visible ? 'Hide password' : 'Show password'}
+              aria-pressed={visible}
+              className="absolute right-[4px] top-1/2 grid h-[44px] w-[44px] -translate-y-1/2 place-items-center rounded-lg text-[var(--ec-navy)] hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-[var(--ec-blue-ink)]"
+            >
+              {visible ? <EyeSlash size={20} weight="bold" aria-hidden="true" /> : <Eye size={20} weight="bold" aria-hidden="true" />}
+            </button>
+          </div>
           {error && (
             <p className="text-sm text-[var(--ec-error)]">Incorrect password. Please try again.</p>
           )}
@@ -81,6 +100,12 @@ export function PasswordGate({ children }: { children: React.ReactNode }) {
             Access Page
           </button>
         </form>
+        <p className="mt-6 text-[15px] text-[var(--ec-navy)]">
+          Need the password?{' '}
+          <a href={company.phoneLink} className="inline-block py-[11px] font-semibold underline underline-offset-2">
+            Call {company.phoneFormatted}
+          </a>
+        </p>
       </div>
     </div>
   );

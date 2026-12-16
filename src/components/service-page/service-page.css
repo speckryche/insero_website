@@ -816,19 +816,15 @@
   font-size: 26px;
   line-height: 1;
 }
-/* WEB 87a (M-17): the tile is a <span>, so `.sp-pc span` (the caption grey)
-   outranked `.sp-pc-ic`: the icons came out grey and 15px on dark, nearly
-   lost on a phone outdoors. Phones and touch screens get the intended light
-   accent at 24px. (Desktop has the same bug; left as is so desktop stays
-   pixel-identical: logged for Speck.) */
-@media (max-width: 760px), (pointer: coarse) {
-  .sp-pc .sp-pc-ic {
-    color: var(--a-light);
-    font-size: 24px;
-  }
-  .sp-pc.is-res .sp-pc-ic {
-    color: #5cf774;
-  }
+/* WEB 87a (M-17), everywhere since WEB 88a (Q4): the tile is a <span>, so
+   `.sp-pc span` (the caption grey) outranked `.sp-pc-ic`: the icons came out
+   grey and 15px on dark. They get the intended light accent at 24px. */
+.sp-pc .sp-pc-ic {
+  color: var(--a-light);
+  font-size: 24px;
+}
+.sp-pc.is-res .sp-pc-ic {
+  color: #5cf774;
 }
 .sp-pc.is-res {
   border-color: rgba(92, 247, 116, 0.35);
@@ -1728,5 +1724,14 @@
   }
   .dm-swipe .dm-st3 p {
     font-size: 15px;
+  }
+}
+
+/* WEB 88a (Q2): on short phones (under 700px tall) the proof card above the
+   quick picker steps aside on security, colocation and POTS, so "Get my
+   options" reaches the first screen. */
+@media (max-width: 760px) and (max-height: 699px) {
+  :is(.sp-security, .sp-colo, .sp-pots) .sp-proof {
+    display: none;
   }
 }

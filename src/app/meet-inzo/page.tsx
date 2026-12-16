@@ -82,7 +82,7 @@ const SPECS: [string, string][] = [
 
 export default function MeetInzoPage() {
   // The poster is the first screen's largest paint; fetch it early.
-  preload('/meet-inzo/reborn-poster-1440p.webp', { as: 'image', fetchPriority: 'high' });
+  preload('/meet-inzo/reborn-poster-v2-1440p.webp', { as: 'image', fetchPriority: 'high' });
   return (
     <div className="sp-page mi-page">
       {/* a. Cinema band */}
@@ -98,12 +98,15 @@ export default function MeetInzoPage() {
         </div>
         <figure className="mi-screen">
           <div className="mi-screen-frame">
-            {/* Native controls, never autoplay: it has a voiceover. */}
+            {/* Native controls, never autoplay: it has a voiceover.
+                WEB 88a (Q17): the poster is the 11.5s frame (face up top,
+                spring neck in the middle), so the centred play button no
+                longer covers his chest. */}
             <video
               controls
               playsInline
               preload="metadata"
-              poster="/meet-inzo/reborn-poster-1440p.webp"
+              poster="/meet-inzo/reborn-poster-v2-1440p.webp"
               width={2560}
               height={1440}
               aria-label="INZO is reborn: a 24-second video, with voiceover"

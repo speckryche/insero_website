@@ -46,7 +46,7 @@ export default function PotsCostEstimatorPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="pt-32 lg:pt-40 pb-8 bg-white">
+      <section className="tl-page pt-32 lg:pt-40 pb-8 bg-white">
         <div className="container-custom text-center">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-[#1e293b] mb-4 leading-tight">
             POTS Replacement <span className="text-[#008838]">Cost Estimator</span>
@@ -57,7 +57,7 @@ export default function PotsCostEstimatorPage() {
         </div>
       </section>
 
-      <section className="pb-20 bg-white">
+      <section className="tl-page pb-20 bg-white">
         <div className="container-custom">
           <PotsCostEstimator />
           <FieldGuidePromo />

@@ -202,17 +202,7 @@ export function CtaFormSection({
 
                 {source && <input type="hidden" name="source" value={source} />}
 
-                <label className={label} htmlFor={`${id}-company`}>
-                  Company name <span className="font-semibold text-[var(--color-gray-500)]">(optional)</span>
-                </label>
-                <input
-                  className={input}
-                  autoComplete="organization"
-                  placeholder="Company name"
-                  {...field('company')}
-                />
-
-                <div className="mt-[16px] grid grid-cols-2 gap-[16px] max-[560px]:grid-cols-1">
+                <div className="grid grid-cols-2 gap-[16px] max-[560px]:grid-cols-1">
                   <div>
                     <label className={label} htmlFor={`${id}-firstName`}>
                       First name <b className="text-green-text">*</b>
@@ -239,6 +229,19 @@ export function CtaFormSection({
                     />
                     {err('lastName')}
                   </div>
+                </div>
+
+                {/* WEB 88a (Q3): First, Last, Company, the same order as /contact. */}
+                <div className="mt-[16px]">
+                  <label className={label} htmlFor={`${id}-company`}>
+                    Company name <span className="font-semibold text-[var(--color-gray-500)]">(optional)</span>
+                  </label>
+                  <input
+                    className={input}
+                    autoComplete="organization"
+                    placeholder="Company name"
+                    {...field('company')}
+                  />
                 </div>
 
                 <div className="mt-[16px] grid grid-cols-2 gap-[16px] max-[560px]:grid-cols-1">

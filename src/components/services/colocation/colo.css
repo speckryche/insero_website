@@ -387,3 +387,65 @@
     white-space: nowrap;
   }
 }
+
+/* WEB 88a (Q1): after Clear, a 5-second "Rack cleared · Undo" note under
+   the buttons. Empty, it is out of the flow (it stays a live region). */
+.co-toast:empty {
+  position: absolute;
+}
+.co-toast:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 0 6px 0 14px;
+  border-radius: 12px;
+  background: #1b2733;
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: 14px;
+}
+.co-toast button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: #7fe0d6;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.co-toast button:focus-visible {
+  outline: 3px solid #7fe0d6;
+  outline-offset: 2px;
+}
+.co-free {
+  display: none;
+}
+
+/* WEB 88a (Q9): phones draw only the filled units (14px per U, as before)
+   plus an "nU free" bar, instead of a ~650px mostly empty 42U rack. */
+@media (max-width: 600px) {
+  .co-slots {
+    height: auto;
+    background: none;
+    padding: 0;
+  }
+  .co-slots .co-dev {
+    height: calc(var(--u) * 14px - 2px) !important;
+  }
+  .co-free {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 1px 2px;
+    border: 1px dashed #3a4b5b;
+    border-radius: 5px;
+    color: #b8c4ce;
+    font-weight: 700;
+    font-size: 14px;
+  }
+}

@@ -1,13 +1,15 @@
 /*
  * WEB 87b (M-03): phone call-and-connect bar (PhoneBar.tsx).
- * Shows only on phones: ≤600px wide, or a touch screen ≤500px tall
- * (landscape). Everywhere else it is display:none, so desktop is unchanged.
+ * Shows only on phones held upright (≤600px wide). WEB 88a (R-03): not in
+ * landscape any more: there the header already carries Call and Let's
+ * Connect, and header plus bar took a third of a 390px-tall screen.
+ * Everywhere else it is display:none, so desktop is unchanged.
  */
 .pb-bar {
   display: none;
 }
 
-@media (max-width: 600px), (pointer: coarse) and (max-height: 500px) {
+@media (max-width: 600px) {
   .pb-bar {
     position: fixed;
     left: 0;
@@ -82,6 +84,11 @@
   }
   :root body:has(.nf-hero) > footer {
     padding-bottom: 0;
+  }
+  /* WEB 88a (R-01): one Let's Connect at a time. While the bar is up, the
+     header's phone CTA steps aside (call icon and menu stay). */
+  :root[data-pbar] .hdr-m-cta {
+    display: none;
   }
 }
 

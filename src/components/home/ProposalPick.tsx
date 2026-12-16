@@ -101,7 +101,7 @@ export function ProposalPick() {
           toolbar never covers its bottom; 100vh where svh isn't supported).
           On phones it starts below the fixed header. Short screens: not
           pinned (see SHORT). */}
-      <div className="sticky top-0 flex h-screen supports-[height:100svh]:h-svh flex-col items-center justify-center overflow-hidden px-[4vw] [perspective:1400px] max-[759px]:pt-(--header-h) [@media(max-width:1099px)_and_(max-height:700px)]:static [@media(max-width:1099px)_and_(max-height:700px)]:h-auto! [@media(max-width:1099px)_and_(max-height:700px)]:py-[48px]">
+      <div className="sticky top-0 flex h-screen supports-[height:100svh]:h-svh flex-col items-center justify-center overflow-hidden px-[4vw] [perspective:1400px] max-[759px]:pt-(--header-h) max-[600px]:pb-[calc(64px+env(safe-area-inset-bottom))] [@media(max-width:1099px)_and_(max-height:700px)]:static [@media(max-width:1099px)_and_(max-height:700px)]:h-auto! [@media(max-width:1099px)_and_(max-height:700px)]:py-[48px]">
         <div className="relative mb-[3vh] h-[clamp(56px,6vw,96px)] w-full text-center max-[640px]:mb-[14px] max-[640px]:h-[76px]">
           <h2
             aria-hidden={pick}

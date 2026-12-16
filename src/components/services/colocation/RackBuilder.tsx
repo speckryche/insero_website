@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { ArrowCounterClockwise, ArrowRight, Plus } from '@phosphor-icons/react';
 import { goToForm } from '@/components/service-page/goToForm';
 
@@ -52,6 +52,13 @@ export function RackBuilder() {
   const [items, setItems] = useState<Kind[]>(START);
   // The item that didn't fit, if the last add overflowed.
   const [blocked, setBlocked] = useState<Kind | null>(null);
+  // WEB 88a (Q1): what Clear removed, kept for 5 seconds so it can be undone.
+  const [cleared, setCleared] = useState<Kind[] | null>(null);
+  useEffect(() => {
+    if (!cleared) return;
+    const id = window.setTimeout(() => setCleared(null), 5000);
+    return () => window.clearTimeout(id);
+  }, [cleared]);
   const used = items.reduce((a, i) => a + i.u, 0);
   const left = RACK_U - used;
   // Full only when no item fits at all, and someone tried to add more.
@@ -68,6 +75,7 @@ export function RackBuilder() {
       return;
     }
     setBlocked(null);
+    setCleared(null);
     setItems((prev) => [...prev, k]);
   };
   const ask = () => goToForm(`Rack: ${used}U, ${fit.short}`);
@@ -107,6 +115,7 @@ export function RackBuilder() {
             disabled={!items.length}
             onClick={() => {
               setBlocked(null);
+              setCleared(null);
               setItems((prev) => prev.slice(0, -1));
             }}
           >
@@ -118,11 +127,29 @@ export function RackBuilder() {
             disabled={!items.length}
             onClick={() => {
               setBlocked(null);
+              setCleared(items);
               setItems([]);
             }}
           >
             Clear
           </button>
+        </div>
+        <div className="co-toast" role="status">
+          {cleared && (
+            <>
+              <span>Rack cleared</span>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setItems(cleared);
+                  setCleared(null);
+                }}
+              >
+                Undo
+              </button>
+            </>
+          )}
         </div>
 
         <div className="co-meter" aria-live="polite">
@@ -150,12 +177,18 @@ export function RackBuilder() {
         <div className="co-rtop">42U RACK</div>
         <div className="co-slots">
           {items.map((k, n) => (
-            <div key={n} className={`co-dev${k.u === 1 ? ' is-1u' : ''}`} style={{ height: `${(k.u * 100) / RACK_U}%`, background: k.c }}>
+            <div
+              key={n}
+              className={`co-dev${k.u === 1 ? ' is-1u' : ''}`}
+              style={{ height: `${(k.u * 100) / RACK_U}%`, background: k.c, '--u': k.u } as CSSProperties}
+            >
               <span>{k.n}</span>
               <i />
               <i />
             </div>
           ))}
+          {/* WEB 88a (Q9): phones show only the filled units plus this bar. */}
+          {left > 0 && <div className="co-free">{left}U free</div>}
         </div>
       </div>
     </div>

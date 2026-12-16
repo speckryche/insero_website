@@ -1,6 +1,8 @@
 'use client';
 
-import { useId, useState, useMemo, type CSSProperties } from 'react';
+import { useId, useRef, useState, useMemo, type CSSProperties } from 'react';
+import { EstimateBar } from './EstimateBar';
+import './tools.css';
 import Link from 'next/link';
 import { ArrowRight, WifiHigh, Monitor, Cloud, VideoCamera, Headset, FilmStrip, HardDrives } from '@phosphor-icons/react';
 
@@ -109,6 +111,8 @@ export function BandwidthCalculator() {
     setActivities(next);
   };
 
+  const toolRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
   const result = useMemo(() => {
     let downRaw = users * 2;
     let upRaw = users * 1;
@@ -196,7 +200,8 @@ export function BandwidthCalculator() {
   }, [users, activities, guestUsers, videoCalls, tolerance]);
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-3xl mx-auto" ref={toolRef}>
+      <EstimateBar text={`Your estimate: ${formatSpeed(result.downTier)} down`} tool={toolRef} result={resultRef} />
       {/* Inputs */}
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-8 space-y-8">
 
@@ -286,7 +291,7 @@ export function BandwidthCalculator() {
       </div>
 
       {/* Results */}
-      <div className="mt-8 rounded-2xl overflow-hidden border border-[#008838]/20 shadow-md">
+      <div className="tl-result mt-8 rounded-2xl overflow-hidden border border-[#008838]/20 shadow-md" ref={resultRef}>
         {/* Header */}
         <div className="bg-[#008838] px-6 lg:px-8 py-5">
           <div className="flex items-center gap-3">

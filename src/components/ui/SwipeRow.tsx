@@ -1,6 +1,7 @@
 'use client';
 
 import { Children, useEffect, useRef, useState, type ReactNode } from 'react';
+import { CaretLeft, CaretRight } from '@phosphor-icons/react';
 import './swipe-row.css';
 
 /**
@@ -14,6 +15,9 @@ import './swipe-row.css';
  * `display: contents` wrapper, so the existing layout is untouched), or
  * nothing at all when no `desktop` is given and the caller keeps its own
  * desktop markup next to it.
+ *
+ * WEB 88a (Q10): 44px previous/next buttons sit either side of the count, so
+ * the row doesn't depend on a swipe alone.
  */
 export function SwipeRow({
   label,
@@ -55,6 +59,13 @@ export function SwipeRow({
     };
   }, []);
 
+  const go = (dir: -1 | 1) => {
+    const el = track.current;
+    const kid = el?.children[Math.max(0, Math.min(items.length - 1, current + dir))] as HTMLElement | undefined;
+    if (!el || !kid) return;
+    el.scrollTo({ left: kid.offsetLeft - (el.children[0] as HTMLElement).offsetLeft });
+  };
+
   return (
     <>
       {desktop !== undefined && <div className="swr-desk">{desktop}</div>}
@@ -69,9 +80,23 @@ export function SwipeRow({
           ))}
         </div>
         {items.length > 1 && (
-          <p className="swr-count" aria-hidden="true">
-            {current + 1} / {items.length}
-          </p>
+          <div className="swr-nav">
+            <button type="button" className="swr-btn" onClick={() => go(-1)} disabled={current === 0} aria-label={`Previous: ${label}`}>
+              <CaretLeft weight="bold" aria-hidden="true" />
+            </button>
+            <p className="swr-count" aria-hidden="true">
+              {current + 1} / {items.length}
+            </p>
+            <button
+              type="button"
+              className="swr-btn"
+              onClick={() => go(1)}
+              disabled={current === items.length - 1}
+              aria-label={`Next: ${label}`}
+            >
+              <CaretRight weight="bold" aria-hidden="true" />
+            </button>
+          </div>
         )}
       </div>
     </>

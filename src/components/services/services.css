@@ -999,3 +999,42 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* WEB 88a (Q12, M-16): on phones the "Not sure where to start?" checklist
+   comes straight after the hero, before the six service scenes (which its
+   "Or browse all six" grid repeats), so the quickest triage is first. The
+   scenes and the rest of the page follow in their usual order. Desktop and
+   tablet are unchanged. */
+@media (max-width: 759px) {
+  .sv-page {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .sv-page > .sv-day,
+  .sv-page .sv-stk {
+    display: contents;
+  }
+  .sv-page .sv-stk > * {
+    order: 1;
+  }
+  .sv-page .sv-stk > :is(.sv-nav, .sv-hero),
+  .sv-page > .sv-fit {
+    order: 0;
+  }
+  .sv-page > :not(.sv-day, .sv-fit) {
+    order: 2;
+  }
+  /* The stage's dark backdrop, which display: contents drops. */
+  .sv-page {
+    background: rgb(11, 20, 32);
+  }
+  /* The tour strip (sticky, z-index 20) now has the whole page as its
+     scroll box; the checklist and the sections after the scenes pass over
+     it, so it only shows over the hero and the six scenes, as before. */
+  .sv-page > .sv-fit,
+  .sv-page > :not(.sv-day, .sv-fit) {
+    position: relative;
+    z-index: 21;
+  }
+}

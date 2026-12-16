@@ -1001,12 +1001,10 @@ h2 br + em {
   }
 }
 
-/* WEB 87c (M-29): on phones the hero phrases "to tidy." (#1FA64A) and
+/* WEB 87c (M-29), everywhere since WEB 88a (Q4b): the hero phrases "to tidy." (#1FA64A) and
    "your way." (#D4601A) measured 2.98:1 on their light hero backgrounds;
    each takes its page's darker accent text token instead (4.4:1+). */
-@media (max-width: 760px) {
-  :root #hw-h1 > em,
-  :root .sp-voice #sp-h1 > em {
-    color: var(--at);
-  }
+:root #hw-h1 > em,
+:root .sp-voice #sp-h1 > em {
+  color: var(--at);
 }

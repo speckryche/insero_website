@@ -19,7 +19,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Phone } from '@phosphor-icons/react';
 import { company } from '@/config/company';
-import { trackContactClick } from '@/lib/analytics';
+import { trackContactClick, trackEvent } from '@/lib/analytics';
 import { scrollToForm } from '@/components/service-page/scrollToForm';
 import './phone-bar.css';
 
@@ -99,9 +99,25 @@ export function PhoneBar() {
     };
   }, [off, pathname]);
 
+  // WEB 88a (R-01): while the bar is up, the header's own Let's Connect
+  // steps aside on phones (phone-bar.css), so there is one, not two.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (show) root.dataset.pbar = '';
+    else delete root.dataset.pbar;
+    return () => {
+      delete root.dataset.pbar;
+    };
+  }, [show]);
+
   if (off) return null;
 
+  // WEB 88a (Q8): which bar button was tapped, and where. Lead data unchanged.
+  const track = (button: 'call' | 'connect') =>
+    trackEvent('phone_bar_click', { button, page_path: window.location.pathname });
+
   const onConnect = (e: MouseEvent<HTMLAnchorElement>) => {
+    track('connect');
     if (document.getElementById('get-started')) {
       e.preventDefault();
       scrollToForm();
@@ -114,7 +130,10 @@ export function PhoneBar() {
         className="pb-call"
         href={company.phoneLink}
         aria-label={`Call Insero at ${company.phoneFormatted}`}
-        onClick={() => trackContactClick({ method: 'phone' })}
+        onClick={() => {
+          track('call');
+          trackContactClick({ method: 'phone' });
+        }}
       >
         <Phone weight="bold" aria-hidden="true" />
         Call

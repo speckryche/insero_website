@@ -551,3 +551,14 @@ textarea.ct-inp {
     line-height: 1.25;
   }
 }
+
+/* WEB 88a (Q7): a shorter banner crop on phones (2:1 instead of 4:3), so
+   the form starts sooner; the crop stays on the door. */
+@media (max-width: 600px) {
+  .ct-ban-pic {
+    aspect-ratio: 2 / 1;
+  }
+  .ct-ban-pic .ct-ban-img {
+    object-position: 50% 62%;
+  }
+}

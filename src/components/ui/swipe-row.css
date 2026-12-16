@@ -56,6 +56,43 @@
     letter-spacing: 0.04em;
     text-align: center;
   }
+  /* WEB 88a (Q10): previous / count / next. */
+  .swr-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 2px;
+  }
+  .swr-nav .swr-count {
+    min-width: 3.5em;
+    margin: 0;
+  }
+  .swr-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1.5px solid #8a96a2;
+    border-radius: 50%;
+    background: var(--color-white, #fff);
+    color: #1a2530;
+    cursor: pointer;
+  }
+  .swr-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .swr-btn:disabled {
+    border-color: #c9d0d6;
+    color: #8a96a2;
+    cursor: default;
+  }
+  .swr-btn:focus-visible {
+    outline: 3px solid var(--color-primary-dark, #00693a);
+    outline-offset: 2px;
+  }
 }
 
 @media (max-width: 759px) and (prefers-reduced-motion: no-preference) {

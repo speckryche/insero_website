@@ -1,6 +1,8 @@
 'use client';
 
-import { useId, useState, useMemo, useSyncExternalStore, type CSSProperties } from 'react';
+import { useId, useRef, useState, useMemo, useSyncExternalStore, type CSSProperties } from 'react';
+import { EstimateBar } from './EstimateBar';
+import './tools.css';
 import { trackContactClick } from '@/lib/analytics';
 import Link from 'next/link';
 import { Phone, ArrowRight, CurrencyDollar, Info } from '@phosphor-icons/react';
@@ -59,6 +61,8 @@ export function PotsCostEstimator() {
   const short = useSyncExternalStore(subscribeShort, isShort, () => false);
   const costHint = short ? 'e.g. 65' : 'From your bill';
   const [urgency, setUrgency] = useState<UrgencyId>('researching');
+  const toolRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const result = useMemo(() => {
     const curMonthly = lines * (costPerLine ?? 0);
@@ -86,7 +90,8 @@ export function PotsCostEstimator() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="max-w-3xl mx-auto" ref={toolRef}>
+      <EstimateBar text={`Your estimate: ${fmt(result.replMonthly)}/mo`} tool={toolRef} result={resultRef} />
       {/* Inputs */}
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 lg:p-8 space-y-8">
         {/* Line count */}
@@ -125,7 +130,7 @@ export function PotsCostEstimator() {
       </div>
 
       {/* Results */}
-      <div className="mt-8 space-y-6">
+      <div className="tl-result mt-8 space-y-6">
 
         {/* Section 1: Current cost */}
         <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm">
@@ -153,8 +158,8 @@ export function PotsCostEstimator() {
           </div>
         </div>
 
-        {/* Section 2: Replacement cost */}
-        <div className="rounded-2xl overflow-hidden border border-[#008838]/20 shadow-sm">
+        {/* Section 2: Replacement cost (the estimate the phone pill repeats) */}
+        <div className="rounded-2xl overflow-hidden border border-[#008838]/20 shadow-sm" ref={resultRef}>
           <div className="bg-[#008838] px-6 lg:px-8 py-4">
             {/* text-white! with the important modifier, not plain text-white: globals.css
                 sets `h1..h6 { color: var(--color-secondary) }` outside any layer, and
