@@ -252,7 +252,7 @@ export async function sendVisitorConfirmation({ firstName, email }: { firstName:
     to,
     subject: 'We got your message — Insero',
     text: `Hi ${first}, ${body}\n\n${SIGNATURE_TEXT}`,
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; color: #1a2530;">
+    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0; text-align: left; color: #1a2530;">
   <p>Hi ${escapeHtml(first)}, ${escapeHtml(body)}</p>
   <div style="margin-top: 24px;">${SIGNATURE_HTML}</div>
 </div>`,
