@@ -193,18 +193,23 @@
   background: #f7f4ef;
 }
 .ab-mem-in {
+  /* WEB 91c: photo + text centred as a pair, tops aligned. */
   display: flex;
   align-items: flex-start;
-  gap: clamp(28px, 4vw, 56px);
-  max-width: 980px;
+  justify-content: center;
+  gap: clamp(32px, 4vw, 56px);
+  max-width: 1000px;
+  margin-inline: auto;
 }
 .ab-mem .ab-mem-eb {
   color: #7a5f30;
 }
 .ab-mem-ph {
+  /* WEB 91c: 4:5 portrait, 340x425 from 900px up. */
   flex: 0 0 auto;
-  width: 200px;
-  height: 200px;
+  width: 340px;
+  height: auto;
+  aspect-ratio: 4 / 5;
   /* WEB 91b: the photo's near-white background faded into the band; a
      hairline in the band's own border colour keeps its edge. */
   border: 1px solid #e8e1d6;
@@ -221,6 +226,10 @@
   font-weight: 800;
   letter-spacing: 0.02em;
 }
+.ab-mem-txt {
+  flex: 0 1 580px;
+  min-width: 0;
+}
 .ab-mem-txt p {
   margin-top: 14px;
   max-width: 38em;
@@ -233,15 +242,25 @@
   color: var(--ink);
   font-weight: 700;
 }
-@media (max-width: 759px) {
+/* WEB 91c: tablet keeps two columns with a 260x325 photo. */
+@media (max-width: 899px) {
+  .ab-mem-ph {
+    width: 260px;
+  }
+}
+/* Phones: the photo stacks above the text, full content width up to 360px. */
+@media (max-width: 599px) {
   .ab-mem-in {
     flex-direction: column;
     gap: 24px;
   }
   .ab-mem-ph {
-    width: 160px;
-    height: 160px;
+    width: 100%;
+    max-width: 360px;
     border-radius: 20px;
+  }
+  .ab-mem-txt {
+    flex: none;
   }
   .ab-mem-ini {
     font-size: 46px;
