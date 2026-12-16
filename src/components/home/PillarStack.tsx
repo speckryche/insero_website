@@ -234,7 +234,7 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
                 href="#get-started"
                 className="inline-flex h-[48px] items-center gap-[8px] rounded-[12px] bg-accent-cta px-[14px] text-[19px] font-bold text-white no-underline transition-colors hover:bg-accent-cta-hover"
               >
-                {p.talk} <span aria-hidden="true">→</span>
+                {p.talk}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
               </a>
               <PillarMore
                 controls={`${p.id}-more-body ${p.id}-more-logos ${p.id}-more-explore`}
@@ -245,7 +245,7 @@ function PillarCard({ p, z }: { p: Pillar; z: number }) {
                 href={p.href}
                 className="pc-more inline-flex min-h-[44px] items-center gap-[6px] rounded-[4px] text-[15px] font-bold whitespace-nowrap text-(--c1) no-underline underline-offset-[4px] hover:underline focus-visible:underline"
               >
-                {p.explore} <span aria-hidden="true">→</span>
+                {p.explore}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
               </Link>
             </div>
           </div>

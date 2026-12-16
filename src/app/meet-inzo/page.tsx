@@ -271,7 +271,7 @@ export default function MeetInzoPage() {
         </p>
         <div className="mi-cta-row">
           <Link className="mi-btn" href="/contact">
-            Let&apos;s Connect <span aria-hidden="true">→</span>
+            Let&apos;s Connect<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
           </Link>
           <a className="mi-tel" href={company.phoneLink}>
             or call {company.phoneFormatted}

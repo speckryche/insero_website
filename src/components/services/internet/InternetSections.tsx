@@ -148,7 +148,7 @@ export function BackupBand() {
             (a software-defined wide area network) and traffic moves to the backup on its own.
           </p>
           <Link href="/services/sd-wan">
-            See SD-WAN <span aria-hidden="true">→</span>
+            See SD-WAN<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
           </Link>
         </div>
         <BackupDemo />

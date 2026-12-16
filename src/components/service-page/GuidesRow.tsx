@@ -43,7 +43,7 @@ export function GuidesRow({ cover, links }: Props) {
             {links.map((l) => (
               <li key={l.href}>
                 <Link href={l.href}>
-                  {l.title} <span aria-hidden="true">→</span>
+                  {l.title}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
                 </Link>
               </li>
             ))}
@@ -54,7 +54,7 @@ export function GuidesRow({ cover, links }: Props) {
             ))}
           </SwipeRow>
           <Link className="sp-all" href="/resources">
-            Browse all guides <span aria-hidden="true">→</span>
+            Browse all guides<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
           </Link>
         </div>
       </div>

@@ -46,7 +46,7 @@ export function PairBand({ id, eyebrow, title, body, links, a, b, result, ops = 
           <div className="sp-pb-links">
             {links.map((l) => (
               <Link key={l.href} href={l.href}>
-                {l.label} <span aria-hidden="true">→</span>
+                {l.label}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
               </Link>
             ))}
           </div>

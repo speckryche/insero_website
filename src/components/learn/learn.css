@@ -523,3 +523,32 @@
     font-weight: 700;
   }
 }
+
+/* WEB 87c (M-24): phones. Download cards stack: a small cover on top, then
+   the text and a full-width button (side by side left ~200px for text, so
+   the button wrapped). Library summaries get two lines before the "…"
+   instead of one. */
+@media (max-width: 560px) {
+  .lr-dc {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 22px;
+  }
+  .lr-dc-cover {
+    width: 104px;
+  }
+  .lr-dc-btn {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+}
+@media (max-width: 759px) {
+  .lr-row-sum {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+  }
+}

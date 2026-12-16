@@ -172,7 +172,7 @@ export function ProposalPick() {
                         {...logoSize(r.src)}
                         alt={r.name}
                         style={{ height: r.h }}
-                        className="block w-auto max-w-[110px] object-contain"
+                        className="block w-auto max-w-[110px] object-contain max-[640px]:max-w-[84px]"
                         loading="lazy"
                         decoding="async"
                       />
@@ -184,14 +184,16 @@ export function ProposalPick() {
                       {r.monthly}
                       {/* N-18: say it in words, not just the green tint. */}
                       {r.low && (
-                        <span className="ml-[8px] inline-block rounded-full bg-white px-[8px] py-[2px] text-[12px] max-[761px]:text-[14px] font-extrabold whitespace-nowrap text-green-text max-[640px]:mt-[4px] max-[640px]:ml-0 max-[640px]:block max-[640px]:w-fit">
+                        <span className="ml-[8px] inline-block rounded-full bg-white px-[8px] py-[2px] text-[12px] max-[761px]:text-[14px] font-extrabold whitespace-nowrap text-green-text max-[640px]:mt-[4px] max-[640px]:ml-0 max-[640px]:block max-[640px]:w-fit max-[640px]:px-[6px]">
                           Lowest price
                         </span>
                       )}
                     </td>
-                    <td className={`${cell} ${phone}`}>{r.term}</td>
+                    <td className={`${cell} ${phone} max-[640px]:pl-[4px]`}>{r.term}</td>
                     <td className={`${cell} ${sm}`}>{r.install}</td>
-                    <td className={`${cell} rounded-r-[10px] text-right`}>
+                    {/* WEB 87c (M-31): phones tighten the logo, badge and these two cells
+                        so the rows fit inside the card (they ran up to 36px past it). */}
+                    <td className={`${cell} rounded-r-[10px] text-right max-[640px]:pl-0`}>
                       <span
                         aria-hidden={!won}
                         className={`inline-grid h-[24px] w-[24px] place-items-center rounded-full bg-green-bright text-[14px] text-white ${reduce ? '' : 'transition-all duration-[350ms]'} ${won ? 'scale-100 opacity-100' : 'scale-[.4] opacity-0'}`}

@@ -120,14 +120,14 @@ export function ProblemChecklist() {
                       <b>{s.name}</b>
                       <p>{s.tagline}</p>
                       <em>
-                        Explore <span aria-hidden="true">→</span>
+                        Explore<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
                       </em>
                     </div>
                   </Link>
                 ))}
               </div>
               <a className="sv-go2" href="#get-started" onClick={prefill}>
-                Ask about these <span aria-hidden="true">→</span>
+                Ask about these<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
               </a>
             </div>
           )}

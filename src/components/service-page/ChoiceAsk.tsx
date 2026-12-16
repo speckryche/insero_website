@@ -66,7 +66,7 @@ export function ChoiceAsk({ legend, hint, options, initial, multiple, empty = ''
           </div>
         </fieldset>
         <button type="submit" className="sp-go">
-          Get my options <span aria-hidden="true">→</span>
+          Get my options<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
         </button>
       </form>
       <small className="sp-ask-note">{note}</small>

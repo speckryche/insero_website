@@ -277,7 +277,7 @@ export function Header() {
           <Link
             href="/"
             prefetch={false}
-            className="flex items-center relative group shrink-0"
+            className="flex items-center relative group shrink-0 max-[760px]:min-h-[44px] pointer-coarse:min-h-[44px]"
           >
             <div className="transition-transform duration-200 group-hover:scale-[1.02] motion-reduce:transition-none">
               <Logo

@@ -130,11 +130,11 @@ export function TypeTabs({ id, eyebrow, title, sub, label, types, askPrefix, tip
                       goToForm(`${askPrefix}: ${t.ask}`);
                     }}
                   >
-                    Ask about {t.ask} <span aria-hidden="true">→</span>
+                    Ask about {t.ask}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
                   </a>
                   {t.more && (
                     <Link href={t.more.href} prefetch={prefetchFor(t.more.href)}>
-                      {t.more.label} <span aria-hidden="true">→</span>
+                      {t.more.label}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
                     </Link>
                   )}
                 </div>

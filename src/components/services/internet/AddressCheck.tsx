@@ -49,7 +49,7 @@ export function AddressCheck() {
           autoComplete="street-address"
         />
         <button type="submit">
-          Check my address <span aria-hidden="true">→</span>
+          Check my address<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
         </button>
       </form>
       {/* Always in the DOM so the live region is announced when it fills. */}

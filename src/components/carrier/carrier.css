@@ -2144,3 +2144,33 @@
     color: var(--color-white);
   }
 }
+
+/* WEB 87c (M-20): phones. The menu scrolls sideways; the last link no
+   longer touches the edge (end padding), a soft fade at the right edge says
+   there is more, and the links clear 44px (they were 42). */
+@media (max-width: 560px) {
+  .cp-sub-links {
+    padding-right: 24px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+  .cp-sub-links a {
+    padding-block: 9px;
+  }
+}
+
+/* WEB 87c (M-19): phones. The estimate's plan picker was a 2 + 1 grid;
+   it is now a stacked list, plan name left and price right, 44px rows. */
+@media (max-width: 560px) {
+  .cp-est-plans > div {
+    grid-template-columns: 1fr;
+  }
+  .cp-est-plans label {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 14px;
+    text-align: left;
+  }
+}

@@ -201,7 +201,7 @@ export default function HowItWorksPage() {
           ))}
           {' · '}
           <Link href="/services" className="hw-all">
-            All services <span aria-hidden="true">→</span>
+            All services<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
           </Link>
         </p>
       </section>

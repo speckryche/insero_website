@@ -394,7 +394,7 @@ export function FinalScene() {
           href="#get-started"
           className="inline-flex min-h-[48px] items-center gap-[8px] rounded-[12px] bg-[var(--color-accent-cta)] px-[22px] text-[18px] font-bold text-white no-underline shadow-[0_10px_15px_-3px_rgba(201,80,0,0.25)] transition-colors hover:bg-[var(--color-accent-cta-hover)]"
         >
-          Let&apos;s Connect <span aria-hidden="true">→</span>
+          Let&apos;s Connect<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
         </a>
         <a
           href={company.phoneLink}

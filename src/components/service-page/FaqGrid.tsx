@@ -36,7 +36,7 @@ export function FaqGrid({ title, faqs }: { title: ReactNode; faqs: Faq[] }) {
               <p>{f.a}</p>
               {f.link && (
                 <Link href={f.link.href} prefetch={prefetchFor(f.link.href)} className="sp-fq-link">
-                  {f.link.label} <span aria-hidden="true">→</span>
+                  {f.link.label}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
                 </Link>
               )}
             </div>
@@ -53,7 +53,7 @@ export function FaqGrid({ title, faqs }: { title: ReactNode; faqs: Faq[] }) {
                 <p>{f.a}</p>
                 {f.link && (
                   <Link href={f.link.href} prefetch={prefetchFor(f.link.href)} className="sp-fq-link">
-                    {f.link.label} <span aria-hidden="true">→</span>
+                    {f.link.label}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
                   </Link>
                 )}
               </div>

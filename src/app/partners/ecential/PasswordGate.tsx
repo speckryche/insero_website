@@ -61,6 +61,7 @@ export function PasswordGate({ children }: { children: React.ReactNode }) {
         <form onSubmit={handleSubmit} className="space-y-4">
           <input
             type="password"
+            autoComplete="current-password"
             value={password}
             onChange={(e) => {
               setPassword(e.target.value);

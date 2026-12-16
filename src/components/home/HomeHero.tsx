@@ -55,12 +55,12 @@ export function HomeHero() {
             ))}
           </ul>
           <a className="hm-btn" href="#get-started">
-            Get my options <span aria-hidden="true">→</span>
+            Get my options<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
           </a>
         </div>
         {/* A quiet aside to /meet-inzo, under the button and trust row. */}
         <Link className="hm-robot" href="/meet-inzo">
-          Who&apos;s the robot? <span aria-hidden="true">→</span>
+          Who&apos;s the robot?<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
         </Link>
       </div>
     </section>

@@ -208,7 +208,7 @@ export function ServicesDay() {
                 <p className="sv-tg">{s.tagline}</p>
                 <p className="sv-ds">{s.desc}</p>
                 <Link href={s.href} prefetch={prefetchFor(s.href)} className="sv-go">
-                  {s.cta} <span aria-hidden="true">→</span>
+                  {s.cta}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
                 </Link>
               </div>
             </article>

@@ -423,7 +423,7 @@ function Estimator({ pricing, carrier, annual }: { pricing: Pricing; carrier: st
           <p className="cp-est-cap">
             {e.capNote}{' '}
             <a href="#get-started">
-              Talk to us about your seat count <span aria-hidden="true">→</span>
+              Talk to us about your seat count<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
             </a>
           </p>
         )}
@@ -487,7 +487,7 @@ function Estimator({ pricing, carrier, annual }: { pricing: Pricing; carrier: st
         </p>
 
         <button type="button" className="cp-btn cp-btn-full" onClick={ask}>
-          Let&apos;s Connect for a real quote <span aria-hidden="true">→</span>
+          Let&apos;s Connect for a real quote<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
         </button>
         <p className="sr-only">Opens the contact form below with your {carrier} plan and user count filled in.</p>
       </div>

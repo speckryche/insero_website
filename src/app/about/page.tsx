@@ -168,7 +168,7 @@ export default function AboutPage() {
           </ol>
           <p className="ab-inzo">
             <Link href="/meet-inzo">
-              Wondering about the robot? Meet INZO <span aria-hidden="true">→</span>
+              Wondering about the robot? Meet INZO<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
             </Link>
           </p>
         </div>
@@ -214,13 +214,13 @@ export default function AboutPage() {
             </p>
             <p className="ab-links">
               <Link href="/how-it-works">
-                How it works <span aria-hidden="true">→</span>
+                How it works<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
               </Link>
               <Link href="/services">
-                What we shop <span aria-hidden="true">→</span>
+                What we shop<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
               </Link>
               <Link href="/contact">
-                Contact us <span aria-hidden="true">→</span>
+                Contact us<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
               </Link>
             </p>
           </div>

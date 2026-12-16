@@ -128,7 +128,7 @@ export default function LearnPage() {
                   doesn&apos;t. A good first read if you&apos;re new to us.
                 </p>
                 <Link className="lr-btn" href={featured.href}>
-                  Read the guide <span aria-hidden="true">→</span>
+                  Read the guide<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
                 </Link>
               </div>
             </div>
@@ -165,7 +165,7 @@ export default function LearnPage() {
                     <b>{t.title}</b>
                     <p>{t.description}</p>
                     <span className="lr-go">
-                      Open the tool <span aria-hidden="true">→</span>
+                      Open the tool<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
                     </span>
                   </div>
                   {t.icon === 'bandwidth' ? (

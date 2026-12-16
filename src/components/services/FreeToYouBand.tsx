@@ -30,10 +30,10 @@ export function FreeToYouBand() {
           </p>
           <div className="sv-free-links">
             <Link href="/how-it-works#hw-paid-h">
-              How we get paid <span aria-hidden="true">→</span>
+              How we get paid<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
             </Link>
             <Link href="/how-it-works">
-              How it works <span aria-hidden="true">→</span>
+              How it works<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
             </Link>
           </div>
         </div>

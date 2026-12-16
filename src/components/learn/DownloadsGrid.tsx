@@ -27,7 +27,7 @@ export function DownloadsGrid() {
               <h3>{g.title}</h3>
               <p>{g.description}</p>
               <button type="button" className="lr-btn lr-dc-btn" onClick={() => setOpen(g.slug)}>
-                {g.submitLabel} <span aria-hidden="true">→</span>
+                {g.submitLabel}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
               </button>
               <span className="lr-dc-note">Enter your email and we&apos;ll send it to you.</span>
             </div>

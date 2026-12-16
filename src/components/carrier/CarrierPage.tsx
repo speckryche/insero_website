@@ -143,7 +143,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           <p className="sp-d">{c.hero.sub}</p>
           <div className="cp-ctas">
             <a href="#get-started" className="cp-btn">
-              Get my {c.ctaName ?? c.name} options <span aria-hidden="true">→</span>
+              Get my {c.ctaName ?? c.name} options<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
             </a>
             <a href="#pricing" className="cp-textlink">
               See the pricing <span aria-hidden="true">↓</span>
@@ -230,7 +230,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
                 <p key={p}>{p}</p>
               ))}
               <a href="#get-started" className="cp-btn">
-                Let&apos;s Connect <span aria-hidden="true">→</span>
+                Let&apos;s Connect<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
               </a>
             </div>
             {c.scene.vignette && (
@@ -486,11 +486,11 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           )}
           <p className="cp-vs-foot">{c.vs.footnote}</p>
           <Link href={c.vs.link.href} className="cp-vs-link">
-            {c.vs.link.label} <span aria-hidden="true">→</span>
+            {c.vs.link.label}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
           </Link>
           {c.vs.extraLink && (
             <Link href={c.vs.extraLink.href} className="cp-vs-link cp-vs-link2">
-              {c.vs.extraLink.label} <span aria-hidden="true">→</span>
+              {c.vs.extraLink.label}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
             </Link>
           )}
         </div>
