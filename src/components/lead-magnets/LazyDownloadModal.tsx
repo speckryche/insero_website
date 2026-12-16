@@ -3,6 +3,9 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { DownloadModalProps } from './DownloadModal';
+// Side effect: starts tracking the last pressed control (WEB 94), so focus
+// can return to the download button even on the first open in Safari.
+import './last-pressed';
 
 /*
  * N-26: DownloadModal animates with framer-motion (~114 KB of JS). Imported
