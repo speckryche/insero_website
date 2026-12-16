@@ -5,6 +5,7 @@ import { PageViewTracker } from '@/components/analytics/PageViewTracker';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { PhoneBar } from '@/components/layout/PhoneBar';
 import { company } from '@/config/company';
 import { carrierAccessPhrase } from '@/data/carrier-access';
 
@@ -203,6 +204,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <PhoneBar />
       </body>
     </html>
   );
