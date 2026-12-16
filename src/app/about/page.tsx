@@ -72,7 +72,7 @@ const STATS = [
   { b: '25+', s: 'years in telecom' },
   { b: carrierCountLabel, s: 'carriers' },
   { b: '$0', s: 'cost to you' },
-  { b: 'Medford', s: 'Oregon. We serve the whole US.' },
+  { b: 'Oregon', s: 'We serve the entire US.' },
 ];
 
 const TIMELINE = [
@@ -93,14 +93,14 @@ const TIMELINE = [
 ];
 
 const DONT = [
-  { t: 'Pressure-sell', d: "No urgency tactics. If now isn't the right time, we'll say so." },
+  { t: 'No pressure-selling', d: "No urgency tactics. If now isn't the right time, we'll say so." },
   {
-    t: 'Push whoever pays most',
+    t: 'No pushing whoever pays most',
     d: "We recommend what fits. Compensation differences across carriers aren't big enough to bias the recommendation.",
   },
   {
-    t: 'Disappear after you sign',
-    d: "Your provider supports your service, and we stay in your corner: we step in to escalate when you need help, and re-shop before renewal.",
+    t: 'No disappearing after you sign',
+    d: 'Your provider supports your service, and we step in to escalate when you need help, and re-shop before renewal.',
   },
 ];
 
@@ -175,13 +175,15 @@ export default function AboutPage() {
       </section>
 
       {/* WEB 75: in memory of Speck's business partner. Quiet on purpose: no
-          animation, no CTA. The only place on the site that names him. */}
+          animation, no CTA. The only place on the site that names him.
+          WEB 85: its own warm band, eyebrow "In memory" + H2 "Jeff Rhoden". */}
       <section className="ab-mem" aria-labelledby="ab-mem-h">
         <div className="sp-w ab-mem-in">
           <TributePhoto />
           <div className="ab-mem-txt">
-            <h2 id="ab-mem-h" className="sp-h2">
-              In memory of Jeff Rhoden
+            <span className="sp-eb ab-mem-eb">IN MEMORY</span>
+            <h2 id="ab-mem-h" className="sp-h2 sp-mt">
+              Jeff Rhoden
             </h2>
             <p>
               Jeff and I met in kindergarten and stayed friends for life. We started working together in the
@@ -195,26 +197,33 @@ export default function AboutPage() {
       </section>
 
       <section className="ab-why" aria-labelledby="ab-why-h">
-        <div className="sp-w">
-          <h2 id="ab-why-h" className="sp-eb">
-            WHY INSERO EXISTS
-          </h2>
-          <p className="ab-big">
-            <span>Most businesses shop for technology blind: one carrier, one sales rep, nobody on their side.</span> Insero is the
-            other side of the table. Independent, no quota with any single carrier, and paid by the providers. You pay
-            your provider for service; you don&apos;t pay us on top of it.
-          </p>
-          <p className="ab-links">
-            <Link href="/how-it-works">
-              How it works <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/services">
-              What we shop <span aria-hidden="true">→</span>
-            </Link>
-            <Link href="/contact">
-              Contact us <span aria-hidden="true">→</span>
-            </Link>
-          </p>
+        {/* WEB 85 (layout A): headline left, explanation and links right;
+            stacked on phones, heading first. */}
+        <div className="sp-w ab-why-in">
+          <div>
+            <span className="sp-eb ab-why-eb">WHY INSERO EXISTS</span>
+            <h2 id="ab-why-h" className="sp-h2 sp-mt">
+              Most businesses shop for technology <em>blind.</em>
+            </h2>
+          </div>
+          <div>
+            <p className="ab-why-p">
+              One carrier, one sales rep, nobody on their side. Insero is the other side of the table: independent, with
+              no quota at any single carrier, and paid by the providers. You pay your provider for service; you
+              don&apos;t pay us on top of it.
+            </p>
+            <p className="ab-links">
+              <Link href="/how-it-works">
+                How it works <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/services">
+                What we shop <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/contact">
+                Contact us <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+          </div>
         </div>
       </section>
 
@@ -271,9 +280,9 @@ export default function AboutPage() {
       <section className="ab-dont" aria-labelledby="ab-dont-h">
         <div className="sp-w">
           <div className="ab-hdx ab-center">
-            <span className="sp-eb">WHAT WE DON&apos;T DO</span>
+            <span className="sp-eb">HOW WE WORK</span>
             <h2 id="ab-dont-h" className="sp-h2 sp-mt">
-              What we <em>won&apos;t do.</em>
+              What we <em>won&apos;t</em> do.
             </h2>
           </div>
           <ul className="ab-dg">
@@ -282,10 +291,7 @@ export default function AboutPage() {
                 <span className="ab-x" aria-hidden="true">
                   <X weight="bold" />
                 </span>
-                <b>
-                  <s>{d.t}</s>
-                  <span className="sr-only"> (we don&apos;t)</span>
-                </b>
+                <h3>{d.t}</h3>
                 <p>{d.d}</p>
               </li>
             ))}
@@ -296,15 +302,21 @@ export default function AboutPage() {
       {quote && (
         <section className="ab-quote" aria-labelledby="ab-quote-h">
           <div className="sp-w">
-            <h2 id="ab-quote-h" className="sp-eb">
-              IN A CUSTOMER&apos;S WORDS
-            </h2>
-            <figure>
+            {/* WEB 85: a white card with a green left edge and James's photo. */}
+            <figure className="ab-qcard">
+              <h2 id="ab-quote-h" className="sp-eb ab-quote-eb">
+                IN A CUSTOMER&apos;S WORDS
+              </h2>
               <blockquote>&ldquo;{quote.quote}&rdquo;</blockquote>
               <figcaption>
-                {quote.name}
-                <span>
-                  {quote.title}, {quote.company}
+                {quote.headshot && (
+                  <Image src={quote.headshot} alt="" width={52} height={52} sizes="52px" className="ab-qph" />
+                )}
+                <span className="ab-qwho">
+                  {quote.name}
+                  <span>
+                    {quote.title}, {quote.company}
+                  </span>
                 </span>
               </figcaption>
             </figure>

@@ -182,19 +182,24 @@
 
 /* ───────────── Why Insero exists ───────────── */
 
-/* WEB 75: tribute to Jeff Rhoden. White, still, no CTA. The hairline
-   separates it from "Why Insero exists", which is also white. */
+/* WEB 75: tribute to Jeff Rhoden. Still, no CTA.
+   WEB 85: its own warm off-white band (local #f7f4ef) with hairlines top and
+   bottom, so it reads apart from "Meet INZO" above and "Why Insero exists"
+   below. The eyebrow's warm brown (local #7a5f30) is 5.5:1 on the band. */
 .ab-mem {
-  padding: 12vh 5vw 0;
-  background: var(--color-white);
+  padding: 10vh 5vw;
+  border-top: 1px solid #e8e1d6;
+  border-bottom: 1px solid #e8e1d6;
+  background: #f7f4ef;
 }
 .ab-mem-in {
   display: flex;
   align-items: flex-start;
   gap: clamp(28px, 4vw, 56px);
   max-width: 980px;
-  padding-bottom: 12vh;
-  border-bottom: 1px solid #e3e8ec;
+}
+.ab-mem .ab-mem-eb {
+  color: #7a5f30;
 }
 .ab-mem-ph {
   flex: 0 0 auto;
@@ -214,7 +219,7 @@
   letter-spacing: 0.02em;
 }
 .ab-mem-txt p {
-  margin-top: 18px;
+  margin-top: 14px;
   max-width: 38em;
   color: #33475b;
   font-size: clamp(17px, 1.3vw, 19px);
@@ -240,29 +245,31 @@
   }
 }
 
+/* WEB 85 (layout A): headline left, explanation right; stacked under 900px. */
 .ab-why {
-  padding: 13vh 5vw;
+  padding: 12vh 5vw;
   background: var(--color-white);
 }
-.ab-why .sp-w {
-  max-width: 980px;
+.ab-why-in {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: center;
 }
-.ab-big {
-  margin-top: 16px;
-  font-size: clamp(28px, 3.4vw, 50px);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  color: var(--ink);
+.ab-why .ab-why-eb {
+  color: var(--color-gray-600);
 }
-.ab-big span {
-  color: #6b7884;
+.ab-why-p {
+  max-width: 34em;
+  color: #33475b;
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.6;
 }
 .ab-links {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 26px;
-  margin-top: 30px;
+  margin-top: 22px;
 }
 .ab-links a {
   color: var(--gt);
@@ -398,31 +405,28 @@
   padding: 0;
   list-style: none;
 }
+/* WEB 85: calm white cards; the ✕ sits on a light green tint. */
 .ab-dc {
   padding: 30px;
-  border: 1px solid #fbe0d9;
+  border: 1px solid var(--color-gray-200);
   border-radius: 24px;
-  background: #fff6f4;
+  background: var(--color-white);
 }
 .ab-x {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: #d9482b;
-  color: var(--color-white);
-  font-size: 20px;
+  background: var(--color-primary-50);
+  color: var(--color-primary);
+  font-size: 18px;
 }
-.ab-dc b {
-  display: block;
+.sp-page .ab-dc h3 {
   margin-top: 18px;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
-}
-.ab-dc s {
-  text-decoration-color: #e8573a;
-  text-decoration-thickness: 3px;
+  line-height: 1.25;
 }
 .ab-dc p {
   margin-top: 10px;
@@ -440,11 +444,20 @@
 .ab-quote .sp-w {
   max-width: 980px;
 }
-.ab-quote figure {
-  margin: 16px 0 0;
+/* WEB 85: the quote is a white card with a 6px green left edge. */
+.ab-quote .ab-qcard {
+  margin: 0;
+  padding: clamp(26px, 3.4vw, 44px) clamp(22px, 3.6vw, 48px);
+  border-left: 6px solid var(--color-primary);
+  border-radius: 20px;
+  background: var(--color-white);
+  box-shadow: 0 8px 30px rgba(16, 28, 39, 0.08);
+}
+.ab-quote .ab-quote-eb {
+  color: var(--color-gray-600);
 }
 .ab-quote blockquote {
-  margin: 0;
+  margin: 14px 0 0;
   font-size: clamp(22px, 2vw, 30px);
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -452,10 +465,20 @@
   color: var(--ink);
 }
 .ab-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin-top: 22px;
   font-weight: 800;
 }
-.ab-quote figcaption span {
+.ab-qph {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.ab-quote .ab-qwho span {
   display: block;
   margin-top: 2px;
   color: var(--mut);
@@ -465,6 +488,7 @@
 @media (max-width: 900px) {
   .ab-hero .sp-w,
   .ab-net .sp-w,
+  .ab-why-in,
   .ab-dg,
   .ab-tl {
     grid-template-columns: 1fr;
