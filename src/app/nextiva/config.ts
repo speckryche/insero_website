@@ -69,7 +69,6 @@ const tiers: CarrierPlanTier[] = plans.map((t, i) => ({
   name: t.name,
   annual: t.annual,
   monthly: t.monthly,
-  note: noteFor(t.name),
   description: `${t.audience}. ${t.tagline}`,
   // No "Most popular" badge: Nextiva's pricing page doesn't flag one.
   features: {
