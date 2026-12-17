@@ -118,6 +118,9 @@ export default function MeetInzoPage() {
               <source src="/meet-inzo/reborn-1440p.webm" type="video/webm" media="(min-width: 1100px)" />
               <source src="/meet-inzo/reborn.mp4" type="video/mp4" />
               <source src="/meet-inzo/reborn.webm" type="video/webm" />
+              {/* WEB 101: captions, off by default; the native CC control turns them on.
+                  One track serves every source above (they share the same audio). */}
+              <track kind="captions" srcLang="en" label="English" src="/meet-inzo/reborn.en.vtt" />
             </video>
           </div>
           <figcaption>The 24-second version. Keep scrolling for the full story.</figcaption>
