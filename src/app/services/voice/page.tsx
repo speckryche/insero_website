@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { VOICE_COMPARE } from '@/data/compare-links';
 import {
   ArrowsLeftRight,
   ChatsCircle,
@@ -335,6 +336,7 @@ export default function VoicePage() {
             And many more. Deep dives: <Link href="/ringcentral">RingCentral →</Link>
             <Link href="/zoom">Zoom →</Link>
             <Link href="/nextiva">Nextiva →</Link>
+            <Link href={VOICE_COMPARE.href}>{VOICE_COMPARE.label} →</Link>
           </>
         }
       />

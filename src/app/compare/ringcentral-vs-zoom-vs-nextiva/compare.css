@@ -1,0 +1,447 @@
+/*
+ * /compare/ringcentral-vs-zoom-vs-nextiva (WEB 107), mockup v4.
+ * Sits on the service-page tokens (.sp-page: --ink, --mut, --gt, --tint) and
+ * reuses carrier.css for the button, FAQ and lead form. Only the layout the
+ * mockup adds lives here. Phones: under 860px.
+ */
+
+.vc-page {
+  --vc-g200: var(--color-gray-200, #dde4e8);
+  --vc-g300: #c9d3da;
+  --vc-body: #2b3a47;
+  --vc-mint: #e6f5ec;
+  --vc-navy: var(--color-secondary);
+  --vc-shadow: 0 24px 50px -28px rgba(26, 37, 48, 0.45);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.vc-page .cp-btn {
+  font-family: var(--font-display);
+}
+
+.vc-w {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.vc-eb {
+  font-family: var(--font-display);
+}
+.vc-sec {
+  padding: 88px 0;
+}
+.vc-head {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+.vc-head p {
+  margin-top: 12px;
+  color: var(--vc-body);
+  font-size: 18px;
+}
+.vc-logo {
+  display: block;
+  width: auto;
+  height: 28px;
+}
+
+/* ───── Hero triptych ───── */
+
+.vc-hero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-height: 440px;
+  background: #cfe3ef;
+}
+.vc-scene {
+  position: relative;
+  overflow: hidden;
+}
+.vc-scene + .vc-scene {
+  border-left: 4px solid var(--color-white);
+}
+.vc-scene-img {
+  object-fit: cover;
+}
+.vc-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.4);
+}
+
+.vc-intro {
+  padding: 56px 0 40px;
+  background: linear-gradient(180deg, #f4f9f6, var(--color-white));
+  text-align: center;
+}
+.vc-intro h1 {
+  margin: 12px 0 16px;
+  font-size: clamp(30px, 3.6vw, 50px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.vc-intro h1 .vc-l1 {
+  display: block;
+  white-space: nowrap;
+}
+.vc-intro h1 em {
+  display: block;
+  color: var(--color-primary-dark);
+}
+.vc-intro p {
+  max-width: 46em;
+  margin: 0 auto 22px;
+  color: var(--vc-body);
+  font-size: 18px;
+}
+.vc-intro .vc-updated {
+  margin: 14px auto 0;
+  color: var(--mut);
+  font-size: 13px;
+}
+
+/* ───── Price cards ───── */
+
+.vc-prices {
+  position: relative;
+  z-index: 3;
+  padding: 8px 0 24px;
+}
+.vc-pc {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.vc-pcard {
+  padding: 26px 26px 22px;
+  border-top: 6px solid var(--c);
+  border-radius: 22px;
+  background: var(--color-white);
+  box-shadow: var(--vc-shadow);
+}
+.vc-from {
+  margin-top: 18px;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.vc-amt {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+}
+.vc-amt small {
+  color: var(--mut);
+  font-size: 17px;
+  font-weight: 700;
+}
+.vc-plan {
+  margin-top: 8px;
+  color: var(--vc-body);
+  font-size: 15px;
+}
+.vc-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--color-primary-dark);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.vc-link:hover {
+  text-decoration: underline;
+}
+.vc-src {
+  margin-top: 14px;
+  color: var(--mut);
+  font-size: 13px;
+}
+.vc-src a {
+  color: inherit;
+}
+.vc-like {
+  max-width: 68ch;
+  margin: 18px auto 0;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ───── Table (desktop) / stacked cards (phones) ───── */
+
+.vc-glance {
+  padding-top: 64px;
+}
+.vc-tbl {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--vc-g200);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 22px;
+  background: var(--color-white);
+  box-shadow: 0 20px 50px -30px rgba(26, 37, 48, 0.4);
+}
+.vc-tbl th,
+.vc-tbl td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--vc-g200);
+  font-size: 16px;
+  text-align: left;
+  vertical-align: top;
+}
+.vc-tbl thead th {
+  position: relative;
+  padding-top: 26px;
+  border-bottom: 2px solid var(--vc-g200);
+  background: var(--color-white);
+}
+.vc-tbl thead th:first-child {
+  color: var(--mut);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+.vc-tbl thead th.vc-col::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: var(--c);
+}
+.vc-tbl tbody th {
+  width: 20%;
+  background: var(--soft);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.vc-tbl tbody tr:nth-child(even) td {
+  background: #fbfcfd;
+}
+.vc-tbl tr:last-child th,
+.vc-tbl tr:last-child td {
+  border-bottom: 0;
+}
+.is-fit {
+  color: var(--mut);
+  font-style: italic;
+}
+.vc-fit {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.vc-cards {
+  display: none;
+  gap: 18px;
+}
+.vc-mcard {
+  overflow: hidden;
+  border: 1px solid var(--vc-g200);
+  border-top: 6px solid var(--c);
+  border-radius: 20px;
+  background: var(--color-white);
+}
+.vc-mtop {
+  padding: 18px 20px 0;
+}
+.vc-mcard dl {
+  margin: 0;
+  padding: 4px 20px 18px;
+}
+.vc-mcard dt {
+  margin-top: 14px;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.vc-mcard dd {
+  margin: 2px 0 0;
+}
+
+/* ───── How to choose ───── */
+
+.vc-shelf {
+  border-top: 3px solid var(--vc-g300);
+  background: var(--vc-g200);
+}
+.vc-pick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.vc-pk {
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--color-white);
+}
+.vc-ic {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: var(--vc-mint);
+  color: var(--color-primary);
+  font-size: 24px;
+}
+.vc-page .vc-q {
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.vc-a {
+  color: var(--vc-body);
+}
+.vc-a b {
+  color: var(--color-primary-dark);
+}
+
+/* ───── Navy band ───── */
+
+.vc-wave {
+  display: block;
+  width: 100%;
+  height: 44px;
+  fill: var(--vc-navy);
+}
+.vc-wave-in {
+  background: var(--vc-g200);
+}
+.vc-navy {
+  background: var(--vc-navy);
+  color: var(--color-white);
+}
+.vc-navy-in {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 56px;
+  align-items: center;
+}
+.vc-navy .vc-eb {
+  color: #7fd6a3;
+}
+.vc-page .vc-navy h2 {
+  margin-bottom: 16px;
+  color: var(--color-white);
+}
+.vc-navy p {
+  margin-bottom: 12px;
+  color: #d4dde4;
+  font-size: 18px;
+}
+.vc-navy-btn {
+  margin-top: 10px;
+}
+.vc-navy ul {
+  margin: 0;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  list-style: none;
+}
+.vc-navy li {
+  position: relative;
+  padding: 8px 0 8px 30px;
+  color: #e6ecf0;
+}
+.vc-navy li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #7fd6a3;
+  font-weight: 800;
+}
+
+/* ───── FAQ + trademark note ───── */
+
+.vc-faq {
+  background: var(--cp-grey);
+}
+.vc-tm {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: 0 28px 56px;
+  color: var(--mut);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: pretty;
+}
+.vc-call {
+  color: var(--gt);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ───── Phones ───── */
+
+@media (max-width: 860px) {
+  .vc-sec {
+    padding: 68px 0;
+  }
+  .vc-glance {
+    padding-top: 48px;
+  }
+  .vc-w {
+    padding: 0 20px;
+  }
+  .vc-hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 150px);
+    min-height: 0;
+  }
+  .vc-scene + .vc-scene {
+    border-top: 4px solid var(--color-white);
+    border-left: 0;
+  }
+  .vc-tag {
+    bottom: 14px;
+    padding: 8px 14px;
+  }
+  .vc-tag .vc-logo {
+    height: 22px;
+  }
+  .vc-intro {
+    padding: 40px 0 28px;
+  }
+  .vc-intro h1 .vc-l1 {
+    white-space: normal;
+  }
+  .vc-pc,
+  .vc-pick,
+  .vc-navy-in {
+    grid-template-columns: 1fr;
+  }
+  .vc-navy-in {
+    gap: 32px;
+  }
+  .vc-tbl {
+    display: none;
+  }
+  .vc-cards {
+    display: grid;
+  }
+}

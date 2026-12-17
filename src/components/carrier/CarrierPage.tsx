@@ -10,6 +10,7 @@ import { CarrierPricing } from './CarrierPricing';
 import { CarrierSubnav } from './CarrierSubnav';
 import { PhoneToggle } from '@/components/ui/PhoneToggle';
 import type { CarrierPageConfig } from './types';
+import { VOICE_COMPARE } from '@/data/compare-links';
 import '@/components/service-page/service-page.css';
 import './carrier.css';
 
@@ -493,6 +494,10 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
               {c.vs.extraLink.label}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
             </Link>
           )}
+          {/* WEB 107: the three-way comparison page, on every carrier page. */}
+          <Link href={VOICE_COMPARE.href} className="cp-vs-link cp-vs-link2">
+            {VOICE_COMPARE.label}<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
+          </Link>
         </div>
       </section>
 

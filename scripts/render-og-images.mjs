@@ -58,6 +58,33 @@ const html = (pg) => `<!doctype html><html><head><style>
   <p class="url">insero.cloud<b>/${pg.slug}</b></p>
 </body></html>`;
 
+// WEB 107: the three-way comparison page. The three hero scenes side by
+// side across the top, the H1 and URL on white below.
+const COMPARE = {
+  slug: 'voice-compare',
+  path: 'compare/ringcentral-vs-zoom-vs-nextiva',
+  imgs: PAGES.map((p) => p.img),
+};
+
+const compareHtml = (pg) => `<!doctype html><html><head><style>
+  @font-face { font-family: Jakarta; src: url('${url('src/app/fonts/plus-jakarta-sans-latin.woff2')}') format('woff2'); font-weight: 500 800; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; position: relative; overflow: hidden; font-family: Jakarta, sans-serif; background: #fff; }
+  .trip { position: absolute; left: 0; right: 0; top: 0; height: 300px; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .trip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .trip img + img { border-left: 4px solid #fff; }
+  .logo { height: 46px; width: auto; position: absolute; right: 64px; top: 352px; }
+  h1 { position: absolute; left: 64px; top: 340px; font-weight: 800; font-size: 60px; line-height: 1.06; letter-spacing: -0.03em; color: #14202c; max-width: 820px; }
+  h1 em { font-style: normal; color: #008838; display: block; }
+  .url { position: absolute; left: 64px; bottom: 40px; font-weight: 700; font-size: 22px; color: #14202c; }
+  .url b { color: #008838; }
+</style></head><body>
+  <div class="trip">${pg.imgs.map((i) => `<img src="${url(`public/${i}`)}">`).join('')}</div>
+  <img class="logo" src="${url('public/insero-logo-light-with-tagline-retina.webp')}">
+  <h1>RingCentral vs Zoom Phone vs Nextiva<em>Which fits your business?</em></h1>
+  <p class="url">insero.cloud<b>/${pg.path}</b></p>
+</body></html>`;
+
 mkdirSync(OUT_DIR, { recursive: true });
 const tmp = path.join(tmpdir(), `insero-og-${process.pid}`);
 mkdirSync(tmp, { recursive: true });
@@ -73,6 +100,15 @@ try {
     const fontOk = await page.evaluate(() => document.fonts.check('800 76px Jakarta'));
     if (!fontOk) throw new Error(`Plus Jakarta Sans failed to load for ${pg.slug}`);
     const out = path.join(OUT_DIR, `${pg.slug}.jpg`);
+    await page.screenshot({ path: out, type: 'jpeg', quality: 88 });
+    console.log(`wrote ${path.relative(ROOT, out)}`);
+  }
+  {
+    const file = path.join(tmp, `${COMPARE.slug}.html`);
+    writeFileSync(file, compareHtml(COMPARE));
+    await page.goto(pathToFileURL(file).href, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const out = path.join(OUT_DIR, `${COMPARE.slug}.jpg`);
     await page.screenshot({ path: out, type: 'jpeg', quality: 88 });
     console.log(`wrote ${path.relative(ROOT, out)}`);
   }
