@@ -18,7 +18,6 @@ export function FreeToYouBand() {
     <section className="sv-free" aria-labelledby="sv-free-h">
       <div className="sv-free-w">
         <div>
-          <small>FREE TO YOU, BECAUSE THE CARRIERS PAY US</small>
           <h2 id="sv-free-h">
             One request.
             <br />

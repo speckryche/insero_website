@@ -9,15 +9,15 @@ import type { Icon } from '@phosphor-icons/react';
 
 export type Step = { Icon: Icon; t: string; d: string };
 
-type Props = { id: string; eyebrow: string; title: ReactNode; steps: Step[]; look: string[] };
+type Props = { id: string; /** Optional since WEB 110 (no page passes one). */ eyebrow?: string; title: ReactNode; steps: Step[]; look: string[] };
 
 export function StepsRow({ id, eyebrow, title, steps, look }: Props) {
   return (
     <section className="sp-steps" aria-labelledby={id}>
       <div className="sp-w">
         <div className="sp-c2hd">
-          <span className="sp-eb">{eyebrow}</span>
-          <h2 id={id} className="sp-h2 sp-mt">
+          {eyebrow && <span className="sp-eb">{eyebrow}</span>}
+          <h2 id={id} className={`sp-h2${eyebrow ? ' sp-mt' : ''}`}>
             {title}
           </h2>
         </div>

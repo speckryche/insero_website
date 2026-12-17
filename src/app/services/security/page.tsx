@@ -262,7 +262,6 @@ export default function SecurityPage() {
       />
       <StepsRow
         id="ld-steps-h"
-        eyebrow="HOW WE SHOP IT"
         title={
           <>
             You tell us what you&apos;re protecting.
@@ -275,7 +274,6 @@ export default function SecurityPage() {
       />
       <PairBand
         id="ld-pb-h"
-        eyebrow="SECURE EVERY WAY IN"
         title={
           <>
             SD-WAN + security.

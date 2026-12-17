@@ -201,8 +201,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
       <section id="pricing" className="cp-sec cp-pricing" aria-labelledby="cp-pricing-h">
         <div className="sp-w">
           <div className="sp-c2hd">
-            <span className="sp-eb">PRICING</span>
-            <h2 id="cp-pricing-h" className="sp-h2 sp-mt">
+            <h2 id="cp-pricing-h" className="sp-h2">
               Every plan.
               <br />
               <em>One page.</em>
@@ -221,8 +220,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
           </svg>
           <div className="sp-w cp-band-in">
             <div className="cp-band-tx">
-              <span className="sp-eb">HOW WE PRICE IT</span>
-              <h2 id="cp-band-h" className="sp-h2 sp-mt">
+              <h2 id="cp-band-h" className="sp-h2">
                 You see the list price.
                 <br />
                 <em>We find the fit.</em>
@@ -251,8 +249,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
         <div className="sp-w">
           <div className="sp-hd2">
             <div>
-              <span className="sp-eb">WHAT&apos;S INCLUDED</span>
-              <h2 id="cp-inc-h" className="sp-h2 sp-mt">
+              <h2 id="cp-inc-h" className="sp-h2">
                 <TwoTone title={c.included.title} />
               </h2>
             </div>
@@ -373,8 +370,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
       <section id="fit" className="cp-sec cp-fit" aria-labelledby="cp-fit-h">
         <div className="sp-w">
           <div className="sp-c2hd">
-            <span className="sp-eb">HONEST FIT</span>
-            <h2 id="cp-fit-h" className="sp-h2 sp-mt">
+            <h2 id="cp-fit-h" className="sp-h2">
               <TwoTone title={c.fit.title} />
             </h2>
             <p className="sp-sub">{c.fit.sub}</p>
@@ -434,8 +430,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
       {/* ───── vs ───── */}
       <section id="vs" className="cp-sec cp-vs" aria-labelledby="cp-vs-h">
         <div className="sp-w">
-          <span className="sp-eb cp-vs-eb">SIDE BY SIDE</span>
-          <h2 id="cp-vs-h" className="sp-h2 sp-mt">
+          <h2 id="cp-vs-h" className="sp-h2">
             <TwoTone title={c.vs.title} />
           </h2>
           <p className="cp-vs-sub">{c.vs.sub}</p>

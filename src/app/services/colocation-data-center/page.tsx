@@ -256,8 +256,7 @@ export default function ColocationPage() {
 
       <section className="co-must" aria-labelledby="co-must-h">
         <div className="sp-w">
-          <span className="sp-eb">WHAT TO LOOK FOR IN A DATA CENTER</span>
-          <h2 id="co-must-h" className="sp-h2 sp-mt">
+          <h2 id="co-must-h" className="sp-h2">
             Everything a server closet <em>can&apos;t.</em>
           </h2>
           <ul className="co-mg">
@@ -295,7 +294,6 @@ export default function ColocationPage() {
       />
       <StepsRow
         id="co-steps-h"
-        eyebrow="HOW WE SHOP IT"
         title={
           <>
             You tell us what you&apos;re running.
@@ -308,7 +306,6 @@ export default function ColocationPage() {
       />
       <PairBand
         id="co-pb-h"
-        eyebrow="CONNECT IT ALL"
         title={
           <>
             Your office, your racks,

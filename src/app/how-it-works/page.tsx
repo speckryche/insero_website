@@ -122,8 +122,6 @@ export default function HowItWorksPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <section className="hw-hero" aria-labelledby="hw-h1">
-        {/* F-39: a plain eyebrow, not a button-shaped badge that does nothing. */}
-        <span className="sp-eb">HOW IT WORKS</span>
         <h1 id="hw-h1">
           From tangled
           <br />
@@ -134,8 +132,7 @@ export default function HowItWorksPage() {
       </section>
 
       <section className="hw-story" aria-labelledby="hw-story-h">
-        <span className="sp-eb">STEP BY STEP</span>
-        <h2 id="hw-story-h" className="sp-h2 sp-mt">
+        <h2 id="hw-story-h" className="sp-h2">
           Here&apos;s how <em>it goes.</em>
         </h2>
         <p className="hw-lead">Most people come to us stuck. Here&apos;s what happens next.</p>
@@ -164,8 +161,7 @@ export default function HowItWorksPage() {
 
       <section className="hw-split" aria-labelledby="hw-split-h">
         <div className="hw-hdx">
-          <span className="sp-eb">WHO DOES WHAT</span>
-          <h2 id="hw-split-h" className="sp-h2 sp-mt">
+          <h2 id="hw-split-h" className="sp-h2">
             You do a little.
             <br />
             <em>We do the legwork.</em>
@@ -211,8 +207,7 @@ export default function HowItWorksPage() {
       <section id="how-we-get-paid" className="hw-paid" aria-labelledby="hw-paid-h">
         <div className="sp-w">
           <div>
-            <span className="sp-eb">FREE TO YOU, BECAUSE THE CARRIERS PAY US</span>
-            <h2 id="hw-paid-h" className="sp-h2 sp-mt">
+            <h2 id="hw-paid-h" className="sp-h2">
               {/* No-break space: "us." never lands alone on a line (F-38). */}
               The carriers pay&nbsp;us.
               <br />

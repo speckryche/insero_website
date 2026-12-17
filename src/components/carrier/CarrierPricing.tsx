@@ -414,7 +414,6 @@ function Estimator({ pricing, carrier, annual }: { pricing: Pricing; carrier: st
   return (
     <div className="cp-slab">
       <div className="cp-slab-tx">
-        <span className="sp-eb">ESTIMATE</span>
         <h3 id={`${uid}-est-h`} className="cp-slab-h">
           What would your team pay?
         </h3>
