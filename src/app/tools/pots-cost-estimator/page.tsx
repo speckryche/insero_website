@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PotsCostEstimator } from '@/components/tools/PotsCostEstimator';
 import { FieldGuidePromo } from '@/components/lead-magnets/FieldGuidePromo';
 import { RelatedArticles } from '@/components/tools/RelatedArticles';
+import { ORG_REF } from '@/lib/schema';
 
 export const metadata: Metadata = {
   title: 'POTS Replacement Cost Estimator',
@@ -31,11 +32,7 @@ const jsonLd = {
     price: '0',
     priceCurrency: 'USD',
   },
-  provider: {
-    '@type': 'Organization',
-    name: 'Insero',
-    url: 'https://insero.cloud',
-  },
+  provider: ORG_REF,
 };
 
 export default function PotsCostEstimatorPage() {

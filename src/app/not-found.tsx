@@ -5,6 +5,7 @@ import { company } from '@/config/company';
 import '@/components/service-page/service-page.css';
 import '@/components/how-it-works/how-it-works.css';
 import './not-found.css';
+import { TrackedContactLink } from '@/components/analytics/TrackedContactLink';
 
 /*
  * Custom 404 (WEB 60b). Same shell as /how-it-works (.sp-page tokens, the
@@ -56,7 +57,7 @@ export default function NotFound() {
         </ul>
 
         <p className="nf-call">
-          Rather talk? Call us at <a href={company.phoneLink}>{company.phoneFormatted}</a>.
+          Rather talk? Call us at <TrackedContactLink method="phone" href={company.phoneLink}>{company.phoneFormatted}</TrackedContactLink>.
         </p>
       </section>
     </div>

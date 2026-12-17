@@ -42,6 +42,16 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // WEB 117: only the production host may be indexed. Any other host
+      // (insero-website.vercel.app, preview URLs, localhost) gets noindex.
+      // Pages there already canonicalise to insero.cloud; this keeps the
+      // copies out of the index altogether. robots.txt stays open on purpose:
+      // a Disallow would stop crawlers from ever reading this header.
+      {
+        source: '/(.*)',
+        missing: [{ type: 'host', value: 'insero.cloud' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
     ];
   },
   async redirects() {

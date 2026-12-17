@@ -24,6 +24,7 @@ import { DemoSection } from '@/components/service-page/DemoSection';
 import { TrafficDemo } from '@/components/services/sd-wan/TrafficDemo';
 import '@/components/service-page/service-page.css';
 import '@/components/services/sd-wan/sd-wan.css';
+import { AREA_SERVED, ORG_REF } from '@/lib/schema';
 
 // Built from docs/prototype/sd-wan.html. Header and footer come from the root
 // layout; the form is the shared CtaFormSection (#get-started). The old
@@ -72,10 +73,10 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'SD-WAN & Redundancy',
-  provider: { '@type': 'Organization', name: 'Insero', url: 'https://insero.cloud' },
+  provider: ORG_REF,
   description,
   serviceType: 'SD-WAN',
-  areaServed: 'US',
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Backup and SD-WAN options',

@@ -614,3 +614,11 @@
     transition: none;
   }
 }
+
+/* WEB 117: inline link to /about in the short answer. */
+.mi-lede a {
+  color: var(--color-green-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

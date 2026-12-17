@@ -417,7 +417,5 @@ export const zoomConfig: CarrierPageConfig = {
     brandSameAs: 'https://www.zoom.com',
     serviceDescription:
       'Independent advisory and sourcing for cloud business Voice and contact center services, including Zoom Phone and Zoom Contact Center. Insero is an independent advisor and is not affiliated with or endorsed by Zoom Communications, Inc.',
-    providerDisclaimer:
-      'Independent telecom advisor. Insero is not affiliated with, endorsed by, sponsored by, or authorized by Zoom Communications, Inc.',
   },
 };

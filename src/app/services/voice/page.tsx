@@ -26,6 +26,7 @@ import { PairBand } from '@/components/service-page/PairBand';
 import { ServiceQuote } from '@/components/service-page/ServiceQuote';
 import '@/components/service-page/service-page.css';
 import '@/components/services/voice/voice.css';
+import { AREA_SERVED, ORG_REF } from '@/lib/schema';
 
 // Built from docs/prototype/voice.html. Header and footer come from the root
 // layout; the form is the shared CtaFormSection (#get-started).
@@ -35,7 +36,7 @@ const description =
 
 export const metadata: Metadata = {
   // The layout template appends "| Insero".
-  title: 'Business Voice: Hosted PBX, Contact Center & SIP',
+  title: 'Business Voice: VoIP Phone Systems, Contact Center & SIP',
   description,
   keywords: [
     'business voice',
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     'VoIP for business',
   ],
   openGraph: {
-    title: 'Business Voice: Hosted PBX, Contact Center & SIP | Insero',
+    title: 'Business Voice: VoIP Phone Systems, Contact Center & SIP | Insero',
     description,
     url: 'https://insero.cloud/services/voice',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Insero - Independent Technology Sourcing' }],
@@ -73,10 +74,10 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Business Voice',
-  provider: { '@type': 'Organization', name: 'Insero', url: 'https://insero.cloud' },
+  provider: ORG_REF,
   description,
   serviceType: 'Voice Connectivity',
-  areaServed: 'US',
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Business voice types',
@@ -126,7 +127,7 @@ const WAYS: Way[] = [
   },
 ];
 
-// "Find the right voice setup." tabs. The ids are the prototype's deep-link
+// "Find the right VoIP phone system." tabs. The ids are the prototype's deep-link
 // anchors (/services/voice#sip-trunking).
 const TYPES: TabType[] = [
   {
@@ -283,7 +284,7 @@ export default function VoicePage() {
           <>
             Find the right
             <br />
-            <em>voice setup.</em>
+            <em>VoIP phone system.</em>
           </>
         }
         sub="Pick each one to see what it is and who it's for."

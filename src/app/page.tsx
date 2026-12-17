@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { carrierAccessPhrase } from '@/data/carrier-access';
 import { HomeHero } from '@/components/home/HomeHero';
 import { CarrierBand } from '@/components/home/CarrierBand';
 import { HomeIntro } from '@/components/home/HomeIntro';
@@ -50,70 +49,12 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD for homepage
-const homepageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Insero',
-  description:
-    `Independent technology sourcing for businesses nationwide, at no cost to you because the carriers pay us. We compare voice, internet, SD-WAN and security options from ${carrierAccessPhrase}.`,
-  url: 'https://insero.cloud',
-  areaServed: { '@type': 'Country', name: 'United States' },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Medford',
-    addressRegion: 'OR',
-    addressCountry: 'US',
-  },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Technology Sourcing Services',
-    itemListElement: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Business Voice',
-          description: 'Hosted PBX (UCaaS), contact center, SIP trunking and POTS replacement',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Business Internet',
-          description: 'Fiber, dedicated internet and broadband',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'SD-WAN & Redundancy',
-          description: 'SD-WAN (software-defined wide area network) and backup internet connections',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Business Security',
-          description: 'Firewall, threat protection and VPN services',
-        },
-      },
-    ],
-  },
-};
+// The homepage's ProfessionalService node was merged into the one business
+// entity in src/lib/schema.ts (WEB 117), which the layout renders sitewide.
 
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(homepageSchema),
-        }}
-      />
       {/* Homepage v3. The green line
           (GreenLine.tsx) is parked and not rendered. The new sections sit
           outside .hm on purpose: home.css styles bare h2/h3 under .hm, and

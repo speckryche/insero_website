@@ -7,7 +7,7 @@ import { prefetchFor } from '@/components/services/services-data';
 
 /*
  * "Types of…" section: a vertical tablist beside one panel (Voice's "Find the
- * right voice setup", SD-WAN's "How much backup do you need?"). Deep links
+ * right VoIP phone system", SD-WAN's "How much backup do you need?"). Deep links
  * work: /services/voice#sip-trunking opens that tab. "Ask about…" pre-fills
  * the form with `${askPrefix}: ${ask}`.
  *

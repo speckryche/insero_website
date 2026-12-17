@@ -7,7 +7,7 @@ import { useForm } from 'react-hook-form';
 import { CheckCircle, WarningCircle } from '@phosphor-icons/react';
 import { submitContactForm, type ContactFormData } from '@/app/contact/actions';
 import { PREFILL_EVENT } from '@/components/home/CtaFormSection';
-import { trackLead } from '@/lib/analytics';
+import { trackContactClick, trackLead } from '@/lib/analytics';
 import { useFormTimer } from '@/lib/use-form-timer';
 import { company as companyInfo } from '@/config/company';
 import { SAVE_FAILED_MESSAGE } from '@/lib/form-messages';
@@ -269,7 +269,11 @@ export function ContactForm({ kind }: { kind: 'talk' | 'bill' }) {
       {kind === 'bill' && (
         <>
           {/* Secondary action: the bill itself can go by email right now. */}
-          <a className="ct-alt" href={`${companyInfo.emailLink}?subject=Bill%20review`}>
+          <a
+            className="ct-alt"
+            href={`${companyInfo.emailLink}?subject=Bill%20review`}
+            onClick={() => trackContactClick({ method: 'email' })}
+          >
             Or email your bill to {companyInfo.email}
           </a>
           <p className="ct-small">Email it now, or send the form and we&apos;ll follow up to get it.</p>

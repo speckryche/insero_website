@@ -6,8 +6,8 @@ import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { PhoneBar } from '@/components/layout/PhoneBar';
-import { company } from '@/config/company';
 import { carrierAccessPhrase } from '@/data/carrier-access';
+import { BUSINESS_SCHEMA, WEBSITE_SCHEMA } from '@/lib/schema';
 
 const baseUrl = 'https://insero.cloud';
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -72,87 +72,11 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD Organization Schema — the single canonical entity for insero.cloud.
-//
-// This absorbed the separate LocalBusiness node that used to sit alongside it.
-// Two schema types is not a matter of taste here: LocalBusiness describes a
-// place customers visit, so it expects a street address, a postal code and
-// coordinates, and all three were shipping as literal PLACEHOLDER strings on
-// every page of the site. Insero sells nationally and has no public office, so
-// the type was wrong and the fields it demanded could never be filled in
-// honestly. Organization carries no such expectation.
-//
-// Merged rather than retyped, so there is one Organization for this domain
-// instead of two with conflicting @ids describing the same company.
-const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${baseUrl}/#organization`,
-  name: 'Insero',
-  /** Canonical registered name. Always carries the comma. */
-  legalName: 'Insero, LLC',
-  url: baseUrl,
-  telephone: '+1-844-252-3185',
-  email: company.email,
-  sameAs: [company.social.linkedin],
-  // insero-logo-dark.png does not exist and returns 404 in production, which
-  // fails Google's Organization logo requirement outright. Pointed at the file
-  // the footer actually renders, with its real measured dimensions rather than
-  // the 200x60 that was declared for the missing one.
-  logo: {
-    '@type': 'ImageObject',
-    url: `${baseUrl}/insero-logo-dark-with-tagline-retina.png`,
-    width: 1646,
-    height: 678,
-  },
-  image: `${baseUrl}/og-image.png`,
-  description:
-    `Insero is an independent telecom broker. We compare ${carrierAccessPhrase} for internet, voice, SD-WAN and security. The carriers pay us, never you.`,
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: '+1-844-252-3185',
-    contactType: 'sales',
-    email: 'sales@insero.cloud',
-    availableLanguage: 'English',
-    areaServed: 'US',
-    contactOption: 'TollFree',
-  },
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Medford',
-    addressRegion: 'OR',
-    addressCountry: 'US',
-  },
-  areaServed: {
-    '@type': 'Country',
-    name: 'US',
-  },
-  knowsAbout: [
-    'Telecom Brokerage',
-    'Voice Connectivity',
-    'Business Internet',
-    'SD-WAN',
-    'Network Security',
-    'UCaaS',
-    'VoIP',
-  ],
-  serviceType: [
-    'Cloud Consulting',
-    'Voice Connectivity',
-    'Internet Connectivity',
-    'SD-WAN Solutions',
-    'Network Security',
-  ],
-};
-
-// JSON-LD WebSite Schema. No SearchAction: the site has no /search page, and
-// advertising one points Google's sitelinks search box at a 404.
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Insero',
-  url: baseUrl,
-};
+// JSON-LD: the one business entity and the WebSite node live in
+// src/lib/schema.ts (WEB 117) so every page can point at them by @id.
+// History: a LocalBusiness node with PLACEHOLDER street fields was merged
+// into Organization earlier; the entity is now Organization +
+// ProfessionalService with a city-level address only (no public office).
 
 export default function RootLayout({
   children,
@@ -165,13 +89,13 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationSchema),
+            __html: JSON.stringify(BUSINESS_SCHEMA),
           }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteSchema),
+            __html: JSON.stringify(WEBSITE_SCHEMA),
           }}
         />
         {GA_ID && (

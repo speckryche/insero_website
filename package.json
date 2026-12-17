@@ -7,7 +7,8 @@
     "prebuild": "node scripts/resize-logos.js",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sitemap:dates": "node scripts/sitemap-dates.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

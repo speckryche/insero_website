@@ -483,7 +483,5 @@ export const ringCentralConfig: CarrierPageConfig = {
     brandSameAs: 'https://www.ringcentral.com',
     serviceDescription:
       'Independent advisory and sourcing for cloud business Voice and contact center services, including RingCentral products such as RingEX and RingCX. Insero is an independent advisor and is not affiliated with or endorsed by RingCentral, Inc.',
-    providerDisclaimer:
-      'Independent telecom advisor. Insero is not affiliated with, endorsed by, sponsored by, or authorized by RingCentral, Inc.',
   },
 };

@@ -386,7 +386,5 @@ export const nextivaConfig: CarrierPageConfig = {
     brandSameAs: 'https://www.nextiva.com',
     serviceDescription:
       'Independent advisory and sourcing for cloud business Voice and contact center services, including Nextiva plans such as Go, Business and CX. Insero is an independent advisor and is not affiliated with or endorsed by Nextiva, Inc.',
-    providerDisclaimer:
-      'Independent telecom advisor. Insero is not affiliated with, endorsed by, sponsored by, or authorized by Nextiva, Inc.',
   },
 };

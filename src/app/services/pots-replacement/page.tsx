@@ -26,6 +26,7 @@ import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { HotspotFinder } from '@/components/services/pots-replacement/HotspotFinder';
 import '@/components/service-page/service-page.css';
 import '@/components/services/pots-replacement/pots.css';
+import { AREA_SERVED, ORG_REF } from '@/lib/schema';
 
 // Built from docs/prototype/pots-replacement.html. Header and footer come from
 // the root layout; the form is the shared CtaFormSection (#get-started).
@@ -85,10 +86,10 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'POTS Replacement',
-  provider: { '@type': 'Organization', name: 'Insero', url: 'https://insero.cloud' },
+  provider: ORG_REF,
   description,
   serviceType: 'POTS line replacement',
-  areaServed: 'US',
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'POTS replacement options',

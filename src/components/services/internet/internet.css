@@ -142,6 +142,13 @@
   font-size: 13px;
   line-height: 1.5;
 }
+/* WEB 117: inline link to the bandwidth calculator. */
+.in-k a {
+  color: var(--color-green-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 /* Phones (F-21): four rating columns don't fit at a readable size, so each
    connection type becomes a small block with one labelled line per rating
    (the label comes from data-label). The column headings stay in the DOM

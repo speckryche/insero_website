@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ORG_REF } from '@/lib/schema';
 import { getImageProps } from 'next/image';
 import { ContactTabs } from '@/components/contact/ContactTabs';
 import { ContactLinks } from '@/components/contact/ContactLinks';
@@ -43,14 +44,7 @@ const contactPageSchema = {
   name: 'Contact Insero',
   description: 'Get in touch with Insero, an independent technology advisor, for technology sourcing help at no cost to you, because the carriers pay us.',
   url: 'https://insero.cloud/contact',
-  mainEntity: {
-    '@type': 'Organization',
-    name: 'Insero, LLC',
-    url: 'https://insero.cloud',
-    telephone: '+1-844-252-3185',
-    email: 'sales@insero.cloud',
-    address: { '@type': 'PostalAddress', addressLocality: 'Medford', addressRegion: 'OR', addressCountry: 'US' },
-  },
+  mainEntity: ORG_REF,
 };
 
 const NEXT = [
@@ -65,6 +59,9 @@ const { props: banDesk } = getImageProps({
   alt: BAN_ALT,
   fill: true,
   priority: true,
+  // WEB 117: the banner is the page's LCP image; ask for it first. Applies to
+  // whichever <source> the phone picks too.
+  fetchPriority: 'high',
   sizes: '100vw',
 });
 const {

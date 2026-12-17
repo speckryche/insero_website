@@ -17,6 +17,7 @@ import {
 } from '@/components/services/internet/InternetSections';
 import '@/components/service-page/service-page.css';
 import '@/components/services/internet/internet.css';
+import { AREA_SERVED, ORG_REF } from '@/lib/schema';
 
 // Built from docs/prototype/internet.html. Header and footer come from the
 // root layout; the form is the shared CtaFormSection (#get-started).
@@ -64,10 +65,10 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Business Internet',
-  provider: { '@type': 'Organization', name: 'Insero', url: 'https://insero.cloud' },
+  provider: ORG_REF,
   description,
   serviceType: 'Internet Connectivity',
-  areaServed: 'US',
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Business internet types',

@@ -13,6 +13,7 @@ import { ArticleToc } from './ArticleToc';
 import { CopyLinkButton } from './CopyLinkButton';
 import '@/components/service-page/service-page.css';
 import './article.css';
+import { ORG_REF } from '@/lib/schema';
 
 /*
  * The new Learn article template. Everything comes from the article's MDX and
@@ -79,12 +80,9 @@ export async function ArticleLayout({ article }: { article: Article }) {
     ...(date ? { datePublished: date, dateModified: updated || date } : {}),
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     articleSection: category,
-    publisher: {
-      '@type': 'Organization',
-      name: 'Insero',
-      url: SITE,
-      logo: { '@type': 'ImageObject', url: `${SITE}/insero-logo-dark-with-tagline-retina.png` },
-    },
+    // Credited to Insero, the organization (WEB 117), not a person.
+    author: ORG_REF,
+    publisher: ORG_REF,
   };
 
   return (

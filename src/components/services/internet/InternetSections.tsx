@@ -105,7 +105,8 @@ export function CompareTable() {
           <p className="in-k">
             General comparison. Real speeds and prices depend on your address and the carrier. Dedicated internet
             access (DIA) over fiber adds bandwidth that&apos;s yours alone and an uptime commitment in the
-            carrier&apos;s service level agreement (SLA).
+            carrier&apos;s service level agreement (SLA). Not sure how much speed you need? Try the{' '}
+            <Link href="/tools/bandwidth-calculator">bandwidth calculator</Link>.
           </p>
         </div>
       </div>

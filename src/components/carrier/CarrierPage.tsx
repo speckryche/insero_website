@@ -22,6 +22,7 @@ import type { CarrierPageConfig } from './types';
 import { VOICE_COMPARE } from '@/data/compare-links';
 import '@/components/service-page/service-page.css';
 import './carrier.css';
+import { AREA_SERVED, ORG_REF, WEBSITE_ID } from '@/lib/schema';
 
 /*
  * Shared carrier landing page (/ringcentral, /zoom and /nextiva),
@@ -100,8 +101,8 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
       // `about`, not `brand`: the page is about the carrier; it is not a
       // carrier-branded service.
       about: { '@type': 'Brand', name: c.name, sameAs: c.seo.brandSameAs },
-      isPartOf: { '@type': 'WebSite', url: SITE, name: 'Insero' },
-      publisher: { '@type': 'Organization', name: 'Insero', url: SITE },
+      isPartOf: { '@id': WEBSITE_ID },
+      publisher: ORG_REF,
     },
     {
       '@context': 'https://schema.org',
@@ -113,9 +114,9 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
       '@type': 'Service',
       name: 'Independent Business Communications Advisory & Sourcing',
       serviceType: 'Telecom Advisory & Sourcing',
-      provider: { '@type': 'Organization', name: 'Insero', url: SITE, description: c.seo.providerDisclaimer },
+      provider: ORG_REF,
       description: c.seo.serviceDescription,
-      areaServed: 'US',
+      areaServed: AREA_SERVED,
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Advisory & Sourcing Services',

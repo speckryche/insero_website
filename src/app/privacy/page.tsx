@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { company } from '@/config/company';
+import { TrackedContactLink } from '@/components/analytics/TrackedContactLink';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -170,8 +171,8 @@ export default function PrivacyPolicyPage() {
               <div className="bg-[var(--color-background)] rounded-xl p-6 text-[var(--color-secondary)]/80">
                 <p className="font-semibold text-[var(--color-secondary)]">{company.name}</p>
                 <p>{company.location.full}</p>
-                <p>Email: <a href={company.emailLink} className="text-[var(--color-primary)] hover:underline">{company.email}</a></p>
-                <p>Phone: <a href={company.phoneLink} className="text-[var(--color-primary)] hover:underline">{company.phoneFormatted}</a></p>
+                <p>Email: <TrackedContactLink method="email" href={company.emailLink} className="text-[var(--color-primary)] hover:underline">{company.email}</TrackedContactLink></p>
+                <p>Phone: <TrackedContactLink method="phone" href={company.phoneLink} className="text-[var(--color-primary)] hover:underline">{company.phoneFormatted}</TrackedContactLink></p>
               </div>
 
               <div className="mt-12 pt-8 border-t border-[var(--color-secondary)]/10">

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle, ArrowRight, DownloadSimple } from '@phosphor-icons/react';
 import { submitLeadMagnetDownload } from '@/app/api/lead-magnets/download/actions';
 import { SAVE_FAILED_MESSAGE } from '@/lib/lead-magnets/messages';
-import { trackDownload } from '@/lib/analytics';
+import { trackDownload, trackLead } from '@/lib/analytics';
 import { dialogOpener } from './last-pressed';
 
 export interface DownloadModalProps {
@@ -73,6 +73,8 @@ export function DownloadModal({
       // whenever the modal reopens.
       if (result.ref) {
         trackDownload({ file_name: guideSlug, page_path: sourceUrl });
+        // A guide download collects name and email, so it is a lead too (WEB 117).
+        trackLead({ form_name: 'guide_download', lead_source: guideSlug, page_path: sourceUrl });
       }
       setSuccess(true);
       setDownloadUrl(result.downloadUrl || null);

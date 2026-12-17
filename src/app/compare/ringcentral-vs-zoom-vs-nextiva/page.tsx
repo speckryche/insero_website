@@ -19,6 +19,7 @@ import {
 import '@/components/service-page/service-page.css';
 import '@/components/carrier/carrier.css';
 import './compare.css';
+import { TrackedContactLink } from '@/components/analytics/TrackedContactLink';
 
 /*
  * RingCentral vs Zoom Phone vs Nextiva (WEB 107), from the approved mockup
@@ -31,7 +32,8 @@ import './compare.css';
 
 const SITE = 'https://insero.cloud';
 const URL = `${SITE}${VOICE_COMPARE.href}`;
-const TITLE = 'RingCentral vs Zoom Phone vs Nextiva (2026) | Insero';
+// No year in the title (WEB 117): the page shows its own "last checked" date.
+const TITLE = 'RingCentral vs Zoom Phone vs Nextiva | Insero';
 const DESCRIPTION =
   'RingCentral, Zoom Phone and Nextiva compared: prices, contact center, uptime and security. Real quotes cost you nothing, because the carriers pay us.';
 const OG = '/og/voice-compare.jpg';
@@ -339,9 +341,9 @@ export default function VoiceComparePage() {
         sub={
           <>
             One request. We do the shopping. Or call{' '}
-            <a href={company.phoneLink} className="vc-call">
+            <TrackedContactLink method="phone" href={company.phoneLink} className="vc-call">
               {company.phoneFormatted}
-            </a>
+            </TrackedContactLink>
             .
           </>
         }

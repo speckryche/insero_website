@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ORG_REF } from '@/lib/schema';
 import Image from 'next/image';
 import Link from 'next/link';
 import { X } from '@phosphor-icons/react/dist/ssr';
@@ -43,26 +44,17 @@ export const metadata: Metadata = {
   },
 };
 
-const org = {
-  '@type': 'Organization',
-  '@id': 'https://insero.cloud/#organization',
-  name: 'Insero, LLC',
-  url: 'https://insero.cloud',
-  foundingDate: '1996',
-  address: { '@type': 'PostalAddress', addressLocality: 'Medford', addressRegion: 'OR', addressCountry: 'US' },
-  areaServed: 'US',
-};
-
+// The business itself is the sitewide entity in src/lib/schema.ts (WEB 117);
+// this page only points at it.
 const aboutSchema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'AboutPage', url: 'https://insero.cloud/about', mainEntity: { '@id': org['@id'] } },
-    org,
+    { '@type': 'AboutPage', url: 'https://insero.cloud/about', mainEntity: ORG_REF },
     {
       '@type': 'Person',
       name: 'Speck Hansen',
       jobTitle: 'Founder',
-      worksFor: { '@id': org['@id'] },
+      worksFor: ORG_REF,
       image: 'https://insero.cloud/about/founder.webp',
     },
   ],

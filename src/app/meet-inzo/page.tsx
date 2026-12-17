@@ -10,6 +10,7 @@ import { LoopVideo } from '@/components/meet-inzo/LoopVideo';
 import '@/components/service-page/service-page.css';
 import '@/components/how-it-works/how-it-works.css';
 import '@/components/meet-inzo/meet-inzo.css';
+import { TrackedContactLink } from '@/components/analytics/TrackedContactLink';
 
 // /meet-inzo: "What's the deal with the robot?" Layout and copy from Speck's
 // "Meet INZO - final mockup" (WEB 43), with the "Cinema band" top (option B
@@ -136,8 +137,8 @@ export default function MeetInzoPage() {
               He doesn&apos;t do anything. <em>That&apos;s the point.</em>
             </h2>
             <p className="mi-lede">
-              INZO doesn&apos;t source your internet, negotiate your pricing or pick your Voice service. People do that:
-              real ones, with 25+ years in telecom. INZO is here because every good company has a story, and ours happens
+              INZO doesn&apos;t source your internet, negotiate your pricing or pick your Voice service. People do that:{' '}
+              <Link href="/about">real ones, with 25+ years in telecom</Link>. INZO is here because every good company has a story, and ours happens
               to have a robot in it.
             </p>
             <InzoQuip>Yes, those are wrench hands. No, I can&apos;t fix your Wi-Fi.</InzoQuip>
@@ -279,9 +280,9 @@ export default function MeetInzoPage() {
           <Link className="mi-btn" href="/contact">
             Let&apos;s Connect<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
           </Link>
-          <a className="mi-tel" href={company.phoneLink}>
+          <TrackedContactLink method="phone" className="mi-tel" href={company.phoneLink}>
             or call {company.phoneFormatted}
-          </a>
+          </TrackedContactLink>
         </div>
       </section>
     </div>

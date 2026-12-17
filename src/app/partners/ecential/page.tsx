@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { EcentialLanding } from './EcentialLanding';
+import { AREA_SERVED, ORG_REF } from '@/lib/schema';
 
 const pageUrl = 'https://insero.cloud/partners/ecential';
 
@@ -55,12 +56,8 @@ const jsonLd = {
   description:
     'Modern cloud-based phone systems designed for childcare centers. Auto-attendant, mobile app, after-hours routing, and more.',
   url: pageUrl,
-  provider: {
-    '@type': 'Organization',
-    name: 'Insero',
-    url: 'https://insero.cloud',
-  },
-  areaServed: 'US',
+  provider: ORG_REF,
+  areaServed: AREA_SERVED,
   serviceType: 'Telecommunications Consulting',
   offers: {
     '@type': 'Offer',

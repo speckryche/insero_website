@@ -242,6 +242,5 @@ export type CarrierPageConfig = {
     webPageDescription: string;
     brandSameAs: string;
     serviceDescription: string;
-    providerDisclaimer: string;
   };
 };

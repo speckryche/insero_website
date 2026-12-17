@@ -25,6 +25,7 @@ import { CtaFormSection } from '@/components/home/CtaFormSection';
 import { RackBuilder } from '@/components/services/colocation/RackBuilder';
 import '@/components/service-page/service-page.css';
 import '@/components/services/colocation/colo.css';
+import { AREA_SERVED, ORG_REF } from '@/lib/schema';
 
 // Built from docs/prototype/colocation-data-center.html. Header and footer come
 // from the root layout; the form is the shared CtaFormSection (#get-started).
@@ -83,10 +84,10 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Colocation & Data Center',
-  provider: { '@type': 'Organization', name: 'Insero', url: 'https://insero.cloud' },
+  provider: ORG_REF,
   description,
   serviceType: 'Data center colocation',
-  areaServed: 'US',
+  areaServed: AREA_SERVED,
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Data center space',

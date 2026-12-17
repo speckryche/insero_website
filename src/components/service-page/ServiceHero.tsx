@@ -27,7 +27,8 @@ type Props = {
 export function ServiceHero({ name, crumb, color, icon, img, alt, title, desc, proof, children }: Props) {
   return (
     <section className="sp-hero" aria-labelledby="sp-h1">
-      <Image src={img} alt={alt} fill priority sizes="100vw" className="sp-hero-img" />
+      {/* WEB 117: the hero is the LCP image; fetchPriority makes the preload high priority. */}
+      <Image src={img} alt={alt} fill priority fetchPriority="high" sizes="100vw" className="sp-hero-img" />
       <div className="sp-hero-in">
         <nav aria-label="Breadcrumb" className="sp-crumb">
           <Link href="/services">Services</Link> <span aria-hidden="true">/</span> {crumb ?? name.replace(/^Business /, '')}
