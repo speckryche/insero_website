@@ -64,7 +64,7 @@ export const carrierLogoGroups: CarrierLogoGroup[] = [
       { name: 'AT&T', src: '/home/carriers/att.svg', width: 1000, height: 411, maxH: 28 },
       { name: 'Comcast Business', src: '/home/carriers/comcast.svg', width: 1001, height: 347, maxH: 30 },
       { name: 'Spectrum Business', src: '/home/carriers/spectrum.png', width: 384, height: 109, maxH: 28 },
-      { name: 'Lumen', src: '/home/carriers/lumen.png', width: 257, height: 36, maxH: 16 },
+      { name: 'Lumen', src: '/home/carriers/lumen.svg', width: 160, height: 22, maxH: 16 },
       { name: 'Verizon', src: '/home/carriers/verizon.png', width: 800, height: 180, maxH: 16 },
       { name: 'Zayo', src: '/home/carriers/zayo.png', width: 288, height: 92, maxH: 20 },
       { name: 'Ziply Fiber', src: '/home/carriers/ziply.svg', width: 1170, height: 722, maxH: 38 },

@@ -56,7 +56,7 @@ const PILLARS: Pillar[] = [
     logos: [
       { name: 'AT&T', src: '/home/carriers/att.svg' },
       { name: 'Comcast Business', src: '/home/carriers/comcast.svg' },
-      { name: 'Lumen', src: '/home/carriers/lumen.png' },
+      { name: 'Lumen', src: '/home/carriers/lumen.svg' },
     ],
     talk: "Let's talk internet",
     explore: 'Explore internet',

@@ -28,7 +28,7 @@ import { logoSize } from './carrier-logo-size';
 // (Speck's decision, KB CONFLICTS.md R33).
 const ROWS = [
   { name: 'AT&T', src: '/home/carriers/att.svg', h: 22, type: 'Fiber', speed: '1 Gig', term: '36 mo', monthly: '$189/mo', install: '$0', win: true },
-  { name: 'Lumen', src: '/home/carriers/lumen.png', h: 16, type: 'Fiber', speed: '1 Gig', term: '36 mo', monthly: '$215/mo', install: '$0' },
+  { name: 'Lumen', src: '/home/carriers/lumen.svg', h: 16, type: 'Fiber', speed: '1 Gig', term: '36 mo', monthly: '$215/mo', install: '$0' },
   { name: 'Comcast Business', src: '/home/carriers/comcast.svg', h: 26, type: 'Coax', speed: '600 Mbps', term: '24 mo', monthly: '$169/mo', install: '$99' },
   { name: 'Spectrum Business', src: '/home/carriers/spectrum.png', h: 26, type: 'Coax', speed: '500 Mbps', term: '12 mo', monthly: '$149/mo', install: '$0', low: true },
   { name: 'Ziply Fiber', src: '/home/carriers/ziply.svg', h: 24, type: 'Fiber', speed: '500 Mbps', term: '36 mo', monthly: '$199/mo', install: '$250' },

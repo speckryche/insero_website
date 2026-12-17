@@ -16,7 +16,7 @@ export const FORM_LOGOS = {
   spectrum: { name: 'Spectrum Business', src: '/home/carriers/spectrum.png' },
   verizon: { name: 'Verizon', src: '/home/carriers/verizon.png' },
   ringcentral: { name: 'RingCentral', src: '/home/carriers/ringcentral.svg' },
-  lumen: { name: 'Lumen', src: '/home/carriers/lumen.png' },
+  lumen: { name: 'Lumen', src: '/home/carriers/lumen.svg' },
   zayo: { name: 'Zayo', src: '/home/carriers/zayo.png' },
 } as const;
 

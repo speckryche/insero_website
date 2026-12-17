@@ -16,7 +16,7 @@ const SIZES: Record<string, [number, number]> = {
   'fatbeam.png': [236, 229],
   'goto.png': [300, 147],
   'hunter.png': [300, 59],
-  'lumen.png': [257, 36],
+  'lumen.svg': [160, 22],
   'nextiva.svg': [1450, 410],
   'ringcentral.svg': [961, 146],
   'spectrum.png': [384, 109],

@@ -81,7 +81,7 @@ const serviceSchema = {
 const LOGOS: CarrierLogo[] = [
   { name: 'AT&T', src: '/home/carriers/att.svg', w: 1000, h: 411, maxH: 28 },
   { name: 'Comcast Business', src: '/home/carriers/comcast.svg', w: 1001, h: 347, maxH: 28 },
-  { name: 'Lumen', src: '/home/carriers/lumen.png', w: 257, h: 36, maxH: 18 },
+  { name: 'Lumen', src: '/home/carriers/lumen.svg', w: 160, h: 22, maxH: 18 },
   { name: 'Spectrum Business', src: '/home/carriers/spectrum.png', w: 384, h: 109, maxH: 28 },
   { name: 'Ziply Fiber', src: '/home/carriers/ziply.svg', w: 1170, h: 722, maxH: 28 },
   { name: 'Zayo', src: '/home/carriers/zayo.png', w: 288, h: 92, maxH: 26 },
