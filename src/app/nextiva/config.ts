@@ -296,7 +296,7 @@ export const nextivaConfig: CarrierPageConfig = {
 
   vs: {
     menu: 'Compare',
-    title: ['Nextiva vs RingCentral vs Zoom Phone.', 'An honest side-by-side.'],
+    title: ['Nextiva vs RingCentral vs Zoom Phone.', 'How they compare.'],
     sub: 'All three are mature cloud Voice platforms that package things differently. Nextiva puts calling, texting, video and customer messaging into three plans, with contact center tools on its CX plan. RingCentral and Zoom Phone price Voice and the contact center separately, and each packages its AI its own way.',
     columns: ['Nextiva', 'RingCentral', 'Zoom Phone'],
     rows: [

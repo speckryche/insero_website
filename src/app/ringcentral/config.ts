@@ -407,7 +407,7 @@ export const ringCentralConfig: CarrierPageConfig = {
 
   vs: {
     menu: 'vs Zoom',
-    title: ['RingCentral vs Zoom Phone.', 'An honest side-by-side.'],
+    title: ['RingCentral vs Zoom Phone.', 'How they compare.'],
     sub: 'Both are strong, mature platforms. The difference usually comes down to how the AI is packaged and what you pay for it. RingCentral tends to pull ahead when you need deep contact-center tools and conversation intelligence. Zoom includes its AI features at no extra cost on eligible paid Workplace plans, which can cost less when you want capable AI without assembling add-ons.',
     columns: ['RingCentral', 'Zoom Phone'],
     rows: [

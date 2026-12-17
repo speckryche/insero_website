@@ -337,7 +337,7 @@ export const zoomConfig: CarrierPageConfig = {
 
   vs: {
     menu: 'vs RingCentral',
-    title: ['Zoom Phone vs RingCentral.', 'An honest side-by-side.'],
+    title: ['Zoom Phone vs RingCentral.', 'How they compare.'],
     sub: "Both are strong, mature platforms. Zoom Phone's advantage is value and simplicity: capable AI is included, and it's easy to adopt if your team already uses Zoom Meetings. RingCentral's advantage is the depth of its contact-center and conversation-intelligence tools, though its most advanced AI comes as add-ons.",
     columns: ['Zoom Phone', 'RingCentral'],
     rows: [
