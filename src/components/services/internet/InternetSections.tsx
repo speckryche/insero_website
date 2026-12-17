@@ -62,8 +62,7 @@ export function CompareTable() {
     <section className="in-close" aria-labelledby="in-close-h">
       <div className="sp-w">
         <div>
-          <span className="sp-eb">COMPARE, UP CLOSE</span>
-          <h2 id="in-close-h" className="sp-h2 sp-mt">
+          <h2 id="in-close-h" className="sp-h2">
             Not all connections <em>are equal.</em>
           </h2>
           <p className="sp-sub">Here&apos;s how they stack up, with wired split into fiber and cable.</p>
@@ -139,8 +138,7 @@ export function BackupBand() {
     <section className="in-bk" aria-labelledby="in-bk-h">
       <div className="sp-w">
         <div>
-          <span className="sp-eb in-eb-dark">BACKUP INTERNET</span>
-          <h2 id="in-bk-h" className="sp-h2 sp-mt">
+          <h2 id="in-bk-h" className="sp-h2">
             Stay online <em>when one line drops.</em>
           </h2>
           <p>

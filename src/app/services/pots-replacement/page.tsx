@@ -267,7 +267,6 @@ export default function PotsReplacementPage() {
       />
       <StepsRow
         id="pr-steps-h"
-        eyebrow="HOW WE SHOP IT"
         title={
           <>
             You tell us what&apos;s on copper.
@@ -280,7 +279,6 @@ export default function PotsReplacementPage() {
       />
       <PairBand
         id="pr-pb-h"
-        eyebrow="POTS COST TOOL"
         title={
           <>
             What are your copper lines
@@ -305,7 +303,6 @@ export default function PotsReplacementPage() {
             {CASE_QUOTE.headshot && <Image src={CASE_QUOTE.headshot} alt="" width={160} height={160} />}
           </div>
           <div>
-            <span className="sp-eb">A REAL SWITCH</span>
             <h2 id="pr-case-h">{CASE_QUOTE.company}</h2>
             <p>
               The movie theater chain moved 17 analog phone lines to Ooma AirDial and cut their phone costs in half.

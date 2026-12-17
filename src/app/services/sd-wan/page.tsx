@@ -265,7 +265,6 @@ export default function SdWanPage() {
       />
       <StepsRow
         id="dm-steps-h"
-        eyebrow="HOW WE SHOP IT"
         title={
           <>
             You tell us what can&apos;t go down.
@@ -278,7 +277,6 @@ export default function SdWanPage() {
       />
       <PairBand
         id="dm-pb-h"
-        eyebrow="PROTECT EVERY WAY IN"
         title={
           <>
             Staying online is good.

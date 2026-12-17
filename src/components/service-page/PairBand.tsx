@@ -11,7 +11,8 @@ type Card = { icon: ReactNode; t: string; d: string };
 
 type Props = {
   id: string;
-  eyebrow: string;
+  /** Optional since WEB 110 (no page passes one). */
+  eyebrow?: string;
   title: ReactNode;
   body: string;
   links: { href: string; label: string }[];
@@ -38,8 +39,8 @@ export function PairBand({ id, eyebrow, title, body, links, a, b, result, ops = 
     <section className="sp-pb" aria-labelledby={id}>
       <div className="sp-w">
         <div>
-          <span className="sp-eb sp-pb-eb">{eyebrow}</span>
-          <h2 id={id} className="sp-h2 sp-mt">
+          {eyebrow && <span className="sp-eb sp-pb-eb">{eyebrow}</span>}
+          <h2 id={id} className={`sp-h2${eyebrow ? ' sp-mt' : ''}`}>
             {title}
           </h2>
           <p>{body}</p>

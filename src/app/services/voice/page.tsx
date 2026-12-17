@@ -292,7 +292,6 @@ export default function VoicePage() {
       />
       <StepsRow
         id="vo-steps-h"
-        eyebrow="HOW WE SHOP IT"
         title={
           <>
             You tell us how you work.
@@ -305,7 +304,6 @@ export default function VoicePage() {
       />
       <PairBand
         id="vo-bk-h"
-        eyebrow="KEEP CALLS COMING IN"
         title={
           <>
             Voice runs on internet.

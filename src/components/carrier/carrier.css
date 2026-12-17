@@ -1002,7 +1002,7 @@
   color: var(--a-light);
 }
 .cp-page .cp-slab-h {
-  margin-top: 10px;
+  margin-top: 0; /* WEB 110: was 10px under the removed ESTIMATE eyebrow */
   color: var(--color-white);
   font-size: clamp(28px, 2.6vw, 38px);
   font-weight: 800;

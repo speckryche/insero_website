@@ -104,7 +104,6 @@ export function HotspotFinder() {
       </ol>
       <div className="pr-hsp" aria-live="polite">
         <div className="pr-hsp-in" key={i ?? 'intro'}>
-          <span className="sp-eb">{s ? 'WHAT THIS LINE DOES' : 'PICK A SPOT'}</span>
           <h3>{s ? `${(i ?? 0) + 1} · ${s.n}` : INTRO.title}</h3>
           <div className="pr-hb">
             <span>WHY IT MATTERS</span>

@@ -169,7 +169,6 @@ export default function InternetPage() {
       <CompareTable />
       <StepsRow
         id="in-check-h"
-        eyebrow="HOW WE CHECK YOUR ADDRESS"
         title={
           <>
             You send an address.

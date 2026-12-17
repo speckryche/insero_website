@@ -177,7 +177,6 @@ export function ServicesDay({ afterHero }: { afterHero?: ReactNode } = {}) {
             className="sv-hero-pause absolute right-3 bottom-3 z-[3]"
           />
           <div className="sv-hero-copy">
-            <small>OUR SERVICES</small>
             <h1 id="sv-h1">
               Everything your business runs on.
               <br />

@@ -35,8 +35,7 @@ export function GuidesRow({ cover, links }: Props) {
           </div>
         )}
         <div>
-          <span className="sp-eb">GO DEEPER</span>
-          <h2 id="sp-lr-h" className="sp-h2 sp-mt">
+          <h2 id="sp-lr-h" className="sp-h2">
             Plain-English <em>guides.</em>
           </h2>
           <ul className="sp-links">

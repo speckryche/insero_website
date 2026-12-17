@@ -88,7 +88,7 @@
   animation: pr-pop 0.35s ease;
 }
 .sp-page .pr-hsp h3 {
-  margin-top: 8px;
+  margin-top: 0; /* WEB 110: was 8px under the removed PICK A SPOT eyebrow */
   font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -171,7 +171,7 @@
   font-size: 15px;
 }
 .sp-page .pr-card h2 {
-  margin-top: 8px;
+  margin-top: 0; /* WEB 110: was 8px under the removed A REAL SWITCH eyebrow */
   font-size: clamp(24px, 2.4vw, 34px);
   font-weight: 800;
   letter-spacing: -0.02em;

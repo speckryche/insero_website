@@ -24,6 +24,11 @@
   letter-spacing: -0.035em;
   line-height: 1;
 }
+/* WEB 110: the HOW IT WORKS eyebrow is gone; the 404 page (.nf-hero) keeps its
+   eyebrow and the 14px gap above. */
+.sp-page .hw-hero:not(.nf-hero) h1 {
+  margin-top: 0;
+}
 .hw-hero h1 em {
   color: var(--g);
 }

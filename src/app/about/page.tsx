@@ -114,8 +114,6 @@ export default function AboutPage() {
       <section className="ab-hero" aria-labelledby="ab-h1">
         <div className="sp-w">
           <div className="ab-txt">
-            {/* F-39: a plain eyebrow, not a button-shaped badge that does nothing. */}
-            <span className="sp-eb">ABOUT INSERO</span>
             <h1 id="ab-h1">
               Built by people who&apos;ve <em>actually run a phone company.</em>
             </h1>
@@ -218,8 +216,7 @@ export default function AboutPage() {
             stacked on phones, heading first. */}
         <div className="sp-w ab-why-in">
           <div>
-            <span className="sp-eb ab-why-eb">WHY INSERO EXISTS</span>
-            <h2 id="ab-why-h" className="sp-h2 sp-mt">
+            <h2 id="ab-why-h" className="sp-h2">
               Most businesses shop for technology <em>blind.</em>
             </h2>
           </div>
@@ -247,8 +244,7 @@ export default function AboutPage() {
       <section className="ab-net" aria-labelledby="ab-net-h">
         <div className="sp-w">
           <div>
-            <span className="sp-eb">WHO WE COMPARE FOR YOU</span>
-            <h2 id="ab-net-h" className="sp-h2 sp-mt">
+            <h2 id="ab-net-h" className="sp-h2">
               Small team.
               <br />
               <em>Big reach.</em>
@@ -297,8 +293,7 @@ export default function AboutPage() {
       <section className="ab-dont" aria-labelledby="ab-dont-h">
         <div className="sp-w">
           <div className="ab-hdx ab-center">
-            <span className="sp-eb">HOW WE WORK</span>
-            <h2 id="ab-dont-h" className="sp-h2 sp-mt">
+            <h2 id="ab-dont-h" className="sp-h2">
               What we <em>won&apos;t</em> do.
             </h2>
           </div>
