@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import localFont from 'next/font/local';
 
 // The receipt's typewriter face. Loaded here so only this section pays for it.
@@ -77,6 +78,12 @@ export function ReceiptSection() {
         <p className="mt-[26px] max-w-[28em] text-[clamp(16px,1.25vw,20px)] leading-[1.55] font-bold text-white">
           Your price is never higher than going direct. Often we find better pricing and promos.
         </p>
+        <Link
+          href="/how-it-works#how-we-get-paid"
+          className="mt-[18px] inline-flex min-h-[44px] items-center rounded-[4px] text-[16px] font-bold text-[#5cf774] no-underline underline-offset-[4px] hover:underline focus-visible:underline"
+        >
+          See how it works<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
+        </Link>
       </div>
 
       <div

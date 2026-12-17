@@ -299,6 +299,8 @@
 /* ───────────── How we get paid ───────────── */
 
 .hw-paid {
+  /* Jump links land below the sticky header (WEB 102). */
+  scroll-margin-top: var(--header-h);
   padding: 11vh 4vw;
   background: linear-gradient(180deg, #ecf8ef, #d8f1e0);
 }
@@ -310,6 +312,9 @@
 }
 .hw-paid .hw-lead {
   margin-left: 0;
+}
+#hw-paid-h {
+  scroll-margin-top: calc(var(--header-h) + 24px);
 }
 .hw-note {
   margin-top: 22px;

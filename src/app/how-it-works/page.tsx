@@ -206,7 +206,9 @@ export default function HowItWorksPage() {
         </p>
       </section>
 
-      <section className="hw-paid" aria-labelledby="hw-paid-h">
+      {/* WEB 102: #how-we-get-paid is the anchor the home receipt links to; the
+          heading keeps #hw-paid-h for older links (FreeToYouBand). */}
+      <section id="how-we-get-paid" className="hw-paid" aria-labelledby="hw-paid-h">
         <div className="sp-w">
           <div>
             <span className="sp-eb">FREE TO YOU, BECAUSE THE CARRIERS PAY US</span>
