@@ -15,11 +15,13 @@ import {
   ShieldCheck,
   PhoneCall,
   HardDrives,
+  Scales,
   type Icon,
 } from '@phosphor-icons/react';
 import { NAV_SERVICES, SERVICES, SERVICE_BY_KEY, type ServiceKey } from '@/components/services/services-data';
 import { company } from '@/config/company';
 import { trackContactClick } from '@/lib/analytics';
+import { VOICE_COMPARE } from '@/data/compare-links';
 
 // Service pages first (shared list and taglines from services-data, so the
 // header, footer and hub can't drift), then the two partner product pages.
@@ -66,6 +68,15 @@ const services = [
     // See RingCentral above.
     color: '#005C28',
   },
+  {
+    // WEB 112: the three carriers side by side, directly under Nextiva.
+    name: VOICE_COMPARE.label,
+    href: VOICE_COMPARE.href,
+    description: 'RingCentral, Zoom and Nextiva side by side',
+    icon: Scales,
+    // See RingCentral above.
+    color: '#005C28',
+  },
 ];
 
 const navLinks = [
@@ -84,10 +95,10 @@ const CTA = { label: "Let's Connect", href: '/contact' };
 
 /**
  * Pages with their own lead form (#get-started): the six service pages and the
- * three carrier pages. There the header CTA scrolls to that form instead of
+ * three carrier pages, plus the voice comparison page. There the header CTA scrolls to that form instead of
  * leaving for /contact, so anything picked in the hero isn't lost.
  */
-const FORM_PAGES = new Set<string>([...SERVICES.map((s) => s.href), '/ringcentral', '/zoom', '/nextiva']);
+const FORM_PAGES = new Set<string>([...SERVICES.map((s) => s.href), '/ringcentral', '/zoom', '/nextiva', VOICE_COMPARE.href]);
 
 /**
  * On /contact and the FORM_PAGES the CTA's target is on the page, so instead of a no-op
@@ -349,14 +360,17 @@ export function Header() {
                       and the accessibility tree. */}
                   <div
                     id={servicesPanelId}
-                    className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[400px] p-2 bg-white rounded-2xl shadow-2xl border border-gray-100 origin-top ${fade} ${
+                    className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[400px] p-2 flex flex-col max-h-[calc(100dvh-var(--header-h)-16px)] bg-white rounded-2xl shadow-2xl border border-gray-100 origin-top ${fade} ${
                       isServicesOpen ? 'visible opacity-100 translate-y-0 scale-100' : 'invisible opacity-0 translate-y-2.5 scale-95'
                     }`}
                   >
                     {/* Decorative top border */}
                     <div className="absolute top-0 left-6 right-6 h-1 bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-accent)] to-[var(--color-primary)] rounded-full -translate-y-0.5" />
 
-                    <ul className="grid gap-1 pt-2">
+                    {/* WEB 112: on a short window the list scrolls inside the
+                        panel; the header is fixed, so an overflowing panel could
+                        not be scrolled to. */}
+                    <ul className="grid gap-1 pt-2 min-h-0 overflow-y-auto overscroll-contain">
                       {services.map((service, index) => {
                         const Icon = service.icon;
                         return (
