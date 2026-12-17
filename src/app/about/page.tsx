@@ -96,7 +96,7 @@ const DONT = [
   { t: 'No pressure-selling', d: "No urgency tactics. If now isn't the right time, we'll say so." },
   {
     t: 'No pushing whoever pays most',
-    d: "We recommend what fits. Compensation differences across carriers aren't big enough to bias the recommendation.",
+    d: 'We have no quota with any carrier, so we recommend what fits.',
   },
   {
     t: 'No disappearing after you sign',
