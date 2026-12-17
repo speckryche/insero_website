@@ -72,7 +72,7 @@ const services = [
     // WEB 112: the three carriers side by side, directly under Nextiva.
     name: VOICE_COMPARE.label,
     href: VOICE_COMPARE.href,
-    description: 'RingCentral, Zoom and Nextiva side by side',
+    description: 'RingCentral, Zoom and Nextiva compared',
     icon: Scales,
     // See RingCentral above.
     color: '#005C28',
