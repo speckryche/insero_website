@@ -1278,6 +1278,77 @@
   font-size: 17px;
   line-height: 1.65;
 }
+/* WEB 115: intro, three icon points, payment line, internet line. */
+.cp-band-tx > p.cp-band-intro {
+  margin-top: 18px;
+}
+.cp-band-pts {
+  display: grid;
+  gap: 18px;
+  max-width: 33rem;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cp-band-pts li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.cp-band-ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(92, 247, 116, 0.12);
+  color: var(--a-light);
+}
+.cp-band-pt strong {
+  display: block;
+  color: var(--color-white);
+  font-family: var(--font-display, inherit);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.cp-band-pt-ln {
+  display: block;
+  margin-top: 3px;
+  color: #c9d3db;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.cp-page .cp-band-tx > p.cp-band-paid {
+  max-width: 33rem;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 16px;
+}
+.cp-page .cp-band-tx > p.cp-band-also {
+  margin-top: 8px;
+  color: #aebbc6;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.cp-band-link {
+  color: var(--a-light);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.cp-band-link:hover {
+  text-decoration-thickness: 2px;
+}
+.cp-band-link:focus-visible {
+  outline: 2px solid var(--a-light);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
 .cp-band-tx .cp-btn {
   margin-top: 32px;
 }

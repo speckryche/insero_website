@@ -1,7 +1,16 @@
 import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Check, CheckCircle, Clock, PlusCircle, X } from '@phosphor-icons/react/dist/ssr';
+import {
+  ArrowsClockwise,
+  Check,
+  CheckCircle,
+  Clock,
+  CurrencyDollar,
+  ListChecks,
+  PlusCircle,
+  X,
+} from '@phosphor-icons/react/dist/ssr';
 import { CarrierFaq } from './CarrierFaq';
 import { GuidesRow } from '@/components/service-page/GuidesRow';
 import { GUIDES } from '@/components/home/LearnBooklets';
@@ -25,6 +34,23 @@ import './carrier.css';
 
 const SITE = 'https://insero.cloud';
 const VS_TOP = 4;
+/* WEB 115: one decorative icon per "How we price it" point, in order. */
+const BAND_ICONS = [ListChecks, CurrencyDollar, ArrowsClockwise] as const;
+
+/** Keeps "SD-WAN" from breaking at its hyphen. */
+function NoBreakSdwan({ text }: { text: string }) {
+  const parts = text.split('SD-WAN');
+  return (
+    <>
+      {parts.map((part, i) => (
+        <span key={i}>
+          {i > 0 && <span className="whitespace-nowrap">SD-WAN</span>}
+          {part}
+        </span>
+      ))}
+    </>
+  );
+}
 
 function TwoTone({ title }: { title: [string, string] }) {
   return (
@@ -213,7 +239,7 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
       </section>
 
       {/* ───── How we price it (navy band, wave edges) ───── */}
-      {c.pricing.howWePrice.length > 0 && (
+      {c.pricing.howWePrice && (
         <section className={`cp-band${c.scene.vignette ? '' : ' no-vignette'}`} aria-labelledby="cp-band-h">
           <svg className="cp-wave cp-wave-top" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d="M0 64V30C240 2 480 2 720 22s480 42 720 8V64Z" />
@@ -225,9 +251,36 @@ export function CarrierPage({ config: c }: { config: CarrierPageConfig }) {
                 <br />
                 <em>We find the fit.</em>
               </h2>
-              {c.pricing.howWePrice.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
+              <p className="cp-band-intro">{c.pricing.howWePrice.intro}</p>
+              <ul className="cp-band-pts">
+                {c.pricing.howWePrice.points.map(({ lead, line }, i) => {
+                  const PtIcon = BAND_ICONS[i];
+                  return (
+                    <li key={lead}>
+                      <span className="cp-band-ic" aria-hidden="true">
+                        <PtIcon size={22} weight="bold" />
+                      </span>
+                      <span className="cp-band-pt">
+                        <strong>{lead}</strong> <span className="cp-band-pt-ln">{line}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="cp-band-paid">
+                {c.pricing.howWePrice.paid.text}{' '}
+                <Link href={c.pricing.howWePrice.paid.link.href} className="cp-band-link">
+                  {c.pricing.howWePrice.paid.link.label}
+                  <span aria-hidden="true">&nbsp;→</span>
+                </Link>
+              </p>
+              <p className="cp-band-also">
+                <NoBreakSdwan text={c.pricing.howWePrice.internet.text} />{' '}
+                <Link href={c.pricing.howWePrice.internet.link.href} className="cp-band-link">
+                  {c.pricing.howWePrice.internet.link.label}
+                  <span aria-hidden="true">&nbsp;→</span>
+                </Link>
+              </p>
               <a href="#get-started" className="cp-btn">
                 Let&apos;s Connect<span aria-hidden="true" className="max-[760px]:whitespace-nowrap"> →</span>
               </a>

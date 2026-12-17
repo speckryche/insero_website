@@ -120,6 +120,17 @@ export type CarrierEstimator = {
   quoteMessage: string;
 };
 
+export type BandLink = { label: string; href: string };
+
+export type HowWePrice = {
+  intro: string;
+  /** Exactly three, in order: plan fit, price, after you sign. */
+  points: [BandPoint, BandPoint, BandPoint];
+  paid: { text: string; link: BandLink };
+  internet: { text: string; link: BandLink };
+};
+export type BandPoint = { lead: string; line: string };
+
 export type CarrierPricing = {
   sub: string;
   ariaLabel: string;
@@ -127,9 +138,9 @@ export type CarrierPricing = {
   tierMath?: TierMath;
   callout?: PricingCallout;
   estimator: CarrierEstimator;
-  /** "How Insero prices this": short paragraphs under the cards. Since WEB
-   *  71d it also carries the points of the old "Why not go direct?" section. */
-  howWePrice: string[];
+  /** "How Insero prices this" navy band (WEB 115): a short intro, three
+   *  points (bold lead + one line), a payment line and an internet line. */
+  howWePrice: HowWePrice;
   source: { label: string; url: string; checked: string };
 };
 

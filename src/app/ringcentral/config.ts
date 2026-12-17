@@ -269,12 +269,31 @@ export const ringCentralConfig: CarrierPageConfig = {
       capNote: `${ringEx.aboveBandNote} This estimate uses the published 1–${ringEx.publishedSeatCap} user rate as a reference only.`,
       quoteMessage: 'RingCentral quote: {plan} plan, {users} users. List estimate {total}/month, {billing}.',
     },
-    howWePrice: [
-      `We publish RingCentral's list pricing because you should be able to see it before you talk to anyone. Those rates are RingCentral's to set. What we add is the fit: requesting pricing on your behalf, setting the contract term and plan mix around how your team works, and matching each tier to what you'll use so you're not licensing the same capability twice.`,
-      "The carriers pay us, never you, and your price is never higher than going to RingCentral yourself. We negotiate with current promotions and competing quotes in hand. We don't work for RingCentral: if another provider we source fits you better, we say so.",
-      "After you sign, we coordinate the paperwork, ordering and number porting with RingCentral, so what gets built matches what you signed for. RingCentral handles front-line support; when a ticket stalls, we escalate it. At renewal, we check the market again so you're not stuck on old pricing.",
-      "Voice is only as good as the internet connection underneath it. We source that too: internet, a backup connection and SD-WAN (software-defined wide area network), matched to what your Voice service needs. Tell us what you have and we'll price the whole setup.",
-    ],
+    howWePrice: {
+      intro: "RingCentral sets the rates, and we publish them so you can see them first. What we add is the fit.",
+      points: [
+        {
+          lead: 'The right plan, nothing twice.',
+          line: "We set the term and plan mix around how your team works, so you're not paying for the same feature twice.",
+        },
+        {
+          lead: 'A better price in hand.',
+          line: 'We ask for pricing with current promotions and competing quotes. You never pay more than going direct, and if another provider fits better, we say so.',
+        },
+        {
+          lead: 'Still here after you sign.',
+          line: 'We coordinate the paperwork, ordering and number port with RingCentral, escalate stalled tickets, and check the market again at renewal.',
+        },
+      ],
+      paid: {
+        text: 'The carriers pay us, never you.',
+        link: { label: 'How we get paid', href: '/how-it-works#how-we-get-paid' },
+      },
+      internet: {
+        text: 'Need the internet underneath it too? We source internet, backup and SD-WAN.',
+        link: { label: 'Internet options', href: '/services/internet' },
+      },
+    },
     source: { label: "RingCentral's published pricing", url: pricingSourceUrl, checked: lastVerified },
   },
 
