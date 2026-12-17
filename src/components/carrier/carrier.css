@@ -1978,14 +1978,24 @@
 
 /* ───────────── Trademark line ───────────── */
 
+/* WEB 106: one centred block of ~68 characters a line (3-4 lines at 1440),
+   a quiet strip between the form and the footer. content-box, so the 5vw
+   side padding sits outside the 720px measure instead of eating into it. */
 .cp-tm {
-  max-width: 860px;
+  box-sizing: content-box;
+  max-width: 720px;
   margin: 0 auto;
-  padding: 28px 5vw 34px;
+  padding: 28px 5vw 32px;
   color: var(--mut);
   font-size: 13px;
   line-height: 1.55;
   text-align: center;
+  text-wrap: pretty;
+}
+/* The shared form section's 12vh bottom padding plus the strip's own read
+   as an empty band here; trim the section when the note follows it. */
+.cp-page > section:has(+ .cp-tm) {
+  padding-bottom: max(7vh, 56px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2065,7 +2075,6 @@
 .cp-page .cp-gloss { max-width: 27rem; margin-inline: auto; }
 .cp-page .cp-foot { max-width: 29rem; margin-inline: auto; }
 .cp-page .cp-source { max-width: 27rem; margin-inline: auto; }
-.cp-page .cp-tm { max-width: 25rem; margin-inline: auto; }
 .cp-page .cp-quote blockquote p { max-width: 42rem; }
 
 /* Phones (WEB 71a): tighter FAQ. All questions start closed (CarrierFaq). */
