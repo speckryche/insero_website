@@ -90,7 +90,7 @@ export const compareCarriers: CompareCarrier[] = [
     page: `/${ringCentralConfig.slug}`,
     card: { plan: `${ringEx.name} ${rcCore.name}`, annual: rcCore.annual, monthly: rcCore.monthly, linkLabel: 'RingCentral pricing' },
     plans: ringEx.tiers.map((t) => `${t.name} ${usd(t.annual)}`).join(' · '),
-    contactCenter: ringCx.name,
+    contactCenter: `${ringCx.name} from ${usd(minAnnual(ringCx.tiers))}`,
     uptime: trust(ringCentralConfig, ['99.999%'])[0],
     security: trust(ringCentralConfig, ['SOC 2+', 'ISO/IEC 27001']),
     goodFit: ringCentralConfig.fit.good,

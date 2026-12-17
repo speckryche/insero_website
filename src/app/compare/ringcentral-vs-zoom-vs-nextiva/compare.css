@@ -81,7 +81,7 @@
   text-align: center;
 }
 .vc-intro h1 {
-  margin: 12px 0 16px;
+  margin: 0 0 16px;
   font-size: clamp(30px, 3.6vw, 50px);
   font-weight: 800;
   line-height: 1.15;
@@ -377,6 +377,18 @@
 
 /* ───── FAQ + trademark note ───── */
 
+/* Two-tone like the H1: line 1 kept whole on desktop, line 2 in the H1's green. */
+.vc-faq h2 .vc-l1 {
+  display: block;
+  white-space: nowrap;
+}
+/* Beats the site-wide :root …:is(.sp-ways, .sp-fg) h2 em rule (0,5,1), which
+   sets section-heading em to --color-green-text. */
+:root .vc-page .vc-faq .sp-fg.cp-faq .sp-h2 em {
+  display: block;
+  color: var(--color-primary-dark);
+}
+
 .vc-faq {
   background: var(--cp-grey);
 }
@@ -427,7 +439,8 @@
   .vc-intro {
     padding: 40px 0 28px;
   }
-  .vc-intro h1 .vc-l1 {
+  .vc-intro h1 .vc-l1,
+  .vc-faq h2 .vc-l1 {
     white-space: normal;
   }
   .vc-pc,

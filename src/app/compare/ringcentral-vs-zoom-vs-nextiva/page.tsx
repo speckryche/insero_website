@@ -33,7 +33,7 @@ const SITE = 'https://insero.cloud';
 const URL = `${SITE}${VOICE_COMPARE.href}`;
 const TITLE = 'RingCentral vs Zoom Phone vs Nextiva (2026) | Insero';
 const DESCRIPTION =
-  "RingCentral, Zoom Phone and Nextiva compared: published team-plan prices, contact center, uptime and security in one place. Then real quotes, at no cost to you.";
+  'RingCentral, Zoom Phone and Nextiva compared: prices, contact center, uptime and security. Real quotes cost you nothing, because the carriers pay us.';
 const OG = '/og/voice-compare.jpg';
 
 export const metadata: Metadata = {
@@ -146,7 +146,6 @@ export default function VoiceComparePage() {
 
       <section className="vc-intro" aria-labelledby="vc-h1">
         <div className="vc-w">
-          <span className="sp-eb vc-eb">BUSINESS VOICE COMPARED</span>
           <h1 id="vc-h1">
             <span className="vc-l1">RingCentral vs Zoom Phone vs Nextiva</span>
             <em>Which fits your business?</em>
@@ -320,7 +319,8 @@ export default function VoiceComparePage() {
         <CarrierFaq
           title={
             <>
-              RingCentral vs Zoom vs Nextiva: <em>common questions.</em>
+              <span className="vc-l1">RingCentral vs Zoom vs Nextiva:</span>
+              <em>common questions.</em>
             </>
           }
           faqs={compareFaqs}
