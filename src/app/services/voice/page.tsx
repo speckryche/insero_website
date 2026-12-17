@@ -190,7 +190,7 @@ const LOOK = [
 const LOGOS: CarrierLogo[] = [
   { name: 'RingCentral', src: '/home/carriers/ringcentral.svg', w: 961, h: 146, maxH: 28 },
   { name: 'Nextiva', src: '/home/carriers/nextiva.svg', w: 1450, h: 410, maxH: 28 },
-  { name: 'Zoom', src: '/home/carriers/zoom.png', w: 384, h: 87, maxH: 28 },
+  { name: 'Zoom', src: '/home/carriers/zoom.svg', w: 384, h: 86, maxH: 28 },
   { name: 'GoTo', src: '/home/carriers/goto.png', w: 300, h: 147, maxH: 34 },
   { name: 'Hunter Communications', src: '/home/carriers/hunter.png', w: 300, h: 59, maxH: 22 },
   { name: 'Ooma', src: '/home/carriers/ooma.png', w: 800, h: 204, maxH: 24 },

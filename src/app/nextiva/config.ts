@@ -56,11 +56,20 @@ const cheapest = <T extends { annual: number }>(tiers: readonly T[]) =>
 const plans = nextivaPlans.tiers;
 const go = plans[0];
 
+/**
+ * WEB 114: Insero's short fit line for Go, shown wherever Go is named with its
+ * price. Nextiva's own audience line for Go is "For solo pros on the move"
+ * (nextivaPlans.tiers[0].audience). Exported so the comparison page can reuse it.
+ */
+export const NEXTIVA_GO_NOTE = 'Built for solo professionals';
+const noteFor = (name: string) => (name === go.name ? NEXTIVA_GO_NOTE : undefined);
+
 /** Tier cards: Nextiva's own audience line and tagline, and its card bullets verbatim. */
 const tiers: CarrierPlanTier[] = plans.map((t, i) => ({
   name: t.name,
   annual: t.annual,
   monthly: t.monthly,
+  note: noteFor(t.name),
   description: `${t.audience}. ${t.tagline}`,
   // No "Most popular" badge: Nextiva's pricing page doesn't flag one.
   features: {
@@ -185,7 +194,7 @@ export const nextivaConfig: CarrierPageConfig = {
       },
     ],
     estimator: {
-      plans: plans.map((t) => ({ name: t.name, annual: t.annual, monthly: t.monthly })),
+      plans: plans.map((t) => ({ name: t.name, annual: t.annual, monthly: t.monthly, note: noteFor(t.name) })),
       defaultPlan: 'Business',
       maxUsers: 200,
       defaultUsers: 25,
@@ -302,7 +311,7 @@ export const nextivaConfig: CarrierPageConfig = {
     rows: [
       {
         label: 'Entry plan',
-        a: `${go.name}: ${formatUsd(go.annual)} per user / month`,
+        a: `${go.name}: ${formatUsd(go.annual)} per user / month · ${NEXTIVA_GO_NOTE}`,
         b: `${ringEx.name} ${cheapest(ringEx.tiers).name}: ${rcUsd(cheapest(ringEx.tiers).annual)} per user / month`,
         c: `${cheapest(zoomPhone.tiers).name}: ${formatUsd(cheapest(zoomPhone.tiers).annual)} per user / month`,
       },

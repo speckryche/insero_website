@@ -21,7 +21,7 @@ const CARRIERS = [
   { name: 'Comcast Business', src: '/home/carriers/comcast.svg', h: 36 },
   { name: 'Nextiva', src: '/home/carriers/nextiva.svg', h: 36 },
   { name: 'Ziply Fiber', src: '/home/carriers/ziply.svg', h: 36 },
-  { name: 'Zoom', src: '/home/carriers/zoom.png', h: 36 },
+  { name: 'Zoom', src: '/home/carriers/zoom.svg', h: 36 },
   { name: 'Lumen', src: '/home/carriers/lumen.svg', h: 36 },
   { name: 'GoTo', src: '/home/carriers/goto.png', h: 45 },
   { name: 'Spectrum Business', src: '/home/carriers/spectrum.png', h: 36 },

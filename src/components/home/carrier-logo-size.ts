@@ -23,7 +23,7 @@ const SIZES: Record<string, [number, number]> = {
   'verizon.png': [800, 180],
   'zayo.png': [288, 92],
   'ziply.svg': [1170, 722],
-  'zoom.png': [384, 87],
+  'zoom.svg': [384, 86],
 };
 
 /** { width, height } for a /home/carriers/... src, or {} if unknown. */

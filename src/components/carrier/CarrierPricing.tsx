@@ -132,6 +132,7 @@ function PlansPanel({ tab, annual, onToggle }: { tab: PlansTab; annual: boolean;
           <li key={t.name} className={`cp-plan${t.popular ? ' is-pop' : ''}`}>
             {t.popular && <span className="cp-pop">Most popular</span>}
             <h3 className="cp-plan-name">{t.name}</h3>
+            {t.note && <p className="cp-plan-note">{t.note}</p>}
             {t.description && <p className="cp-plan-desc cp-ph-x">{t.description}</p>}
             <p className="cp-plan-price">
               {tab.startingAt && <small>from</small>}
@@ -436,6 +437,7 @@ function Estimator({ pricing, carrier, annual }: { pricing: Pricing; carrier: st
                 <input type="radio" name={`${uid}-plan`} value={p.name} checked={plan === p.name} onChange={() => setPlan(p.name)} />
                 {p.name}
                 <small>{usd(rateOf(p))}</small>
+                {p.note && <small className="cp-est-note">{p.note}</small>}
               </label>
             ))}
           </div>

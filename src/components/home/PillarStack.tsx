@@ -75,7 +75,7 @@ const PILLARS: Pillar[] = [
     logos: [
       { name: 'Nextiva', src: '/home/carriers/nextiva.svg' },
       { name: 'RingCentral', src: '/home/carriers/ringcentral.svg' },
-      { name: 'Zoom', src: '/home/carriers/zoom.png' },
+      { name: 'Zoom', src: '/home/carriers/zoom.svg' },
     ],
     talk: "Let's talk voice",
     explore: 'Explore voice',

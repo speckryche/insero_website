@@ -28,6 +28,8 @@ export type CarrierPlanTier = {
   /** Per user, per month, billed month to month. */
   monthly: number;
   description?: string;
+  /** A short fit line under the plan name, shown on phones too (WEB 114). Insero's words, not the carrier's. */
+  note?: string;
   popular?: boolean;
   /** Short per-tier list; `inherits` renders as "Everything in X, plus:". */
   features?: { inherits?: string; items: string[]; ai?: CarrierAiFeature[]; more?: string };
@@ -107,7 +109,7 @@ export type PricingCallout = {
 export type CarrierEstimator = {
   /** Plans the visitor can pick, with their published per-user list rates.
    *  The estimator uses whichever one the Annual/Monthly toggle shows (N-11). */
-  plans: { name: string; annual: number; monthly: number }[];
+  plans: { name: string; annual: number; monthly: number; /** Fit line under the plan's price (WEB 114). */ note?: string }[];
   defaultPlan: string;
   maxUsers: number;
   defaultUsers: number;

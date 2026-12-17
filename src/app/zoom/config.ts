@@ -86,7 +86,7 @@ export const zoomConfig: CarrierPageConfig = {
   ctaName: 'Zoom',
   slug: 'zoom',
   service: { name: 'Voice', href: '/services/voice' },
-  logo: { src: '/home/carriers/zoom.png', w: 384, h: 87, alt: 'Zoom' },
+  logo: { src: '/home/carriers/zoom.svg', w: 384, h: 86, alt: 'Zoom' },
   chip: 'Cloud business Voice + video',
   scene: {
     src: '/carriers/zoom-hero-v2.webp',

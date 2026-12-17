@@ -9,7 +9,7 @@
 export const FORM_LOGOS = {
   att: { name: 'AT&T', src: '/home/carriers/att.svg' },
   comcast: { name: 'Comcast Business', src: '/home/carriers/comcast.svg' },
-  zoom: { name: 'Zoom', src: '/home/carriers/zoom.png' },
+  zoom: { name: 'Zoom', src: '/home/carriers/zoom.svg' },
   ziply: { name: 'Ziply Fiber', src: '/home/carriers/ziply.svg' },
   nextiva: { name: 'Nextiva', src: '/home/carriers/nextiva.svg' },
   goto: { name: 'GoTo', src: '/home/carriers/goto.png' },

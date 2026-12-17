@@ -77,7 +77,7 @@ export const carrierLogoGroups: CarrierLogoGroup[] = [
     label: 'Voice & cloud phone systems (UCaaS)',
     logos: [
       { name: 'RingCentral', src: '/home/carriers/ringcentral.svg', width: 961, height: 146, maxH: 18 },
-      { name: 'Zoom', src: '/home/carriers/zoom.png', width: 384, height: 87, maxH: 16 },
+      { name: 'Zoom', src: '/home/carriers/zoom.svg', width: 384, height: 86, maxH: 16 },
       { name: 'Nextiva', src: '/home/carriers/nextiva.svg', width: 1450, height: 410, maxH: 22 },
       { name: 'GoTo', src: '/home/carriers/goto.png', width: 300, height: 147, maxH: 24 },
       { name: 'Ooma', src: '/home/carriers/ooma.png', width: 800, height: 204, maxH: 18 },
