@@ -190,8 +190,7 @@ export default function VoiceComparePage() {
       <section className="vc-sec vc-glance" aria-labelledby="vc-glance-h">
         <div className="vc-w">
           <div className="vc-head">
-            <span className="sp-eb vc-eb">AT A GLANCE</span>
-            <h2 id="vc-glance-h" className="sp-h2 sp-mt">
+            <h2 id="vc-glance-h" className="sp-h2">
               The three, compared.
             </h2>
             <p>Per user, per month, billed annually. Month-to-month costs more.</p>
@@ -260,8 +259,7 @@ export default function VoiceComparePage() {
       <section className="vc-sec vc-shelf" aria-labelledby="vc-pick-h">
         <div className="vc-w">
           <div className="vc-head">
-            <span className="sp-eb vc-eb">HOW TO CHOOSE</span>
-            <h2 id="vc-pick-h" className="sp-h2 sp-mt">
+            <h2 id="vc-pick-h" className="sp-h2">
               Three questions that usually decide it.
             </h2>
           </div>
@@ -286,8 +284,7 @@ export default function VoiceComparePage() {
       <section className="vc-sec vc-navy" aria-labelledby="vc-navy-h">
         <div className="vc-w vc-navy-in">
           <div>
-            <span className="sp-eb vc-eb">NOT JUST THESE THREE</span>
-            <h2 id="vc-navy-h" className="sp-h2 sp-mt">
+            <h2 id="vc-navy-h" className="sp-h2">
               Still not sure? We&apos;ll compare them for you.
             </h2>
             <p>
